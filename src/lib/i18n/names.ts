@@ -55,11 +55,38 @@ const people: Record<string, [name: Pair, birthName: Pair]> = {
   "le-sserafim/yunjin": [["윤진", "ユンジン"], ["허윤진", "ホ・ユンジン"]],
   "le-sserafim/kazuha": [["카즈하", "カズハ"], ["나카무라 카즈하", "中村一葉"]],
   "le-sserafim/eunchae": [["은채", "ウンチェ"], ["홍은채", "ホン・ウンチェ"]],
+  "bts/rm": [["RM", "RM"], ["김남준", "キム・ナムジュン"]],
+  "bts/jin": [["진", "ジン"], ["김석진", "キム・ソクジン"]],
+  "bts/suga": [["슈가", "SUGA"], ["민윤기", "ミン・ユンギ"]],
+  "bts/j-hope": [["제이홉", "J-HOPE"], ["정호석", "チョン・ホソク"]],
+  "bts/jimin": [["지민", "ジミン"], ["박지민", "パク・ジミン"]],
+  "bts/v": [["뷔", "V"], ["김태형", "キム・テヒョン"]],
+  "bts/jung-kook": [["정국", "ジョングク"], ["전정국", "チョン・ジョングク"]],
+  "stray-kids/bang-chan": [["방찬", "バンチャン"], ["크리스토퍼 찬 방", "バン・チャン"]],
+  "stray-kids/lee-know": [["리노", "リノ"], ["이민호", "イ・ミンホ"]],
+  "stray-kids/changbin": [["창빈", "チャンビン"], ["서창빈", "ソ・チャンビン"]],
+  "stray-kids/hyunjin": [["현진", "ヒョンジン"], ["황현진", "ファン・ヒョンジン"]],
+  "stray-kids/han": [["한", "ハン"], ["한지성", "ハン・ジソン"]],
+  "stray-kids/felix": [["필릭스", "フィリックス"], ["이용복", "イ・ヨンボク"]],
+  "stray-kids/seungmin": [["승민", "スンミン"], ["김승민", "キム・スンミン"]],
+  "stray-kids/in": [["아이엔", "アイエン"], ["양정인", "ヤン・ジョンイン"]],
+  "txt/soobin": [["수빈", "スビン"], ["최수빈", "チェ・スビン"]],
+  "txt/yeonjun": [["연준", "ヨンジュン"], ["최연준", "チェ・ヨンジュン"]],
+  "txt/beomgyu": [["범규", "ボムギュ"], ["최범규", "チェ・ボムギュ"]],
+  "txt/taehyun": [["태현", "テヒョン"], ["강태현", "カン・テヒョン"]],
+  "txt/hueningkai": [["휴닝카이", "ヒュニンカイ"], ["카이 카말 휴닝", "カイ・カマル・ヒュニン"]],
+  "enhypen/jungwon": [["정원", "ジョンウォン"], ["양정원", "ヤン・ジョンウォン"]],
+  "enhypen/jay": [["제이", "ジェイ"], ["박종성", "パク・ジョンソン"]],
+  "enhypen/jake": [["제이크", "ジェイク"], ["심재윤", "シム・ジェユン"]],
+  "enhypen/sunghoon": [["성훈", "ソンフン"], ["박성훈", "パク・ソンフン"]],
+  "enhypen/sunoo": [["선우", "ソヌ"], ["김선우", "キム・ソヌ"]],
+  "enhypen/ni-ki": [["니키", "ニキ"], ["니시무라 리키", "西村力"]],
 };
 
 /** How Koreans may type a group's name in search. */
 export const hangulNames: Record<string, string> = {
   blackpink: "블랙핑크", izna: "이즈나", twice: "트와이스", aespa: "에스파", ive: "아이브", babymonster: "베이비몬스터", illit: "아일릿", "le-sserafim": "르세라핌",
+  bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", enhypen: "엔하이픈",
 };
 
 /** Words that repeat across members, by their English text in lower case. */
@@ -67,25 +94,27 @@ const values: Record<string, Pair> = {
   leader: ["리더", "リーダー"], center: ["센터", "センター"], visual: ["비주얼", "ビジュアル"], "youngest member": ["막내", "マンネ(最年少)"],
   vocalist: ["보컬", "ボーカル"], "main vocalist": ["메인보컬", "メインボーカル"], "lead vocalist": ["리드보컬", "リードボーカル"], "sub-vocalist": ["서브보컬", "サブボーカル"],
   rapper: ["래퍼", "ラッパー"], "main rapper": ["메인래퍼", "メインラッパー"], "lead rapper": ["리드래퍼", "リードラッパー"], "sub-rapper": ["서브래퍼", "サブラッパー"],
-  dancer: ["댄서", "ダンサー"], "main dancer": ["메인댄서", "メインダンサー"], "lead dancer": ["리드댄서", "リードダンサー"],
+  dancer: ["댄서", "ダンサー"], "main dancer": ["메인댄서", "メインダンサー"], "lead dancer": ["리드댄서", "リードダンサー"], producer: ["프로듀서", "プロデューサー"],
 
   capricorn: ["염소자리", "やぎ座"], aquarius: ["물병자리", "みずがめ座"], pisces: ["물고기자리", "うお座"], aries: ["양자리", "おひつじ座"],
   taurus: ["황소자리", "おうし座"], gemini: ["쌍둥이자리", "ふたご座"], cancer: ["게자리", "かに座"], leo: ["사자자리", "しし座"],
-  virgo: ["처녀자리", "おとめ座"], libra: ["천칭자리", "てんびん座"], scorpio: ["전갈자리", "さそり座"],
+  virgo: ["처녀자리", "おとめ座"], libra: ["천칭자리", "てんびん座"], scorpio: ["전갈자리", "さそり座"], sagittarius: ["사수자리", "いて座"],
 
   "south korea": ["대한민국", "韓国"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
-  "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"],
+  "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"], australia: ["호주", "オーストラリア"],
   "south korean": ["대한민국", "韓国"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
-  "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"],
+  "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"], "korean australian": ["한국계 호주인", "韓国系オーストラリア人"],
 
   gunpo: ["군포", "軍浦"], seongnam: ["성남", "城南"], auckland: ["오클랜드", "オークランド"], "buriram province": ["부리람주", "ブリーラム県"],
   "gotō, nagasaki": ["나가사키현 고토시", "長崎県五島市"], busan: ["부산", "釜山"], incheon: ["인천", "仁川"], seoul: ["서울", "ソウル"], guri: ["구리", "九里"], suwon: ["수원", "水原"],
   "kyōtanabe": ["교타나베", "京田辺"], osaka: ["오사카", "大阪"], "san antonio, texas": ["텍사스주 샌안토니오", "テキサス州サンアントニオ"], tainan: ["타이난", "台南"], harbin: ["하얼빈", "ハルビン"],
   daejeon: ["대전", "大田"], nagoya: ["나고야", "名古屋"], jeju: ["제주", "済州"], "yamaguchi prefecture": ["야마구치현", "山口県"], bangkok: ["방콕", "バンコク"], tokyo: ["도쿄", "東京"],
   chuncheon: ["춘천", "春川"], gangneung: ["강릉", "江陵"], "nakhon ratchasima": ["나콘랏차시마", "ナコーンラーチャシーマー"], chungju: ["충주", "忠州"], fukuoka: ["후쿠오카", "福岡"],
+  ilsan: ["일산", "一山"], anyang: ["안양", "安養"], daegu: ["대구", "大邱"], gwangju: ["광주", "光州"], gimpo: ["김포", "金浦"], yongin: ["용인", "龍仁"], ansan: ["안산", "安山"], cheonan: ["천안", "天安"],
+  okayama: ["오카야마", "岡山"], sydney: ["시드니", "シドニー"], hawaii: ["하와이", "ハワイ"], "seattle, washington": ["워싱턴주 시애틀", "ワシントン州シアトル"],
   kagoshima: ["가고시마", "鹿児島"], kochi: ["고치", "高知"],
 
-  "mini-album, 2026": ["미니 앨범, 2026", "ミニアルバム、2026年"], "digital single, 2026": ["디지털 싱글, 2026", "デジタルシングル、2026年"], "best album, 2026": ["베스트 앨범, 2026", "ベストアルバム、2026年"],
+  "mini-album, 2026": ["미니 앨범, 2026", "ミニアルバム、2026年"], "digital single, 2026": ["디지털 싱글, 2026", "デジタルシングル、2026年"], "single, 2026": ["싱글, 2026", "シングル、2026年"], "best album, 2026": ["베스트 앨범, 2026", "ベストアルバム、2026年"],
   "japanese mini-album, 2026": ["일본 미니 앨범, 2026", "日本ミニアルバム、2026年"], "ep, 2026": ["EP, 2026", "EP、2026年"], "single album, 2026": ["싱글 앨범, 2026", "シングルアルバム、2026年"],
 };
 
@@ -98,6 +127,10 @@ const abouts: Record<string, Pair> = {
   babymonster: ["멤버는 7명, 2023년 11월 27일에 데뷔했어요. 팬덤 이름은 MONSTIEZ예요.", "メンバーは7人、2023年11月27日にデビュー。ファンの名前はMONSTIEZです。"],
   illit: ["멤버는 5명, 2024년 3월 25일에 데뷔했어요. 팬덤 이름은 글릿(GLLIT)이에요.", "メンバーは5人、2024年3月25日にデビュー。ファンの名前はGLLITです。"],
   "le-sserafim": ["멤버는 5명, 2022년 5월 2일에 데뷔했어요. 팬덤 이름은 피어나(FEARNOT)예요.", "メンバーは5人、2022年5月2日にデビュー。ファンの名前はFEARNOTです。"],
+  bts: ["멤버는 7명, 2013년 6월 13일에 데뷔했어요. 팬덤 이름은 아미(ARMY)예요.", "メンバーは7人、2013年6月13日にデビュー。ファンの名前はARMYです。"],
+  "stray-kids": ["멤버는 8명, 2018년 3월 25일에 데뷔했어요. 팬덤 이름은 스테이(STAY)예요.", "メンバーは8人、2018年3月25日にデビュー。ファンの名前はSTAYです。"],
+  txt: ["멤버는 5명, 2019년 3월 4일에 데뷔했어요. 팬덤 이름은 모아(MOA)예요.", "メンバーは5人、2019年3月4日にデビュー。ファンの名前はMOAです。"],
+  enhypen: ["멤버는 6명, 2020년 11월 30일에 데뷔했어요. 팬덤 이름은 엔진(ENGENE)이에요.", "メンバーは6人、2020年11月30日にデビュー。ファンの名前はENGENEです。"],
 };
 
 const pick = (lang: "ko" | "ja", pair: Pair | undefined) => pair?.[lang === "ko" ? 0 : 1];

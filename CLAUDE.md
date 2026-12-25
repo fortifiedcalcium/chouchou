@@ -8,6 +8,7 @@ Live since 2026-12-25. The address is https://mychouchou.pages.dev: a tiny Pages
 Photo uploads need the `ADMIN_KEY` secret. Login needs `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them the site works and says sign-in is not ready yet.
 Good to know:
 - Group and member content is in `src/lib/data.ts`. Adding a group there also makes its page, stickers, poll, birthdays and photo spaces.
+- There are 12 groups: 8 girl groups, then BTS, Stray Kids, TXT and ENHYPEN.
 - Longer facts for the group and member pages are in `src/lib/facts.ts`.
 - Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). That site asks for a link when its facts are used, so keep every `source`. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.
 - Birthdays has two views: "Next up" (small tiles, 12 at a time, soonest first; arrows swap them so the page never gets longer) and "Month" (small rows, everyone in the month the calendar shows).
@@ -31,8 +32,11 @@ Good to know:
 - `SITE_URL` in `wrangler.jsonc` must be the address people use. If it changes, also change the redirect address in the Google client to `<SITE_URL>/api/auth/callback/google`.
 
 ## Updating the live site (ask the owner first)
-1. If `migrations/` has a new file: `npm run db:remote`
-2. `npm run deploy`
+Cloudflare builds and publishes every change to `main` by itself (Workers Builds, linked on 2026-12-25), so merging into `main` is publishing.
+1. If `migrations/` has a new file, run `npm run db:remote` before merging. Cloudflare does not do this step.
+2. Merge into `main`, then check in Cloudflare that the build succeeded.
+
+`npm run deploy` still works from a computer signed in to Cloudflare.
 
 `ADMIN_KEY` is set in the Cloudflare dashboard (Workers, chouchou, Settings, Variables and Secrets) or with `npx wrangler secret put ADMIN_KEY`. Use a long random value.
 

@@ -155,6 +155,60 @@ export const groups: Group[] = [
       Eunchae: { birthName: "Hong Eun-chae", positions: ["Vocalist", "lead dancer", "youngest member"], born: "2006-11-10", zodiac: "Scorpio", country: korea },
     }),
   },
+  {
+    slug: "bts", name: "BTS", ring: "var(--ring-violet)", tint: "var(--tint-violet)",
+    about: "Seven members, debuted on June 13, 2013. Their fans are called ARMY.",
+    agency: "BIGHIT MUSIC", release: { title: "NORMAL", detail: "Single album, 2026" }, source: "https://kprofiles.com/bts-bangtan-boys-members-profile/",
+    members: crew({
+      RM: { birthName: "Kim Nam-joon", positions: ["Leader", "main rapper"], born: "1994-9-12", zodiac: "Virgo", country: korea, solo: "Indigo" },
+      Jin: { birthName: "Kim Seok-jin", positions: ["Sub-vocalist", "visual"], born: "1992-12-4", zodiac: "Sagittarius", country: korea, solo: "The Astronaut" },
+      Suga: { birthName: "Min Yoon-gi", positions: ["Lead rapper"], born: "1993-3-9", zodiac: "Pisces", country: korea, solo: "D-Day" },
+      "J-Hope": { birthName: "Jung Ho-seok", positions: ["Main dancer", "sub-rapper", "sub-vocalist"], born: "1994-2-18", zodiac: "Aquarius", country: korea, solo: "Jack In The Box" },
+      Jimin: { birthName: "Park Ji-min", positions: ["Main dancer", "lead vocalist"], born: "1995-10-13", zodiac: "Libra", country: korea, solo: "FACE" },
+      V: { birthName: "Kim Tae-hyung", positions: ["Sub-vocalist", "visual"], born: "1995-12-30", zodiac: "Capricorn", country: korea, solo: "Layover" },
+      "Jung Kook": { slug: "jung-kook", birthName: "Jeon Jeong-guk", positions: ["Main vocalist", "lead dancer", "sub-rapper", "center", "youngest member"], born: "1997-9-1", zodiac: "Virgo", country: korea, solo: "Seven" },
+    }),
+  },
+  {
+    slug: "stray-kids", name: "Stray Kids", ring: "var(--ring-lime)", tint: "var(--tint-lime)",
+    about: "Eight members, debuted on March 25, 2018. Their fans are called STAY.",
+    agency: "JYP Entertainment", release: { title: "SUIATSU", detail: "Japanese mini-album, 2026" }, source: "https://kprofiles.com/stray-kids-members-profile/",
+    members: crew({
+      "Bang Chan": { slug: "bang-chan", birthName: "Christopher Chahn Bahng", positions: ["Leader", "producer", "vocalist", "dancer", "rapper"], born: "1997-10-3", zodiac: "Libra", country: korea },
+      "Lee Know": { slug: "lee-know", birthName: "Lee Min-ho", positions: ["Dancer", "vocalist", "rapper"], born: "1998-10-25", zodiac: "Scorpio", country: korea },
+      Changbin: { birthName: "Seo Chang-bin", positions: ["Rapper", "vocalist", "producer"], born: "1999-8-11", zodiac: "Leo", country: korea },
+      Hyunjin: { birthName: "Hwang Hyun-jin", positions: ["Dancer", "rapper", "vocalist", "visual"], born: "2000-3-20", zodiac: "Pisces", country: korea },
+      Han: { birthName: "Han Ji-sung", positions: ["Rapper", "vocalist", "producer"], born: "2000-9-14", zodiac: "Virgo", country: korea },
+      Felix: { birthName: "Felix Lee", positions: ["Dancer", "rapper", "vocalist"], born: "2000-9-15", zodiac: "Virgo", country: "Australia" },
+      Seungmin: { birthName: "Kim Seung-min", positions: ["Vocalist"], born: "2000-9-22", zodiac: "Virgo", country: korea },
+      "I.N": { slug: "in", birthName: "Yang Jeong-in", positions: ["Vocalist", "youngest member"], born: "2001-2-8", zodiac: "Aquarius", country: korea },
+    }),
+  },
+  {
+    slug: "txt", name: "TXT", ring: "var(--ring-teal)", tint: "var(--tint-teal)",
+    about: "Five members, debuted on March 4, 2019. Their fans are called MOA.",
+    agency: "BIGHIT MUSIC", release: { title: "Sweet Dreams", detail: "Single, 2026" }, source: "https://kprofiles.com/txt-members-profile/",
+    members: crew({
+      Soobin: { birthName: "Choi Soo-bin", positions: ["Leader"], born: "2000-12-5", zodiac: "Sagittarius", country: korea },
+      Yeonjun: { birthName: "Choi Yeon-jun", positions: [], born: "1999-9-13", zodiac: "Virgo", country: korea, solo: "GGUM" },
+      Beomgyu: { birthName: "Choi Beom-gyu", positions: ["Visual"], born: "2001-3-13", zodiac: "Pisces", country: korea, solo: "Panic" },
+      Taehyun: { birthName: "Kang Tae-hyun", positions: [], born: "2002-2-5", zodiac: "Aquarius", country: korea },
+      Hueningkai: { birthName: "Kai Kamal Huening", positions: ["Youngest member"], born: "2002-8-14", zodiac: "Leo", country: "United States" },
+    }),
+  },
+  {
+    slug: "enhypen", name: "ENHYPEN", ring: "var(--ring-sand)", tint: "var(--tint-sand)",
+    about: "Six members, debuted on November 30, 2020. Their fans are called ENGENE.",
+    agency: "BELIFT LAB", release: { title: "THE SIN : PARALLEL WORLD", detail: "Single album, 2026" }, source: "https://kprofiles.com/enhypen-members-profile/",
+    members: crew({
+      Jungwon: { birthName: "Yang Jung-won", positions: ["Leader"], born: "2004-2-9", zodiac: "Aquarius", country: korea },
+      Jay: { birthName: "Jay Park", positions: [], born: "2002-4-20", zodiac: "Taurus", country: "United States" },
+      Jake: { birthName: "Jake Sim", positions: [], born: "2002-11-15", zodiac: "Scorpio", country: korea },
+      Sunghoon: { birthName: "Park Sung-hoon", positions: ["Visual"], born: "2002-12-8", zodiac: "Sagittarius", country: korea },
+      Sunoo: { birthName: "Kim Seon-woo", positions: [], born: "2003-6-24", zodiac: "Cancer", country: korea },
+      "Ni-ki": { birthName: "Nishimura Riki", positions: ["Main dancer", "youngest member"], born: "2005-12-9", zodiac: "Sagittarius", country: "Japan" },
+    }),
+  },
 ];
 
 export const everyone = groups.flatMap((group) => group.members.map((member) => ({ group, member })));

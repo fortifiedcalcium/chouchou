@@ -13,6 +13,8 @@
   --ring-purple: #b9a6ff; --tint-purple: #e7e0ff; --ring-yellow: #ffe066; --tint-yellow: #fff6cf;
   --ring-red: #ff8a8a; --tint-red: #ffdfdf; --ring-mint: #a9e8d2; --tint-mint: #dff7ee;
   --ring-silver: #c9d2dc; --tint-silver: #eef1f4;
+  --ring-violet: #dba6f2; --tint-violet: #f5e6fc; --ring-lime: #c6e36f; --tint-lime: #f1f9d9;
+  --ring-teal: #84d8e0; --tint-teal: #dcf5f7; --ring-sand: #dcc39a; --tint-sand: #f6eddd;
   --google-red: #ea4335; --google-blue: #4285f4; --google-yellow: #fbbc05; --google-green: #34a853;
   color-scheme: light;
 }
