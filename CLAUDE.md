@@ -31,7 +31,9 @@ Good to know:
 - `src/lib/saved.ts` is the one place in the browser that reads and writes saved choices. `/api/me` is its server side.
 - `SITE_URL` in `wrangler.jsonc` must be the address people use. If it changes, also change the redirect address in the Google client to `<SITE_URL>/api/auth/callback/google`.
 
-## Updating the live site (ask the owner first)
+## Updating the live site
+The owner said on 2026-12-25: always publish finished work, without asking each time. Finished means it builds and the changed pages were checked. Still ask before changing the live database, deleting anything live, or changing secrets or account settings.
+
 Cloudflare builds and publishes every change to `main` by itself (Workers Builds, linked on 2026-12-25), so merging into `main` is publishing.
 1. If `migrations/` has a new file, run `npm run db:remote` before merging. Cloudflare does not do this step.
 2. Merge into `main`, then check in Cloudflare that the build succeeded.
@@ -88,6 +90,6 @@ Cloudflare builds and publishes every change to `main` by itself (Workers Builds
 
 ## Commands
 `npm install`, `npm run dev` (http://localhost:3000), `npm run typecheck`, `npm run preview` (runs the Cloudflare build locally).
-`npm run deploy`, `npm run db:remote` and creating D1 or R2 change the owner's Cloudflare account: ask first. The account also has a Pages site called `teenfresh`; never touch it.
+`npm run db:remote` and creating D1 or R2 change the owner's Cloudflare account: ask first. The account also has a Pages site called `teenfresh`; never touch it.
 Bindings: D1 as `DB` (database `chouchou`), R2 as `PHOTOS` (bucket `chouchou-photos`). Run `npm run db:local` once before using photos locally.
 Copy `.dev.vars.example` to `.dev.vars` for local settings, and set `ADMIN_KEY` there to try `/admin`. Never commit secrets.
