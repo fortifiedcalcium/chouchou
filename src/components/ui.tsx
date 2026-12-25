@@ -1,0 +1,91 @@
+import Link from "next/link";
+import { STAR_24 } from "./art";
+
+const paths = {
+  home: <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />,
+  groups: <><circle cx="8" cy="8" r="3.5" /><circle cx="17" cy="9" r="2.8" /><path d="M2 20c0-8 12-8 12 0M16 15c4 0 6 2 6 5" /></>,
+  birthdays: <path d="M4 20v-8h16v8zM8 12V8M12 12V8M16 12V8" />,
+  poll: <path d="M12 20S3 14 3 8.5A4.5 4.5 0 0 1 12 6a4.5 4.5 0 0 1 9 2.5C21 14 12 20 12 20z" />,
+  sun: <><circle cx="12" cy="12" r="4.5" /><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M19 5l-1.5 1.5M6.5 17.5L5 19" /></>,
+  moon: <path d="M20 14A8.5 8.5 0 1 1 10 4a7 7 0 0 0 10 10z" />,
+  search: <><circle cx="10" cy="10" r="6.5" /><path d="M15 15l6 6" /></>,
+  left: <path d="M14 5l-7 7 7 7" />,
+  right: <path d="M10 5l7 7-7 7" />,
+  close: <path d="M6 6l12 12M18 6L6 18" />,
+  bell: <path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />,
+};
+export type IconName = keyof typeof paths;
+
+export function Icon({ name, size = 22, stroke = 2.8 }: { name: IconName; size?: number; stroke?: number }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="icon" strokeWidth={stroke}>
+      {paths[name]}
+    </svg>
+  );
+}
+
+/** The four-point star used on Collect, Follow and Vote. Yellow when on. */
+export function Star({ on = false, size = 24, stroke = 2 }: { on?: boolean; size?: number; stroke?: number }) {
+  return (
+    <svg viewBox="-2 -2 28 28" width={size} height={size} aria-hidden="true" style={{ flex: "none" }}>
+      <path d={STAR_24} fill={on ? "var(--yellow)" : "none"} stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+type Look = "pink" | "surface" | "quiet" | "outline" | "track";
+type Extra = { look?: Look; className?: string; children: React.ReactNode };
+const cls = (look: Look, className?: string) => ["btn", `btn-${look}`, className].filter(Boolean).join(" ");
+
+export function Button({ look = "surface", className, children, ...rest }: Extra & React.ComponentProps<"button">) {
+  return <button type="button" {...rest} className={cls(look, className)}>{children}</button>;
+}
+
+export function ButtonLink({ look = "surface", className, children, href }: Extra & { href: string }) {
+  return <Link href={href} className={cls(look, className)}>{children}</Link>;
+}
+
+/** Collect, Follow and Vote. `name` completes the label for screen readers. */
+export function StarButton({ on, yes, no, name, onLook = "pink", offLook = "surface", onClick }: {
+  on: boolean; yes: string; no: string; name?: string; onLook?: Look; offLook?: Look; onClick: () => void;
+}) {
+  const label = on ? yes : no;
+  return (
+    <Button look={on ? onLook : offLook} className="btn-star" aria-pressed={on} aria-label={name && `${label} ${name}`} onClick={onClick}>
+      <Star on={on} />
+      {label}
+    </Button>
+  );
+}
+
+export function Bubble({ className, children }: { className?: string; children: React.ReactNode }) {
+  return (
+    <div className={["bubble", className].filter(Boolean).join(" ")}>
+      <svg viewBox="0 0 34 40" aria-hidden="true" className="bubble-tail">
+        <path d="M34 2C28 16 16 24 2 24c14 6 26 8 32 14z" fill="var(--bubble)" />
+      </svg>
+      {children}
+    </div>
+  );
+}
+
+export function Bar({ percent }: { percent: number }) {
+  return <div aria-hidden="true" className="bar"><div style={{ width: `${percent}%` }} /></div>;
+}
+
+export function SearchBox({ id, label, placeholder, value, onChange }: {
+  id: string; label: string; placeholder: string; value: string; onChange: (value: string) => void;
+}) {
+  return (
+    <form role="search" className="search" onSubmit={(e) => e.preventDefault()}>
+      <label htmlFor={id} className="vh">{label}</label>
+      <Icon name="search" size={24} />
+      <input id={id} placeholder={placeholder} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+      {value !== "" && (
+        <button type="button" aria-label="Clear search" className="search-clear" onClick={() => { onChange(""); document.getElementById(id)?.focus(); }}>
+          <Icon name="close" />
+        </button>
+      )}
+    </form>
+  );
+}

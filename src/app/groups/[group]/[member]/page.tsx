@@ -1,0 +1,71 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { AnimalFace } from "@/components/art";
+import { Frame, Photo } from "@/components/photo";
+import { ButtonLink, Icon } from "@/components/ui";
+import { findGroup, groups, isFull, memberHref, memberId, memberSlot } from "@/lib/data";
+import { fullDate } from "@/lib/dates";
+import { CollectButton } from "./collect-button";
+
+type Props = { params: Promise<{ group: string; member: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () =>
+  groups.filter(isFull).flatMap((g) => g.profile.members.map((m) => ({ group: g.slug, member: m.slug })));
+
+async function find(params: Props["params"]) {
+  const { group: groupSlug, member } = await params;
+  const group = findGroup(groupSlug);
+  const at = isFull(group) ? group.profile.members.findIndex((m) => m.slug === member) : -1;
+  return isFull(group) && at >= 0 ? { group, at } : null;
+}
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const found = await find(params);
+  return { title: found?.group.profile.members[found.at].name };
+}
+
+export default async function MemberPage({ params }: Props) {
+  const found = await find(params);
+  if (!found) notFound();
+  const { group, at } = found;
+  const { members } = group.profile;
+  const m = members[at];
+  const prev = members[(at + members.length - 1) % members.length];
+  const next = members[(at + 1) % members.length];
+  const facts = [["Birth name", m.birthName], ["Birthday", fullDate(m.born)], ["Zodiac sign", m.zodiac], ["Born in", m.country], ["Solo label", m.label], ["Solo release", m.solo]];
+
+  return (
+    <main>
+      <div className="member-head">
+        <ButtonLink href={`/groups/${group.slug}`}><Icon name="left" />{group.name}</ButtonLink>
+        <nav aria-label="Choose a member" className="member-tabs">
+          {members.map((x) => (
+            <Link key={x.slug} href={memberHref(group, x)} aria-current={x === m ? "page" : undefined} className={`btn ${x === m ? "btn-pink" : "btn-surface"}`}>
+              <AnimalFace animal={x.animal} size={32} />{x.name}
+            </Link>
+          ))}
+        </nav>
+      </div>
+      <div className="member">
+        <div className="member-photo">
+          <Link href={memberHref(group, prev)} aria-label={`Previous: ${prev.name}`} className="btn btn-surface round"><Icon name="left" /></Link>
+          <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
+            <Photo slot={memberSlot(group, m)} label={`Photo of ${m.name}`} alt={m.name} large />
+          </Frame>
+          <Link href={memberHref(group, next)} aria-label={`Next: ${next.name}`} className="btn btn-surface round"><Icon name="right" /></Link>
+        </div>
+        <div className="member-info">
+          <h1 className="title">{m.name}</h1>
+          <p className="member-position">{m.position}</p>
+          <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <div className="member-actions">
+            <CollectButton id={memberId(group, m)} />
+            <ButtonLink href="/poll"><Icon name="poll" size={25} stroke={2.5} />Vote for {m.name}</ButtonLink>
+          </div>
+        </div>
+      </div>
+    </main>
+  );
+}

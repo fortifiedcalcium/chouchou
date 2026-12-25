@@ -3,8 +3,20 @@
 A K-pop fan web app: find groups, meet the members, collect them as stickers, vote for your bias, see birthdays. Cute sticker-album feel, with a smiling star mascot. The name is French for "the favorite one". The owner is a designer: explain steps in plain words.
 
 ## Status
-Done: design (26 screens), project setup, colors, fonts, logo, mascot and animal art (`src/components/art.tsx`), a temporary start page.
-Not built yet: every real page, D1, R2, photo upload, login. Nothing is deployed and no Cloudflare resources have been created.
+Done: build order steps 1 to 3 (every page, light and dark, phone and desktop, compared with `design/screens`), and the code for step 4 (`/admin` photo upload), tested locally only.
+Not done: the D1 database and R2 bucket do not exist in the Cloudflare account, nothing is deployed, and there is no login (step 5).
+Good to know:
+- Only BLACKPINK is filled in. Group and member content is in `src/lib/data.ts`; adding a `profile` to a group fills in its page.
+- "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
+- The poll shows only your own vote until votes are stored in D1.
+- `src/lib/saved.ts` is the one place that reads and writes saved choices, so step 5 starts there.
+
+## Going live (ask the owner first; each step changes their Cloudflare account)
+1. `npx wrangler d1 create chouchou`, then add the `database_id` it prints to `wrangler.jsonc`.
+2. `npx wrangler r2 bucket create chouchou-photos`
+3. `npm run db:remote`
+4. `npm run deploy`
+5. `npx wrangler secret put ADMIN_KEY` with a long random value. Uploads stay off until it is set.
 
 ## Design
 - `design/screens/*.png` is what each screen must look like: Dark and Light, desktop (1280) and Phone (390).
@@ -50,5 +62,5 @@ Not built yet: every real page, D1, R2, photo upload, login. Nothing is deployed
 ## Commands
 `npm install`, `npm run dev` (http://localhost:3000), `npm run typecheck`, `npm run preview` (runs the Cloudflare build locally).
 `npm run deploy`, `npm run db:remote` and creating D1 or R2 change the owner's Cloudflare account: ask first. The account also has a Pages site called `teenfresh`; never touch it.
-Bindings to add: D1 as `DB` (database `chouchou`), R2 as `PHOTOS` (bucket `chouchou-photos`).
-Copy `.dev.vars.example` to `.dev.vars` for local settings. Never commit secrets.
+Bindings: D1 as `DB` (database `chouchou`), R2 as `PHOTOS` (bucket `chouchou-photos`). Run `npm run db:local` once before using photos locally.
+Copy `.dev.vars.example` to `.dev.vars` for local settings, and set `ADMIN_KEY` there to try `/admin`. Never commit secrets.

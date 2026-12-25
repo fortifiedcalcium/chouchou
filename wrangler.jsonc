@@ -6,6 +6,9 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "chouchou" }],
-  "observability": { "enabled": true }
-  // D1 ("DB") and R2 ("PHOTOS") bindings go here once they are created. See CLAUDE.md.
+  "observability": { "enabled": true },
+  // Neither of these exists in the Cloudflare account yet; they work locally as they are.
+  // After creating the database, add its "database_id" here. See "Going live" in CLAUDE.md.
+  "d1_databases": [{ "binding": "DB", "database_name": "chouchou", "migrations_dir": "migrations" }],
+  "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "chouchou-photos" }]
 }

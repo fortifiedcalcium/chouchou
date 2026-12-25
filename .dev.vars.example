@@ -1,1 +1,3 @@
 NEXTJS_ENV=development
+# Opens the /admin photo upload page. Use a long random value, for example from: openssl rand -hex 32
+ADMIN_KEY=

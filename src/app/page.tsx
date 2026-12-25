@@ -1,14 +1,19 @@
-import { Mascot } from "@/components/art";
+import { GroupShowcase } from "@/components/group-showcase";
+import { ButtonLink, Icon } from "@/components/ui";
+import { sampleGroup } from "@/lib/data";
 
-// Temporary start page. Replace it with the Home design (design/screens/DarkHome.png).
 export default function Home() {
   return (
-    <main className="start">
-      <h1 style={{ margin: 0 }}>
-        <img src="/logo.svg" alt="Chouchou" width={620} height={196} />
-      </h1>
-      <Mascot size={140} />
-      <p>Meet every member and collect your favorites.</p>
+    <main className="home">
+      <div className="hero">
+        <h1><img src="/logo.svg" alt="Chouchou" width={720} height={227} /></h1>
+        <p>Meet every member and collect your favorites.</p>
+        <div className="row">
+          <ButtonLink look="pink" href="/groups" className="btn-big">Browse groups<Icon name="right" /></ButtonLink>
+          <ButtonLink href="/poll" className="btn-big">Vote for your bias</ButtonLink>
+        </div>
+      </div>
+      <GroupShowcase group={sampleGroup} heading="h2" />
     </main>
   );
 }
