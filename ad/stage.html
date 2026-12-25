@@ -114,7 +114,7 @@ const taps = [5.75, 6.25, 6.75, 7.0, 7.25, 7.5];
 const H = scene("#dceeff");
 const shot = (parent, slot, animal, w, h, css) => thing(parent, boxes.photos.includes(slot) ? `<img src="photos/${slot}.webp" style="display:block;width:100%;height:100%;object-fit:cover">` : `<div style="width:60%;height:60%;margin:20%">${art[animal]}</div>`, w, h, `overflow:hidden;background:#fff;border:14px solid #8cc8ff;box-sizing:border-box;${css}`);
 const hLine = line(H, "Say hi to IZNA", 270, 96);
-const hGroup = shot(H, "group-izna", "bunny", 960, 1200, "border-radius:96px");
+const hGroup = shot(H, "group-izna", "bunny", 1028, 828, "border-radius:96px");
 const hNames = ["Mai", "Jeemin", "Koko", "Sarang", "Jungeun", "Saebi"];
 const hFaces = hNames.map((n, i) => shot(H, `member-izna-${n.toLowerCase()}`, animals[i % 4], 440, 440, ["border-radius:50%", "border-radius:110px"][i % 2]));
 const hTags = hNames.map((n) => thing(H, n, 250, 72, `display:grid;place-items:center;border-radius:36px;background:#fff;color:${INK};font:700 40px/1 "Figtree Variable"`));
@@ -241,13 +241,13 @@ window.draw = (T) => {
     const k = T - IN, open = out(part(k, 0, 0.3)), away = inn(part(k, 0.98, 0.22));
     H.style.clipPath = open < 1 ? `inset(${mix(870, 0, open)}px ${mix(60, 0, open)}px ${mix(540, 0, open)}px round ${mix(56, 0, open)}px)` : "none";
     say(hLine, k, 0.12);
-    put(hGroup, 540, 1060, mix(1.25, 1, open) * (1 - 0.7 * away), 5 * away, 1 - away);
+    put(hGroup, 540, mix(1060, 960, open), mix(1.25, 1, open) * (1 - 0.7 * away), 5 * away, 1 - away);
     hFaces.forEach((e, i) => {
       const x = pop(part(k, 1 + i * 0.075, 0.32)), px = i % 2 ? 790 : 290, py = 660 + Math.floor(i / 2) * 470;
-      put(e, mix(540, px, clamp(x, 0, 1.1)), mix(1060, py, clamp(x, 0, 1.1)), x * 0.96, mix(20, [-3, 3, 2, -2, -3, 3][i], clamp(x)), x > 0 ? 1 : 0);
+      put(e, mix(540, px, clamp(x, 0, 1.1)), mix(960, py, clamp(x, 0, 1.1)), x * 0.96, mix(20, [-3, 3, 2, -2, -3, 3][i], clamp(x)), x > 0 ? 1 : 0);
       put(hTags[i], px, py + 205, pop(part(k, 1.14 + i * 0.075, 0.28)), [-3, 3, 2, -2, -3, 3][i], x > 0 ? 1 : 0);
     });
-    burst(k, 1.02, 540, 1060, 18, { reach: 620, size: 60, seed: 900, long: 0.9, colors: [YELLOW, "#fff", "#8cc8ff"] });
+    burst(k, 1.02, 540, 960, 18, { reach: 620, size: 60, seed: 900, long: 0.9, colors: [YELLOW, "#fff", "#8cc8ff"] });
   }
 
   if (T >= IN + STAY && t < 9) {
