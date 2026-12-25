@@ -23,6 +23,7 @@ const en = {
   fanMadeSample: (group: string, agency: string) => `Fan-made sample. Not affiliated with ${group} or ${agency}.`,
   factsFrom: "Facts from",
 
+  groupOfTheWeek: "Group of the week",
   browseGroups: "Browse groups", voteForFavorite: "Vote for your favorite", seeProfiles: "See profiles", voteNow: "Vote now",
   follow: "Follow", following: "Following", collect: "Collect", collected: "Collected", collectSticker: "Collect sticker", remove: "Remove",
   withName: (action: string, name: string) => `${action} ${name}`,
@@ -100,6 +101,7 @@ const ko: Words = {
   fanMadeSample: (group, agency) => `팬이 만든 샘플이에요. ${group} 및 ${agency}와(과) 관련이 없어요.`,
   factsFrom: "정보 출처:",
 
+  groupOfTheWeek: "이번 주의 그룹",
   browseGroups: "그룹 둘러보기", voteForFavorite: "최애에게 투표하기", seeProfiles: "프로필 보기", voteNow: "투표하기",
   follow: "팔로우", following: "팔로잉", collect: "모으기", collected: "모았어요", collectSticker: "스티커 모으기", remove: "빼기",
   withName: (action, name) => `${name} ${action}`,
@@ -176,6 +178,7 @@ const ja: Words = {
   fanMadeSample: (group, agency) => `ファンが作ったサンプルです。${group}および${agency}とは関係ありません。`,
   factsFrom: "情報の出典:",
 
+  groupOfTheWeek: "今週のグループ",
   browseGroups: "グループを見る", voteForFavorite: "推しに投票する", seeProfiles: "プロフィール", voteNow: "投票する",
   follow: "フォロー", following: "フォロー中", collect: "集める", collected: "ゲット済み", collectSticker: "シールを集める", remove: "はずす",
   withName: (action, name) => `${name}: ${action}`,

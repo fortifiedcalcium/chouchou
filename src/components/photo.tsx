@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimalFace, SCALLOP_200, type Animal, type Feeling } from "./art";
-import { memberSlot, type Group, type Member, type Shape } from "@/lib/data";
+import { groupSlot, memberSlot, type Group, type Member, type Shape } from "@/lib/data";
 
 // Pages are pre-built, so the list of uploaded photos is fetched once per visit.
 let request: Promise<Record<string, string>> | undefined;
@@ -53,6 +53,14 @@ export function BirthdayPhoto({ group, member }: { group: Group; member: Member 
   const [version] = usePhoto(slot);
   if (!version) return null;
   return <Frame className="frame-birthday" shape="scallop" tint={member.tint} ring="var(--field)"><Photo slot={slot} label="" alt={member.name} /></Frame>;
+}
+
+/** The group photo beside the group of the week. Shows nothing until there is a photo. */
+export function WeekPhoto({ group }: { group: Group }) {
+  const slot = groupSlot(group);
+  const [version] = usePhoto(slot);
+  if (!version) return null;
+  return <Frame className="frame-week" shape="square" tint={group.tint} ring={group.ring}><Photo slot={slot} label="" alt={group.name} /></Frame>;
 }
 
 /** The flower-edged cutout, shared by every scallop frame on the page. */

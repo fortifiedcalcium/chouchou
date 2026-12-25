@@ -1,8 +1,8 @@
-import { GroupShowcase } from "@/components/group-showcase";
+import { GroupOfTheWeek } from "@/components/group-of-the-week";
+import { BigLogo } from "@/components/logo";
 import { pageMetadata } from "@/components/shell";
 import { ButtonLink, Icon } from "@/components/ui";
 import type { Lang } from "@/lib/i18n/lang";
-import { groupsIn } from "@/lib/i18n/names";
 import { words } from "@/lib/i18n/words";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -15,14 +15,14 @@ export default async function Home({ params }: Props) {
   return (
     <main className="home">
       <div className="hero">
-        <h1><img src="/logo.svg" alt="Chouchou" width={720} height={227} /></h1>
+        <h1><BigLogo /></h1>
         <p>{t.tagline}</p>
         <div className="row">
           <ButtonLink look="pink" href="/groups" className="btn-big">{t.browseGroups}<Icon name="right" /></ButtonLink>
           <ButtonLink href="/poll" className="btn-big">{t.voteForFavorite}</ButtonLink>
         </div>
       </div>
-      <GroupShowcase group={groupsIn(lang)[0]} heading="h2" />
+      <GroupOfTheWeek />
     </main>
   );
 }

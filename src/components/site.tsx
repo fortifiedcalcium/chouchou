@@ -5,6 +5,7 @@ import { useAccount } from "@/lib/saved";
 import { skies } from "@/lib/sky";
 import { STAR_24 } from "./art";
 import { LangSwitch, Link, usePath, useWords } from "./lang";
+import { PhoneLogo } from "./logo";
 import { Icon, Star, type IconName } from "./ui";
 
 const pages: { href: string; label: "home" | "groups" | "birthdays" | "stickers" | "poll"; icon: IconName | "star" }[] = [
@@ -71,7 +72,7 @@ export function Header() {
     <header className={home ? "site-header on-home" : "site-header"}>
       <Link href="/" aria-label={t.homeLink} className="site-logo">
         <img src="/logo.svg" alt="" className="logo-desktop" />
-        <img src="/logo-small.svg" alt="" className="logo-phone" />
+        <PhoneLogo />
       </Link>
       <div className="site-tools">
         <Menu className="top-menu" />

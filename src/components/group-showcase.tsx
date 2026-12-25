@@ -9,7 +9,7 @@ import { useToday } from "@/lib/use-today";
 import { STAR_24 } from "./art";
 import { useWords } from "./lang";
 import { Mascot } from "./mascot";
-import { BirthdayPhoto, Frame, Photo } from "./photo";
+import { BirthdayPhoto, Frame, Photo, WeekPhoto } from "./photo";
 import { Bubble, ButtonLink, Icon, StarButton } from "./ui";
 
 function SheetStar({ on }: { on: boolean }) {
@@ -27,7 +27,7 @@ function SheetStar({ on }: { on: boolean }) {
 }
 
 /** A group with its members, the mascot's comment and the latest releases. Used on Home and on the group page. */
-export function GroupShowcase({ group, heading: Heading, children }: { group: Group; heading: "h1" | "h2"; children?: ReactNode }) {
+export function GroupShowcase({ group, heading: Heading, weekly, children }: { group: Group; heading: "h1" | "h2"; weekly?: boolean; children?: ReactNode }) {
   const t = useWords();
   const { members } = group;
   const saved = useSaved();
@@ -51,9 +51,13 @@ export function GroupShowcase({ group, heading: Heading, children }: { group: Gr
     <>
       <section className="showcase">
         <div className="showcase-head">
-          <div>
-            <Heading className="group-title">{group.name}</Heading>
-            <p className="desktop-only">{group.about}</p>
+          <div className="showcase-title">
+            {weekly && <WeekPhoto group={group} />}
+            <div>
+              {weekly && <p className="week-label">{t.groupOfTheWeek}</p>}
+              <Heading className="group-title">{group.name}</Heading>
+              <p className="desktop-only">{group.about}</p>
+            </div>
           </div>
           <div className="row">
             <StarButton on={saved.follows.includes(group.slug)} yes={t.following} no={t.follow} onLook="surface" onClick={() => toggle("follows", group.slug)} />

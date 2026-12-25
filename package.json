@@ -7,6 +7,7 @@
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
     "fonts": "node scripts/fonts.mjs",
+    "logo": "node scripts/logo.mjs",
     "db:local": "wrangler d1 migrations apply chouchou --local",
     "db:remote": "wrangler d1 migrations apply chouchou --remote",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
