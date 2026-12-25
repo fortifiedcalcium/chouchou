@@ -77,7 +77,7 @@ const en = {
   signInWhy: "Keep your stickers, follows and reminders on every device, make your vote count, and send cheers.",
   signInNotReady: "Sign-in is not ready yet. Your choices are saved in this browser for now.", signInGoogle: "Sign in with Google",
   signInKeeps: "Chouchou keeps only your name, email and account ID from Google. What you already picked in this browser moves to your account.", howWeHandle: "How we handle your data",
-  hi: (name: string) => `Hi, ${name}!`, signOut: "Sign out", deleteSure: "Delete your account?", deleteLoses: "Your stickers, follows, reminders, votes, cheers, fan card and friends will be gone for good.",
+  hi: (name: string) => `Hi, ${name}!`, signOut: "Sign out", deleteSure: "Delete your account?", deleteLoses: "Your stickers, follows, reminders, votes, cheers, fan card, friends and application to help will be gone for good.",
   deleteYes: "Yes, delete it", deleteNo: "Keep it", deleteAccount: "Delete my account",
 
   cheerFor: (name: string) => `Cheer for ${name}`, cheerCount: (n: number) => (n === 0 ? "No cheers yet. You can be first!" : `${n} ${n === 1 ? "cheer" : "cheers"} so far`),
@@ -113,7 +113,16 @@ const en = {
   loading: "Loading…", loadingSlow: "This is taking longer than usual. Please keep this page open.", loadFailed: "That did not load", loadFailedHint: "Check your connection and try again.", tryAgain: "Try again", close: "Close",
 
   noticeTitle: "Photos are on the way!", noticePhotos: "Many member and group photos are not here yet. We are still uploading them.",
-  noticeCommunity: "Chouchou is a community project. Applications for moderators and contributors open soon.", gotIt: "Got it",
+  noticeCommunity: "Chouchou is a community project. You can apply to be a moderator or a contributor.", notNow: "Not now",
+
+  apply: "Join the team", applyWhy: "Help fans everywhere enjoy Chouchou. It is unpaid, and you help when you have time.",
+  applySignIn: "Sign in to apply, so we know how to reach you.", applyClosed: "Applications are closed right now. Please look again later.",
+  applyRole: "How would you like to help?", roles: { moderator: ["Moderator", "Keep Chouchou kind and safe"], contributor: ["Contributor", "Help Chouchou grow"] },
+  applyHelps: "What can you help with?", helps: { photos: "Photos I may share", facts: "Group and member facts", translating: "Translating", mistakes: "Finding mistakes" },
+  applyLanguages: "Which languages do you know?", applyText: "Why would you like to help?", applyTextHint: "20 to 500 letters. Please leave out your address, phone number, school and workplace.",
+  applyAdult: "I am 18 or older.", applyEmail: (email: string) => `If it is a match, we will write to ${email}. Only the site owner reads this.`, applySend: "Send my application",
+  applyNeed: { helps: "Please choose what you can help with.", languages: "Please choose at least one language.", why: "Please write 20 to 500 letters about why you would like to help." },
+  applySent: "We got your application!", applySentHint: (email: string) => `Thank you! If it is a match, we will write to ${email}.`, applyChange: "Change it", applyTakeBack: "Take it back",
 
   aboutTitle: "About Chouchou", aboutDescription: "What Chouchou is for: its vision and its mission.",
   aboutSay: "Say it “shoo-shoo”.", aboutMeaning: "Chouchou is French for “the favorite one”.", whoIsYours: "Who is yours?",
@@ -195,7 +204,7 @@ const ko: Words = {
   signInWhy: "스티커, 팔로우, 알림을 모든 기기에서 이어서 보고, 투표와 응원도 해 보세요.",
   signInNotReady: "아직 로그인할 수 없어요. 지금은 고른 내용이 이 브라우저에 저장돼요.", signInGoogle: "Google로 로그인",
   signInKeeps: "Chouchou는 Google에서 이름, 이메일, 계정 ID만 받아요. 이 브라우저에서 고른 내용은 계정으로 옮겨져요.", howWeHandle: "데이터를 다루는 방법",
-  hi: (name) => `안녕하세요, ${name}님!`, signOut: "로그아웃", deleteSure: "계정을 삭제할까요?", deleteLoses: "스티커, 팔로우, 알림, 투표, 응원, 팬 카드, 친구가 모두 사라지고 되돌릴 수 없어요.",
+  hi: (name) => `안녕하세요, ${name}님!`, signOut: "로그아웃", deleteSure: "계정을 삭제할까요?", deleteLoses: "스티커, 팔로우, 알림, 투표, 응원, 팬 카드, 친구, 지원서가 모두 사라지고 되돌릴 수 없어요.",
   deleteYes: "네, 삭제할게요", deleteNo: "그대로 둘게요", deleteAccount: "내 계정 삭제",
 
   cheerFor: (name) => `${name} 응원하기`, cheerCount: (n) => (n === 0 ? "아직 응원이 없어요. 첫 번째가 되어 보세요!" : `지금까지 응원 ${n}개`),
@@ -231,7 +240,16 @@ const ko: Words = {
   loading: "불러오는 중…", loadingSlow: "평소보다 오래 걸리고 있어요. 이 페이지를 닫지 말아 주세요.", loadFailed: "불러오지 못했어요", loadFailedHint: "인터넷 연결을 확인하고 다시 시도해 주세요.", tryAgain: "다시 시도", close: "닫기",
 
   noticeTitle: "사진을 준비하고 있어요!", noticePhotos: "멤버와 그룹 사진을 올리는 중이라 아직 보이지 않는 사진이 많아요.",
-  noticeCommunity: "Chouchou는 팬들이 함께 만드는 커뮤니티 사이트예요. 운영진과 기여자 모집이 곧 시작돼요.", gotIt: "알겠어요",
+  noticeCommunity: "Chouchou는 팬들이 함께 만드는 커뮤니티 사이트예요. 운영진이나 기여자로 지원할 수 있어요.", notNow: "나중에",
+
+  apply: "팀에 지원하기", applyWhy: "모든 팬이 Chouchou를 즐길 수 있게 도와주세요. 보수는 없고, 시간이 될 때 도와주시면 돼요.",
+  applySignIn: "연락드릴 수 있도록 로그인한 뒤 지원해 주세요.", applyClosed: "지금은 지원을 받지 않아요. 나중에 다시 확인해 주세요.",
+  applyRole: "어떻게 돕고 싶으세요?", roles: { moderator: ["운영진", "안전하고 다정한 Chouchou 만들기"], contributor: ["기여자", "Chouchou를 함께 키우기"] },
+  applyHelps: "무엇을 도울 수 있나요?", helps: { photos: "공유해도 되는 사진", facts: "그룹과 멤버 정보", translating: "번역", mistakes: "오류 찾기" },
+  applyLanguages: "어떤 언어를 할 수 있나요?", applyText: "왜 돕고 싶으세요?", applyTextHint: "20~500자. 주소, 전화번호, 학교, 직장은 쓰지 말아 주세요.",
+  applyAdult: "만 18세 이상이에요.", applyEmail: (email) => `함께하게 되면 ${email}(으)로 연락드릴게요. 이 내용은 사이트 운영자만 읽어요.`, applySend: "지원서 보내기",
+  applyNeed: { helps: "도울 수 있는 일을 골라 주세요.", languages: "언어를 하나 이상 골라 주세요.", why: "돕고 싶은 이유를 20~500자로 써 주세요." },
+  applySent: "지원서를 받았어요!", applySentHint: (email) => `고마워요! 함께하게 되면 ${email}(으)로 연락드릴게요.`, applyChange: "수정하기", applyTakeBack: "지원 취소",
 
   aboutTitle: "Chouchou 소개", aboutDescription: "Chouchou의 비전과 미션을 소개해요.",
   aboutSay: "“슈슈”라고 읽어요.", aboutMeaning: "Chouchou는 프랑스어로 “가장 아끼는 사람”이라는 뜻이에요.", whoIsYours: "당신의 최애는 누구인가요?",
@@ -312,7 +330,7 @@ const ja: Words = {
   signInWhy: "シール、フォロー、お知らせをどの端末でも使えて、投票や応援もできます。",
   signInNotReady: "ログインはまだ準備中です。選んだ内容は、今はこのブラウザに保存されます。", signInGoogle: "Googleでログイン",
   signInKeeps: "ChouchouがGoogleから受け取るのは、名前、メールアドレス、アカウントIDだけです。このブラウザで選んだ内容はアカウントに移ります。", howWeHandle: "データの取り扱いについて",
-  hi: (name) => `こんにちは、${name}さん!`, signOut: "ログアウト", deleteSure: "アカウントを削除しますか?", deleteLoses: "シール、フォロー、お知らせ、投票、応援、ファンカード、友だちはすべて消え、元に戻せません。",
+  hi: (name) => `こんにちは、${name}さん!`, signOut: "ログアウト", deleteSure: "アカウントを削除しますか?", deleteLoses: "シール、フォロー、お知らせ、投票、応援、ファンカード、友だち、応募内容はすべて消え、元に戻せません。",
   deleteYes: "はい、削除します", deleteNo: "残しておく", deleteAccount: "アカウントを削除",
 
   cheerFor: (name) => `${name}を応援する`, cheerCount: (n) => (n === 0 ? "まだ応援がありません。一番乗りになろう!" : `これまでの応援 ${n}件`),
@@ -348,7 +366,16 @@ const ja: Words = {
   loading: "読み込み中…", loadingSlow: "いつもより時間がかかっています。このページを開いたままお待ちください。", loadFailed: "読み込めませんでした", loadFailedHint: "接続を確認して、もう一度お試しください。", tryAgain: "もう一度", close: "閉じる",
 
   noticeTitle: "写真を準備中です!", noticePhotos: "メンバーとグループの写真をアップロードしているため、まだ表示されない写真が多くあります。",
-  noticeCommunity: "Chouchouは、みんなで作るコミュニティサイトです。モデレーターと協力メンバーの募集をもうすぐ始めます。", gotIt: "わかりました",
+  noticeCommunity: "Chouchouは、みんなで作るコミュニティサイトです。モデレーターや協力スタッフに応募できます。", notNow: "あとで",
+
+  apply: "チームに応募", applyWhy: "世界中のファンがChouchouを楽しめるように、手伝ってください。無償で、時間があるときだけで大丈夫です。",
+  applySignIn: "ご連絡できるように、ログインしてから応募してください。", applyClosed: "今は応募を受け付けていません。またあとで見てみてください。",
+  applyRole: "どのように手伝いたいですか?", roles: { moderator: ["モデレーター", "やさしく安全なChouchouを守る"], contributor: ["協力スタッフ", "Chouchouを一緒に育てる"] },
+  applyHelps: "何を手伝えますか?", helps: { photos: "共有してもよい写真", facts: "グループとメンバーの情報", translating: "翻訳", mistakes: "間違い探し" },
+  applyLanguages: "使える言語はどれですか?", applyText: "手伝いたい理由を教えてください", applyTextHint: "20~500文字。住所、電話番号、学校、勤務先は書かないでください。",
+  applyAdult: "18歳以上です。", applyEmail: (email) => `お願いする場合は、${email} にご連絡します。この内容を読むのはサイトの運営者だけです。`, applySend: "応募する",
+  applyNeed: { helps: "手伝えることを選んでください。", languages: "言語を1つ以上選んでください。", why: "手伝いたい理由を20~500文字で書いてください。" },
+  applySent: "応募を受け付けました!", applySentHint: (email) => `ありがとうございます! お願いする場合は、${email} にご連絡します。`, applyChange: "変更する", applyTakeBack: "応募を取り消す",
 
   aboutTitle: "Chouchouについて", aboutDescription: "Chouchouのビジョンとミッション。",
   aboutSay: "「シュシュ」と読みます。", aboutMeaning: "Chouchouは、フランス語で「お気に入りの人」という意味です。", whoIsYours: "あなたの推しは誰?",

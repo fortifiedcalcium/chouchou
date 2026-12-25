@@ -564,6 +564,19 @@ button { font-family: inherit; cursor: pointer; }
 .account-delete ul { margin: 8px 0; padding-left: 24px; list-style: disc; text-align: left; }
 .admin-tabs { width: fit-content; margin-top: 16px; }
 
+.applicants { display: grid; gap: 16px; margin-top: 24px; }
+.applicants .admin-group { display: grid; gap: 8px; margin: 0; } .applicants h2 { font-size: 20px; } .applicants a { color: inherit; font-weight: 600; overflow-wrap: anywhere; }
+.apply-text { white-space: pre-line; overflow-wrap: anywhere; }
+.account > .apply-text { padding: 16px 24px; border-radius: 28px; background: var(--surface); text-align: left; }
+.card-form .apply-wide { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.apply-form .animal-pick { justify-content: center; min-height: 56px; padding: 12px 8px; font-size: 16px; text-align: center; }
+.apply-form .animal-pick b { font-size: 18px; } .apply-form .animal-pick span { font-size: 15px; font-weight: 400; }
+.card-form textarea { width: 100%; padding: 16px 20px; border: 3px solid var(--input-edge); border-radius: 27px; background: var(--field); color: var(--photo-ink); font: 500 17px/1.4 var(--body); resize: vertical; }
+.card-form textarea:focus-visible { outline: none; border-color: var(--focus); }
+.card-form > label[for="why"] { margin-top: 12px; }
+.apply-adult { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.apply-adult input { width: 24px; height: 24px; accent-color: var(--pink); }
+
 /* Account */
 .account { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }
 .account p { max-width: 40ch; }

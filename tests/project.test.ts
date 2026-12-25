@@ -72,8 +72,8 @@ test("the database: one vote each, cheers add up, and deleting an account leaves
   db.exec("UPDATE cheers SET cheer = 'rest' WHERE user_id = 'a'");
   assert.deepEqual([total("love"), total("rest")], [1, 1]);
 
-  db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks VALUES ('b', 'a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v')");
+  db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks VALUES ('b', 'a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x')");
   db.exec(`DELETE FROM "user" WHERE id = 'a'`);
-  for (const table of ["votes", "choices", "friends", "blocks"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
+  for (const table of ["votes", "choices", "friends", "blocks", "applications"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
   assert.deepEqual([total("love"), total("rest")], [1, 0]);
 });

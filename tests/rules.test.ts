@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { refuse } from "@/lib/admin";
 import { cheersFor, isBirthdaySomewhere } from "@/lib/cheer-rules";
+import { cleanApplication } from "@/lib/apply-rules";
 import { cleanStyle, isCode, PLAIN } from "@/lib/fan-rules";
 import { pictureType, publicAddress } from "@/lib/fetch-picture";
 import { slotFromName } from "@/lib/match-photo";
@@ -92,4 +93,11 @@ test("a fan's style comes only from our lists", () => {
   assert.deepEqual(cleanStyle({ ...style, email: "x" }), style);
   assert.deepEqual(cleanStyle(PLAIN), PLAIN);
   for (const bad of [{ color: "#fff" }, { wears: "hat" }, { says: "write to me" }, { favorite: "bts/nobody" }, { favorite: undefined }]) assert.equal(cleanStyle({ ...style, ...bad }), null, JSON.stringify(bad));
+});
+
+test("applications need a role, a language and a reason", () => {
+  const ok = { role: "contributor", helps: ["facts"], languages: ["en"], why: "I love finding facts." };
+  assert.deepEqual(cleanApplication({ ...ok, mark: "yes" }), ok);
+  assert.deepEqual(cleanApplication({ ...ok, role: "moderator" }), { ...ok, role: "moderator", helps: [] });
+  for (const bad of [{ role: "owner" }, { helps: [] }, { helps: ["money"] }, { languages: [] }, { why: "hi" }, { why: "a".repeat(501) }]) assert.equal(cleanApplication({ ...ok, ...bad }), null, JSON.stringify(bad));
 });

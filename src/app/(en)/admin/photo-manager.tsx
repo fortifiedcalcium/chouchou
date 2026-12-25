@@ -6,6 +6,7 @@ import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
 import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
 import { during } from "@/lib/waiting";
+import { Applications } from "./applications";
 import { FanNames } from "./fan-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
 
@@ -17,13 +18,16 @@ async function send<T>(key: string, method: string, query = "", body?: FormData)
 }
 const message = (error: unknown) => (error instanceof Error ? error.message : "Something went wrong. Please try again.");
 
+const VIEWS = ["Photos", "Fan names", "Applications"] as const;
+type View = (typeof VIEWS)[number];
+
 export function PhotoManager() {
   const [key, setKey] = useState("");
   const [photos, setPhotos] = useState<Record<string, PhotoRow>>();
   const [busy, setBusy] = useState<string>();
   const [adding, setAdding] = useState<{ group: Group; first?: string }>();
   const [problem, setProblem] = useState("");
-  const [showFans, setShowFans] = useState(false);
+  const [view, setView] = useState<View>("Photos");
 
   async function open(e: React.FormEvent) {
     e.preventDefault();
@@ -79,11 +83,10 @@ export function PhotoManager() {
   const used = Object.values(photos).reduce((sum, p) => sum + p.bytes, 0);
   const tabs = (
     <div role="group" aria-label="Choose a view" className="view-switch admin-tabs">
-      <button type="button" aria-pressed={!showFans} onClick={() => setShowFans(false)}>Photos</button>
-      <button type="button" aria-pressed={showFans} onClick={() => setShowFans(true)}>Fan names</button>
+      {VIEWS.map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
     </div>
   );
-  if (showFans) return <><h1 className="title">Fan names</h1>{tabs}<FanNames adminKey={key} /></>;
+  if (view !== "Photos") return <><h1 className="title">{view}</h1>{tabs}{view === "Fan names" ? <FanNames adminKey={key} /> : <Applications adminKey={key} />}</>;
   return (
     <>
       <h1 className="title">Photos</h1>

@@ -28,10 +28,12 @@ const text: Record<Lang, React.ReactNode> = {
         <li>your name, your email address and the ID number Google gives your account</li>
         <li>your stickers, follows, reminders, poll votes and cheers</li>
         <li>if you make a fan card: your nickname, your animal, its color and outfit, the favorite and the line you picked, your friends, friend requests and anyone you block</li>
+        <li>if you apply to help: the role, what you can help with, your languages, your message, when you sent it and whether we would like you to join</li>
         <li>when you signed in, and until when you stay signed in</li>
       </ul>
       <p>We do not keep your Google photo, and we never see your Google password. We cannot read your Gmail, contacts or anything else in your Google account.</p>
       <p>Other visitors see only the total number of votes and cheers, never who sent them. Beside the cheers we show the animals of the latest fans, without nicknames.</p>
+      <p>Only the site owner reads applications to help, and uses your email address to answer. You can change yours or take it back on <Link href="/apply">the application page</Link>.</p>
 
       <h2 className="subtitle">Your fan card</h2>
       <p>A fan card is private until you choose to share it. While you share it, anyone who has your card, QR code or link can see your nickname, your animal with its color and outfit, the favorite and the line you picked, the groups you follow and the stickers you collected. They never see your real name, email, votes, cheers or reminders.</p>
@@ -48,7 +50,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>We do not sell your information or share it for advertising. Google handles the sign-in. Cloudflare runs the site and stores its data for us. Like any web host, it handles technical details of each visit, such as your IP address, and we can see short-lived technical logs to fix problems.</p>
 
       <h2 className="subtitle">Deleting your data</h2>
-      <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card and friends are removed from the site right away. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
+      <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card, friends and application are removed from the site right away. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
 
       <h2 className="subtitle">Changes</h2>
       <p>If what we keep changes, we will update this page and its date.</p>
@@ -70,10 +72,12 @@ const text: Record<Lang, React.ReactNode> = {
         <li>이름, 이메일 주소, Google이 계정에 부여한 ID 번호</li>
         <li>스티커, 팔로우, 알림, 투표, 응원</li>
         <li>팬 카드를 만들었다면 닉네임, 동물, 색과 소품, 골라 둔 최애와 한마디, 친구, 친구 신청, 차단한 사람</li>
+        <li>팀에 지원했다면 역할, 도울 수 있는 일, 언어, 쓴 글, 보낸 때, 함께할지에 대한 운영자의 표시</li>
         <li>로그인한 시각과 로그인이 유지되는 기한</li>
       </ul>
       <p>Google 프로필 사진은 보관하지 않고, Google 비밀번호는 볼 수 없어요. Gmail, 연락처 등 Google 계정의 다른 내용도 읽을 수 없어요.</p>
       <p>다른 방문자에게는 전체 투표수와 응원 수만 보이고, 누가 보냈는지는 보이지 않아요. 응원 옆에는 최근에 응원한 팬들의 동물만 닉네임 없이 보여요.</p>
+      <p>지원서는 사이트 운영자만 읽고, 답장을 보낼 때 이메일 주소를 써요. <Link href="/apply">지원 페이지</Link>에서 고치거나 취소할 수 있어요.</p>
 
       <h2 className="subtitle">팬 카드</h2>
       <p>팬 카드는 직접 공유하기 전까지 비공개예요. 공유하는 동안에는 카드, QR 코드, 링크를 가진 사람이 닉네임, 색과 소품으로 꾸민 동물, 골라 둔 최애와 한마디, 팔로우한 그룹, 모은 스티커를 볼 수 있어요. 실명, 이메일, 투표, 응원, 알림은 절대 보이지 않아요.</p>
@@ -90,7 +94,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>저희는 정보를 팔거나 광고 목적으로 공유하지 않아요. 로그인은 Google이 처리해요. 사이트 운영과 데이터 보관은 Cloudflare가 맡아요. 다른 웹 호스팅 회사처럼 Cloudflare도 IP 주소 등 방문에 관한 기술 정보를 처리하고, 저희는 문제를 고치기 위해 짧은 기간만 남는 기술 기록을 볼 수 있어요.</p>
 
       <h2 className="subtitle">데이터 삭제</h2>
-      <p><Link href="/account">내 계정</Link>에서 ‘내 계정 삭제’를 누르세요. 이름, 이메일, 선택한 내용, 투표, 응원, 팬 카드, 친구가 사이트에서 바로 삭제돼요. 자동 백업에는 최대 30일 동안 사본이 남을 수 있어요. Google 계정의 연결된 앱 목록에서 Chouchou를 삭제할 수도 있어요.</p>
+      <p><Link href="/account">내 계정</Link>에서 ‘내 계정 삭제’를 누르세요. 이름, 이메일, 선택한 내용, 투표, 응원, 팬 카드, 친구, 지원서가 사이트에서 바로 삭제돼요. 자동 백업에는 최대 30일 동안 사본이 남을 수 있어요. Google 계정의 연결된 앱 목록에서 Chouchou를 삭제할 수도 있어요.</p>
 
       <h2 className="subtitle">변경</h2>
       <p>보관하는 정보가 바뀌면 이 페이지와 날짜를 고칠게요.</p>
@@ -112,10 +116,12 @@ const text: Record<Lang, React.ReactNode> = {
         <li>名前、メールアドレス、Googleがアカウントに付けたID番号</li>
         <li>シール、フォロー、お知らせ、投票、応援</li>
         <li>ファンカードを作った場合は、ニックネーム、動物、色と小物、選んだ推しとひとこと、友だち、友だち申請、ブロックした人</li>
+        <li>チームに応募した場合は、役割、手伝えること、言語、書いた内容、送った日時、お願いするかどうかの運営者のメモ</li>
         <li>ログインした日時と、ログインが続く期限</li>
       </ul>
       <p>Googleのプロフィール写真は保存しません。Googleのパスワードを見ることもありません。Gmailや連絡先など、Googleアカウントのほかの内容を読むこともできません。</p>
       <p>ほかの人に見えるのは投票と応援の合計数だけで、誰が送ったかは見えません。応援の横には、最近応援したファンの動物だけを、ニックネームなしで表示します。</p>
+      <p>応募内容を読むのはサイトの運営者だけで、返事にはメールアドレスを使います。<Link href="/apply">応募ページ</Link>で変更や取り消しができます。</p>
 
       <h2 className="subtitle">ファンカード</h2>
       <p>ファンカードは、自分で共有するまで非公開です。共有している間は、カード、QRコード、リンクを持っている人が、ニックネーム、色と小物で飾った動物、選んだ推しとひとこと、フォロー中のグループ、集めたシールを見られます。本名、メールアドレス、投票、応援、お知らせは見えません。</p>
@@ -132,7 +138,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>情報を販売したり、広告のために共有したりすることはありません。ログインはGoogleが処理します。サイトの運用とデータの保管はCloudflareが行います。ほかのウェブホスティングと同じように、CloudflareはIPアドレスなど訪問に関する技術的な情報を処理します。私たちは問題を直すために、短期間だけ残る技術的な記録を見ることがあります。</p>
 
       <h2 className="subtitle">データの削除</h2>
-      <p><Link href="/account">マイアカウント</Link>を開き、「アカウントを削除」を選んでください。名前、メールアドレス、選んだ内容、投票、応援、ファンカード、友だちがサイトからすぐに削除されます。自動バックアップには、最長30日間コピーが残ることがあります。Googleアカウントの接続済みアプリからChouchouを削除することもできます。</p>
+      <p><Link href="/account">マイアカウント</Link>を開き、「アカウントを削除」を選んでください。名前、メールアドレス、選んだ内容、投票、応援、ファンカード、友だち、応募内容がサイトからすぐに削除されます。自動バックアップには、最長30日間コピーが残ることがあります。Googleアカウントの接続済みアプリからChouchouを削除することもできます。</p>
 
       <h2 className="subtitle">変更</h2>
       <p>保存する内容が変わったときは、このページと日付を更新します。</p>
