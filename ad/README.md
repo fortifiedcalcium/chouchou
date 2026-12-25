@@ -9,3 +9,7 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 - The music and sounds are made by `sound.py`. Nobody else's recording is used.
 - IZNA is the star of the film. Their photos are the ones the owner uploaded: put the 1200 px files in `ad/photos/<space>.webp`, for example `member-izna-mai.webp`, before step 1. They are not saved in the repo. A space without a photo shows the member's animal.
 - Home is as it was on 2026-12-25. The birthday part is set on 2027-01-18, four days before Saebi's birthday.
+
+## The poster
+
+`node ad/poster.mjs` makes `ad/chouchou-poster.png` (2160 × 2700, for Instagram and X) from the live site: real screens, with the photos and the next birthday as they are that day. The picture is not saved in the repo.
