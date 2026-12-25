@@ -35,6 +35,7 @@ Good to know:
 - Headings: Dela Gothic One. Body: Figtree. Buttons are pills with a 4px solid bottom edge that press down on click. Pink = main action, one per area; other buttons use `--surface`, or `--quiet` on top of cards.
 - `public/logo.svg` for large sizes, `public/logo-small.svg` below about 60px high. Never redraw the logo.
 - `public/anthracite.svg` is the owner's own Anthracite logo, shown small in the footer. Never redraw it. It takes the site's green (`--green`) through a CSS mask, as the owner asked.
+- Member photos on the group pages take turns in a circle, a rounded square, a scalloped circle and a pill. The design had a star instead of the scallop, but it cut off faces, so the owner had it changed.
 - Photo spaces stay as labelled placeholders until the owner uploads photos they may use.
 - Never invent votes, quotes or facts about real people. Vote counts start at 0.
 

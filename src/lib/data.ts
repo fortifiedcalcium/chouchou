@@ -3,7 +3,7 @@ import type { Animal } from "@/components/art";
 // Groups and members. To add a group, copy one below: its page, stickers, poll, birthdays and photo spaces follow.
 // Leave out anything that is not known. Never guess a fact.
 
-export type Shape = "circle" | "square" | "star" | "pill";
+export type Shape = "circle" | "square" | "scallop" | "pill";
 
 export type Member = {
   slug: string;
@@ -37,7 +37,7 @@ export type Group = {
 const looks: Pick<Member, "animal" | "shape" | "tint">[] = [
   { animal: "bunny", shape: "circle", tint: "var(--tint-pink)" },
   { animal: "bear", shape: "square", tint: "var(--tint-gray)" },
-  { animal: "cat", shape: "star", tint: "var(--tint-rose)" },
+  { animal: "cat", shape: "scallop", tint: "var(--tint-rose)" },
   { animal: "chick", shape: "pill", tint: "var(--tint-cream)" },
 ];
 

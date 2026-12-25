@@ -191,13 +191,12 @@ button { font-family: inherit; cursor: pointer; }
 .frame-home.shape-circle { --w: 124px; }
 .frame-home.shape-square { --w: 122px; --h: 128px; --turn: 3deg; border-radius: 34px; }
 .frame-home.shape-pill { --w: 112px; --h: 132px; --turn: -3deg; border-radius: 64px; }
-.frame-home.shape-star { --w: 164px; }
-.frame-home.shape-star .frame-animal { right: 27px; top: 24px; }
-.star-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.star-ring path { stroke-linejoin: round; }
-.star-ring-outer { fill: var(--ring); stroke: var(--ring); stroke-width: 27.6; }
-.star-ring-inner { fill: #ffffff; stroke: #ffffff; stroke-width: 7.3; }
-.shape-star .frame-photo { position: absolute; inset: 8%; width: auto; height: auto; box-shadow: none; clip-path: url(#star-cutout); }
+.frame-home.shape-scallop { --w: 130px; --turn: 3deg; }
+.scallop-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.scallop-ring path { stroke-linejoin: round; }
+.scallop-ring-outer { fill: var(--ring); stroke: var(--ring); stroke-width: 36; }
+.scallop-ring-inner { fill: #ffffff; stroke: #ffffff; stroke-width: 9; }
+.shape-scallop .frame-photo { position: relative; box-shadow: none; clip-path: url(#scallop-cutout); }
 
 /* Group showcase, on Home and on the group page */
 .hero h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -208,7 +207,6 @@ button { font-family: inherit; cursor: pointer; }
 .showcase-members { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 8px; align-items: end; }
 .showcase-member { display: flex; flex-direction: column; align-items: center; }
 .showcase-name { margin: 24px 0 10px; font-size: 19px; font-weight: 700; line-height: 1.2; }
-.pop:has(.shape-star) + .showcase-name { margin-top: 12px; }
 .pop { transition: transform 320ms cubic-bezier(0.3, 2.2, 0.5, 1); }
 .comment { margin-top: 34px; background: var(--surface); border-radius: 32px; padding: 18px 16px 20px; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 16px 20px; }
 .comment > svg { width: 82px; height: 82px; }
@@ -499,10 +497,9 @@ button { font-family: inherit; cursor: pointer; }
   .frame-home.shape-circle { --w: 212px; }
   .frame-home.shape-square { --w: 194px; --h: 220px; border-radius: 52px; }
   .frame-home.shape-pill { --w: 180px; --h: 240px; --turn: -4deg; border-radius: 104px; }
-  .frame-home.shape-star { --w: 300px; }
-  .frame-home.shape-star .frame-animal { right: 38px; top: 34px; }
-  .star-ring-outer { stroke-width: 20.6; }
-  .star-ring-inner { stroke-width: 4; }
+  .frame-home.shape-scallop { --w: 222px; }
+  .scallop-ring-outer { stroke-width: 30; }
+  .scallop-ring-inner { stroke-width: 5.5; }
 
   .hero { display: flex; flex-direction: column; align-items: center; }
   .hero h1 { position: static; width: 100%; max-width: 720px; height: auto; overflow: visible; clip-path: none; }

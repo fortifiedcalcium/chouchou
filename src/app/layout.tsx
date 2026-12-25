@@ -5,7 +5,7 @@ import "@fontsource-variable/figtree";
 import "./globals.css";
 import { Footer } from "@/components/footer";
 import { BottomMenu, Header, Problem, Sky } from "@/components/site";
-import { StarCutout } from "@/components/photo";
+import { ScallopCutout } from "@/components/photo";
 
 export const metadata: Metadata = {
   title: { default: "Chouchou", template: "%s | Chouchou" },
@@ -20,7 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <ThemeProvider attribute="data-theme">
           <div className="page">
             <Sky />
-            <StarCutout />
+            <ScallopCutout />
             <Header />
             {children}
             <Footer />

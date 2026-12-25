@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimalFace, STAR_200, type Animal, type Feeling } from "./art";
+import { AnimalFace, SCALLOP_200, type Animal, type Feeling } from "./art";
 import type { Shape } from "@/lib/data";
 
 // Pages are pre-built, so the list of uploaded photos is fetched once per visit.
@@ -30,10 +30,10 @@ export function Frame({ className, shape, tint, ring = "var(--pink)", animal, an
   const colors = { "--tint": tint, "--ring": ring } as React.CSSProperties;
   return (
     <div className={`frame ${className} shape-${shape}`} style={colors}>
-      {shape === "star" && (
-        <svg viewBox="0 0 300 300" aria-hidden="true" className="star-ring">
-          <path d={STAR_200} transform="translate(24 24) scale(1.26)" className="star-ring-outer" />
-          <path d={STAR_200} transform="translate(24 24) scale(1.26)" className="star-ring-inner" />
+      {shape === "scallop" && (
+        <svg viewBox="0 0 200 200" aria-hidden="true" className="scallop-ring">
+          <path d={SCALLOP_200} className="scallop-ring-outer" />
+          <path d={SCALLOP_200} className="scallop-ring-inner" />
         </svg>
       )}
       <div className="frame-photo">{children}</div>
@@ -42,11 +42,11 @@ export function Frame({ className, shape, tint, ring = "var(--pink)", animal, an
   );
 }
 
-/** The star-shaped cutout, shared by every star frame on the page. */
-export function StarCutout() {
+/** The flower-edged cutout, shared by every scallop frame on the page. */
+export function ScallopCutout() {
   return (
     <svg width="0" height="0" aria-hidden="true" style={{ position: "absolute" }}>
-      <clipPath id="star-cutout" clipPathUnits="objectBoundingBox"><path d={STAR_200} transform="scale(0.005)" /></clipPath>
+      <clipPath id="scallop-cutout" clipPathUnits="objectBoundingBox"><path d={SCALLOP_200} transform="scale(0.005)" /></clipPath>
     </svg>
   );
 }
