@@ -36,6 +36,7 @@ Good to know:
 - `public/logo.svg` for large sizes, `public/logo-small.svg` below about 60px high. Never redraw the logo.
 - `public/anthracite.svg` is the owner's own Anthracite logo, shown small in the footer. Never redraw it. It takes the site's green (`--green`) through a CSS mask, as the owner asked.
 - Member photos on the group pages take turns in a circle, a rounded square, a scalloped circle and a pill. The design had a star instead of the scallop, but it cut off faces, so the owner had it changed.
+- Spacing uses one scale on every page: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80 px. The pink ring of a photo frame counts as part of the frame, so gaps between frames are what you see.
 - Photo spaces stay as labelled placeholders until the owner uploads photos they may use.
 - Never invent votes, quotes or facts about real people. Vote counts start at 0.
 
