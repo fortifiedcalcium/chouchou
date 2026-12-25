@@ -23,10 +23,10 @@ await save("chouchou-poster", {
   headline: ["MEET YOUR", "FAVORITE ONE"],
   about: ["A fan-made home for girl groups and boy groups, from anywhere.", "Chouchou is French for “the favorite one”."],
   style: `
-.phones { position: absolute; top: 441px; left: 0; right: 0; display: flex; justify-content: center; gap: 32px; }
-.phone { width: 424px; height: 860px; padding: 14px; border-radius: 62px; background: #fff; }
+.phones { position: absolute; top: 441px; left: 0; right: 0; display: flex; justify-content: center; gap: 52px; }
+.phone { width: 404px; height: 860px; padding: 14px; border-radius: 62px; background: #fff; }
 .phone img { display: block; width: 100%; border-radius: 48px; }
-.hello { left: 442px; top: 700px; width: 196px; transform: rotate(-6deg); }`,
+.hello { left: 442px; top: 680px; width: 196px; transform: rotate(-6deg); }`,
   picture: `<div class="phones">${phone("stickers")}${phone("birthdays")}</div><div class="hello">${art.star}</div>`,
   features: [
     [art.icons["/groups"], "Meet", "every member"], [art.icons["/stickers"], "Collect", "them as stickers"],

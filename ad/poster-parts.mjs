@@ -26,6 +26,7 @@ export async function open(path, saved, setUp) {
   return page;
 }
 
+// The line about contributors is true while APPLICATIONS_OPEN in src/lib/apply-rules.ts is. Take it out when that closes.
 const css = `
 @font-face { font-family: Dela; src: url("${file("node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2")}"); }
 @font-face { font-family: Fig; font-weight: 300 900; src: url("${file("node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2")}"); }
@@ -36,6 +37,7 @@ body { display: flow-root; }
 h1 { margin-top: 14px; font: 400 92px/1 Dela; letter-spacing: -0.03em; }
 .about { margin-top: 14px; font-size: 31px; font-weight: 600; } .more { font-size: 25px; }
 .hello { position: absolute; } .hello svg { display: block; width: 100%; height: auto; }
+.call { position: absolute; left: 0; right: 0; bottom: 286px; height: 60px; background: #00401e; color: #fff; font-size: 25px; line-height: 60px; } .call b { margin-right: 14px; color: #fff200; font: 400 25px/1 Dela; letter-spacing: -0.02em; }
 .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 286px; padding: 34px 60px 0; background: #fff; }
 .features { display: grid; grid-template-columns: repeat(4, 1fr); }
 .features svg { display: block; width: 46px; height: 46px; margin: 0 auto 8px; fill: none; stroke: #00401e; stroke-width: 2.8; stroke-linecap: round; stroke-linejoin: round; overflow: visible; } .features path { fill: none; stroke: #00401e; }
@@ -50,6 +52,7 @@ export async function save(name, { background, headline, about, style, picture, 
 body { background: ${background}; }${style}</style>
 <img class="logo" src="${file("public/logo.svg")}">
 <h1>${headline.join("<br>")}</h1><p class="about">${about[0]}</p><p class="more">${about[1]}</p>${picture}
+<p class="call"><b>Contributors wanted!</b>Apply at mychouchou.pages.dev/apply (18 or older)</p>
 <div class="foot"><div class="features">${features.map(([art, a, b]) => `<div>${art}<b>${a}</b><span>${b}</span></div>`).join("")}</div>
 <div class="end"><p>Fan-made. Not affiliated<br>with any artist or agency.</p><div class="url">mychouchou.pages.dev</div><div class="anthracite"></div></div></div></html>`);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
