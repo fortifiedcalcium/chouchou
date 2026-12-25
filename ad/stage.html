@@ -184,7 +184,7 @@ window.LENGTH = 21;
 window.draw = (t) => {
   x2d.clearRect(0, 0, 1080, 1920);
   const show = (e, on) => { e.style.visibility = on ? "visible" : "hidden"; e.style.display = on ? "block" : "none"; };
-  show(A, t < 2); show(B, t >= 2 && t < 5); show(C, t >= 4.75 && t < 9); show(D, t >= 9 && t < 11.5); show(E, t >= 11.5 && t < 14.5); show(F, t >= 14.5 && t < 17); show(G, t >= 16.4);
+  show(A, t < 2); show(B, t >= 2 && t < 5); show(C, t >= 4.75 && t < 9); show(D, t >= 9 && t < 11.5); show(E, t >= 11.5 && t < 14.5); show(F, t >= 14.5 && t < 16.86); show(G, t >= 16.4);
 
   if (t < 2) {
     say(aLine, t, 0.3);
@@ -255,7 +255,7 @@ window.draw = (t) => {
     const chosen = pop(part(t, VOTE, 0.32));
     const y = (i) => 610 + i * 270;
     dRows.forEach((e, i) => {
-      const x = out(part(t, 9.02 + i * 0.09, 0.36));
+      const x = out(part(t, 8.92 + i * 0.07, 0.34));
       put(e, mix(i % 2 ? 1700 : -620, 540, x), y(i) + (i === 1 ? 0 : (i - 1) * 26 * chosen), 0.92 - (i === 1 ? 0 : 0.06 * chosen), mix(i % 2 ? 10 : -10, 0, x), i === 1 && t >= VOTE ? 0 : 1 - (i === 1 ? 0 : 0.45 * clamp(chosen)));
     });
     put(dVoted, 540, y(1), 0.92 + 0.06 * chosen + 0.1 * Math.sin(part(t, VOTE, 0.3) * Math.PI), 0, t >= VOTE ? 1 : 0);
@@ -276,7 +276,7 @@ window.draw = (t) => {
     const x = pop(part(t, 12.48, 0.4));
     const on = pop(part(t, BELL, 0.3));
     const y0 = 460, s = 0.93;
-    put(eHero0, 540, mix(-500, y0 + 352 * s, x), s, mix(-7, 0, clamp(x)), t < BELL && t > 12.48 ? 1 : 0);
+    put(eHero0, mix(1700, 540, x), y0 + 352 * s, s, mix(9, 0, clamp(x)), t < BELL && t > 12.48 ? 1 : 0);
     put(eHero1, 540, y0 + 442 * s, s, 0, t >= BELL ? 1 : 0);
     if (t >= BELL) eHero1.style.clipPath = `inset(0 0 ${(1 - clamp(on)) * 180}px 0 round 96px)`;
     finger(t, BELL, 540, y0 + 560 * s);
@@ -287,7 +287,7 @@ window.draw = (t) => {
     if (veil > 0) { x2d.globalAlpha = veil; x2d.fillStyle = PINK; x2d.fillRect(0, 0, 1080, 1920); x2d.globalAlpha = 1; }
   }
 
-  if (t >= 14.5 && t < 17) {
+  if (t >= 14.5 && t < 16.86) {
     const now = fPages.findLastIndex((p) => t >= p.at);
     F.style.background = fPages[now].color;
     fPages.forEach((p, i) => {
@@ -301,7 +301,7 @@ window.draw = (t) => {
       const m = new DOMMatrix().translate(cx, cy).rotate((turn * 180) / Math.PI).scale(k).translate(-12, -12);
       const moved = STAR.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => { const q = m.transformPoint({ x: +x, y: +y }); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; });
       F.style.clipPath = `path("${moved}")`;
-      if (t >= 16.88) F.style.visibility = "hidden";
+      drawShape(starPath, cx, cy, size, turn, YELLOW, clamp((close - 0.5) / 0.35)); // The hole turns into the star.
     } else F.style.clipPath = "none";
   }
 
