@@ -23,16 +23,30 @@ async function open(path, { today = TODAY, ...options } = {}) {
   await page.route("**/photos/*/*", (r) => r.fulfill({ path: `${PHOTOS}${r.request().url().split("/").at(-2)}.webp`, contentType: "image/webp" }));
   await page.goto(SITE + path);
   await page.addStyleTag({ content: ".site-footer, .bottom-menu, nav[aria-label='Main'] { visibility: hidden !important; }" });
-  await page.waitForTimeout(500);
+  await calm(page);
   return page;
+}
+/** Waits until nothing loads and the loading pop-up is gone. It shows after 0.4 seconds of waiting, so look twice. */
+async function calm(page) {
+  for (let i = 0; i < 2; i++) {
+    await page.waitForLoadState("networkidle");
+    await page.waitForTimeout(600);
+    await page.waitForFunction(() => !document.querySelector("dialog[open]"));
+  }
+}
+/** A picture with a pop-up in it must never reach the film. */
+async function noPopup(page, name) {
+  if (await page.locator("dialog[open]").count()) throw new Error(`${name}: a pop-up is in the picture`);
 }
 // Rects are measured inside the picture, in its own pixels.
 const boxes = {};
 async function shoot(page, name, selector, parts = {}) {
+  await calm(page);
   await page.mouse.move(1, 1);
   await page.evaluate(() => document.activeElement?.blur());
   const target = page.locator(selector).first();
   await target.screenshot({ path: `${OUT}${name}.png`, omitBackground: true });
+  await noPopup(page, name);
   const at = await target.boundingBox();
   boxes[`${name}.size`] = [Math.round(at.width * 3), Math.round(at.height * 3)];
   for (const [part, inside] of Object.entries(parts)) {
@@ -84,7 +98,9 @@ await Promise.all([
   ...[["en", "/", "light"], ["ko", "/ko", "light"], ["ja", "/ja", "light"], ["dark", "/", "dark"]].map(async ([name, path, colorScheme]) => {
     const page = await open(path, { colorScheme, viewport: { width: 390, height: 693 } });
     await fillFrames(page);
+    await calm(page);
     await page.screenshot({ path: `${OUT}page-${name}.png` });
+    await noPopup(page, name);
   }),
   (async () => {
     // The star and the animals, as drawings.
