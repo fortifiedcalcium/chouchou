@@ -41,7 +41,7 @@ const en = {
   seeMembers: "See members", noGroup: "No group here yet", showAll: "Show all groups", chooseGroup: "Choose a group",
   aboutName: (name: string) => `About ${name}`, moreAbout: (name: string) => `More about ${name}`,
 
-  chooseMember: "Choose a member", previous: (name: string) => `Previous: ${name}`, next: (name: string) => `Next: ${name}`,
+  chooseMember: "Choose a member",
   voteFor: (name: string) => `Vote for ${name}`, birthName: "Birth name", alsoWritten: "Also written", birthday: "Birthday", zodiac: "Zodiac sign",
   bornIn: "Born in", place: (city: string | undefined, country: string) => (city ? `${city}, ${country}` : country), nationality: "Nationality",
   mbti: "Personality type", soloLabel: "Solo label", soloRelease: "Solo release",
@@ -152,7 +152,7 @@ const ko: Words = {
   seeMembers: "멤버 보기", noGroup: "아직 그룹이 없어요", showAll: "전체 그룹 보기", chooseGroup: "그룹 선택",
   aboutName: (name) => `${name} 소개`, moreAbout: (name) => `${name} 더 알아보기`,
 
-  chooseMember: "멤버 선택", previous: (name) => `이전: ${name}`, next: (name) => `다음: ${name}`,
+  chooseMember: "멤버 선택",
   voteFor: (name) => `${name}에게 투표`, birthName: "본명", alsoWritten: "다른 표기", birthday: "생일", zodiac: "별자리",
   bornIn: "출생지", place: (city, country) => (city ? `${country} ${city}` : country), nationality: "국적",
   mbti: "MBTI", soloLabel: "솔로 레이블", soloRelease: "솔로 발매작",
@@ -262,7 +262,7 @@ const ja: Words = {
   seeMembers: "メンバー", noGroup: "まだグループがありません", showAll: "すべてのグループを表示", chooseGroup: "グループを選ぶ",
   aboutName: (name) => `${name}について`, moreAbout: (name) => `${name}をもっと知る`,
 
-  chooseMember: "メンバーを選ぶ", previous: (name) => `前: ${name}`, next: (name) => `次: ${name}`,
+  chooseMember: "メンバーを選ぶ",
   voteFor: (name) => `${name}に投票`, birthName: "本名", alsoWritten: "別の表記", birthday: "誕生日", zodiac: "星座",
   bornIn: "出生地", place: (city, country) => (city ? `${country} ${city}` : country), nationality: "国籍",
   mbti: "MBTI", soloLabel: "ソロのレーベル", soloRelease: "ソロ作品",

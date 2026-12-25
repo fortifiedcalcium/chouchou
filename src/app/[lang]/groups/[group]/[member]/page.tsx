@@ -43,8 +43,6 @@ export default async function MemberPage({ params }: Props) {
   const t = words[lang];
   const { members } = group;
   const m = members[at];
-  const prev = members[(at + members.length - 1) % members.length];
-  const next = members[(at + 1) % members.length];
   const more = factsAboutMember(lang, group, m);
   // Every other way the name is written: in English letters, in Hangul, in the member's own script.
   const written = [findGroup(group.slug)?.members[at].name, ...(more?.script.split(", ") ?? [])].filter((name) => name !== m.name).join(", ");
@@ -68,11 +66,9 @@ export default async function MemberPage({ params }: Props) {
       </div>
       <div className="member">
         <div className="member-photo lively">
-          <Link href={memberHref(group, prev)} aria-label={t.previous(prev.name)} className="btn btn-surface round"><Icon name="left" /></Link>
           <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
             <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={m.name} large />
           </Frame>
-          <Link href={memberHref(group, next)} aria-label={t.next(next.name)} className="btn btn-surface round"><Icon name="right" /></Link>
         </div>
         <div className="member-info">
           <h1 className="title">{m.name}</h1>

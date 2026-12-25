@@ -208,7 +208,7 @@ button { font-family: inherit; cursor: pointer; }
 .shape-tall { border-radius: 50% 50% 46% 46%; --turn: -2deg; }
 .frame-card { --w: 112px; }
 .frame-sheet { --w: 112px; --animal: 56px; }
-.frame-member { --w: min(210px, calc(100vw - 180px)); --h: calc(var(--w) * 1.1); --animal: 78px; }
+.frame-member { --w: min(250px, calc(100vw - 100px)); --h: calc(var(--w) * 1.1); --animal: 78px; }
 .frame-member .frame-animal { top: -10px; }
 .frame-home { --band: 12px; --animal: 53px; }
 .frame-home .frame-animal { right: -12px; top: -12px; }
@@ -313,7 +313,7 @@ button { font-family: inherit; cursor: pointer; }
 .member-tabs .swipe-row > .btn { width: auto; min-width: calc((100vw - 64px) / 4); min-height: 74px; padding: 8px 6px; flex-direction: column; gap: 6px; font-size: 14px; }
 .member-tabs svg { width: 34px; height: 34px; }
 .member { display: flex; flex-direction: column; gap: 32px; }
-.member-photo { display: flex; align-items: center; justify-content: center; gap: 24px; }
+.member-photo { display: flex; justify-content: center; }
 .member .title { font-size: 44px; }
 .member-position { margin: 6px 0 16px; font-size: 19px; font-weight: 600; color: var(--accent-text); }
 .member-info dl { margin-bottom: 24px; }
@@ -616,7 +616,7 @@ button { font-family: inherit; cursor: pointer; }
   .frame { --gap: 4px; --band: 15px; }
   .frame-card { --w: 168px; }
   .frame-sheet { --w: 190px; --animal: 80px; }
-  .frame-member { --w: clamp(250px, 29.7vw, 380px); --animal: 124px; }
+  .frame-member { --w: clamp(290px, 33vw, 430px); --animal: 124px; }
   .frame-home { --band: 17px; --animal: 74px; }
   .frame-home .frame-animal { right: -16px; top: -16px; }
   .frame-home.shape-circle { --w: 212px; }
@@ -687,7 +687,7 @@ button { font-family: inherit; cursor: pointer; }
   .member-tabs .swipe-row > .btn { min-width: 0; min-height: 50px; padding: 0 20px; flex-direction: row; gap: 12px; font-size: 17px; }
   .member-tabs svg { width: 32px; height: 32px; }
   .member { flex-direction: row; align-items: center; gap: clamp(32px, 5vw, 64px); }
-  .member-photo { flex: none; gap: clamp(24px, 2.65vw, 32px); }
+  .member-photo { flex: none; }
   .member-info { flex: 1; min-width: 0; }
   .member .title { font-size: 84px; }
   .member-position { margin-bottom: 20px; font-size: 22px; }
