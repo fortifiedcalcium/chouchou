@@ -15,6 +15,9 @@ const paths = {
   person: <><circle cx="12" cy="8" r="4.5" /><path d="M4 21c0-9 16-9 16 0" /></>,
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></>,
   close: <path d="M6 6l12 12M18 6L6 18" />,
+  music: <><path d="M9 18V5l11-2v13" /><circle cx="6" cy="18" r="3" /><circle cx="17" cy="16" r="3" /></>,
+  crown: <path d="M3 18V7l5 4 4-7 4 7 5-4v11z" />,
+  balloon: <path d="M12 16c-4 0-6-4-6-7.500a6 6 0 0 1 12 0c0 3.500-2 7.500-6 7.500zM12 16v5M10 21h4" />,
   bell: <path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />,
 };
 export type IconName = keyof typeof paths;

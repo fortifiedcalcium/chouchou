@@ -464,6 +464,54 @@ button { font-family: inherit; cursor: pointer; }
 .plain-page h2 { margin-top: 32px; }
 .plain-page ul { padding-left: 24px; list-style: disc; }
 
+/* Cheers */
+.cheer-box { margin: 40px 0; padding: 24px; border-radius: 34px; background: var(--surface); }
+.cheer-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 20px; margin-bottom: 8px; }
+.cheer-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 12px; margin-top: 20px; }
+.cheer { display: flex; align-items: center; gap: 12px; width: 100%; height: 100%; min-height: 56px; padding: 8px 18px; border: 0; border-radius: 28px; background: var(--quiet); color: var(--text); font-size: 16px; line-height: 1.25; font-weight: 600; text-align: left; box-shadow: 0 4px 0 var(--quiet-edge); }
+.cheer span { flex: 1; min-width: 0; }
+.cheer:active:not(:disabled) { transform: translateY(4px); box-shadow: none; }
+.cheer[aria-pressed="true"] { background: var(--pink); color: var(--on-pink); box-shadow: 0 4px 0 var(--pink-edge); }
+.cheer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; min-height: 48px; margin-top: 20px; font-weight: 600; }
+.cheer-sign-in { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 16px; }
+.cheer-crowd { display: flex; flex-wrap: wrap; gap: 6px; }
+
+/* Fan cards */
+.fan-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+.fan-page .title { max-width: 100%; overflow-wrap: anywhere; }
+.fan-people { display: grid; align-content: start; gap: 32px; min-width: 0; }
+.fan-people .subtitle { margin-bottom: 12px; }
+.fan-picture { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
+.fan-picture canvas { width: min(100%, 340px); height: auto; border-radius: 30px; box-shadow: 0 6px 0 var(--pink-edge); }
+.account .fan-picture .row { gap: 12px; margin-top: 0; }
+.fan-me { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 24px; }
+.fan-settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
+.fan-status { padding: 10px 20px; border-radius: 24px; background: var(--bubble); color: var(--bubble-ink); font-weight: 700; }
+.fan-list { display: grid; gap: 8px; margin-top: 12px; }
+.fan-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 16px; border-radius: 28px; background: var(--surface); }
+.fan-list li > a, .fan-list li > b { flex: 1 1 120px; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
+.fan-list .is-hidden { color: var(--muted); text-decoration: line-through; }
+.fan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fan-actions .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
+.fan-follows { gap: 12px; }
+.fan-dot { width: 16px; height: 16px; border-radius: 50%; }
+.fan-sheets { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 12px; }
+.fan-sheets li { padding: 16px 20px 20px; border-radius: 28px; background: var(--surface); }
+.fan-stickers { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+.fan-sticker { display: flex; align-items: center; justify-content: center; width: 50px; height: 50px; border-radius: 50%; overflow: hidden; border: 3px solid var(--ring); background: var(--tint); }
+.frame-fan { --w: 150px; }
+.card-form { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; max-width: 460px; font-weight: 600; }
+.card-form > input { width: min(100%, 340px); height: 54px; border: 3px solid var(--input-edge); border-radius: 27px; padding: 0 20px; background: var(--field); color: var(--photo-ink); font: 600 18px var(--body); text-align: center; }
+.card-form .muted { font-size: 15px; font-weight: 400; }
+.card-form fieldset { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; width: 100%; margin: 12px 0 0; padding: 0; border: 0; }
+.card-form legend { margin-bottom: 12px; padding: 0; text-align: center; width: 100%; }
+.animal-pick { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 14px 4px 10px; border: 3px solid transparent; border-radius: 26px; background: var(--surface); font-size: 14px; cursor: pointer; }
+.animal-pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
+.animal-pick:has(:checked) { border-color: var(--pink); }
+.animal-pick:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.account-delete ul { margin: 8px 0; padding-left: 24px; list-style: disc; text-align: left; }
+.admin-tabs { width: fit-content; margin-top: 16px; }
+
 /* Account */
 .account { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }
 .account p { max-width: 40ch; }
@@ -471,7 +519,8 @@ button { font-family: inherit; cursor: pointer; }
 .account-problem { color: var(--accent-text); font-weight: 600; }
 .account-problem:empty { display: none; }
 .account-small { font-size: 15px; }
-.account-link { font-size: 20px; }
+.account-link { position: relative; font-size: 20px; }
+.asks-dot { position: absolute; top: -4px; right: -4px; min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: var(--yellow); color: var(--ink); font-size: 13px; line-height: 22px; text-align: center; }
 .btn-google { background: var(--field); color: var(--ink); --edge: var(--surface-edge); }
 .text-button { min-height: 48px; padding: 0 12px; border: 0; background: none; color: var(--muted); font-size: 15px; text-decoration: underline; }
 .account-delete { margin-top: 14px; max-width: 480px; }
@@ -549,6 +598,8 @@ button { font-family: inherit; cursor: pointer; }
   .showcase-head { flex-wrap: wrap; gap: 16px 32px; margin-bottom: 48px; }
   .showcase-head p { margin-top: 6px; font-size: 19px; }
   .showcase-title { flex-basis: 440px; gap: 20px; }
+  .fan-page:has(.fan-people > *) { grid-template-columns: minmax(0, 460px) minmax(0, 1fr); gap: 64px; }
+  .cheer-box { margin: 56px 0; padding: 36px 40px; }
   .frame-week { --w: 168px; --h: 132px; --band: 11px; border-radius: 40px; }
   .showcase-members { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; gap: 64px; }
   .showcase-name { margin: 16px 0; font-size: 22px; }

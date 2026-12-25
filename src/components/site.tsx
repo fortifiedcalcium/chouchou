@@ -51,9 +51,11 @@ function AccountLink() {
   const { me } = useAccount();
   const t = useWords();
   const name = me?.user?.name;
+  const asks = me?.asks ?? 0;
   return (
-    <Link href="/account" aria-label={name ? t.account : t.signIn} className="btn btn-surface round account-link">
+    <Link href="/account" aria-label={name ? (asks ? `${t.account}, ${t.newAsks(asks)}` : t.account) : t.signIn} className="btn btn-surface round account-link">
       {name ? <span aria-hidden="true">{[...name][0].toUpperCase()}</span> : <Icon name="person" />}
+      {asks > 0 && <span aria-hidden="true" className="asks-dot">{asks}</span>}
     </Link>
   );
 }

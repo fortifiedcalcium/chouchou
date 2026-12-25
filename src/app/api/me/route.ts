@@ -1,10 +1,8 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { getUser, loginIsOn } from "@/lib/auth";
+import { getUser, getWriter, loginIsOn, reply } from "@/lib/auth";
 import { cleanChange, cleanSaved, LISTS, type Change, type Me, type Saved } from "@/lib/saved-rules";
 
 export const dynamic = "force-dynamic";
-
-const reply = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "private, no-store" } });
 
 async function load(env: CloudflareEnv, userId: string): Promise<Saved> {
   const [choices, votes] = await env.DB.batch<{ list: string; item: string }>([
@@ -41,18 +39,17 @@ function statements(env: CloudflareEnv, userId: string, change: Change) {
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getUser(request);
-  return reply({ login: loginIsOn(env), user: user && { name: user.name, email: user.email }, saved: user && (await load(env, user.id)) } satisfies Me);
-}
-
-/** Writes must come from our own pages and from someone signed in. */
-async function writer(request: Request, env: CloudflareEnv) {
-  if (request.headers.get("origin") !== new URL(env.SITE_URL).origin) return reply({ error: "Not allowed." }, 403);
-  return (await getUser(request)) ?? reply({ error: "Please sign in again." }, 401);
+  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0 } satisfies Me);
+  const [saved, asks] = await Promise.all([
+    load(env, user.id),
+    env.DB.prepare("SELECT COUNT(*) AS n FROM friends WHERE other = ? AND accepted = 0").bind(user.id).first<{ n: number }>(),
+  ]);
+  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: asks?.n ?? 0 } satisfies Me);
 }
 
 export async function POST(request: Request) {
   const { env } = getCloudflareContext();
-  const user = await writer(request, env);
+  const user = await getWriter(request, env);
   if (user instanceof Response) return user;
   const change = cleanChange(await request.json().catch(() => null));
   if (!change) return reply({ error: "That could not be saved." }, 400);
@@ -60,10 +57,10 @@ export async function POST(request: Request) {
   return reply(await load(env, user.id));
 }
 
-/** Deletes the account. Its sessions, choices and vote go with it. */
+/** Deletes the account. Its sessions, choices, votes, cheers, fan card and friends go with it. */
 export async function DELETE(request: Request) {
   const { env } = getCloudflareContext();
-  const user = await writer(request, env);
+  const user = await getWriter(request, env);
   if (user instanceof Response) return user;
   await env.DB.prepare(`DELETE FROM "user" WHERE id = ?`).bind(user.id).run();
   return reply({ deleted: true });

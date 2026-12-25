@@ -27,6 +27,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Playing fair</h2>
       <p>One person has one vote in each poll. Please do not use bots or extra accounts to change the results, and do not try to break the site or get into other people&apos;s accounts. We may remove votes or accounts that do this.</p>
 
+      <h2 className="subtitle">Being kind</h2>
+      <p>Pick a nickname that is friendly to everyone. No rude words, no contact details, and do not pretend to be an artist, an agency or someone else. Do not send friend requests to bother people. We may hide nicknames or remove accounts that break these rules.</p>
+
       <h2 className="subtitle">No promises</h2>
       <p>We try to keep the facts right and the site running, but we cannot promise either. Details about groups can be wrong or out of date, and the site may change or close.</p>
 
@@ -52,6 +55,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">공정하게 즐기기</h2>
       <p>투표마다 한 사람이 한 표를 가져요. 봇이나 추가 계정으로 결과를 바꾸지 말고, 사이트를 망가뜨리거나 다른 사람의 계정에 들어가려고 하지 마세요. 이런 행동을 한 계정이나 투표는 삭제할 수 있어요.</p>
 
+      <h2 className="subtitle">서로 친절하게</h2>
+      <p>모두에게 편안한 닉네임을 골라 주세요. 욕설이나 연락처를 쓰지 말고, 아티스트, 소속사, 다른 사람인 척하지 마세요. 친구 신청으로 다른 사람을 괴롭히지 마세요. 규칙을 어긴 닉네임은 가리고, 계정은 삭제할 수 있어요.</p>
+
       <h2 className="subtitle">보장하지 않는 것</h2>
       <p>정보를 정확하게 유지하고 사이트를 잘 운영하려고 노력하지만, 보장할 수는 없어요. 그룹 정보가 틀리거나 오래됐을 수 있고, 사이트가 바뀌거나 문을 닫을 수도 있어요.</p>
 
@@ -76,6 +82,9 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">フェアに楽しむ</h2>
       <p>投票は、それぞれ1人1票です。ボットや追加のアカウントを使って結果を変えないでください。サイトを壊そうとしたり、ほかの人のアカウントに入ろうとしたりしないでください。このような行為をしたアカウントや票は、削除することがあります。</p>
+
+      <h2 className="subtitle">思いやりを大切に</h2>
+      <p>誰もが気持ちよく見られるニックネームを選んでください。乱暴な言葉や連絡先を入れたり、アーティスト、事務所、ほかの人になりすましたりしないでください。友だち申請で人に迷惑をかけないでください。ルールを破ったニックネームは非表示に、アカウントは削除することがあります。</p>
 
       <h2 className="subtitle">保証について</h2>
       <p>情報を正しく保ち、サイトを動かし続けるよう努めますが、保証はできません。グループの情報が間違っていたり古かったりすることがあり、サイトが変わったり終了したりすることもあります。</p>

@@ -22,7 +22,7 @@ function usePhoto(slot: string) {
 }
 
 /** The uploaded photo for a slot, or a labelled placeholder. */
-export function Photo({ slot, label, alt, large }: { slot: string; label: string; alt: string; large?: boolean }) {
+export function Photo({ slot, label, alt, large }: { slot: string; label: React.ReactNode; alt: string; large?: boolean }) {
   const [version, setVersion] = usePhoto(slot);
   if (!version) return <>{label}</>;
   return <img src={`/photos/${slot}/${version}-${large ? 1200 : 480}.webp`} alt={alt} className="photo-img" onError={() => setVersion(undefined)} />;

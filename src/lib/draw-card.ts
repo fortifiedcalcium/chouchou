@@ -1,0 +1,131 @@
+import { encode } from "uqr";
+import { SCALLOP_200, STAR_24 } from "@/components/art";
+
+export const CARD = { width: 1080, height: 1680 };
+const C = { pink: "#ff9acb", soft: "#ffeaf3", rose: "#ffc4dc", green: "#00a14b", ink: "#00401e", yellow: "#fff200", white: "#ffffff" };
+
+type Look = {
+  nickname: string; animal: SVGSVGElement; groups: { name: string; color: string }[];
+  words: { fan: string; stickers: string; scan: string; more: (n: number) => string }; link: string;
+};
+
+const picture = (src: string) => new Promise<HTMLImageElement>((done, fail) => {
+  const image = new Image();
+  image.onload = () => done(image);
+  image.onerror = fail;
+  image.src = src;
+});
+
+/** The animal as it is on the page, as a picture of its own: open eyes, and real colors in place of CSS variables. */
+function animalPicture(from: SVGSVGElement) {
+  const svg = from.cloneNode(true) as SVGSVGElement;
+  svg.querySelectorAll(".eyes-open, .eyes-asleep").forEach((e) => e.remove());
+  svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
+  svg.setAttribute("viewBox", "-4 -4 56 56"); // Room for the ears and the white edge.
+  svg.setAttribute("width", "560");
+  svg.setAttribute("height", "560");
+  return picture(`data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg).replaceAll("var(--bunny)", "#ffddea"))}`);
+}
+
+/** Draws the fan card: the size of a photocard, with a QR code that holds only the link. */
+export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, words, link }: Look) {
+  const css = getComputedStyle(document.documentElement);
+  const display = css.getPropertyValue("--display");
+  const body = css.getPropertyValue("--body");
+  const [logo, face] = await Promise.all([
+    picture("/logo.svg"), animalPicture(animal),
+    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + groups.map((g) => g.name).join("")),
+  ]);
+
+  const { width: W, height: H } = CARD;
+  canvas.width = W;
+  canvas.height = H;
+  const x = canvas.getContext("2d")!;
+  const box = (left: number, top: number, w: number, h: number, r: number, color: string) => { x.fillStyle = color; x.beginPath(); x.roundRect(left, top, w, h, r); x.fill(); };
+  const shape = (d: string, size: number, of: number, cx: number, cy: number, color: string, edge = 0, turn = 0) => {
+    x.save();
+    x.translate(cx, cy);
+    x.rotate((turn * Math.PI) / 180);
+    x.scale(size / of, size / of);
+    x.translate(-of / 2, -of / 2);
+    const path = new Path2D(d);
+    x.fillStyle = x.strokeStyle = color;
+    x.lineJoin = "round";
+    x.fill(path);
+    if (edge) { x.lineWidth = edge; x.stroke(path); }
+    x.restore();
+  };
+  /** Writes in the middle, smaller if it would not fit. */
+  const write = (text: string, cx: number, y: number, size: number, max: number, weight: number, family: string, color = C.ink) => {
+    x.fillStyle = color;
+    x.textAlign = "center";
+    x.textBaseline = "middle";
+    x.font = `${weight} ${size}px ${family}`;
+    const fit = Math.min(1, max / x.measureText(text).width);
+    if (fit < 1) x.font = `${weight} ${size * fit}px ${family}`;
+    x.fillText(text, cx, y);
+  };
+
+  box(0, 0, W, H, 96, C.pink);
+  box(30, 30, W - 60, H - 60, 72, C.white);
+  box(44, 44, W - 88, H - 88, 60, C.soft);
+  for (const [cx, cy, size, turn] of [[130, 420, 64, 10], [940, 380, 44, -12], [180, 760, 40, -8], [915, 720, 72, 14], [115, 1010, 50, 0], [965, 985, 38, 20]]) shape(STAR_24, size, 24, cx, cy, C.rose, 0, turn);
+
+  x.drawImage(logo, (W - 620) / 2, 92, 620, 620 * (191.8 / 607.2));
+
+  shape(SCALLOP_200, 400, 200, W / 2, 560, C.pink, 34, -3);
+  shape(SCALLOP_200, 400, 200, W / 2, 560, C.white, 9, -3);
+  shape(SCALLOP_200, 400, 200, W / 2, 560, C.yellow, 0, -3);
+  x.drawImage(face, W / 2 - 170, 560 - 170, 340, 340);
+
+  write(nickname, W / 2, 872, 104, W - 200, 400, display);
+  write(`${words.fan} · ${words.stickers}`, W / 2, 968, 40, W - 200, 700, body);
+
+  // Favorite groups in one or two rows of labels.
+  const shown = groups.slice(0, groups.length > 4 ? 3 : 4);
+  const labels = [...shown, ...(groups.length > shown.length ? [{ name: words.more(groups.length - shown.length), color: C.white }] : [])];
+  x.font = `700 36px ${body}`;
+  const rows: { name: string; color: string; w: number }[][] = [[]];
+  for (const label of labels) {
+    const w = x.measureText(label.name).width + 64;
+    const row = rows[rows.length - 1];
+    if (row.length && row.reduce((sum, l) => sum + l.w + 20, w) > W - 180) rows.push([{ ...label, w }]);
+    else row.push({ ...label, w });
+  }
+  rows.forEach((row, i) => {
+    let left = (W - row.reduce((sum, l) => sum + l.w + 20, -20)) / 2;
+    const top = (rows.length > 1 ? 1020 : 1056) + i * 84;
+    for (const { name, color, w } of row) {
+      box(left, top, w, 68, 34, color);
+      write(name, left + w / 2, top + 36, 36, w, 700, body);
+      left += w + 20;
+    }
+  });
+
+  // The code sits on plain white with a wide margin, so cameras find it.
+  box(100, 1210, W - 200, 370, 56, C.white);
+  const { data, size } = encode(link, { ecc: "M", border: 0 });
+  const dot = Math.floor(290 / size);
+  const left = 140;
+  const top = 1210 + (370 - dot * size) / 2;
+  x.fillStyle = C.ink;
+  data.forEach((line, r) => line.forEach((on, c) => { if (on) x.fillRect(left + c * dot, top + r * dot, dot, dot); }));
+  const middle = (left + dot * size + W - 100) / 2;
+  const room = W - 100 - left - dot * size - 70;
+  shape(STAR_24, 84, 24, middle, 1292, C.yellow, 1.6);
+  wrap(x, words.scan, `700 46px ${body}`, room).forEach((line, i, all) => write(line, middle, 1420 + (i - (all.length - 1) / 2) * 58, 46, room, 700, body));
+  write(new URL(link).host, middle, 1530, 32, room, 700, body, C.green);
+}
+
+/** Breaks between words, or anywhere in Japanese, which has no spaces. */
+function wrap(x: CanvasRenderingContext2D, text: string, font: string, max: number) {
+  x.font = font;
+  const spaced = text.includes(" ");
+  const lines: string[] = [];
+  for (const part of spaced ? text.split(" ") : text) {
+    const longer = lines.length ? lines[lines.length - 1] + (spaced ? " " : "") + part : part;
+    if (lines.length && (x.measureText(longer).width <= max || /^[!?。、]$/.test(part))) lines[lines.length - 1] = longer;
+    else lines.push(part);
+  }
+  return lines;
+}

@@ -64,7 +64,8 @@ export function Account() {
       <p className="muted">{me.user.email}</p>
       <p role="alert" className="account-problem">{shown}</p>
       <div className="row">
-        <ButtonLink look="pink" href="/stickers">{t.openSheet}<Icon name="right" /></ButtonLink>
+        <ButtonLink look="pink" href="/fan">{me.asks > 0 ? t.newAsks(me.asks) : t.fanCard}<Icon name="right" /></ButtonLink>
+        <ButtonLink href="/stickers">{t.openSheet}</ButtonLink>
         <Button disabled={busy} onClick={() => run(() => leave("sign-out"))}>{t.signOut}</Button>
       </div>
       {sure ? (

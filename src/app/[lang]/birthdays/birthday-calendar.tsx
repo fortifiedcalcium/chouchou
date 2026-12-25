@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { AnimalFace, STAR_24 } from "@/components/art";
+import { CheerBox } from "@/components/cheer-box";
 import { useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { BirthdayPhoto } from "@/components/photo";
@@ -146,6 +147,7 @@ export function BirthdayCalendar() {
           <Icon name="bell" />{nextOn ? t.reminderOn : t.remindMe}
         </Button>
       </section>
+      {today && next && daysBetween(today, next.date) === 0 && stars.map(({ group, member }) => <CheerBox key={memberId(group, member)} id={memberId(group, member)} name={member.name} born={member.born} />)}
       {today && month && (
         <div className="birthday-columns">
           <Month today={today} shown={month} onMove={setPicked} />

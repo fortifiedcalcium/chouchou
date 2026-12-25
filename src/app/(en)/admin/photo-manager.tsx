@@ -5,6 +5,7 @@ import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
 import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
+import { FanNames } from "./fan-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
 
 async function send<T>(key: string, method: string, query = "", body?: FormData): Promise<T> {
@@ -21,6 +22,7 @@ export function PhotoManager() {
   const [busy, setBusy] = useState<string>();
   const [adding, setAdding] = useState<{ group: Group; first?: string }>();
   const [problem, setProblem] = useState("");
+  const [showFans, setShowFans] = useState(false);
 
   async function open(e: React.FormEvent) {
     e.preventDefault();
@@ -64,7 +66,7 @@ export function PhotoManager() {
     return (
       <form className="empty admin-key" onSubmit={open}>
         <Mascot size={140} />
-        <h1 className="title">Photos</h1>
+        <h1 className="title">Admin</h1>
         <label htmlFor="admin-key">Admin key</label>
         <input id="admin-key" type="password" autoComplete="current-password" required value={key} onChange={(e) => setKey(e.target.value)} />
         <p role="alert">{problem}</p>
@@ -74,9 +76,17 @@ export function PhotoManager() {
   }
 
   const used = Object.values(photos).reduce((sum, p) => sum + p.bytes, 0);
+  const tabs = (
+    <div role="group" aria-label="Choose a view" className="view-switch admin-tabs">
+      <button type="button" aria-pressed={!showFans} onClick={() => setShowFans(false)}>Photos</button>
+      <button type="button" aria-pressed={showFans} onClick={() => setShowFans(true)}>Fan names</button>
+    </div>
+  );
+  if (showFans) return <><h1 className="title">Fan names</h1>{tabs}<FanNames adminKey={key} /></>;
   return (
     <>
       <h1 className="title">Photos</h1>
+      {tabs}
       <p className="admin-intro">Only upload photos you are allowed to use. New photos show on the site within about a minute.</p>
       <Bar percent={(used / MAX_TOTAL) * 100} />
       <p className="muted admin-used">{readable(used)} of {readable(MAX_TOTAL)} used</p>

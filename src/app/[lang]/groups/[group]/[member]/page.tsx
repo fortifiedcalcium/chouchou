@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
+import { CheerBox } from "@/components/cheer-box";
 import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
 import { Frame, Photo } from "@/components/photo";
@@ -81,6 +82,7 @@ export default async function MemberPage({ params }: Props) {
           </div>
         </div>
       </div>
+      <CheerBox id={memberId(group, m)} name={m.name} born={m.born} />
       <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} source={more?.source} />
     </main>
   );

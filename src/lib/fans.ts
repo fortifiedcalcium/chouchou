@@ -1,0 +1,33 @@
+import type { Animal } from "@/components/art";
+import type { FanFace, MyFan } from "./fan-rules";
+
+// Database reads for fan cards. Never select a name or email here: other fans must not see them.
+type Row = { code: string; nickname: string; animal: Animal; shared: number; hidden: number };
+
+const FACE = "f.code, f.nickname, f.animal, f.shared, h.user_id IS NOT NULL AS hidden";
+const HIDDEN = "LEFT JOIN hidden_fans h ON h.user_id = f.user_id";
+const face = (r: Row): FanFace => ({ code: r.code, nickname: r.hidden ? null : r.nickname, animal: r.animal, shared: r.shared === 1 && !r.hidden });
+
+export async function loadMyFan(env: CloudflareEnv, userId: string): Promise<MyFan> {
+  const [me, friends, blocked] = await env.DB.batch<Row & { accepted: number; mine: number }>([
+    env.DB.prepare(`SELECT ${FACE} FROM fans f ${HIDDEN} WHERE f.user_id = ?1`).bind(userId),
+    env.DB.prepare(
+      `SELECT ${FACE}, x.accepted, x.asker = ?1 AS mine FROM friends x JOIN fans f ON f.user_id = CASE WHEN x.asker = ?1 THEN x.other ELSE x.asker END ${HIDDEN}
+       WHERE x.asker = ?1 OR x.other = ?1 ORDER BY x.created_at DESC`,
+    ).bind(userId),
+    env.DB.prepare(`SELECT ${FACE} FROM blocks b JOIN fans f ON f.user_id = b.blocked_id ${HIDDEN} WHERE b.user_id = ?1`).bind(userId),
+  ]);
+  const own = me.results.at(0);
+  const those = (test: (r: { accepted: number; mine: number }) => boolean) => friends.results.filter(test).map(face);
+  return {
+    fan: own ? { code: own.code, nickname: own.nickname, animal: own.animal, shared: own.shared === 1, hidden: own.hidden === 1 } : null,
+    friends: those((r) => r.accepted === 1),
+    asks: those((r) => !r.accepted && !r.mine),
+    sent: those((r) => !r.accepted && r.mine === 1),
+    blocked: blocked.results.map(face),
+  };
+}
+
+const LETTERS = "abcdefghijkmnpqrstuvwxyz23456789"; // 32 of them, without the ones that look alike.
+/** A random address for a card. It says nothing about the person. */
+export const newCode = () => [...crypto.getRandomValues(new Uint8Array(12))].map((n) => LETTERS[n % 32]).join("");

@@ -8,7 +8,7 @@ export function Footer() {
   const columns = [
     { title: t.explore, links: [[t.groups, "/groups"], [t.birthdays, "/birthdays"], [t.stickers, "/stickers"], [t.poll, "/poll"], [t.search, "/search"]] },
     { title: t.groups, links: groups.map((g) => [g.name, `/groups/${g.slug}`]), wide: true },
-    { title: "Chouchou", links: [[t.about, "/about"], [t.account, "/account"], [t.privacy, "/privacy"], [t.terms, "/terms"]] },
+    { title: "Chouchou", links: [[t.about, "/about"], [t.account, "/account"], [t.fanCard, "/fan"], [t.privacy, "/privacy"], [t.terms, "/terms"]] },
   ];
   return (
     <footer className="site-footer">

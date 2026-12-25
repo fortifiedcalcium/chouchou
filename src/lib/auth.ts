@@ -19,6 +19,14 @@ export function getAuth() {
   }));
 }
 
+export const reply = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "private, no-store" } });
+
+/** For every write: it must come from our own pages and from someone signed in. Returns a refusal if not. */
+export async function getWriter(request: Request, env: CloudflareEnv) {
+  if (request.headers.get("origin") !== new URL(env.SITE_URL).origin) return reply({ error: "Not allowed." }, 403);
+  return (await getUser(request)) ?? reply({ error: "Please sign in again." }, 401);
+}
+
 export async function getUser(request: Request) {
   // Visitors without a session cookie are the common case, and need no database lookup.
   if (!request.headers.get("cookie")?.includes("session_token")) return null;

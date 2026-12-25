@@ -43,13 +43,14 @@ export const usePath = () => splitLang(usePathname()).path;
 function LangLinks({ onPick }: { onPick?: () => void }) {
   const current = useLang();
   const path = usePath();
-  const remember = (lang: Lang) => {
+  const remember = (link: HTMLAnchorElement, lang: Lang) => {
+    link.search = window.location.search; // Keeps which fan card is open.
     try { localStorage.setItem(LANG_KEY, lang); } catch {}
     onPick?.();
   };
   // Plain links: the whole page changes, with its fonts.
   return LANGS.map((lang) => (
-    <a key={lang} href={inLang(lang, path)} lang={lang} hrefLang={lang} aria-current={lang === current ? "true" : undefined} onClick={() => remember(lang)}>{LANG_NAMES[lang]}</a>
+    <a key={lang} href={inLang(lang, path)} lang={lang} hrefLang={lang} aria-current={lang === current ? "true" : undefined} onClick={(e) => remember(e.currentTarget, lang)}>{LANG_NAMES[lang]}</a>
   ));
 }
 

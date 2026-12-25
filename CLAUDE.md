@@ -22,6 +22,9 @@ Good to know:
 - `/about` holds the vision and mission (a first draft, 2026-12-25; the owner may reword it) and says Chouchou is part of Anthracite Systems. Add no other claims about that company.
 - `/privacy` and `/terms` are linked from Google's sign-in screen. `/privacy` must match what the site really stores, so update it with any change to stored data.
 - The poll counts votes from signed-in people only.
+- Fan cards are at `/fan` (your own, with friends and requests) and `/fan?id=<code>` (someone else's). Many fans may be young, so keep these rules: a card is private until the fan shares it; it never shows a Google name, email, votes, cheers or reminders; the code is random and a new one stops the old; both fans must agree to be friends; fans cannot write to each other. The picture with the QR code is drawn in the browser (`src/lib/draw-card.ts`) and never uploaded. It uses no photos of members.
+- Nicknames pass `src/lib/nickname.ts` on the server. The owner can hide any that slip through on `/admin`, under Fan names.
+- Cheers (`src/lib/cheer-rules.ts`) are a fixed list, one a day for each member, on member pages and on the Birthdays page on the day. Only totals and animals show, never who sent them. Totals are kept by triggers in `migrations/0003_fans.sql`.
 - `src/lib/saved.ts` is the one place in the browser that reads and writes saved choices. `/api/me` is its server side.
 - `SITE_URL` in `wrangler.jsonc` must be the address people use. If it changes, also change the redirect address in the Google client to `<SITE_URL>/api/auth/callback/google`.
 
@@ -68,7 +71,7 @@ Good to know:
 - HEIC files may not open in every browser: show a clear message asking for JPG or PNG.
 
 ## Routes
-`/`, `/groups`, `/groups/[group]`, `/groups/[group]/[member]`, `/birthdays`, `/stickers`, `/poll`, `/search`, `/admin`
+`/`, `/groups`, `/groups/[group]`, `/groups/[group]/[member]`, `/birthdays`, `/stickers`, `/poll`, `/search`, `/account`, `/fan`, `/admin`
 
 ## Build order
 1. Menu, buttons, light/dark switch, mascot bubble
