@@ -11,5 +11,6 @@ next-env.d.ts
 
 # Made by the scripts in ad/
 ad/art
+ad/photos
 ad/sound.wav
 *.mp4

@@ -79,11 +79,11 @@ export function Bar({ percent }: { percent: number }) {
   return <div aria-hidden="true" className="bar"><div style={{ width: `${percent}%` }} /></div>;
 }
 
-export function SearchBox({ id, label, clear, placeholder, value, onChange }: {
-  id: string; label: string; clear: string; placeholder: string; value: string; onChange: (value: string) => void;
+export function SearchBox({ id, label, clear, placeholder, value, onChange, onEnter }: {
+  id: string; label: string; clear: string; placeholder: string; value: string; onChange: (value: string) => void; onEnter?: () => void;
 }) {
   return (
-    <form role="search" className="search" onSubmit={(e) => e.preventDefault()}>
+    <form role="search" className="search" onSubmit={(e) => { e.preventDefault(); onEnter?.(); }}>
       <label htmlFor={id} className="vh">{label}</label>
       <Icon name="search" size={24} />
       <input id={id} placeholder={placeholder} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />

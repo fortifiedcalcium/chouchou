@@ -6,7 +6,7 @@ import { everyone, findGroup, memberId } from "@/lib/data";
 import { daysBetween, firstOf, nextBirthdays } from "@/lib/dates";
 import { LANGS } from "@/lib/i18n/lang";
 import { everyoneIn } from "@/lib/i18n/names";
-import { matches } from "@/lib/match";
+import { closeness, matches } from "@/lib/match";
 import { turnAt } from "@/lib/week";
 
 const said = { title: ({ member }: { member: { name: string } }) => `${member.name}; a, b`, link: (path: string) => `https://example.com${path}` };
@@ -56,4 +56,5 @@ test("groups take turns, a week each", () => {
 test("search ignores accents and capitals", () => {
   assert.ok(matches([findGroup("blackpink")!.members[2].name], " rose"));
   assert.ok(!matches(["Lisa", undefined], "rose"));
+  assert.deepEqual(["Jimin", "Jimin Kim", "Park Jimin", "Lisa"].map((n) => closeness([n, undefined], "jimin")), [3, 2, 1, 0]);
 });

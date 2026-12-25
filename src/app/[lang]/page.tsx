@@ -1,5 +1,5 @@
 import { GroupOfTheWeek } from "@/components/group-of-the-week";
-import { Link } from "@/components/lang";
+import { HomeSearch } from "@/components/home-search";
 import { BigLogo } from "@/components/logo";
 import { pageMetadata } from "@/components/shell";
 import { ButtonLink, Icon } from "@/components/ui";
@@ -23,7 +23,7 @@ export default async function Home({ params }: Props) {
           <ButtonLink href="/poll" className="btn-big">{t.voteForFavorite}</ButtonLink>
         </div>
       </div>
-      <Link href="/search#search" aria-label={t.searchAll} className="search home-search"><Icon name="search" size={24} /><span>{t.searchHint}</span><Icon name="right" /></Link>
+      <HomeSearch />
       <GroupOfTheWeek />
     </main>
   );

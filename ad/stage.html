@@ -94,21 +94,30 @@ const B = scene(SOFT);
 const bRoll = document.createElement("div");
 bRoll.className = "scene";
 B.append(bRoll);
-const order = ["blackpink", "bts", "twice", "stray-kids", "aespa", "enhypen", "ive", "babymonster", "izna", "illit", "le-sserafim", "txt"];
+const order = ["blackpink", "bts", "twice", "stray-kids", "aespa", "enhypen", "ive", "babymonster", "illit", "le-sserafim", "txt", "izna"];
 const bCards = order.map((g) => picture(bRoll, `../public/previews/en/${g}.jpg`, 960, 504, "border-radius:52px;overflow:hidden;box-shadow:0 14px 0 rgb(0 64 30 / .12)"));
 const bTop = make(B, "", `width:1080px;height:440px;background:linear-gradient(${SOFT} 86%, transparent)`);
 const bLine = line(B, "Meet every member", 270);
 
 /* 3. The sticker sheet fills up. */
 const C = scene(PINK);
-const cSheet = make(C, "", "width:1050px;height:2802px;transform-origin:0 0;border-radius:84px;overflow:hidden");
-const cStates = [0, 1, 2, 3, 4, 5].map((i) => make(cSheet, `<img src="art/sheet${i}.png" style="display:block">`));
-const cPops = [0, 1, 2, 3, 4].map((i) => { const [x, y, w, h] = boxes[`sheet${i + 1}.frame`][i]; const e = crop(cSheet, `sheet${i + 1}`, 1050, [x, y, w, h], "border-radius:42%"); e.at = [x + w / 2, y + h / 2]; return e; });
+const cSheet = make(C, "", `width:1050px;height:${boxes["sheet0.size"][1]}px;transform-origin:0 0;border-radius:84px;overflow:hidden`);
+const cStates = [0, 1, 2, 3, 4, 5, 6].map((i) => make(cSheet, `<img src="art/sheet${i}.png" style="display:block">`));
+const cPops = [0, 1, 2, 3, 4, 5].map((i) => { const [x, y, w, h] = boxes[`sheet${i + 1}.frame`][i]; const e = crop(cSheet, `sheet${i + 1}`, 1050, [x, y, w, h], "border-radius:42%"); e.at = [x + w / 2, y + h / 2]; return e; });
 const cTop = make(C, "", `width:1080px;height:440px;background:linear-gradient(${PINK} 88%, transparent)`);
 const cLine = line(C, "Collect your favorites", 270);
 const cLine2 = line(C, "Sheet complete!", 270);
 const cStar = thing(C, star, 420, 420, "transform-origin:50% 88%");
-const taps = [5.75, 6.25, 6.75, 7.0, 7.5];
+const taps = [5.75, 6.25, 6.75, 7.0, 7.25, 7.5];
+
+/* 3½. IZNA: the group, then everyone. This scene is two seconds that the clock of the others does not count. */
+const H = scene("#dceeff");
+const shot = (parent, slot, animal, w, h, css) => thing(parent, boxes.photos.includes(slot) ? `<img src="photos/${slot}.webp" style="display:block;width:100%;height:100%;object-fit:cover">` : `<div style="width:60%;height:60%;margin:20%">${art[animal]}</div>`, w, h, `overflow:hidden;background:#fff;border:14px solid #8cc8ff;box-sizing:border-box;${css}`);
+const hLine = line(H, "Say hi to IZNA", 270, 96);
+const hGroup = shot(H, "group-izna", "bunny", 960, 1200, "border-radius:96px");
+const hNames = ["Mai", "Jeemin", "Koko", "Sarang", "Jungeun", "Saebi"];
+const hFaces = hNames.map((n, i) => shot(H, `member-izna-${n.toLowerCase()}`, animals[i % 4], 440, 440, ["border-radius:50%", "border-radius:110px"][i % 2]));
+const hTags = hNames.map((n) => thing(H, n, 250, 72, `display:grid;place-items:center;border-radius:36px;background:#fff;color:${INK};font:700 40px/1 "Figtree Variable"`));
 
 /* 4. One vote. */
 const D = scene("#fff3c4");
@@ -120,12 +129,14 @@ const VOTE = 10;
 
 /* 5. Birthdays, and the bell. */
 const E = scene(SOFT);
+const h0 = boxes["hero0.size"][1], h1 = boxes["hero1.size"][1];
+const [bell, add] = boxes["hero1.button"].map((b) => b[1] + b[3] / 2);
 const eLine = line(E, "Never miss a birthday", 270);
 const eCal = make(E, "", "width:1050px;height:1182px;transform-origin:0 0");
 make(eCal, '<img src="art/calendar0.png" style="display:block">');
 const eDays = boxes["calendar.day"].map((b) => { const e = crop(eCal, "calendar", 1050, [b[0] - 4, b[1] - 4, Math.min(b[2] + 8, 1054 - b[0]), b[3] + 8]); e.at = [b[0] - 4 + Math.min(b[2] + 8, 1054 - b[0]) / 2, b[1] + b[3] / 2]; return e; });
-const eHero0 = picture(E, "art/hero0.png", 1050, 705, "border-radius:96px;overflow:hidden");
-const eHero1 = picture(E, "art/hero1.png", 1050, 885, "border-radius:96px;overflow:hidden");
+const eHero0 = picture(E, "art/hero0.png", 1050, h0, "border-radius:96px;overflow:hidden");
+const eHero1 = picture(E, "art/hero1.png", 1050, h1, "border-radius:96px;overflow:hidden");
 const BELL = 13;
 
 /* 6. Three languages, light and dark. */
@@ -180,11 +191,13 @@ const jumpy = (t, land) => { const p = t - land; return p < 0 ? 1.08 : p < 0.42 
 /** The star that grows until it is the whole picture. */
 const flood = (t, from, long, x, y, size, color) => { const p = part(t, from, long); if (p > 0 && p < 1) drawShape(starPath, x, y, mix(size, 6200, inn(p)), p * 0.9, color, 1); };
 
-window.LENGTH = 21;
-window.draw = (t) => {
+window.LENGTH = 23;
+const IN = 4.75, STAY = 2;
+window.draw = (T) => {
+  const t = T < IN ? T : T < IN + STAY ? IN : T - STAY;
   x2d.clearRect(0, 0, 1080, 1920);
   const show = (e, on) => { e.style.visibility = on ? "visible" : "hidden"; e.style.display = on ? "block" : "none"; };
-  show(A, t < 2); show(B, t >= 2 && t < 5); show(C, t >= 4.75 && t < 9); show(D, t >= 9 && t < 11.5); show(E, t >= 11.5 && t < 14.5); show(F, t >= 14.5 && t < 16.86); show(G, t >= 16.4);
+  show(A, t < 2); show(B, t >= 2 && T < IN + 0.3); show(H, T >= IN && T < IN + STAY + 0.45); show(C, T >= IN + STAY && t < 9); show(D, t >= 9 && t < 11.5); show(E, t >= 11.5 && t < 14.5); show(F, t >= 14.5 && t < 16.86); show(G, t >= 16.4);
 
   if (t < 2) {
     say(aLine, t, 0.3);
@@ -223,13 +236,27 @@ window.draw = (t) => {
     if (veil > 0) { x2d.globalAlpha = veil; x2d.fillStyle = YELLOW; x2d.fillRect(0, 0, 1080, 1920); x2d.globalAlpha = 1; }
   }
 
-  if (t >= 4.75 && t < 9) {
+  if (T >= IN && T < IN + STAY + 0.45) {
+    // The IZNA card opens into the group photo.
+    const k = T - IN, open = out(part(k, 0, 0.3)), away = inn(part(k, 0.98, 0.22));
+    H.style.clipPath = open < 1 ? `inset(${mix(870, 0, open)}px ${mix(60, 0, open)}px ${mix(540, 0, open)}px round ${mix(56, 0, open)}px)` : "none";
+    say(hLine, k, 0.12);
+    put(hGroup, 540, 1060, mix(1.25, 1, open) * (1 - 0.7 * away), 5 * away, 1 - away);
+    hFaces.forEach((e, i) => {
+      const x = pop(part(k, 1 + i * 0.075, 0.32)), px = i % 2 ? 790 : 290, py = 660 + Math.floor(i / 2) * 470;
+      put(e, mix(540, px, clamp(x, 0, 1.1)), mix(1060, py, clamp(x, 0, 1.1)), x * 0.96, mix(20, [-3, 3, 2, -2, -3, 3][i], clamp(x)), x > 0 ? 1 : 0);
+      put(hTags[i], px, py + 205, pop(part(k, 1.14 + i * 0.075, 0.28)), [-3, 3, 2, -2, -3, 3][i], x > 0 ? 1 : 0);
+    });
+    burst(k, 1.02, 540, 1060, 18, { reach: 620, size: 60, seed: 900, long: 0.9, colors: [YELLOW, "#fff", "#8cc8ff"] });
+  }
+
+  if (T >= IN + STAY && t < 9) {
     // The pink comes up with the sheet, under the last card.
     const up = out(part(t, 4.75, 0.42));
     C.style.transform = `translateY(${(1 - up) * 1920}px)`;
     const n = taps.filter((at) => t >= at).length;
     cStates.forEach((e, i) => put(e, 0, 0, 1, 0, i === n ? 1 : 0));
-    const row2 = both(part(t, 6.36, 0.3)), row3 = both(part(t, 7.1, 0.32)), whole = out(part(t, 7.72, 0.34));
+    const row2 = both(part(t, 6.36, 0.3)), row3 = both(part(t, 7.03, 0.18)), whole = out(part(t, 7.72, 0.34));
     const scale = mix(0.9, 0.5, whole);
     const left = mix(67, 277, whole);
     const top = mix(mix(mix(450, 60, row2), -700, row3), 430, whole);
@@ -271,18 +298,18 @@ window.draw = (t) => {
   if (t >= 11.5 && t < 14.5) {
     say(eLine, t, 11.54);
     const down = both(part(t, 12.42, 0.36));
-    eCal.style.transform = `translate(${mix(56, 56, down)}px, ${mix(510, 1330, down)}px) scale(${mix(0.92, 0.92, down)})`;
-    eDays.forEach((e, i) => { const p = part(t, 11.66 + i * 0.125, 0.26); put(e, e.at[0], e.at[1], pop(p) + 0.5 * Math.sin(p * Math.PI), (1 - p) * -50, p > 0 ? 1 : 0); });
+    eCal.style.transform = `translate(${mix(56, 56, down)}px, ${mix(510, 460 + h1 * 0.93 + 50, down)}px) scale(${mix(0.92, 0.92, down)})`;
+    eDays.forEach((e, i) => { const p = part(t, 11.66 + (i / eDays.length) * 0.75, 0.26); put(e, e.at[0], e.at[1], pop(p) + 0.5 * Math.sin(p * Math.PI), (1 - p) * -50, p > 0 ? 1 : 0); });
     const x = pop(part(t, 12.48, 0.4));
     const on = pop(part(t, BELL, 0.3));
     const y0 = 460, s = 0.93;
-    put(eHero0, mix(1700, 540, x), y0 + 352 * s, s, mix(9, 0, clamp(x)), t < BELL && t > 12.48 ? 1 : 0);
-    put(eHero1, 540, y0 + 442 * s, s, 0, t >= BELL ? 1 : 0);
-    if (t >= BELL) eHero1.style.clipPath = `inset(0 0 ${(1 - clamp(on)) * 180}px 0 round 96px)`;
-    finger(t, BELL, 540, y0 + 560 * s);
-    burst(t, BELL, 540, y0 + 560 * s, 14, { reach: 460, size: 52, colors: [YELLOW, "#fff", GREEN], seed: 600, long: 0.8 });
-    finger(t, 13.75, 540, y0 + 740 * s);
-    burst(t, 13.75, 540, y0 + 740 * s, 14, { reach: 520, size: 60, colors: [YELLOW, PINK, GREEN, "#8cc8ff"], seed: 660, long: 0.7 });
+    put(eHero0, mix(1700, 540, x), y0 + (h0 / 2) * s, s, mix(9, 0, clamp(x)), t < BELL && t > 12.48 ? 1 : 0);
+    put(eHero1, 540, y0 + (h1 / 2) * s, s, 0, t >= BELL ? 1 : 0);
+    if (t >= BELL) eHero1.style.clipPath = `inset(0 0 ${(1 - clamp(on)) * (h1 - h0)}px 0 round 96px)`;
+    finger(t, BELL, 540, y0 + bell * s);
+    burst(t, BELL, 540, y0 + bell * s, 14, { reach: 460, size: 52, colors: [YELLOW, "#fff", GREEN], seed: 600, long: 0.8 });
+    finger(t, 13.75, 540, y0 + add * s);
+    burst(t, 13.75, 540, y0 + add * s, 14, { reach: 520, size: 60, colors: [YELLOW, PINK, GREEN, "#8cc8ff"], seed: 660, long: 0.7 });
     const veil = 1 - out(part(t, 11.5, 0.2));
     if (veil > 0) { x2d.globalAlpha = veil; x2d.fillStyle = PINK; x2d.fillRect(0, 0, 1080, 1920); x2d.globalAlpha = 1; }
   }

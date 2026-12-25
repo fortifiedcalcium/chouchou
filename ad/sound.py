@@ -4,7 +4,7 @@ import wave
 from pathlib import Path
 import numpy as np
 
-R, LONG = 48000, 21.0
+R, LONG = 48000, 23.0
 N = int(R * LONG)
 music, sounds = np.zeros((N, 2)), np.zeros((N, 2))
 rng = np.random.default_rng(4)
@@ -40,11 +40,11 @@ def clap():
 def shake():
     t = T(.05); n = rng.standard_normal(len(t)); return (n - smooth(n, 6)) * np.exp(-t*85) * fade(t, .004)
 
-chords = [[60,64,67],[57,60,64],[65,69,72],[67,71,74]] * 2 + [[60,64,67],[65,69,72],[60,64,67]]
+chords = [[60,64,67],[57,60,64],[65,69,72],[67,71,74]] * 2 + [[60,64,67],[65,69,72],[60,64,67],[60,64,67]]
 tune = [[79,None,76,None,72,74,76,None],[76,None,72,None,69,72,76,None],[77,None,81,79,77,None,72,None],[74,77,79,None,83,None,79,None]]
 for step in range(int(LONG / .25)):  # Eighth notes at 120 beats a minute.
     at, bar, e = step * .25, step // 8, step % 8
-    if at >= 19.5 or 16.5 <= at < 17: continue  # A breath before the name.
+    if at >= 21.5 or 18.5 <= at < 19: continue  # A breath before the name.
     c = chords[bar]; soft = .55 if at < .5 else 1
     swing = .018 if e % 2 else 0
     if e in (2, 3, 6, 7) or at < 2:
@@ -56,8 +56,8 @@ for step in range(int(LONG / .25)):  # Eighth notes at 120 beats a minute.
     n = tune[bar % 4][e]
     if n and at >= 1: add(music, at + swing, bell(n), .17, .22); 
     if n and at >= 9: add(music, at + swing, bell(n + 12, .6), .045, -.4)
-for k, n in enumerate([48, 60, 64, 67, 72, 76, 84]): add(music, 19.5 + k*.028, bell(n, 1.5), .15, -.4 + .13*k)
-add(music, 17, kick(), .55)
+for k, n in enumerate([48, 60, 64, 67, 72, 76, 84]): add(music, 21.5 + k*.028, bell(n, 1.5), .15, -.4 + .13*k)
+add(music, 19, kick(), .55)
 
 def pop(f=520, s=.13):
     t = T(s); return np.sin(2*np.pi*(f*t + f*.9*t*t/s)) * np.exp(-t*26) * fade(t, .002)
@@ -67,16 +67,18 @@ def whoosh(s=.42, bright=1):
     t = T(s); n = rng.standard_normal(len(t)); low, high = smooth(n, 60), smooth(n, 9)
     x = t / s; return (low*(1-x)*3 + high*x*bright) * np.sin(np.pi * x**1.6) ** 2
 def sparkle(at, notes, gap=.05, gain=.1):
-    for k, n in enumerate(notes): add(sounds, at + k*gap, bell(n, .7), gain, -.5 + k/len(notes))
-fx = lambda at, w, g, p=0: add(sounds, at, w, g, p)
+    for k, n in enumerate(notes): add(sounds, later(at) + k*gap, bell(n, .7), gain, -.5 + k/len(notes))
+# The IZNA scene lasts two seconds, so everything after it is two seconds later.
+later = lambda at: at + 2 if at > 4.7 else at
+fx = lambda at, w, g, p=0: add(sounds, later(at), w, g, p)
 
 fx(.05, whoosh(.32), .25); fx(.36, boing(), .5)
 for i in range(4): fx(.42 + i*.09, pop(430 + 90*i), .32, [-.6, .6, -.5, .5][i]); fx(1 + i*.11, pop(640 + 80*i, .09), .16, [-.6, .6, -.5, .5][i])
 fx(1.6, whoosh(.42), .42)
 for i in range(11): fx(2.3 + 1.9*(.5 + np.sign(i-5)*abs((i-5)/5)**.62*.45), whoosh(.13, 1.6), .13, .5 if i % 2 else -.5)
 fx(4.35, pop(380), .35); fx(4.72, whoosh(.34), .3)
-for i, at in enumerate([5.75, 6.25, 6.75, 7.0, 7.5]):
-    fx(at, pop(480 + 70*i), .42, [-.4, .4, -.4, .4, 0][i]); sparkle(at + .03, [84 + [0, 2, 4, 7, 9][i], 91 + i], .06, .085)
+for i, at in enumerate([5.75, 6.25, 6.75, 7.0, 7.25, 7.5]):
+    fx(at, pop(480 + 70*i), .42, [-.4, .4, -.4, .4, -.4, .4][i]); sparkle(at + .03, [84 + [0, 2, 4, 7, 9, 12][i], 91 + i], .06, .085)
 fx(7.72, whoosh(.3), .2); sparkle(8.0, [84, 88, 91, 96, 100, 103], .055, .13); fx(8.2, boing(), .3, .5)
 fx(8.66, whoosh(.38), .42)
 for i in range(4): fx(9.04 + i*.09, whoosh(.2, 1.4), .15, .6 if i % 2 else -.6)
@@ -90,6 +92,9 @@ for i in range(4): fx(14.46 + i*.5, whoosh(.16, 1.8), .24, -.4 if i % 2 else .4)
 fx(16.46, whoosh(.44), .42); fx(17, boing(), .45); sparkle(17.02, [84, 88, 91, 96, 100, 103, 108], .05, .13)
 fx(18.02, pop(420), .36)
 for i in range(4): fx(18.25 + i*.125, pop(480 + 80*i), .28, -.45 + .3*i)
+
+add(sounds, 4.74, whoosh(.36), .32); add(sounds, 5.7, whoosh(.2), .2)
+for i in range(6): add(sounds, 5.77 + i*.075, pop(440 + 70*i), .34, -.5 if i % 2 == 0 else .5)
 
 # A small, soft room.
 def room(x):
