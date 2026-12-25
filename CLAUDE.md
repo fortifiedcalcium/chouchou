@@ -4,19 +4,19 @@ A K-pop fan web app: find groups, meet the members, collect them as stickers, vo
 
 ## Status
 Done: build order steps 1 to 3 (every page, light and dark, phone and desktop, compared with `design/screens`), and the code for step 4 (`/admin` photo upload), tested locally only.
-Not done: the D1 database and R2 bucket do not exist in the Cloudflare account, nothing is deployed, and there is no login (step 5).
+Live since 2026-12-25 at https://chouchou.chouchou-app.workers.dev, with the D1 database and R2 bucket in place.
+Not done: login (step 5). Photo uploads stay off until the owner sets the `ADMIN_KEY` secret.
 Good to know:
 - Only BLACKPINK is filled in. Group and member content is in `src/lib/data.ts`; adding a `profile` to a group fills in its page.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The poll shows only your own vote until votes are stored in D1.
 - `src/lib/saved.ts` is the one place that reads and writes saved choices, so step 5 starts there.
 
-## Going live (ask the owner first; each step changes their Cloudflare account)
-1. `npx wrangler d1 create chouchou`, then add the `database_id` it prints to `wrangler.jsonc`.
-2. `npx wrangler r2 bucket create chouchou-photos`
-3. `npm run db:remote`
-4. `npm run deploy`
-5. `npx wrangler secret put ADMIN_KEY` with a long random value. Uploads stay off until it is set.
+## Updating the live site (ask the owner first)
+1. If `migrations/` has a new file: `npm run db:remote`
+2. `npm run deploy`
+
+`ADMIN_KEY` is set in the Cloudflare dashboard (Workers, chouchou, Settings, Variables and Secrets) or with `npx wrangler secret put ADMIN_KEY`. Use a long random value.
 
 ## Design
 - `design/screens/*.png` is what each screen must look like: Dark and Light, desktop (1280) and Phone (390).
