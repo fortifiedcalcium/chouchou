@@ -1,3 +1,10 @@
 NEXTJS_ENV=development
 # Opens the /admin photo upload page. Use a long random value, for example from: openssl rand -hex 32
 ADMIN_KEY=
+# The address you open locally. Use http://localhost:8787 with `npm run preview`.
+SITE_URL=http://localhost:3000
+# Google login. Leave these empty to keep sign-in off. The Google client needs this redirect address:
+# http://localhost:3000/api/auth/callback/google
+BETTER_AUTH_SECRET=
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=

@@ -3,7 +3,7 @@ import { ThemeProvider } from "next-themes";
 import "@fontsource/dela-gothic-one/latin-400.css";
 import "@fontsource-variable/figtree";
 import "./globals.css";
-import { BottomMenu, Header, Sky } from "@/components/site";
+import { BottomMenu, Header, Problem, Sky } from "@/components/site";
 import { StarCutout } from "@/components/photo";
 
 export const metadata: Metadata = {
@@ -22,6 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <StarCutout />
             <Header />
             {children}
+            <Problem />
             <BottomMenu />
           </div>
         </ThemeProvider>

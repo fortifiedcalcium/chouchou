@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
+import { useAccount } from "@/lib/saved";
 import { skies } from "@/lib/sky";
 import { STAR_24 } from "./art";
 import { Icon, Star, type IconName } from "./ui";
@@ -44,6 +45,22 @@ function ThemeSwitch() {
   );
 }
 
+function AccountLink() {
+  const { me } = useAccount();
+  const name = me?.user?.name;
+  return (
+    <Link href="/account" aria-label={name ? "My account" : "Sign in"} className="btn btn-surface round account-link">
+      {name ? <span aria-hidden="true">{[...name][0].toUpperCase()}</span> : <Icon name="person" />}
+    </Link>
+  );
+}
+
+/** Shows up only when a choice could not be saved to the account. */
+export function Problem() {
+  const { problem } = useAccount();
+  return <div role="alert" className="problem">{problem}</div>;
+}
+
 export function Header() {
   const home = usePathname() === "/";
   return (
@@ -55,6 +72,7 @@ export function Header() {
       <div className="site-tools">
         <Menu className="top-menu" />
         <ThemeSwitch />
+        <AccountLink />
         <Link href="/search" aria-label="Search" className="btn btn-pink round search-link"><Icon name="search" size={24} /></Link>
       </div>
     </header>

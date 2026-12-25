@@ -18,7 +18,7 @@ export function Search() {
   return (
     <div className="search-page">
       <h1 className="vh">Search</h1>
-      <SearchBox id="search" label="Search groups and idols" placeholder="Group or idol name" value={query} onChange={setQuery} />
+      <SearchBox id="search" label="Search groups and members" placeholder="Group or member name" value={query} onChange={setQuery} />
       <p aria-live="polite" className="vh">{found.length} {found.length === 1 ? "result" : "results"}</p>
       {found.length > 0 ? (
         <ul className="results">

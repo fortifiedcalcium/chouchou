@@ -96,7 +96,7 @@ export function GroupShowcase({ group, heading: Heading }: { group: FullGroup; h
 
       <div className="phone-only showcase-links">
         <ButtonLink href={`/groups/${group.slug}/${profile.members[0].slug}`}>See profiles</ButtonLink>
-        <ButtonLink href="/poll">Vote for bias</ButtonLink>
+        <ButtonLink href="/poll">Vote now</ButtonLink>
       </div>
 
       <section aria-label="Releases and birthdays" className="facts">

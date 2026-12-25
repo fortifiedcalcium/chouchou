@@ -1,67 +1,150 @@
 import { useSyncExternalStore } from "react";
+import { cleanSaved, NOTHING, type Change, type ListName, type Me, type Saved } from "./saved-rules";
 
-// Follows, stickers, the vote and reminders live in this browser until login exists (step 5 in CLAUDE.md).
+// Choices show at once from this browser's copy. When someone is signed in, the account in D1 is the
+// real one and the copy follows it. When they are not, the copy is all there is.
 
-export type Saved = { follows: string[]; stickers: string[]; reminders: string[]; vote: string | null };
-type ListName = "follows" | "stickers" | "reminders";
+type State = {
+  saved: Saved;
+  /** True when `saved` is a copy of an account. */
+  fromAccount: boolean;
+  /** Null until the server has answered. */
+  me: Me | null;
+  /** The vote the server last confirmed, so the poll knows when to count again. */
+  countedVote: string | null;
+  problem: string;
+};
 
 const KEY = "chouchou";
-const EMPTY: Saved = { follows: [], stickers: [], reminders: [], vote: null };
+const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVote: null, problem: "" };
 
-let current: Saved | null = null;
+let state: State | null = null;
+let ready: Promise<void> | null = null;
+let queue: Promise<void> = Promise.resolve();
+let waiting = 0;
 const listeners = new Set<() => void>();
 
-const strings = (x: unknown) => (Array.isArray(x) ? x.filter((v): v is string => typeof v === "string") : []);
-
-function parse(text: string | null): Saved {
+function stored(text: string | null): Pick<State, "saved" | "fromAccount"> {
   try {
-    const x = JSON.parse(text ?? "{}") ?? {};
-    return { follows: strings(x.follows), stickers: strings(x.stickers), reminders: strings(x.reminders), vote: typeof x.vote === "string" ? x.vote : null };
+    const x = JSON.parse(text ?? "null");
+    return { saved: cleanSaved(x), fromAccount: x?.fromAccount === true };
   } catch {
-    return EMPTY;
+    return { saved: NOTHING, fromAccount: false };
   }
 }
 
-function read(): Saved {
-  if (!current) {
+function get(): State {
+  if (!state) {
+    let text: string | null = null;
     try {
-      current = parse(localStorage.getItem(KEY));
-    } catch {
-      current = EMPTY; // Storage is blocked. Choices then last until the tab closes.
-    }
+      text = localStorage.getItem(KEY);
+    } catch {} // Storage is blocked. Choices then last until the tab closes.
+    state = { ...START, ...stored(text) };
   }
-  return current;
+  return state;
 }
 
-function write(next: Saved) {
-  current = next;
+function set(change: Partial<State>) {
+  state = { ...get(), ...change };
   try {
-    localStorage.setItem(KEY, JSON.stringify(next));
+    localStorage.setItem(KEY, JSON.stringify({ ...state.saved, fromAccount: state.fromAccount }));
   } catch {}
   listeners.forEach((l) => l());
 }
 
+const isEmpty = (s: Saved) => !s.vote && !s.follows.length && !s.stickers.length && !s.reminders.length;
+
+async function send(change: Change): Promise<Saved> {
+  const response = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change) });
+  if (!response.ok) throw new Error(String(response.status));
+  return response.json();
+}
+
+async function connect() {
+  try {
+    const response = await fetch("/api/me");
+    if (!response.ok) return;
+    const me: Me = await response.json();
+    if (!me.user || !me.saved) {
+      // Signed out, or the session ended: the account's choices should not stay behind in this browser.
+      set({ me, countedVote: null, ...(get().fromAccount ? { saved: NOTHING, fromAccount: false } : {}) });
+      return;
+    }
+    const { saved, fromAccount } = get();
+    const real = !fromAccount && !isEmpty(saved) ? await send({ merge: saved }) : me.saved;
+    set({ me, fromAccount: true, countedVote: real.vote, ...(waiting ? {} : { saved: real }) });
+  } catch {} // Offline. The copy in this browser still works.
+}
+
+function change(next: Saved, message: Change) {
+  const { fromAccount } = get();
+  set({ saved: next, problem: "" });
+  if (!fromAccount) return;
+  waiting += 1;
+  queue = queue.then(async () => {
+    await ready;
+    try {
+      const real = await send(message);
+      waiting -= 1;
+      set({ countedVote: real.vote, ...(waiting ? {} : { saved: real }) });
+    } catch {
+      waiting -= 1;
+      set({ problem: "That was not saved. Please check your connection and try again." });
+      if (!waiting) await connect();
+    }
+  });
+}
+
 function onStorage(e: StorageEvent) {
   if (e.key !== KEY && e.key !== null) return;
-  current = parse(e.newValue);
+  state = { ...get(), ...stored(e.newValue) };
   listeners.forEach((l) => l());
 }
 
 function subscribe(listener: () => void) {
   if (listeners.size === 0) window.addEventListener("storage", onStorage);
   listeners.add(listener);
+  ready ??= connect();
   return () => {
     listeners.delete(listener);
     if (listeners.size === 0) window.removeEventListener("storage", onStorage);
   };
 }
 
-export const useSaved = () => useSyncExternalStore(subscribe, read, () => EMPTY);
+const useStore = () => useSyncExternalStore(subscribe, get, () => START);
 
-export function toggle(list: ListName, id: string) {
-  const saved = read();
-  const has = saved[list].includes(id);
-  write({ ...saved, [list]: has ? saved[list].filter((x) => x !== id) : [...saved[list], id] });
+export const useSaved = () => useStore().saved;
+/** Who is signed in. `me` is null until the server has answered. */
+export const useAccount = () => useStore();
+
+export function toggle(list: ListName, item: string) {
+  const { saved } = get();
+  const on = !saved[list].includes(item);
+  change({ ...saved, [list]: on ? [...saved[list], item] : saved[list].filter((x) => x !== item) }, { list, item, on });
 }
 
-export const setVote = (vote: string | null) => write({ ...read(), vote });
+export const setVote = (vote: string | null) => change({ ...get().saved, vote }, { vote });
+
+/** Leaves the page for Google. Throws if that is not possible. */
+export async function signIn() {
+  const response = await fetch("/api/auth/sign-in/social", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ provider: "google", callbackURL: "/account", errorCallbackURL: "/account" }),
+  });
+  const { url } = response.ok ? await response.json() : {};
+  if (!url) throw new Error("Sign-in could not start.");
+  window.location.assign(url);
+}
+
+/** Signs out, or deletes the account, then forgets its choices in this browser. */
+export async function leave(how: "sign-out" | "delete") {
+  await queue;
+  const response =
+    how === "delete"
+      ? await fetch("/api/me", { method: "DELETE" })
+      : await fetch("/api/auth/sign-out", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+  if (!response.ok) throw new Error(String(response.status));
+  const { me } = get();
+  set({ saved: NOTHING, fromAccount: false, countedVote: null, problem: "", me: me && { ...me, user: null, saved: null } });
+}

@@ -1,16 +1,18 @@
 # Chouchou
 
-A K-pop fan web app: find groups, meet the members, collect them as stickers, vote for your bias, see birthdays. Cute sticker-album feel, with a smiling star mascot. The name is French for "the favorite one". The owner is a designer: explain steps in plain words.
+A fan web app for girl groups and boy groups from anywhere: find groups, meet the members, collect them as stickers, vote for your favorite, see birthdays. Cute sticker-album feel, with a smiling star mascot. The name is French for "the favorite one". The owner is a designer: explain steps in plain words.
 
 ## Status
-Done: build order steps 1 to 3 (every page, light and dark, phone and desktop, compared with `design/screens`), and the code for step 4 (`/admin` photo upload), tested locally only.
-Live since 2026-12-25 at https://chouchou.chouchou-app.workers.dev, with the D1 database and R2 bucket in place.
-Not done: login (step 5). Photo uploads stay off until the owner sets the `ADMIN_KEY` secret.
+Done: all five build steps. Google login (Better Auth) saves stickers, follows, reminders and one vote per person in D1.
+Live since 2026-12-25. The address is https://mychouchou.pages.dev: a tiny Pages project (`front-door/_worker.js`) that passes every visit to the `chouchou` Worker. The first address, https://chouchou.chouchou-app.workers.dev, redirects to it (`next.config.ts`). The D1 database and R2 bucket are in place.
+Photo uploads need the `ADMIN_KEY` secret. Login needs `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them the site works and says sign-in is not ready yet.
 Good to know:
 - Only BLACKPINK is filled in. Group and member content is in `src/lib/data.ts`; adding a `profile` to a group fills in its page.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
-- The poll shows only your own vote until votes are stored in D1.
-- `src/lib/saved.ts` is the one place that reads and writes saved choices, so step 5 starts there.
+- The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
+- The poll counts votes from signed-in people only.
+- `src/lib/saved.ts` is the one place in the browser that reads and writes saved choices. `/api/me` is its server side.
+- `SITE_URL` in `wrangler.jsonc` must be the address people use. If it changes, also change the redirect address in the Google client to `<SITE_URL>/api/auth/callback/google`.
 
 ## Updating the live site (ask the owner first)
 1. If `migrations/` has a new file: `npm run db:remote`
@@ -26,7 +28,7 @@ Good to know:
 - Headings: Dela Gothic One. Body: Figtree. Buttons are pills with a 4px solid bottom edge that press down on click. Pink = main action, one per area; other buttons use `--surface`, or `--quiet` on top of cards.
 - `public/logo.svg` for large sizes, `public/logo-small.svg` below about 60px high. Never redraw the logo.
 - Photo spaces stay as labelled placeholders until the owner uploads photos they may use.
-- Never invent votes, quotes or facts about real idols. Vote counts start at 0.
+- Never invent votes, quotes or facts about real people. Vote counts start at 0.
 
 ## Stack decisions
 - Next.js 16 App Router, TypeScript. Styling is plain CSS variables (Tailwind was discussed earlier but is not installed).

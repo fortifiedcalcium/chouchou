@@ -10,7 +10,7 @@ export default function Home() {
         <p>Meet every member and collect your favorites.</p>
         <div className="row">
           <ButtonLink look="pink" href="/groups" className="btn-big">Browse groups<Icon name="right" /></ButtonLink>
-          <ButtonLink href="/poll" className="btn-big">Vote for your bias</ButtonLink>
+          <ButtonLink href="/poll" className="btn-big">Vote for your favorite</ButtonLink>
         </div>
       </div>
       <GroupShowcase group={sampleGroup} heading="h2" />

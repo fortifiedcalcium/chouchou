@@ -1,6 +1,6 @@
 # Chouchou
 
-A K-pop fan web app: find groups, meet the members, collect them as stickers, vote for your bias and see birthdays.
+A fan web app for girl groups and boy groups from anywhere: find groups, meet the members, collect them as stickers, vote for your favorite and see birthdays.
 
 Fan-made. Not affiliated with any of the artists or their agencies.
 

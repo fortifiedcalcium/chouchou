@@ -11,6 +11,7 @@
   --ring-purple: #b9a6ff; --tint-purple: #e7e0ff; --ring-yellow: #ffe066; --tint-yellow: #fff6cf;
   --ring-red: #ff8a8a; --tint-red: #ffdfdf; --ring-mint: #a9e8d2; --tint-mint: #dff7ee;
   --ring-silver: #c9d2dc; --tint-silver: #eef1f4;
+  --google-red: #ea4335; --google-blue: #4285f4; --google-yellow: #fbbc05; --google-green: #34a853;
   color-scheme: light;
 }
 [data-theme="dark"] {
@@ -148,7 +149,8 @@ button { font-family: inherit; cursor: pointer; }
 .home .facts, .home .fine-print { display: none; }
 .facts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
 .card { flex: 1 1 280px; background: var(--surface); border-radius: 34px; padding: 22px 26px; }
-.release { display: flex; align-items: center; gap: 20px; }
+.release { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.release > :last-child { flex: 1 1 130px; min-width: 0; overflow-wrap: anywhere; }
 .cover { flex: none; width: 124px; height: 124px; border-radius: 24px; overflow: hidden; background: var(--tint-rose); color: var(--photo-ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
 .release-title { font-size: 27px; line-height: 1.25; }
 .solos h3 { margin-bottom: 6px; font-size: 17px; font-weight: 400; color: var(--muted); }
@@ -283,7 +285,24 @@ button { font-family: inherit; cursor: pointer; }
   .desktop-only { display: none !important; }
   .theme-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
+/* Account */
+.account { display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 24px 0; text-align: center; }
+.account p { max-width: 40ch; }
+.account .row { justify-content: center; margin-top: 10px; }
+.account-problem { color: var(--accent-text); font-weight: 600; }
+.account-problem:empty { display: none; }
+.account-small { font-size: 15px; }
+.account-link { font-size: 20px; }
+.btn-google { background: var(--field); color: var(--ink); --edge: var(--surface-edge); }
+.text-button { min-height: 48px; padding: 0 12px; border: 0; background: none; color: var(--muted); font-size: 15px; text-decoration: underline; }
+.account-delete { margin-top: 14px; max-width: 480px; }
+.account-delete .bubble-tail { display: none; }
+.problem { position: sticky; bottom: 110px; z-index: 6; align-self: center; max-width: calc(100% - 40px); margin: 0 20px; padding: 12px 20px; border-radius: 24px; background: var(--bubble); color: var(--bubble-ink); border: 3px solid var(--pink); font-weight: 600; }
+.problem:empty { display: none; }
+
 @media (max-width: 375px) {
+  .logo-phone { width: 104px; height: 33px; }
+  .site-tools { gap: 6px; }
   .showcase-head, .poll-row { flex-wrap: wrap; }
   .poll-row .btn { width: 100%; }
 }
@@ -423,8 +442,10 @@ button { font-family: inherit; cursor: pointer; }
   .poll-links { margin-top: 34px; }
 }
 
-/* Small laptops: keep the four members on one line. */
+/* Small laptops: a shorter menu, and the four members on one line. */
 @media (min-width: 900px) and (max-width: 1179px) {
+  .theme-switch { width: 48px; padding: 0; border-radius: 50%; }
+  .theme-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .showcase-members { zoom: 0.78; }
 }
 

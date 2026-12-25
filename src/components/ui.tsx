@@ -11,6 +11,7 @@ const paths = {
   search: <><circle cx="10" cy="10" r="6.5" /><path d="M15 15l6 6" /></>,
   left: <path d="M14 5l-7 7 7 7" />,
   right: <path d="M10 5l7 7-7 7" />,
+  person: <><circle cx="12" cy="8" r="4.5" /><path d="M4 21c0-9 16-9 16 0" /></>,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   bell: <path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />,
 };

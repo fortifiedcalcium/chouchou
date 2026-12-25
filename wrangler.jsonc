@@ -6,6 +6,7 @@
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": { "directory": ".open-next/assets", "binding": "ASSETS" },
   "services": [{ "binding": "WORKER_SELF_REFERENCE", "service": "chouchou" }],
+  "vars": { "SITE_URL": "https://mychouchou.pages.dev" },
   "observability": { "enabled": true },
   "d1_databases": [{ "binding": "DB", "database_name": "chouchou", "database_id": "b384971e-1ca0-4822-8615-3d5c03ea76f5", "migrations_dir": "migrations" }],
   "r2_buckets": [{ "binding": "PHOTOS", "bucket_name": "chouchou-photos" }]
