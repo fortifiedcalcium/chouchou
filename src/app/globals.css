@@ -162,7 +162,12 @@ button { font-family: inherit; cursor: pointer; }
 .group-tabs { position: relative; display: flex; gap: 8px; margin: 0 -20px 22px; padding: 0 20px 6px; overflow-x: auto; scrollbar-width: none; }
 .group-tabs .btn { flex: none; }
 .show-more { width: 100%; margin-top: 16px; }
-.member-source { margin: 14px 0; font-size: 15px; }
+.fact-list { margin-top: 30px; }
+.fact-list h2 { font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; }
+.fact-list ul { margin: 14px 0 16px; padding: 0; list-style: none; display: grid; gap: 12px 40px; }
+.fact-list li { position: relative; padding-left: 22px; }
+.fact-list li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); }
+.fact-list p { font-size: 15px; }
 .showcase-links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
 .home .facts, .home .fine-print { display: none; }
 .facts { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 14px; }
@@ -409,6 +414,9 @@ button { font-family: inherit; cursor: pointer; }
   .home .facts { display: flex; } .home .fine-print { display: block; }
   .facts { margin-top: 48px; gap: 20px; }
   .release, .solos { flex-basis: 320px; }
+  .fact-list { margin-top: 48px; padding: 32px 38px; }
+  .fact-list h2 { font-size: 28px; }
+  .fact-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px 0; font-size: 18px; }
 
   .groups-head { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
   .groups-head .search { max-width: 440px; }

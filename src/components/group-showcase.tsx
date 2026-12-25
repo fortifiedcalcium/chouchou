@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { coverSlot, memberId, memberSlot, type Group } from "@/lib/data";
 import { fullDate, monthDay, nextBirthdays } from "@/lib/dates";
 import { toggle, useSaved } from "@/lib/saved";
@@ -24,7 +24,7 @@ function SheetStar({ on }: { on: boolean }) {
 }
 
 /** A group with its members, the mascot's comment and the latest releases. Used on Home and on the group page. */
-export function GroupShowcase({ group, heading: Heading }: { group: Group; heading: "h1" | "h2" }) {
+export function GroupShowcase({ group, heading: Heading, children }: { group: Group; heading: "h1" | "h2"; children?: ReactNode }) {
   const { members } = group;
   const saved = useSaved();
   const today = useToday();
@@ -122,6 +122,7 @@ export function GroupShowcase({ group, heading: Heading }: { group: Group; headi
           <ButtonLink look="track" href="/birthdays">See calendar<Icon name="right" /></ButtonLink>
         </div>
       </section>
+      {children}
       <p className="fine-print">Fan-made sample. Not affiliated with {group.name} or {group.agency}.{group.source && <> Facts from <a href={group.source}>Kprofiles</a>.</>}</p>
     </>
   );

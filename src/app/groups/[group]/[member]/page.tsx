@@ -2,10 +2,12 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
+import { FactList } from "@/components/fact-list";
 import { Frame, Photo } from "@/components/photo";
 import { ButtonLink, Icon } from "@/components/ui";
 import { everyone, findGroup, memberHref, memberId, memberSlot } from "@/lib/data";
 import { fullDate } from "@/lib/dates";
+import { factsAboutMember } from "@/lib/facts";
 import { CollectButton } from "./collect-button";
 
 type Props = { params: Promise<{ group: string; member: string }> };
@@ -33,7 +35,12 @@ export default async function MemberPage({ params }: Props) {
   const m = members[at];
   const prev = members[(at + members.length - 1) % members.length];
   const next = members[(at + 1) % members.length];
-  const facts = [["Birth name", m.birthName], ["Birthday", fullDate(m.born)], ["Zodiac sign", m.zodiac], ["Born in", m.country], ["Solo label", m.label], ["Solo release", m.solo]].filter(([, v]) => v);
+  const more = factsAboutMember(group, m);
+  const facts = [
+    ["Birth name", m.birthName], ["Also written", more?.script], ["Birthday", fullDate(m.born)], ["Zodiac sign", m.zodiac],
+    ["Born in", more?.city ? `${more.city}, ${m.country}` : m.country], ["Nationality", more?.nationality], ["Personality type", more?.mbti],
+    ["Solo label", m.label], ["Solo release", m.solo],
+  ].filter(([, v]) => v);
 
   return (
     <main>
@@ -59,13 +66,13 @@ export default async function MemberPage({ params }: Props) {
           <h1 className="title">{m.name}</h1>
           <p className="member-position">{m.positions.join(", ")}</p>
           <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
-          {group.source && <p className="muted member-source">Facts from <a href={group.source}>Kprofiles</a></p>}
           <div className="member-actions">
             <CollectButton id={memberId(group, m)} />
             <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />Vote for {m.name}</ButtonLink>
           </div>
         </div>
       </div>
+      <FactList title={`More about ${m.name}`} facts={more?.facts ?? []} source={more?.source} />
     </main>
   );
 }

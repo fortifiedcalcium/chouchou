@@ -8,7 +8,8 @@ Live since 2026-12-25. The address is https://mychouchou.pages.dev: a tiny Pages
 Photo uploads need the `ADMIN_KEY` secret. Login needs `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them the site works and says sign-in is not ready yet.
 Good to know:
 - Group and member content is in `src/lib/data.ts`. Adding a group there also makes its page, stickers, poll, birthdays and photo spaces.
-- Facts for every group except BLACKPINK (from the design) come from kprofiles.com, checked on 2026-12-25. That site asks for a link when its facts are used, so keep each group's `source`. Copy facts only, never its text or photos.
+- Longer facts for the group and member pages are in `src/lib/facts.ts`.
+- Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). That site asks for a link when its facts are used, so keep every `source`. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The footer is `src/components/footer.tsx`. Link only to pages that exist.

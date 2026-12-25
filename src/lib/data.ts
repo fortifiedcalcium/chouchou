@@ -56,7 +56,7 @@ export const groups: Group[] = [
   {
     slug: "blackpink", name: "BLACKPINK", ring: "var(--pink)", tint: "var(--tint-pink)",
     about: "Four members, debuted on August 8, 2016. Their fans are called BLINK.",
-    agency: "YG Entertainment", release: { title: "Deadline", detail: "Mini-album, 2026" },
+    agency: "YG Entertainment", release: { title: "Deadline", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/black-pink-members-profile/",
     members: crew({
       Jisoo: { birthName: "Kim Ji-soo", positions: ["Lead vocalist", "visual"], born: "1995-1-3", zodiac: "Capricorn", country: korea, label: "BLISSOO", solo: "Amortage" },
       Jennie: { birthName: "Kim Jennie", positions: ["Main rapper"], born: "1996-1-16", zodiac: "Capricorn", country: korea, label: "ODD ATELIER", solo: "Ruby" },

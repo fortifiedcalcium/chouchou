@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { FactList } from "@/components/fact-list";
 import { GroupShowcase } from "@/components/group-showcase";
 import { ButtonLink, Icon } from "@/components/ui";
 import { findGroup, groups } from "@/lib/data";
+import { factsAboutGroup } from "@/lib/facts";
 
 type Props = { params: Promise<{ group: string }> };
 
@@ -19,7 +21,9 @@ export default async function GroupPage({ params }: Props) {
   return (
     <main className="group-page">
       <ButtonLink href="/groups"><Icon name="left" />Groups</ButtonLink>
-      <GroupShowcase group={group} heading="h1" />
+      <GroupShowcase group={group} heading="h1">
+        <FactList title={`About ${group.name}`} facts={factsAboutGroup(group)} />
+      </GroupShowcase>
     </main>
   );
 }
