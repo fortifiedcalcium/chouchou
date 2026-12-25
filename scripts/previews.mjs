@@ -2,6 +2,7 @@
 // Run `npm run previews` after changing a group's name, facts line or members. It needs Playwright with Chromium,
 // which is not part of this project: `npm install --no-save playwright && npx playwright install chromium`.
 import { mkdir, rm, writeFile } from "node:fs/promises";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { build } from "esbuild"; // Comes with Wrangler.
@@ -32,3 +33,6 @@ for (const { lang, name, html } of cards(pathToFileURL(root).href)) {
   await page.screenshot({ path: `${root}public/previews/${lang}/${name}.jpg`, type: "jpeg", quality: 88 });
 }
 await browser.close();
+// The checks compare this with the pictures the site would make now.
+const madeFrom = Object.fromEntries(cards("/").map(({ lang, name, html }) => [`${lang}/${name}`, createHash("sha256").update(html).digest("hex").slice(0, 16)]));
+await writeFile(`${root}scripts/previews.json`, `${JSON.stringify(madeFrom, null, 2)}\n`);

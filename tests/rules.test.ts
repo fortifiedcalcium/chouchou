@@ -1,0 +1,88 @@
+// The rules that protect fans, votes and the owner's uploads.
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { refuse } from "@/lib/admin";
+import { cheersFor, isBirthdaySomewhere } from "@/lib/cheer-rules";
+import { isCode } from "@/lib/fan-rules";
+import { pictureType, publicAddress } from "@/lib/fetch-picture";
+import { slotFromName } from "@/lib/match-photo";
+import { checkNickname } from "@/lib/nickname";
+import { isWebp } from "@/lib/photo-rules";
+import { groups, photoSlotsOf } from "@/lib/data";
+import { cleanChange, cleanSaved, NOTHING } from "@/lib/saved-rules";
+
+const problem = (name: unknown) => { const r = checkNickname(name); return "problem" in r ? r.problem : null; };
+
+test("nicknames: friendly ones pass", () => {
+  for (const name of ["Mina", "Starry Fan", "별빛", "ひかり", "Rosé fan", "luna♡", "Momo 22", "Cassandra", "Grapefruit"]) assert.equal(problem(name), null, name);
+  assert.deepEqual(checkNickname("  Star   Fan "), { nickname: "Star Fan" });
+});
+
+test("nicknames: unsafe ones are refused", () => {
+  assert.equal(problem("a"), "length");
+  assert.equal(problem("x".repeat(17)), "length");
+  assert.equal(problem(null), "length");
+  for (const name of ["me@mail", "a.b.com", "1234", "a_b"]) assert.equal(problem(name), "letters", name);
+  for (const name of ["my insta mina", "카톡 mina", "call 0917555"]) assert.equal(problem(name), "contact", name);
+  for (const name of ["Chouchou team", "0fficial", "fuuuck", "sh1t"]) assert.equal(problem(name), "other", name);
+});
+
+test("saved choices keep only what the site knows", () => {
+  assert.deepEqual(cleanSaved(null), NOTHING);
+  assert.deepEqual(cleanSaved({ follows: ["bts", "bts", "nobody", 5], stickers: ["bts/v", "bts"], reminders: "no", votes: { bts: "bts/v", twice: "bts/v", nobody: "x" } }), { follows: ["bts"], stickers: ["bts/v"], reminders: [], votes: { bts: "bts/v" } });
+});
+
+test("a vote must be for a member of that group", () => {
+  assert.deepEqual(cleanChange({ group: "bts", vote: "bts/v" }), { group: "bts", vote: "bts/v" });
+  assert.deepEqual(cleanChange({ group: "bts", vote: null }), { group: "bts", vote: null });
+  for (const bad of [null, {}, { group: "bts", vote: "twice/momo" }, { group: "nobody", vote: null }, { list: "votes", item: "bts/v", on: true }, { list: "stickers", item: "bts/v" }]) assert.equal(cleanChange(bad), null, JSON.stringify(bad));
+});
+
+test("birthday cheers open only around the day", () => {
+  const born = { year: 1995, month: 12, day: 30 };
+  assert.ok(isBirthdaySomewhere(born, Date.UTC(2026, 11, 30, 12)));
+  assert.ok(isBirthdaySomewhere(born, Date.UTC(2026, 11, 29, 10, 30)), "already the 30th in the far east");
+  assert.ok(isBirthdaySomewhere(born, Date.UTC(2026, 11, 31, 11)), "still the 30th in the far west");
+  assert.ok(!isBirthdaySomewhere(born, Date.UTC(2026, 11, 28, 12)));
+  assert.ok(!cheersFor(born, Date.UTC(2026, 5, 1)).includes("birthday"));
+});
+
+test("fan card codes", () => {
+  assert.ok(isCode("abc123def456"));
+  for (const bad of ["ABC123DEF456", "abc", "abc123def45'", null]) assert.ok(!isCode(bad));
+});
+
+test("the upload page opens only with the right key", async () => {
+  const ask = async (key: string | null, set?: string) => (await refuse(new Request("https://x.example/", { headers: key === null ? {} : { "x-admin-key": key } }), { ADMIN_KEY: set } as unknown as CloudflareEnv))?.status ?? 200;
+  assert.equal(await ask("right", "right"), 200);
+  assert.equal(await ask("wrong", "right"), 401);
+  assert.equal(await ask(null, "right"), 401);
+  assert.equal(await ask("", ""), 503, "closed when no key is set");
+  assert.equal(await ask("undefined"), 503);
+});
+
+test("only real WebP files are stored", () => {
+  const webp = new Uint8Array(20);
+  webp.set(Buffer.from("RIFF"), 0); webp.set([12, 0, 0, 0], 4); webp.set(Buffer.from("WEBPVP8 "), 8);
+  assert.ok(isWebp(webp));
+  assert.ok(!isWebp(new Uint8Array([...webp, 0])), "extra bytes at the end");
+  assert.ok(!isWebp(new Uint8Array([0xff, 0xd8, 0xff, ...new Array(30).fill(0)])));
+  assert.equal(pictureType(new Uint8Array([0xff, 0xd8, 0xff])), "image/jpeg");
+  assert.equal(pictureType(new Uint8Array(Buffer.from("<svg onload=x>"))), null);
+});
+
+test("pasted links may only lead to public websites", () => {
+  assert.equal(publicAddress("https://example.com/a.jpg").href, "https://example.com/a.jpg");
+  for (const bad of ["http://example.com", "https://localhost/a", "https://127.0.0.1/a", "https://2130706433/a", "https://0x7f.1/a", "https://[::1]/a", "https://169.254.169.254/", "https://nas.local/a", "https://example.com:8080/", "https://a:b@example.com/", "file:///etc/passwd", "hello"]) assert.throws(() => publicAddress(bad), Error, bad);
+  assert.throws(() => publicAddress("http://10.0.0.1/", new URL("https://example.com/")), "a redirect is checked too");
+});
+
+test("file names find the right photo space, and never guess", () => {
+  const find = (group: string, file: string) => slotFromName(file, photoSlotsOf(groups.find((g) => g.slug === group)!));
+  assert.equal(find("blackpink", "IMG_Jisoo-02.jpg"), "member-blackpink-jisoo");
+  assert.equal(find("blackpink", "Rosé.png"), "member-blackpink-rose");
+  assert.equal(find("bts", "jungkook 1.webp"), "member-bts-jung-kook");
+  assert.equal(find("stray-kids", "BangChan.jpg"), "member-stray-kids-bang-chan");
+  assert.equal(find("stray-kids", "I.N.jpg"), "member-stray-kids-in");
+  for (const [group, file] of [["stray-kids", "in the rain.jpg"], ["bts", "V.jpg"], ["izna", "email.jpg"], ["blackpink", "jisoo and lisa.jpg"], ["bts", "IMG_0001.jpg"]]) assert.equal(find(group, file), undefined, file);
+});

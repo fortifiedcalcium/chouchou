@@ -1,0 +1,46 @@
+// Runs after the site is built. Reads every finished page and stops the publish if a link, picture or title is missing.
+import { access, readFile, readdir } from "node:fs/promises";
+
+const APP = ".next/server/app/";
+const files = (await readdir(APP, { recursive: true })).filter((f) => f.endsWith(".html") && !f.startsWith("_"));
+const pages = new Map(await Promise.all(files.map(async (f) => [`/${f.slice(0, -5)}`.replace(/^\/index$/, "/"), await readFile(APP + f, "utf8")])));
+const problems = [];
+const exists = new Map();
+const isFile = (path) => {
+  if (!exists.has(path)) exists.set(path, access(path).then(() => true, () => false));
+  return exists.get(path);
+};
+const all = (html, pattern) => new Set([...html.matchAll(pattern)].map((m) => m[1].replaceAll("&amp;", "&")));
+
+for (const [path, html] of pages) {
+  const lang = /^\/(ko|ja)(\/|$)/.exec(path)?.[1] ?? "en";
+  const wrong = (what) => problems.push(`${path}: ${what}`);
+  if (!html.includes(`<html lang="${lang}"`)) wrong(`is not marked as "${lang}"`);
+  if (!/<title>[^<]+<\/title>/.test(html)) wrong("has no title");
+  // The fan card page picks its heading in the browser, once it knows whose card it is.
+  if (!/<h1[\s>]/.test(html) && !/^(\/admin|(\/ko|\/ja)?\/fan)$/.test(path)) wrong("has no main heading");
+  for (const link of all(html, /<a [^>]*?href="(\/[^"]*)"/g)) {
+    const to = link.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
+    if (!pages.has(to)) wrong(`links to ${to}, which does not exist`);
+  }
+  for (const src of all(html, /<img [^>]*?src="(\/[^"]*)"/g)) {
+    if (!src.startsWith("/photos/") && !(await isFile(`public${src.split("?")[0]}`))) wrong(`shows ${src}, which does not exist`);
+  }
+  if (path === "/admin") continue;
+  const preview = /<meta property="og:image" content="https:\/\/[^/"]+(\/[^"]+)"/.exec(html)?.[1];
+  if (!preview) wrong("has no preview picture");
+  else if (!(await isFile(`public${preview}`))) wrong(`uses the preview ${preview}, which does not exist`);
+}
+
+// Every page has to be there in all three languages.
+for (const path of pages.keys()) {
+  if (path === "/admin" || /^\/(ko|ja)(\/|$)/.test(path)) continue;
+  for (const lang of ["ko", "ja"]) if (!pages.has(path === "/" ? `/${lang}` : `/${lang}${path}`)) problems.push(`${path}: is missing in "${lang}"`);
+}
+if (pages.size < 100) problems.push(`Only ${pages.size} pages were found.`);
+
+if (problems.length) {
+  console.error(`\n${problems.length} problems in the finished pages:\n${problems.slice(0, 40).join("\n")}`);
+  process.exit(1);
+}
+console.log(`Checked ${pages.size} finished pages: links, pictures, titles and languages are fine.`);

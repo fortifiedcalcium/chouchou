@@ -1,7 +1,9 @@
 // Makes the Korean and Japanese font files. Full ones are several MB, so this keeps only the letters the site uses.
 // Run `npm run fonts` after changing Korean or Japanese text. A letter that is missing shows in the device's own font.
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import subsetFont from "subset-font";
+import { lettersIn } from "./letters.mjs";
 
 const FONTS = "https://raw.githubusercontent.com/google/fonts/main/ofl"; // All under the SIL Open Font License.
 const wanted = [
@@ -11,13 +13,8 @@ const wanted = [
   { family: "Chouchou Japanese", file: "japanese-bold", from: "mplusrounded1c/MPLUSRounded1c-Bold.ttf", weight: "700", lang: "ja" },
   { family: "Chouchou Japanese Display", file: "japanese-display", from: "delagothicone/DelaGothicOne-Regular.ttf", weight: "400", lang: "ja" },
 ];
-const isKorean = (c) => /[\p{Script=Hangul}]/u.test(c);
-const isJapanese = (c) => /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー・々「」『』、。]/u.test(c);
-
 const src = new URL("../src/", import.meta.url);
-const files = (await readdir(src, { recursive: true })).filter((f) => /\.tsx?$/.test(f));
-const letters = [...new Set((await Promise.all(files.map((f) => readFile(new URL(f, src), "utf8")))).join(""))].sort();
-const text = { ko: letters.filter(isKorean).join(""), ja: letters.filter(isJapanese).join("") };
+const text = await lettersIn(fileURLToPath(src));
 
 const out = new URL("app/fonts/", src);
 await mkdir(out, { recursive: true });
@@ -31,3 +28,4 @@ for (const { family, file, from, weight, lang, axes } of wanted) {
   console.log(`${file}: ${text[lang].length} letters, ${Math.round(font.length / 1024)} KB`);
 }
 await writeFile(new URL("fonts.css", out), css);
+await writeFile(new URL("letters.json", out), `${JSON.stringify(text)}\n`); // The checks compare this with the text of the site.

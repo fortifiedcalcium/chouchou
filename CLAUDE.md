@@ -22,7 +22,7 @@ Good to know:
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The site is lively on purpose. The star is `src/components/mascot.tsx`, celebrations are `src/lib/feel.ts`, and everything that moves by itself is under "Living things" in `globals.css`. Nothing may move for people whose device asks for reduced motion. The logo keeps its shape: `public/logo-moving.svg` and `logo-small-moving.svg` are made from the still logos by `npm run logo`, which only splits them into letters and adds motion, and at rest they match the originals.
 - The loading pop-up (`src/components/loading.tsx`) shows when a page or button waits longer than a moment. For data a page needs, use `useWait` from `src/lib/waiting.ts`; for a button, wrap the work in `during`. Small extras, like cheer totals, say so in their own place instead of covering the page.
-- The footer is `src/components/footer.tsx`. Link only to pages that exist.
+- The footer is `src/components/footer.tsx`. Link only to pages that exist. It lists 12 fixed groups (`FOOTER_GROUPS`): the owner said not to add future groups there, because it would look cluttered.
 - `/about` holds the vision and mission (a first draft, 2026-12-25; the owner may reword it) and says Chouchou is part of Anthracite Systems. Add no other claims about that company.
 - `/privacy` and `/terms` are linked from Google's sign-in screen. `/privacy` must match what the site really stores, so update it with any change to stored data.
 - The poll counts votes from signed-in people only.
@@ -38,6 +38,8 @@ The owner said on 2026-12-25: always publish finished work, without asking each 
 Cloudflare builds and publishes every change to `main` by itself (Workers Builds, linked on 2026-12-25), so merging into `main` is publishing.
 1. If `migrations/` has a new file, run `npm run db:remote` before merging. Cloudflare does not do this step.
 2. Merge into `main`, then check that the build succeeded through GitHub: the check run "Workers Builds: chouchou" on the commit (`gh api repos/fortifiedcalcium/chouchou/commits/<sha>/check-runs`). Look at the one for `main`: a "preview" build of another branch can share that name. Preview builds were switched off on 2026-12-25, because they can print settings in their log. Keep them off. Do not use the Cloudflare connector for this check, because it can make the owner approve a prompt each time.
+
+The build starts with the checks in `tests/` (`npm test`, about a second) and ends with `scripts/check-pages.mjs`, which reads every finished page. If one fails, nothing is published and the old version stays live. Never remove or weaken a check to get a build through: fix the cause. When a rule in this file can be checked, add it there.
 
 `npm run deploy` still works from a computer signed in to Cloudflare.
 
@@ -90,7 +92,7 @@ Cloudflare builds and publishes every change to `main` by itself (Workers Builds
 5. Google login, then move saved choices into D1
 
 ## Commands
-`npm install`, `npm run dev` (http://localhost:3000), `npm run typecheck`, `npm run preview` (runs the Cloudflare build locally).
+`npm install`, `npm run dev` (http://localhost:3000), `npm run typecheck`, `npm test`, `npm run build`, `npm run preview` (runs the Cloudflare build locally).
 `npm run db:remote` and creating D1 or R2 change the owner's Cloudflare account: ask first. The account also has a Pages site called `teenfresh`; never touch it.
 Bindings: D1 as `DB` (database `chouchou`), R2 as `PHOTOS` (bucket `chouchou-photos`). Run `npm run db:local` once before using photos locally.
 Copy `.dev.vars.example` to `.dev.vars` for local settings, and set `ADMIN_KEY` there to try `/admin`. Never commit secrets.

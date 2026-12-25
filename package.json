@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "npm test && next build && node scripts/check-pages.mjs",
+    "test": "node scripts/test.mjs",
     "typecheck": "next typegen && tsc --noEmit",
     "fonts": "node scripts/fonts.mjs",
     "logo": "node scripts/logo.mjs",
@@ -31,6 +32,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
     "subset-font": "^2.10.0",
     "typescript": "^7.1.2",
     "wrangler": "^4.177.0"
