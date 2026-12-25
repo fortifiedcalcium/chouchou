@@ -36,7 +36,7 @@ const en = {
   releases: "Releases and birthdays", latestRelease: "Latest group release", soloReleases: "Solo releases",
   nextBirthday: "Next birthday", seeCalendar: "See calendar",
 
-  pickGroup: "Pick a group", searchGroups: "Search groups", searchGroup: "Search a group", clearSearch: "Clear search",
+  pickGroup: "Pick a group", clearSearch: "Clear search",
   allGroups: "All groups", followingCount: (n: number) => `Following (${n})`, followHint: "Follow a group to find it faster next time.",
   seeMembers: "See members", noGroup: "No group here yet", showAll: "Show all groups", chooseGroup: "Choose a group",
   aboutName: (name: string) => `About ${name}`, moreAbout: (name: string) => `More about ${name}`,
@@ -147,7 +147,7 @@ const ko: Words = {
   releases: "발매와 생일", latestRelease: "최근 그룹 발매", soloReleases: "솔로 발매",
   nextBirthday: "다음 생일", seeCalendar: "달력 보기",
 
-  pickGroup: "그룹을 골라요", searchGroups: "그룹 검색", searchGroup: "그룹 이름 검색", clearSearch: "검색어 지우기",
+  pickGroup: "그룹을 골라요", clearSearch: "검색어 지우기",
   allGroups: "전체 그룹", followingCount: (n) => `팔로잉 (${n})`, followHint: "팔로우하면 다음에 더 빨리 찾을 수 있어요.",
   seeMembers: "멤버 보기", noGroup: "아직 그룹이 없어요", showAll: "전체 그룹 보기", chooseGroup: "그룹 선택",
   aboutName: (name) => `${name} 소개`, moreAbout: (name) => `${name} 더 알아보기`,
@@ -257,7 +257,7 @@ const ja: Words = {
   releases: "リリースと誕生日", latestRelease: "グループの最新リリース", soloReleases: "ソロリリース",
   nextBirthday: "次の誕生日", seeCalendar: "カレンダーを見る",
 
-  pickGroup: "グループを選ぼう", searchGroups: "グループを検索", searchGroup: "グループ名で検索", clearSearch: "検索をクリア",
+  pickGroup: "グループを選ぼう", clearSearch: "検索をクリア",
   allGroups: "すべて", followingCount: (n) => `フォロー中 (${n})`, followHint: "フォローすると、次からすぐに見つかります。",
   seeMembers: "メンバー", noGroup: "まだグループがありません", showAll: "すべてのグループを表示", chooseGroup: "グループを選ぶ",
   aboutName: (name) => `${name}について`, moreAbout: (name) => `${name}をもっと知る`,

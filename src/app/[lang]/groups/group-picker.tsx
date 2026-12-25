@@ -4,10 +4,9 @@ import { useState } from "react";
 import { useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Frame, Photo } from "@/components/photo";
-import { Button, ButtonLink, SearchBox, StarButton } from "@/components/ui";
+import { SiteSearch } from "@/components/site-search";
+import { Button, ButtonLink, StarButton } from "@/components/ui";
 import { groups, groupSlot } from "@/lib/data";
-import { hangulNames } from "@/lib/i18n/names";
-import { matches } from "@/lib/match";
 import { toggle, useSaved } from "@/lib/saved";
 
 const shapes = ["circle", "square", "egg", "dome"] as const;
@@ -15,16 +14,15 @@ const shapes = ["circle", "square", "egg", "dome"] as const;
 export function GroupPicker() {
   const t = useWords();
   const { follows } = useSaved();
-  const [query, setQuery] = useState("");
   const [onlyMine, setOnlyMine] = useState(false);
   const following = groups.filter((g) => follows.includes(g.slug)).length;
-  const shown = groups.filter((g) => matches([g.name, hangulNames[g.slug]], query) && (!onlyMine || follows.includes(g.slug)));
+  const shown = groups.filter((g) => !onlyMine || follows.includes(g.slug));
 
   return (
     <>
       <div className="groups-head">
         <h1 className="title">{t.pickGroup}</h1>
-        <SearchBox id="group-search" label={t.searchGroups} clear={t.clearSearch} placeholder={t.searchGroup} value={query} onChange={setQuery} />
+        <SiteSearch />
       </div>
       <div className="groups-filter">
         <Button look={onlyMine ? "surface" : "pink"} aria-pressed={!onlyMine} onClick={() => setOnlyMine(false)}>{t.allGroups}</Button>
@@ -49,7 +47,7 @@ export function GroupPicker() {
         <div className="empty">
           <Mascot size={150} mood="wow" />
           <p>{t.noGroup}</p>
-          <Button look="pink" onClick={() => { setQuery(""); setOnlyMine(false); }}>{t.showAll}</Button>
+          <Button look="pink" onClick={() => setOnlyMine(false)}>{t.showAll}</Button>
         </div>
       )}
     </>

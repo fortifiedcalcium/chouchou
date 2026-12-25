@@ -9,6 +9,3 @@ export const closeness = (spellings: (string | undefined)[], query: string) => {
     return !name || !n.includes(q) ? 0 : n === q ? 3 : n.startsWith(q) ? 2 : 1;
   }));
 };
-
-/** True when any spelling of a name contains what was typed. */
-export const matches = (spellings: (string | undefined)[], query: string) => spellings.some((name) => name && plain(name).includes(plain(query.trim())));

@@ -44,10 +44,6 @@ export default async function Page({ params }: Props) {
         <span aria-hidden="true" className="footer-anthracite" />
         <p>{t.partOf}</p>
       </section>
-      <div className="row about-links">
-        <ButtonLink look="pink" href="/groups">{t.browseGroups}<Icon name="right" /></ButtonLink>
-        <ButtonLink href="/poll">{t.voteForFavorite}</ButtonLink>
-      </div>
     </main>
   );
 }

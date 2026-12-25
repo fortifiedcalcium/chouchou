@@ -67,8 +67,11 @@ export function Problem() {
   return <div role="alert" className="problem">{problem && t.notSaved}</div>;
 }
 
+const hasSearchBar = ["/", "/groups", "/search"];
+
 export function Header() {
-  const home = usePath() === "/";
+  const path = usePath();
+  const home = path === "/";
   const t = useWords();
   return (
     <header className={home ? "site-header on-home" : "site-header"}>
@@ -81,7 +84,8 @@ export function Header() {
         <LangSwitch />
         <ThemeSwitch />
         <AccountLink />
-        <Link href="/search" aria-label={t.search} className="btn btn-pink round search-link"><Icon name="search" size={24} /></Link>
+        {/* Pages with a search bar get no search button: one search per page. */}
+        {!hasSearchBar.includes(path) && <Link href="/search" aria-label={t.search} className="btn btn-pink round search-link"><Icon name="search" size={24} /></Link>}
       </div>
     </header>
   );

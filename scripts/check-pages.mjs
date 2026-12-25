@@ -26,6 +26,9 @@ for (const [path, html] of pages) {
   for (const src of all(html, /<img [^>]*?src="(\/[^"]*)"/g)) {
     if (!src.startsWith("/photos/") && !(await isFile(`public${src.split("?")[0]}`))) wrong(`shows ${src}, which does not exist`);
   }
+  // One search per page: a search bar, or the search button in the top menu.
+  const searches = (html.match(/<form [^>]*role="search"/g) ?? []).length + (html.match(/<a [^>]*search-link/g) ?? []).length;
+  if (path !== "/admin" && searches !== 1) wrong(`has ${searches} searches instead of one`);
   if (path === "/admin") continue;
   const preview = /<meta property="og:image" content="https:\/\/[^/"]+(\/[^"]+)"/.exec(html)?.[1];
   if (!preview) wrong("has no preview picture");
