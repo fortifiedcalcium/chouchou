@@ -155,7 +155,8 @@ const gLogo = picture(G, "../public/logo.svg", 880, 278);
 const gLine = line(G, "Find your favorite", 1130, 76);
 const gLink = thing(G, "mychouchou.pages.dev", 720, 116, `display:grid;place-items:center;border-radius:58px;background:#fff;color:${INK};box-shadow:0 8px 0 #c7608f;font:700 50px/1 "Figtree Variable"`);
 const gFaces = animals.map((n) => thing(G, art[n].replace(/class="animal /, 'class="is-happy animal '), 170, 170));
-const gNote = make(G, "Fan-made. Not affiliated with any artist or agency.", `width:1080px;top:1660px;text-align:center;font:600 30px/1.3 "Figtree Variable";color:${INK}`);
+const gMaker = thing(G, window.AD_maker, 420, 54, "color:var(--green)");
+const gNote = make(G, "Fan-made. Not affiliated with any artist or agency.", `width:1080px;top:1732px;text-align:center;font:600 30px/1.3 "Figtree Variable";color:${INK}`);
 
 const canvas = document.createElement("canvas");
 canvas.id = "fx"; canvas.width = 1080; canvas.height = 1920;
@@ -341,8 +342,9 @@ window.draw = (T) => {
     put(gLink, 540, 1320, pop(part(t, 18, 0.34)), 0, t > 18 ? 1 : 0);
     gFaces.forEach((e, i) => {
       const at = 18.25 + i * 0.125, x = pop(part(t, at, 0.34));
-      put(e, 540 + (i - 1.5) * 205, 1510 - Math.sin(part(t, at, 0.4) * Math.PI) * 60, x, 0, x > 0 ? 1 : 0);
+      put(e, 540 + (i - 1.5) * 205, 1498 - Math.sin(part(t, at, 0.4) * Math.PI) * 60, x, 0, x > 0 ? 1 : 0);
     });
+    put(gMaker, 540, 1662, mix(0.85, 1, out(part(t, 18.6, 0.3))), 0, out(part(t, 18.6, 0.3)));
     gNote.style.opacity = out(part(t, 18.6, 0.3));
     burst(t, 17, 540, 900, 20, { reach: 640, size: 66, long: 1, seed: 800, colors: [YELLOW, "#fff", "#ffc4dc"] });
   }

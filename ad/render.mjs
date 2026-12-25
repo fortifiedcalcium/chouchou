@@ -8,7 +8,9 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const here = (f) => fileURLToPath(new URL(f, import.meta.url));
 const star = /STAR_24 =\s*"([^"]+)"/.exec(await readFile(here("../src/components/art.tsx"), "utf8"))[1];
 const json = async (n) => JSON.parse(await readFile(here(`art/${n}.json`), "utf8"));
-const given = { AD_star: star, AD_art: await json("art"), AD_boxes: await json("boxes") };
+// The Anthracite logo in one color, as the site shows it. Its shape is untouched.
+const maker = (await readFile(here("../public/anthracite.svg"), "utf8")).replace(/<\?xml.*?\?>/, "").replace(/<defs>[\s\S]*?<\/defs>/, "").replace("<svg ", '<svg style="display:block;width:100%" fill="currentColor" ');
+const given = { AD_star: star, AD_maker: maker, AD_art: await json("art"), AD_boxes: await json("boxes") };
 const browser = await chromium.launch();
 async function open() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
