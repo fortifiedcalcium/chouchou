@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
 import { ROLES, type Applicant, type Helper } from "@/lib/apply-rules";
 import { LANG_NAMES } from "@/lib/i18n/lang";
-import { words } from "@/lib/i18n/words";
+import { en as t } from "@/lib/i18n/words/en";
 import type { Role } from "@/lib/team-rules";
 import { during } from "@/lib/waiting";
 import { askAdmin, PROBLEM } from "./ask";
@@ -21,7 +21,6 @@ export function Applications({ adminKey }: { adminKey: string }) {
   const [view, setView] = useState<Mark | "team">("new");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
-  const t = words.en;
 
   useEffect(() => {
     during(askAdmin<Data>(adminKey, "applications")).then((d) => { setData(d); setReady(true); }, () => setProblem(PROBLEM));

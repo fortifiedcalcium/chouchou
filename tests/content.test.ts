@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { everyone, groups, memberId, photoSlots } from "@/lib/data";
 import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
-import { LANGS } from "@/lib/i18n/lang";
+import { LANGS, OTHERS } from "@/lib/i18n/lang";
 import { everyoneIn, groupsIn, hangulNames } from "@/lib/i18n/names";
 import { words } from "@/lib/i18n/words";
 
@@ -43,7 +43,8 @@ test("zodiac signs fit the birthdays", () => {
 test("each group says how many members it has", () => {
   const count = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight", "Nine", "Ten", "Eleven", "Twelve", "Thirteen"];
   for (const g of groups) assert.ok(g.about.startsWith(`${count[g.members.length]} members`), `${g.slug}: "${g.about}" but ${g.members.length} are listed`);
-  for (const lang of ["ko", "ja"] as const) for (const g of groupsIn(lang)) assert.ok(g.about.includes(`${g.members.length}${lang === "ko" ? "명" : "人"}`), `${g.slug} in ${lang}: ${g.about}`);
+  const said = { ko: "명", ja: "人", fil: " member", id: " member", es: " integrantes", fr: " membres" };
+  for (const lang of OTHERS) for (const g of groupsIn(lang)) assert.ok(g.about.includes(`${g.members.length}${said[lang]}`), `${g.slug} in ${lang}: ${g.about}`);
 });
 
 test("every fact has its source", () => {
@@ -51,12 +52,20 @@ test("every fact has its source", () => {
   for (const { group, member } of everyone) assert.match(factsAboutMember("en", group, member)?.source ?? "", /^https:\/\//, memberId(group, member));
 });
 
+const numbers = (text: string) => [...text.replace(/(?<=\d)[.,\u00a0](?=\d{3}(?!\d))/g, "").matchAll(/\d+/g)].map(String).sort().join();
+const titles = (text: string) => [...text.matchAll(/[“«]\u00a0?([^”»]+?)\u00a0?[”»]/g)].map((m) => m[1].replaceAll("\u00a0", " ")).sort().join("|");
+
 test("facts are there line for line in every language", () => {
   const compare = (name: string, of: (lang: (typeof LANGS)[number]) => string[]) => {
     const [en, ko, ja] = LANGS.map(of);
     assert.ok(en.length > 0, `${name} has no facts`);
-    assert.equal(ko.length, en.length, `${name}: Korean has ${ko.length} facts, English ${en.length}`);
-    assert.equal(ja.length, en.length, `${name}: Japanese has ${ja.length} facts, English ${en.length}`);
+    for (const lang of OTHERS) assert.equal(of(lang).length, en.length, `${name}: "${lang}" has ${of(lang).length} facts, English ${en.length}`);
+    // These use the same letters as English, so a forgotten line shows as the same line. Numbers and titles never change.
+    for (const lang of ["fil", "id", "es", "fr"] as const) of(lang).forEach((line, i) => {
+      assert.notEqual(line, en[i], `${name} in ${lang}`);
+      assert.equal(numbers(line), numbers(en[i]), `${name} in ${lang}: ${line}`);
+      assert.equal(titles(line), titles(en[i]), `${name} in ${lang}: ${line}`);
+    });
     ko.forEach((line) => assert.match(line, HANGUL, name));
     ja.forEach((line) => assert.match(line, KANA_OR_KANJI, name));
   };
@@ -83,7 +92,7 @@ test("every word is translated", () => {
     else if (typeof en === "object" && en) for (const key of Object.keys(en)) walk((en as Record<string, unknown>)[key], (other as Record<string, unknown>)[key], `${path}.${key}`);
     else assert.equal(typeof other, typeof en, path);
   };
-  for (const lang of ["ko", "ja"] as const) walk(words.en, words[lang], lang);
+  for (const lang of OTHERS) walk(words.en, words[lang], lang);
 });
 
 test("the words suit groups from anywhere", () => {

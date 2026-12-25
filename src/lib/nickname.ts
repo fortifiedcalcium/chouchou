@@ -7,13 +7,14 @@ import { NICKNAME_MAX, type NicknameProblem } from "./fan-rules";
 const ANYWHERE = [
   "fuck", "shit", "bitch", "cunt", "nigger", "nigga", "faggot", "whore", "slut", "penis", "vagina", "porn", "hentai", "hitler", "asshole", "bastard", "retard",
   "jizz", "dildo", "blowjob", "handjob", "pedophile", "molest", "rapist", "killyou", "killurself", "killyourself", "suicide",
-  "putangina", "tangina", "kantot", "tarantado", "pakyu", "pokpok", "mierda", "pendejo", "cabron", "putain", "merde",
+  "putangina", "tangina", "kantot", "tarantado", "pakyu", "pokpok", "mierda", "pendejo", "cabron", "putain", "merde", "connard", "connasse", "salope", "encule", "gilipollas", "hijodeputa", "kontol", "ngentot", "bangsat",
   "씨발", "시발", "씨팔", "ㅅㅂ", "ㅆㅂ", "병신", "ㅂㅅ", "지랄", "개새끼", "새끼", "좆", "섹스", "창녀", "강간", "미친년", "미친놈", "느금마", "야동", "자살", "죽어",
   "死ね", "しね", "殺す", "ころす", "せっくす", "ちんこ", "ちんぽ", "まんこ", "れいぷ", "きちがい", "売春", "援交", "自殺", "変態",
 ];
 /** Refused only as a word of their own, because they also sit inside harmless words. */
 const WHOLE = [
   "ass", "dick", "cock", "pussy", "cum", "tits", "boobs", "boob", "horny", "milf", "wank", "twat", "kike", "spic", "chink", "coon", "fag", "pedo", "rape", "nazi", "sex", "sexy", "xxx", "kys", "nude", "nudes", "hoe",
+  "anjing", "memek", "polla", "pute", "cono",
   "gago", "puta", "puke", "tite", "ulol", "bobo", "보지", "자지", "걸레", "くそ", "えろ", "ぶす",
 ];
 /** Ways to be reached somewhere else. */

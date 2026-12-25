@@ -1,11 +1,15 @@
 import type { Group, Member } from "./data";
+import * as es from "./i18n/facts.es";
+import * as fil from "./i18n/facts.fil";
+import * as fr from "./i18n/facts.fr";
+import * as id from "./i18n/facts.id";
 import * as ja from "./i18n/facts.ja";
 import * as ko from "./i18n/facts.ko";
 import type { Lang } from "./i18n/lang";
 
 // Longer facts for the group and member pages, read from kprofiles.com on 2026-12-25 and written in our own words.
 // Only pages built on the server use this file, so it adds nothing to what a phone has to download.
-// Korean and Japanese are in i18n/facts.ko.ts and facts.ja.ts, line for line. Change all three together.
+// The other languages are in i18n/facts.<language>.ts, line for line. Change them all together.
 // Leave out rumors, dating, family, health and body details. Leave out anything two pages disagree on.
 
 export type MemberFacts = {
@@ -685,13 +689,13 @@ const memberFacts: Record<string, MemberFacts> = {
   ] },
 };
 
-const translated = { ko, ja };
+const translated = { ko, ja, fil, id, es, fr };
 
 export const factsAboutGroup = (lang: Lang, group: Group): string[] =>
   (lang === "en" ? undefined : translated[lang].groupFacts[group.slug]) ?? groupFacts[group.slug] ?? [];
 
 export function factsAboutMember(lang: Lang, group: Group, member: Member): MemberFacts | undefined {
-  const id = `${group.slug}/${member.slug}`;
-  const english = memberFacts[id];
-  return english && { ...english, facts: (lang === "en" ? undefined : translated[lang].memberFacts[id]) ?? english.facts };
+  const key = `${group.slug}/${member.slug}`;
+  const english = memberFacts[key];
+  return english && { ...english, facts: (lang === "en" ? undefined : translated[lang].memberFacts[key]) ?? english.facts };
 }

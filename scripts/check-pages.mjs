@@ -5,6 +5,8 @@ const APP = ".next/server/app/";
 const files = (await readdir(APP, { recursive: true })).filter((f) => f.endsWith(".html") && !f.startsWith("_"));
 const pages = new Map(await Promise.all(files.map(async (f) => [`/${f.slice(0, -5)}`.replace(/^\/index$/, "/"), await readFile(APP + f, "utf8")])));
 const problems = [];
+const OTHERS = (await readdir("src/lib/i18n/words")).map((f) => f.replace(".ts", "")).filter((l) => l !== "en");
+const inOther = new RegExp(`^/(${OTHERS.join("|")})(/|$)`);
 const exists = new Map();
 const isFile = (path) => {
   if (!exists.has(path)) exists.set(path, access(path).then(() => true, () => false));
@@ -13,12 +15,12 @@ const isFile = (path) => {
 const all = (html, pattern) => new Set([...html.matchAll(pattern)].map((m) => m[1].replaceAll("&amp;", "&")));
 
 for (const [path, html] of pages) {
-  const lang = /^\/(ko|ja)(\/|$)/.exec(path)?.[1] ?? "en";
+  const lang = inOther.exec(path)?.[1] ?? "en";
   const wrong = (what) => problems.push(`${path}: ${what}`);
   if (!html.includes(`<html lang="${lang}"`)) wrong(`is not marked as "${lang}"`);
   if (!/<title>[^<]+<\/title>/.test(html)) wrong("has no title");
   // The fan card page picks its heading in the browser, once it knows whose card it is.
-  if (!/<h1[\s>]/.test(html) && !/^(\/admin|(\/ko|\/ja)?\/fan)$/.test(path)) wrong("has no main heading");
+  if (!/<h1[\s>]/.test(html) && !path !== "/admin" && path.replace(inOther, "/") !== "/fan") wrong("has no main heading");
   for (const link of all(html, /<a [^>]*?href="(\/[^"]*)"/g)) {
     const to = link.split(/[?#]/)[0].replace(/(.)\/$/, "$1");
     if (!pages.has(to)) wrong(`links to ${to}, which does not exist`);
@@ -35,10 +37,10 @@ for (const [path, html] of pages) {
   else if (!(await isFile(`public${preview}`))) wrong(`uses the preview ${preview}, which does not exist`);
 }
 
-// Every page has to be there in all three languages.
+// Every page has to be there in every language.
 for (const path of pages.keys()) {
-  if (path === "/admin" || /^\/(ko|ja)(\/|$)/.test(path)) continue;
-  for (const lang of ["ko", "ja"]) if (!pages.has(path === "/" ? `/${lang}` : `/${lang}${path}`)) problems.push(`${path}: is missing in "${lang}"`);
+  if (path === "/admin" || inOther.test(path)) continue;
+  for (const lang of OTHERS) if (!pages.has(path === "/" ? `/${lang}` : `/${lang}${path}`)) problems.push(`${path}: is missing in "${lang}"`);
 }
 if (pages.size < 100) problems.push(`Only ${pages.size} pages were found.`);
 

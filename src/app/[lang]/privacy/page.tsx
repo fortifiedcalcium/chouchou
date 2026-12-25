@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata(lang, "/privacy", words[lang].privacy);
 }
 
-// Keep this true, in all three languages. If the site starts to store or send something new, say so here first.
+// Keep this true, in every language. If the site starts to store or send something new, say so here first.
 const text: Record<Lang, React.ReactNode> = {
   en: (
     <>
@@ -145,6 +145,186 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">変更</h2>
       <p>保存する内容が変わったときは、このページと日付を更新します。</p>
+    </>
+  ),
+  fil: (
+    <>
+      <h1 className="title">Privacy</h1>
+      <p className="muted">Huling na-update noong Disyembre 25, 2026</p>
+      <p>Ang Chouchou ay site na gawa ng fan para sumubaybay sa mga girl group at boy group. Magagamit mo ito nang walang account. Sinasabi ng page na ito kung ano ang itinatago nito at bakit.</p>
+
+      <h2 className="subtitle">Nang walang account</h2>
+      <p>Naka-save sa sarili mong browser ang mga sticker, follow, paalala, pinili sa botohan, wika, maliwanag o madilim na kulay at ang mga abisong isinara mo. Hindi ito ipinapadala sa amin. Mawawala ang mga ito kapag binura mo ang data ng browser mo.</p>
+      <p>Ginagawa sa browser mo ang calendar file para sa mga kaarawan. Kapag nag-tap ka ng link ng Google Calendar, magbubukas ang Google na nakalagay na ang kaarawang iyon.</p>
+
+      <h2 className="subtitle">Kapag nag-sign in ka gamit ang Google</h2>
+      <p>Sine-save namin ang mga ito para sumunod ang mga pinili mo sa bawat device:</p>
+      <ul>
+        <li>ang pangalan mo, email address mo at ang numero ng ID na ibinibigay ng Google sa account mo</li>
+        <li>ang iyong mga sticker, follow, paalala, boto at cheer</li>
+        <li>kung gagawa ka ng fan card: ang palayaw mo, ang hayop mo, kulay at suot nito, ang paborito at linyang pinili mo, ang mga kaibigan mo, mga friend request at sinumang i-block mo</li>
+        <li>kung mag-a-apply ka para tumulong: ang papel, kung saan ka makakatulong, ang mga wika mo, ang mensahe mo, kung kailan mo ito ipinadala at kung gusto naming sumali ka</li>
+        <li>kung sasali ka sa team: ang papel mo, kung mula kailan, ang mga palayaw na itinatago mo bilang moderator, at ang mga larawan, teksto at link na ipinapadala mo bilang contributor</li>
+        <li>kung kailan ka nag-sign in, at hanggang kailan ka naka-sign in</li>
+      </ul>
+      <p>Hindi namin itinatago ang larawan mo sa Google, at hindi namin nakikita ang password mo sa Google. Hindi namin mababasa ang Gmail, contacts o anumang iba pa sa Google account mo.</p>
+      <p>Kabuuang bilang lang ng boto at cheer ang nakikita ng ibang bisita, hindi kung sino ang nagpadala. Sa tabi ng mga cheer, ipinapakita namin ang mga hayop ng mga huling fan, nang walang palayaw.</p>
+      <p>Ang may-ari lang ng site ang nagbabasa ng mga application para tumulong, at ginagamit niya ang email address mo para sumagot. Puwede mong baguhin o bawiin ang sa iyo sa <Link href="/apply">page ng application</Link>. Nakikita rin ng may-ari ng site kung sino ang nasa team at kung ano ang ipinapadala ng mga contributor, kasama ang email address nila. Puwedeng lumabas sa site ang tinanggap na larawan o impormasyon, nang wala ang pangalan mo.</p>
+
+      <h2 className="subtitle">Ang fan card mo</h2>
+      <p>Pribado ang fan card hanggang piliin mong ibahagi ito. Habang ibinabahagi mo ito, makikita ng sinumang may card, QR code o link mo ang palayaw mo, ang hayop mo kasama ang kulay at suot nito, ang paborito at linyang pinili mo, ang mga grupong naka-follow ka at ang mga sticker na nakolekta mo. Hindi nila makikita ang tunay mong pangalan, email, boto, cheer o paalala.</p>
+      <p>Link lang na may random na code ang laman ng QR code. Kung hihilingin mong maging kaibigan ang isang tao, makikita niya ang palayaw mo at ang hayop mo na may suot nito, kahit pribado ang card mo. Patuloy itong makikita ng mga kaibigan hanggang alisin ng isa sa inyo ang isa. Nakikita ng may-ari ng site at ng mga moderator namin ang mga palayaw at puwede nilang itago ang mga lumalabag sa patakaran. Palayaw at hayop lang ang nakikita ng mga moderator.</p>
+      <p>Sa <Link href="/fan">fan card mo</Link>, puwede kang tumigil sa pagbabahagi, kumuha ng bagong code, mag-block o burahin ang card. Mananatili sa iba ang mga larawan ng card na naibigay mo na, pero hindi na gagana ang lumang code.</p>
+
+      <h2 className="subtitle">Cookies</h2>
+      <p>Gumagamit lang kami ng cookies para sa pag-sign in at pananatiling naka-sign in. Walang ad at walang tracking cookies.</p>
+
+      <h2 className="subtitle">Pagbilang ng mga bisita</h2>
+      <p>Binibilang ng Cloudflare Web Analytics ang mga pagbisita, may account man o wala, para malaman namin kung aling mga page ang gusto ng mga tao. Itinatala nito ang page, kung gaano ito kabilis nag-load, ang bansa, ang uri ng device at browser, at ang site na nagdala sa iyo rito. Hindi ito gumagamit ng cookies at hindi ka nito sinusubukang kilalanin. Itinatapon ng Cloudflare ang IP address mo pagkatapos matanggap ang bilang. Kabuuan lang ang nakikita namin, at hindi namin ito iniuugnay sa account mo.</p>
+
+      <h2 className="subtitle">Sino pa ang kasangkot</h2>
+      <p>Hindi namin ibinebenta ang impormasyon mo o ibinabahagi para sa advertising. Google ang humahawak sa pag-sign in. Cloudflare ang nagpapatakbo ng site at nag-iimbak ng data nito para sa amin. Gaya ng anumang web host, humahawak ito ng mga teknikal na detalye ng bawat pagbisita, gaya ng IP address mo, at nakakakita kami ng mga teknikal na log na panandalian lang para ayusin ang mga problema.</p>
+
+      <h2 className="subtitle">Pagbura ng data mo</h2>
+      <p>Buksan ang <Link href="/account">account mo</Link> at piliin ang Burahin ang account ko. Agad na aalisin sa site ang pangalan mo, email, mga pinili, boto, cheer, fan card, kaibigan, application, papel sa team at ang mga ipinadala mo bilang contributor. Mananatili sa site ang mga larawan at impormasyong tinanggap na namin. Puwedeng manatili ang mga kopya sa automatic backup nang hanggang 30 araw. Puwede mo ring alisin ang Chouchou sa mga konektadong app sa Google account mo.</p>
+
+      <h2 className="subtitle">Mga pagbabago</h2>
+      <p>Kung magbago ang itinatago namin, ia-update namin ang page na ito at ang petsa nito.</p>
+    </>
+  ),
+  id: (
+    <>
+      <h1 className="title">Privasi</h1>
+      <p className="muted">Terakhir diperbarui 25 Desember 2026</p>
+      <p>Chouchou adalah situs buatan penggemar untuk mengikuti girl group dan boy group. Kamu bisa memakainya tanpa akun. Halaman ini menjelaskan apa yang disimpan dan alasannya.</p>
+
+      <h2 className="subtitle">Tanpa akun</h2>
+      <p>Stiker, grup yang diikuti, pengingat, pilihan voting, bahasa, mode terang atau gelap dan pemberitahuan yang kamu tutup disimpan di browsermu sendiri. Semua itu tidak dikirim ke kami. Menghapus data browser akan menghilangkannya.</p>
+      <p>File kalender untuk ulang tahun dibuat di browsermu. Kalau kamu mengetuk tautan Google Calendar, Google terbuka dengan ulang tahun itu sudah terisi.</p>
+
+      <h2 className="subtitle">Saat kamu masuk dengan Google</h2>
+      <p>Kami menyimpan ini supaya pilihanmu ikut di setiap perangkat:</p>
+      <ul>
+        <li>namamu, alamat emailmu dan nomor ID yang diberikan Google untuk akunmu</li>
+        <li>stiker, grup yang diikuti, pengingat, vote dan dukunganmu</li>
+        <li>kalau kamu membuat kartu fan: nama panggilan, hewan, warna dan pakaiannya, favorit dan kalimat yang kamu pilih, teman, permintaan pertemanan dan siapa pun yang kamu blokir</li>
+        <li>kalau kamu melamar untuk membantu: perannya, apa yang bisa kamu bantu, bahasamu, pesanmu, kapan kamu mengirimnya dan apakah kami ingin kamu bergabung</li>
+        <li>kalau kamu bergabung dengan tim: peranmu, sejak kapan, nama panggilan yang kamu sembunyikan sebagai moderator, dan foto, teks serta tautan yang kamu kirim sebagai kontributor</li>
+        <li>kapan kamu masuk, dan sampai kapan kamu tetap masuk</li>
+      </ul>
+      <p>Kami tidak menyimpan foto Google-mu, dan tidak pernah melihat kata sandi Google-mu. Kami tidak bisa membaca Gmail, kontak atau apa pun di akun Google-mu.</p>
+      <p>Pengunjung lain hanya melihat jumlah total vote dan dukungan, tidak pernah siapa pengirimnya. Di samping dukungan, kami menampilkan hewan dari fan terbaru, tanpa nama panggilan.</p>
+      <p>Hanya pemilik situs yang membaca lamaran untuk membantu, dan memakai alamat emailmu untuk menjawab. Kamu bisa mengubah atau menariknya di <Link href="/apply">halaman lamaran</Link>. Pemilik situs juga melihat siapa yang ada di tim dan apa yang dikirim kontributor, beserta alamat emailnya. Foto atau fakta yang diterima bisa tampil di situs, tanpa namamu.</p>
+
+      <h2 className="subtitle">Kartu fan kamu</h2>
+      <p>Kartu fan bersifat pribadi sampai kamu memilih membagikannya. Selama dibagikan, siapa pun yang punya kartu, kode QR atau tautanmu bisa melihat nama panggilanmu, hewanmu dengan warna dan pakaiannya, favorit dan kalimat yang kamu pilih, grup yang kamu ikuti dan stiker yang kamu koleksi. Mereka tidak pernah melihat nama asli, email, vote, dukungan atau pengingatmu.</p>
+      <p>Kode QR hanya berisi tautan dengan kode acak. Kalau kamu meminta seseorang berteman, ia melihat nama panggilanmu dan hewanmu dengan pakaiannya, meski kartumu bersifat pribadi. Teman tetap melihatnya sampai salah satu dari kalian menghapus yang lain. Pemilik situs dan moderator kami bisa melihat nama panggilan dan menyembunyikan yang melanggar aturan. Moderator hanya melihat nama panggilan dan hewannya.</p>
+      <p>Di <Link href="/fan">kartu fan kamu</Link> kamu bisa berhenti berbagi, membuat kode baru, memblokir seseorang atau menghapus kartu. Gambar kartu yang sudah kamu berikan tetap ada pada orang lain, tetapi kode lamanya tidak berfungsi lagi.</p>
+
+      <h2 className="subtitle">Cookie</h2>
+      <p>Kami memakai cookie hanya untuk masuk dan tetap masuk. Tidak ada iklan dan tidak ada cookie pelacak.</p>
+
+      <h2 className="subtitle">Menghitung kunjungan</h2>
+      <p>Cloudflare Web Analytics menghitung kunjungan, dengan atau tanpa akun, supaya kami tahu halaman mana yang disukai. Yang dicatat adalah halamannya, seberapa cepat dimuat, negara, jenis perangkat dan browser, dan situs yang membawamu ke sini. Layanan ini tidak memakai cookie dan tidak mencoba mengenalimu. Cloudflare membuang alamat IP-mu setelah menerima hitungan itu. Kami hanya melihat jumlah total, dan tidak menghubungkannya dengan akunmu.</p>
+
+      <h2 className="subtitle">Siapa lagi yang terlibat</h2>
+      <p>Kami tidak menjual informasimu atau membagikannya untuk iklan. Google menangani proses masuk. Cloudflare menjalankan situs dan menyimpan datanya untuk kami. Seperti layanan hosting lain, Cloudflare menangani detail teknis setiap kunjungan, seperti alamat IP-mu, dan kami bisa melihat catatan teknis berumur pendek untuk memperbaiki masalah.</p>
+
+      <h2 className="subtitle">Menghapus datamu</h2>
+      <p>Buka <Link href="/account">akunmu</Link> dan pilih Hapus akun saya. Nama, email, pilihan, vote, dukungan, kartu fan, teman, lamaran, peran di tim dan apa yang kamu kirim sebagai kontributor langsung dihapus dari situs. Foto dan fakta yang sudah kami terima tetap ada di situs. Salinan di cadangan otomatis bisa bertahan sampai 30 hari. Kamu juga bisa menghapus Chouchou dari aplikasi yang terhubung di akun Google-mu.</p>
+
+      <h2 className="subtitle">Perubahan</h2>
+      <p>Kalau yang kami simpan berubah, kami akan memperbarui halaman ini dan tanggalnya.</p>
+    </>
+  ),
+  es: (
+    <>
+      <h1 className="title">Privacidad</h1>
+      <p className="muted">Última actualización: 25 de diciembre de 2026</p>
+      <p>Chouchou es un sitio hecho por fans para seguir a grupos de chicas y de chicos. Puedes usarlo sin una cuenta. Esta página dice qué guarda y por qué.</p>
+
+      <h2 className="subtitle">Sin una cuenta</h2>
+      <p>Tus stickers, grupos seguidos, recordatorios, elecciones en las votaciones, idioma, modo claro u oscuro y los avisos que cerraste se guardan en tu propio navegador. No se nos envían. Si borras los datos del navegador, desaparecen.</p>
+      <p>El archivo de calendario con los cumpleaños se crea en tu navegador. Si tocas un enlace de Google Calendar, Google se abre con ese cumpleaños ya puesto.</p>
+
+      <h2 className="subtitle">Cuando inicias sesión con Google</h2>
+      <p>Guardamos esto para que tus elecciones te sigan a todos tus dispositivos:</p>
+      <ul>
+        <li>tu nombre, tu correo y el número de identificación que Google da a tu cuenta</li>
+        <li>tus stickers, grupos seguidos, recordatorios, votos y ánimos</li>
+        <li>si haces una tarjeta de fan: tu apodo, tu animal, su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, tus amistades, las solicitudes de amistad y a quien bloquees</li>
+        <li>si envías una solicitud para ayudar: el papel, con qué puedes ayudar, tus idiomas, tu mensaje, cuándo lo enviaste y si nos gustaría que te unieras</li>
+        <li>si te unes al equipo: tu papel, desde cuándo, los apodos que ocultas al moderar y las fotos, textos y enlaces que envías al colaborar</li>
+        <li>cuándo iniciaste sesión y hasta cuándo seguirá abierta</li>
+      </ul>
+      <p>No guardamos tu foto de Google y nunca vemos tu contraseña de Google. No podemos leer tu Gmail, tus contactos ni nada más de tu cuenta de Google.</p>
+      <p>Los demás visitantes solo ven el número total de votos y ánimos, nunca quién los envió. Junto a los ánimos mostramos los animales de los últimos fans, sin apodos.</p>
+      <p>Solo la administración del sitio lee las solicitudes para ayudar y usa tu correo para responder. Puedes cambiar o retirar la tuya en <Link href="/apply">la página de solicitud</Link>. La administración también ve quién está en el equipo y lo que envían los colaboradores, con su correo. Una foto o un dato aceptado puede mostrarse en el sitio, sin tu nombre.</p>
+
+      <h2 className="subtitle">Tu tarjeta de fan</h2>
+      <p>La tarjeta de fan es privada hasta que decides compartirla. Mientras la compartes, quien tenga tu tarjeta, código QR o enlace puede ver tu apodo, tu animal con su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, los grupos que sigues y los stickers que coleccionaste. Nunca ve tu nombre real, correo, votos, ánimos ni recordatorios.</p>
+      <p>El código QR solo contiene un enlace con un código al azar. Si pides amistad a alguien, verá tu apodo y tu animal con lo que lleva puesto, aunque tu tarjeta sea privada. Tus amistades siguen viéndolo hasta que una de las dos personas quite a la otra. La administración del sitio y nuestros moderadores pueden ver los apodos y ocultar los que no cumplan las reglas. Los moderadores solo ven el apodo y el animal.</p>
+      <p>En <Link href="/fan">tu tarjeta de fan</Link> puedes dejar de compartir, crear otro código, bloquear a alguien o eliminar la tarjeta. Las imágenes de tu tarjeta que ya diste se quedan con esas personas, pero el código anterior deja de funcionar.</p>
+
+      <h2 className="subtitle">Cookies</h2>
+      <p>Usamos cookies solo para iniciar sesión y mantenerla abierta. No hay anuncios ni cookies de seguimiento.</p>
+
+      <h2 className="subtitle">Contar las visitas</h2>
+      <p>Cloudflare Web Analytics cuenta las visitas, con o sin cuenta, para que sepamos qué páginas gustan. Anota la página, lo rápido que cargó, el país, el tipo de dispositivo y navegador, y el sitio que te trajo aquí. No usa cookies y no intenta reconocerte. Cloudflare descarta tu dirección IP después de recibir el dato. Solo vemos totales y no los relacionamos con tu cuenta.</p>
+
+      <h2 className="subtitle">Quién más participa</h2>
+      <p>No vendemos tu información ni la compartimos para publicidad. Google se encarga del inicio de sesión. Cloudflare hace funcionar el sitio y guarda sus datos por nosotros. Como cualquier servicio de alojamiento, maneja detalles técnicos de cada visita, como tu dirección IP, y nosotros podemos ver registros técnicos de corta duración para arreglar problemas.</p>
+
+      <h2 className="subtitle">Eliminar tus datos</h2>
+      <p>Abre <Link href="/account">tu cuenta</Link> y elige Eliminar mi cuenta. Tu nombre, correo, elecciones, votos, ánimos, tarjeta de fan, amistades, solicitud, papel en el equipo y lo que enviaste al colaborar se quitan del sitio de inmediato. Las fotos y los datos que ya aceptamos se quedan en el sitio. Puede haber copias en las copias de seguridad automáticas hasta 30 días. También puedes quitar Chouchou de las aplicaciones conectadas en tu cuenta de Google.</p>
+
+      <h2 className="subtitle">Cambios</h2>
+      <p>Si cambia lo que guardamos, actualizaremos esta página y su fecha.</p>
+    </>
+  ),
+  fr: (
+    <>
+      <h1 className="title">Confidentialité</h1>
+      <p className="muted">Dernière mise à jour le 25 décembre 2026</p>
+      <p>Chouchou est un site fait par des fans pour suivre des girl groups et des boys bands. Tu peux l’utiliser sans compte. Cette page dit ce qu’il garde et pourquoi.</p>
+
+      <h2 className="subtitle">Sans compte</h2>
+      <p>Tes stickers, groupes suivis, rappels, choix dans les votes, langue, mode clair ou sombre et les messages que tu as fermés sont enregistrés dans ton propre navigateur. Ils ne nous sont pas envoyés. Effacer les données du navigateur les supprime.</p>
+      <p>Le fichier de calendrier des anniversaires est créé dans ton navigateur. Si tu touches un lien Google Calendar, Google s’ouvre avec cet anniversaire déjà rempli.</p>
+
+      <h2 className="subtitle">Quand tu te connectes avec Google</h2>
+      <p>Nous enregistrons ceci pour que tes choix te suivent sur tous tes appareils :</p>
+      <ul>
+        <li>ton nom, ton adresse e-mail et le numéro d’identification que Google donne à ton compte</li>
+        <li>tes stickers, groupes suivis, rappels, votes et encouragements</li>
+        <li>si tu crées une carte de fan : ton pseudo, ton animal, sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, tes amis, les demandes d’ami et les personnes que tu bloques</li>
+        <li>si tu postules pour aider : le rôle, ce que tu peux faire, tes langues, ton message, la date d’envoi et si nous aimerions que tu nous rejoignes</li>
+        <li>si tu rejoins l’équipe : ton rôle, depuis quand, les pseudos que tu masques à la modération, et les photos, textes et liens que tu envoies pour contribuer</li>
+        <li>quand tu t’es connecté, et jusqu’à quand tu le restes</li>
+      </ul>
+      <p>Nous ne gardons pas ta photo Google, et nous ne voyons jamais ton mot de passe Google. Nous ne pouvons pas lire ton Gmail, tes contacts ni rien d’autre dans ton compte Google.</p>
+      <p>Les autres visiteurs voient seulement le nombre total de votes et d’encouragements, jamais qui les a envoyés. À côté des encouragements, nous montrons les animaux des derniers fans, sans pseudo.</p>
+      <p>Seule l’administration du site lit les candidatures, et elle utilise ton adresse e-mail pour répondre. Tu peux modifier ou retirer la tienne sur <Link href="/apply">la page de candidature</Link>. L’administration voit aussi qui est dans l’équipe et ce que les contributeurs envoient, avec leur adresse e-mail. Une photo ou une info acceptée peut s’afficher sur le site, sans ton nom.</p>
+
+      <h2 className="subtitle">Ta carte de fan</h2>
+      <p>Une carte de fan est privée jusqu’à ce que tu choisisses de la partager. Tant que tu la partages, toute personne qui a ta carte, ton code QR ou ton lien peut voir ton pseudo, ton animal avec sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, les groupes que tu suis et les stickers de ta collection. Elle ne voit jamais ton vrai nom, ton e-mail, tes votes, tes encouragements ni tes rappels.</p>
+      <p>Le code QR contient seulement un lien avec un code aléatoire. Si tu demandes quelqu’un en ami, cette personne voit ton pseudo et ton animal avec sa tenue, même si ta carte est privée. Tes amis continuent de les voir jusqu’à ce que l’un de vous retire l’autre. L’administration du site et nos modérateurs peuvent voir les pseudos et masquer ceux qui ne respectent pas les règles. Les modérateurs voient seulement le pseudo et l’animal.</p>
+      <p>Sur <Link href="/fan">ta carte de fan</Link>, tu peux arrêter de partager, créer un nouveau code, bloquer quelqu’un ou supprimer la carte. Les images de ta carte déjà données restent chez les autres, mais l’ancien code ne marche plus.</p>
+
+      <h2 className="subtitle">Cookies</h2>
+      <p>Nous utilisons des cookies seulement pour la connexion et pour te garder connecté. Il n’y a ni publicité ni cookies de suivi.</p>
+
+      <h2 className="subtitle">Compter les visites</h2>
+      <p>Cloudflare Web Analytics compte les visites, avec ou sans compte, pour que nous sachions quelles pages plaisent. Il note la page, sa vitesse de chargement, le pays, le type d’appareil et de navigateur, et le site qui t’a amené ici. Il n’utilise pas de cookies et n’essaie pas de te reconnaître. Cloudflare efface ton adresse IP après avoir reçu le compte. Nous voyons seulement des totaux, et nous ne les relions pas à ton compte.</p>
+
+      <h2 className="subtitle">Qui d’autre participe</h2>
+      <p>Nous ne vendons pas tes informations et ne les partageons pas pour la publicité. Google s’occupe de la connexion. Cloudflare fait fonctionner le site et stocke ses données pour nous. Comme tout hébergeur, il traite les détails techniques de chaque visite, comme ton adresse IP, et nous pouvons voir des journaux techniques de courte durée pour régler des problèmes.</p>
+
+      <h2 className="subtitle">Supprimer tes données</h2>
+      <p>Ouvre <Link href="/account">ton compte</Link> et choisis Supprimer mon compte. Ton nom, ton e-mail, tes choix, votes, encouragements, carte de fan, amis, candidature, rôle dans l’équipe et tes envois sont retirés du site tout de suite. Les photos et les infos déjà acceptées restent sur le site. Des copies peuvent rester dans les sauvegardes automatiques jusqu’à 30 jours. Tu peux aussi retirer Chouchou des applis connectées dans ton compte Google.</p>
+
+      <h2 className="subtitle">Changements</h2>
+      <p>Si ce que nous gardons change, nous mettrons à jour cette page et sa date.</p>
     </>
   ),
 };

@@ -10,7 +10,7 @@ export async function generateMetadata({ params }: Props) {
   return pageMetadata(lang, "/terms", words[lang].terms);
 }
 
-// Change all three languages together.
+// Change every language together.
 const text: Record<Lang, React.ReactNode> = {
   en: (
     <>
@@ -94,6 +94,118 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">変更</h2>
       <p>ルールが変わったときは、このページと日付を更新します。</p>
+    </>
+  ),
+  fil: (
+    <>
+      <h1 className="title">Mga tuntunin</h1>
+      <p className="muted">Huling na-update noong Disyembre 25, 2026</p>
+      <p>Sa paggamit ng Chouchou, sumasang-ayon ka sa mga simpleng patakarang ito.</p>
+
+      <h2 className="subtitle">Ano ang Chouchou</h2>
+      <p>Ang Chouchou ay libreng site na gawa ng fan. Wala itong kaugnayan sa alinman sa mga artist o sa kanilang ahensya. Pag-aari ng kani-kanilang may-ari ang mga pangalan ng grupo at artist.</p>
+
+      <h2 className="subtitle">Ang account mo</h2>
+      <p>Nagsa-sign in ka gamit ang sarili mong Google account, kaya dapat nasa tamang edad ka para magkaroon nito sa lugar kung saan ka nakatira. Puwede mong burahin ang Chouchou account mo kahit kailan sa <Link href="/account">page ng account mo</Link>.</p>
+
+      <h2 className="subtitle">Patas na paglahok</h2>
+      <p>Isang tao, isang boto sa bawat botohan. Huwag gumamit ng bot o dagdag na account para baguhin ang resulta, at huwag subukang sirain ang site o pasukin ang account ng iba. Puwede naming alisin ang mga boto o account na gumagawa nito.</p>
+
+      <h2 className="subtitle">Pagiging mabait</h2>
+      <p>Pumili ng palayaw na magiliw sa lahat. Walang bastos na salita, walang detalye ng contact, at huwag magpanggap na artist, ahensya o ibang tao. Huwag magpadala ng friend request para mang-istorbo. Puwede naming itago ang mga palayaw o alisin ang mga account na lumalabag sa mga patakarang ito.</p>
+
+      <h2 className="subtitle">Walang pangako</h2>
+      <p>Sinisikap naming panatilihing tama ang impormasyon at gumagana ang site, pero hindi namin ito maipapangako. Puwedeng mali o luma ang mga detalye tungkol sa mga grupo, at puwedeng magbago o magsara ang site.</p>
+
+      <h2 className="subtitle">Ang impormasyon mo</h2>
+      <p>Nakasaad sa <Link href="/privacy">page ng privacy</Link> kung ano ang itinatago namin at kung paano ito burahin.</p>
+
+      <h2 className="subtitle">Mga pagbabago</h2>
+      <p>Kung magbago ang mga patakarang ito, ia-update namin ang page na ito at ang petsa nito.</p>
+    </>
+  ),
+  id: (
+    <>
+      <h1 className="title">Ketentuan</h1>
+      <p className="muted">Terakhir diperbarui 25 Desember 2026</p>
+      <p>Dengan memakai Chouchou, kamu setuju dengan aturan sederhana ini.</p>
+
+      <h2 className="subtitle">Apa itu Chouchou</h2>
+      <p>Chouchou adalah situs gratis buatan penggemar. Situs ini tidak terkait dengan artis mana pun atau agensinya. Nama grup dan artis adalah milik pemiliknya masing-masing.</p>
+
+      <h2 className="subtitle">Akunmu</h2>
+      <p>Kamu masuk dengan akun Google milikmu sendiri, jadi usiamu harus cukup untuk memilikinya di tempat tinggalmu. Kamu bisa menghapus akun Chouchou kapan saja di <Link href="/account">halaman akunmu</Link>.</p>
+
+      <h2 className="subtitle">Bermain adil</h2>
+      <p>Satu orang punya satu vote di setiap voting. Jangan memakai bot atau akun tambahan untuk mengubah hasilnya, dan jangan mencoba merusak situs atau masuk ke akun orang lain. Kami bisa menghapus vote atau akun yang melakukannya.</p>
+
+      <h2 className="subtitle">Bersikap baik</h2>
+      <p>Pilih nama panggilan yang ramah untuk semua orang. Tanpa kata kasar, tanpa kontak, dan jangan berpura-pura menjadi artis, agensi atau orang lain. Jangan mengirim permintaan pertemanan untuk mengganggu orang. Kami bisa menyembunyikan nama panggilan atau menghapus akun yang melanggar aturan ini.</p>
+
+      <h2 className="subtitle">Tanpa janji</h2>
+      <p>Kami berusaha menjaga fakta tetap benar dan situs tetap berjalan, tetapi tidak bisa menjanjikannya. Detail tentang grup bisa salah atau sudah lama, dan situs ini bisa berubah atau ditutup.</p>
+
+      <h2 className="subtitle">Informasimu</h2>
+      <p><Link href="/privacy">Halaman privasi</Link> menjelaskan apa yang kami simpan dan cara menghapusnya.</p>
+
+      <h2 className="subtitle">Perubahan</h2>
+      <p>Kalau aturan ini berubah, kami akan memperbarui halaman ini dan tanggalnya.</p>
+    </>
+  ),
+  es: (
+    <>
+      <h1 className="title">Condiciones</h1>
+      <p className="muted">Última actualización: 25 de diciembre de 2026</p>
+      <p>Al usar Chouchou aceptas estas reglas sencillas.</p>
+
+      <h2 className="subtitle">Qué es Chouchou</h2>
+      <p>Chouchou es un sitio gratuito hecho por fans. No tiene relación con ninguno de los artistas ni con sus agencias. Los nombres de los grupos y artistas pertenecen a sus dueños.</p>
+
+      <h2 className="subtitle">Tu cuenta</h2>
+      <p>Inicias sesión con tu propia cuenta de Google, así que debes tener la edad necesaria para tener una donde vives. Puedes eliminar tu cuenta de Chouchou cuando quieras en <Link href="/account">la página de tu cuenta</Link>.</p>
+
+      <h2 className="subtitle">Juego limpio</h2>
+      <p>Cada persona tiene un voto en cada votación. No uses bots ni cuentas extra para cambiar los resultados, y no intentes dañar el sitio ni entrar en cuentas de otras personas. Podemos quitar los votos o las cuentas que lo hagan.</p>
+
+      <h2 className="subtitle">Amabilidad</h2>
+      <p>Elige un apodo agradable para todos. Sin groserías, sin datos de contacto y sin hacerte pasar por un artista, una agencia u otra persona. No envíes solicitudes de amistad para molestar. Podemos ocultar apodos o eliminar cuentas que no cumplan estas reglas.</p>
+
+      <h2 className="subtitle">Sin promesas</h2>
+      <p>Intentamos que los datos sean correctos y que el sitio funcione, pero no podemos prometerlo. Los detalles sobre los grupos pueden estar mal o anticuados, y el sitio puede cambiar o cerrar.</p>
+
+      <h2 className="subtitle">Tu información</h2>
+      <p>La <Link href="/privacy">página de privacidad</Link> dice qué guardamos y cómo eliminarlo.</p>
+
+      <h2 className="subtitle">Cambios</h2>
+      <p>Si estas reglas cambian, actualizaremos esta página y su fecha.</p>
+    </>
+  ),
+  fr: (
+    <>
+      <h1 className="title">Conditions</h1>
+      <p className="muted">Dernière mise à jour le 25 décembre 2026</p>
+      <p>En utilisant Chouchou, tu acceptes ces règles simples.</p>
+
+      <h2 className="subtitle">Ce qu’est Chouchou</h2>
+      <p>Chouchou est un site gratuit fait par des fans. Il n’a aucun lien avec les artistes ni avec leurs agences. Les noms des groupes et des artistes appartiennent à leurs propriétaires.</p>
+
+      <h2 className="subtitle">Ton compte</h2>
+      <p>Tu te connectes avec ton propre compte Google : tu dois donc avoir l’âge d’en avoir un là où tu vis. Tu peux supprimer ton compte Chouchou à tout moment sur <Link href="/account">la page de ton compte</Link>.</p>
+
+      <h2 className="subtitle">Jouer franc jeu</h2>
+      <p>Une personne a un vote dans chaque scrutin. N’utilise pas de robots ni de comptes supplémentaires pour changer les résultats, et n’essaie pas d’abîmer le site ni d’entrer dans le compte des autres. Nous pouvons retirer les votes ou les comptes qui le font.</p>
+
+      <h2 className="subtitle">Rester bienveillant</h2>
+      <p>Choisis un pseudo agréable pour tout le monde. Pas de gros mots, pas de coordonnées, et ne te fais pas passer pour un artiste, une agence ou quelqu’un d’autre. N’envoie pas de demandes d’ami pour embêter les gens. Nous pouvons masquer les pseudos ou supprimer les comptes qui ne respectent pas ces règles.</p>
+
+      <h2 className="subtitle">Pas de promesses</h2>
+      <p>Nous essayons de garder des infos justes et un site qui fonctionne, mais nous ne pouvons pas le promettre. Les détails sur les groupes peuvent être faux ou dépassés, et le site peut changer ou fermer.</p>
+
+      <h2 className="subtitle">Tes informations</h2>
+      <p>La <Link href="/privacy">page de confidentialité</Link> dit ce que nous gardons et comment le supprimer.</p>
+
+      <h2 className="subtitle">Changements</h2>
+      <p>Si ces règles changent, nous mettrons à jour cette page et sa date.</p>
     </>
   ),
 };

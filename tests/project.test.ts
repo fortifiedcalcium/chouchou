@@ -5,6 +5,8 @@ import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
 import { groups } from "@/lib/data";
+import { LANGS } from "@/lib/i18n/lang";
+import { VERSION } from "@/lib/version";
 import { cards } from "../scripts/preview-cards";
 import { lettersIn } from "../scripts/letters.mjs";
 
@@ -15,6 +17,12 @@ test("the font files have every Korean and Japanese letter", async () => {
   const made = JSON.parse(read("src/app/fonts/letters.json")) as Record<"ko" | "ja", string>;
   const used = await lettersIn("src/");
   for (const lang of ["ko", "ja"] as const) assert.deepEqual([...used[lang]].filter((c) => !made[lang].includes(c)), [], "Run `npm run fonts`");
+});
+
+test("the version is the same everywhere, and every language has its flag", () => {
+  assert.equal(JSON.parse(read("package.json")).version, `${VERSION}.0`);
+  assert.match(read("CHANGELOG.md"), new RegExp(`^## ${VERSION.replace(".", "\\.")} `, "m"));
+  for (const lang of LANGS) assert.ok(existsSync(`public/flags/${lang}.svg`), lang);
 });
 
 test("the link preview pictures are up to date", () => {

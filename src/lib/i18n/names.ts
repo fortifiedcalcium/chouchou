@@ -1,5 +1,6 @@
 import { everyone, groups, memberId, type Group } from "../data";
-import type { Lang } from "./lang";
+import { LANGS, type Lang, type Other } from "./lang";
+import { aboutLine, dates, latinValue, type Latin } from "./values";
 
 // The Korean and Japanese side of data.ts. Names use the spellings published in Korea and Japan, checked on 2026-12-25.
 // Where Japanese sources disagree on the kanji of a birth name (Koko, Rei), it is written in kana. Never guess a spelling.
@@ -133,15 +134,24 @@ const abouts: Record<string, Pair> = {
   enhypen: ["멤버는 6명, 2020년 11월 30일에 데뷔했어요. 팬덤 이름은 엔진(ENGENE)이에요.", "メンバーは6人、2020年11月30日にデビュー。ファンの名前はENGENEです。"],
 };
 
-const pick = (lang: "ko" | "ja", pair: Pair | undefined) => pair?.[lang === "ko" ? 0 : 1];
+const asian = (lang: Other): lang is "ko" | "ja" => lang === "ko" || lang === "ja";
+/** Only Korean and Japanese write names in their own letters. */
+const pick = (lang: Other, pair: Pair | undefined) => (asian(lang) ? pair?.[lang === "ko" ? 0 : 1] : undefined);
 
 /** A repeated word in the visitor's language. Anything without a translation stays in English. */
-export const valueIn = <T extends string | undefined>(lang: Lang, value: T): T => (lang === "en" || !value ? value : ((pick(lang, values[value.toLowerCase()]) ?? value) as T));
+export const valueIn = <T extends string | undefined>(lang: Lang, value: T): T => (lang === "en" || !value ? value : (((asian(lang) ? pick(lang, values[value.toLowerCase()]) : latinValue(lang, value)) ?? value) as T));
 
-const translate = (lang: "ko" | "ja"): Group[] =>
+const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+/** Reads the debut and the fans' name from the English line, so a group is described in one place only. */
+function aboutIn(lang: Latin, g: Group) {
+  const [, month, day, year, fans] = /debuted on (\w+) (\d+), (\d+)\. Their fans are called (.+)\.$/.exec(g.about) ?? [];
+  return fans && aboutLine[lang](g.members.length, dates[lang]({ year: +year, month: MONTHS.indexOf(month) + 1, day: +day }), fans);
+}
+
+const translate = (lang: Other): Group[] =>
   groups.map((g) => ({
     ...g,
-    about: pick(lang, abouts[g.slug]) ?? g.about,
+    about: (asian(lang) ? pick(lang, abouts[g.slug]) : aboutIn(lang, g)) || g.about,
     release: { ...g.release, detail: valueIn(lang, g.release.detail) },
     members: g.members.map((m) => {
       const known = people[memberId(g, m)];
@@ -152,9 +162,9 @@ const translate = (lang: "ko" | "ja"): Group[] =>
     }),
   }));
 
-const all: Record<Lang, Group[]> = { en: groups, ko: translate("ko"), ja: translate("ja") };
-const crowds = { en: everyone, ko: [] as typeof everyone, ja: [] as typeof everyone };
-for (const lang of ["ko", "ja"] as const) crowds[lang] = all[lang].flatMap((group) => group.members.map((member) => ({ group, member })));
+const byLang = <T,>(make: (lang: Lang) => T) => Object.fromEntries(LANGS.map((lang) => [lang, make(lang)])) as Record<Lang, T>;
+const all = byLang((lang) => (lang === "en" ? groups : translate(lang)));
+const crowds = byLang((lang) => (lang === "en" ? everyone : all[lang].flatMap((group) => group.members.map((member) => ({ group, member })))));
 
 /** Groups and members with their names and facts in one language. Slugs and saved choices are the same in all of them. */
 export const groupsIn = (lang: Lang) => all[lang];

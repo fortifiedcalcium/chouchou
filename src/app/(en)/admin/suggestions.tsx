@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
 import { everyone, groups, memberId, photoSlotsOf } from "@/lib/data";
-import { words } from "@/lib/i18n/words";
+import { en as t } from "@/lib/i18n/words/en";
 import type { Suggestion } from "@/lib/team-rules";
 import { during, patience } from "@/lib/waiting";
 import { askAdmin, PROBLEM } from "./ask";
@@ -40,7 +40,6 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
   const [rows, setRows] = useState<Row[]>();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
-  const t = words.en;
 
   useEffect(() => {
     during(askAdmin<{ suggestions: Row[] }>(adminKey, "suggestions")).then((d) => setRows(d.suggestions), () => setProblem(PROBLEM));

@@ -23,7 +23,7 @@ export const siteMetadata = (lang: Lang): Metadata => ({
   description: words[lang].tagline,
 });
 
-const LOCALES: Record<Lang, string> = { en: "en_US", ko: "ko_KR", ja: "ja_JP" };
+const LOCALES: Record<Lang, string> = { en: "en_US", ko: "ko_KR", ja: "ja_JP", fil: "fil_PH", id: "id_ID", es: "es_ES", fr: "fr_FR" };
 
 /** A page's title, what a shared link shows, and where to find the same page in the other languages. */
 export const pageMetadata = (lang: Lang, path: string, title?: string, description?: string): Metadata => ({

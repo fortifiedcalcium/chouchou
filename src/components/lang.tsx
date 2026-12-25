@@ -2,19 +2,33 @@
 
 import NextLink, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
-import { createContext, useContext, useEffect, useId, useRef, useSyncExternalStore } from "react";
+import { createContext, startTransition, use, useContext, useEffect, useId, useRef, useState } from "react";
 import { inLang, isLang, LANG_KEY, LANG_NAMES, LANGS, splitLang, type Lang } from "@/lib/i18n/lang";
-import { words } from "@/lib/i18n/words";
+import { en, type Words } from "@/lib/i18n/words/en";
 import { useWait } from "@/lib/waiting";
 import { Icon } from "./ui";
 
-const Current = createContext<Lang>("en");
-export const useLang = () => useContext(Current);
-export const useWords = () => words[useLang()];
+// English is always there. Each other language is a file of its own, so a phone downloads only the one it needs.
+const files: Record<Exclude<Lang, "en">, () => Promise<Words>> = {
+  ko: () => import("@/lib/i18n/words/ko").then((m) => m.ko),
+  ja: () => import("@/lib/i18n/words/ja").then((m) => m.ja),
+  fil: () => import("@/lib/i18n/words/fil").then((m) => m.fil),
+  id: () => import("@/lib/i18n/words/id").then((m) => m.id),
+  es: () => import("@/lib/i18n/words/es").then((m) => m.es),
+  fr: () => import("@/lib/i18n/words/fr").then((m) => m.fr),
+};
+const loaded: Partial<Record<Lang, Promise<Words>>> = {};
+const load = (lang: Exclude<Lang, "en">) => (loaded[lang] ??= files[lang]());
 
-export const LangProvider = ({ lang, children }: { lang: Lang; children: React.ReactNode }) => <Current.Provider value={lang}>{children}</Current.Provider>;
+const Current = createContext<{ lang: Lang; words: Words }>({ lang: "en", words: en });
+export const useLang = () => useContext(Current).lang;
+export const useWords = () => useContext(Current).words;
 
-const never = () => () => {};
+export function LangProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
+  const words = lang === "en" ? en : use(load(lang));
+  return <Current.Provider value={{ lang, words }}>{children}</Current.Provider>;
+}
+
 function visitorsLang(): Lang {
   const { lang } = splitLang(window.location.pathname);
   if (lang !== "en") return lang;
@@ -28,7 +42,8 @@ function visitorsLang(): Lang {
 
 /** For the "not found" page, which is one page for every address. It works out the language after loading. */
 export function GuessLang({ children }: { children: React.ReactNode }) {
-  const lang = useSyncExternalStore(never, visitorsLang, () => "en" as const);
+  const [lang, setLang] = useState<Lang>("en");
+  useEffect(() => startTransition(() => setLang(visitorsLang())), []);
   useEffect(() => { document.documentElement.lang = lang; }, [lang]);
   return <LangProvider lang={lang}>{children}</LangProvider>;
 }
@@ -57,7 +72,7 @@ function LangLinks({ onPick }: { onPick?: () => void }) {
   };
   // Plain links: the whole page changes, with its fonts.
   return LANGS.map((lang) => (
-    <a key={lang} href={inLang(lang, path)} lang={lang} hrefLang={lang} aria-current={lang === current ? "true" : undefined} onClick={(e) => remember(e.currentTarget, lang)}>{LANG_NAMES[lang]}</a>
+    <a key={lang} href={inLang(lang, path)} lang={lang} hrefLang={lang} aria-current={lang === current ? "true" : undefined} onClick={(e) => remember(e.currentTarget, lang)}><img src={`/flags/${lang}.svg`} alt="" width={28} height={21} className="flag" />{LANG_NAMES[lang]}</a>
   ));
 }
 
