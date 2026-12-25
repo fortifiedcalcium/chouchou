@@ -1,7 +1,6 @@
 // Makes the poster (ad/chouchou-poster.png) from the live site: real screens, the real logo, star and icons.
 // Run `node ad/poster.mjs`. It needs Playwright with Chromium, like the ad. The picture is not saved in the project.
-import { pathToFileURL } from "node:url";
-import { open, save, temp } from "./poster-parts.mjs";
+import { open, phone, save, temp } from "./poster-parts.mjs";
 
 // A fan's own view, kept in this browser only. Votes and other people's numbers are never made up.
 const mine = { follows: ["izna"], stickers: ["mai", "jeemin", "koko", "sarang", "jungeun", "saebi"].map((m) => `izna/${m}`), votes: {}, reminders: [], fromAccount: false };
@@ -17,15 +16,11 @@ async function screen(name, path) {
 }
 const [art] = await Promise.all([screen("stickers", "/stickers/izna"), screen("birthdays", "/birthdays")]);
 
-const phone = (name) => `<div class="phone"><img src="${pathToFileURL(`${temp}/${name}.png`).href}"></div>`;
 await save("chouchou-poster", {
   background: "#ff9acb",
   headline: ["MEET YOUR", "FAVORITE ONE"],
   about: ["A fan-made home for girl groups and boy groups, from anywhere.", "Chouchou is French for “the favorite one”."],
   style: `
-.phones { position: absolute; top: 441px; left: 0; right: 0; display: flex; justify-content: center; gap: 52px; }
-.phone { width: 404px; height: 860px; padding: 14px; border-radius: 62px; background: #fff; }
-.phone img { display: block; width: 100%; border-radius: 48px; }
 .hello { left: 442px; top: 680px; width: 196px; transform: rotate(-6deg); }`,
   picture: `<div class="phones">${phone("stickers")}${phone("birthdays")}</div><div class="hello">${art.star}</div>`,
   features: [

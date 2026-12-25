@@ -11,6 +11,8 @@ export const temp = `${root}.next/poster`;
 await mkdir(temp, { recursive: true });
 export const browser = await chromium.launch();
 export const file = (path) => pathToFileURL(`${root}${path}`).href;
+/** A phone with a picture saved in `temp`. */
+export const phone = (name) => `<div class="phone"><img src="${pathToFileURL(`${temp}/${name}.png`).href}"></div>`;
 
 /** A page of the site as a visitor sees it, with the notices already closed. Making a poster is not a visit. */
 export async function open(path, saved, setUp) {
@@ -37,6 +39,9 @@ body { display: flow-root; }
 h1 { margin-top: 14px; font: 400 92px/1 Dela; letter-spacing: -0.03em; }
 .about { margin-top: 14px; font-size: 31px; font-weight: 600; } .more { font-size: 25px; }
 .hello { position: absolute; } .hello svg { display: block; width: 100%; height: auto; }
+.phones { position: absolute; top: 441px; left: 0; right: 0; display: flex; justify-content: center; gap: 52px; }
+.phone { width: 404px; height: 860px; padding: 14px; border-radius: 62px; background: #fff; }
+.phone img { display: block; width: 100%; border-radius: 48px; }
 .call { position: absolute; left: 0; right: 0; bottom: 286px; height: 60px; background: #00401e; color: #fff; font-size: 25px; line-height: 60px; } .call b { margin-right: 14px; color: #fff200; font: 400 25px/1 Dela; letter-spacing: -0.02em; }
 .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 286px; padding: 34px 60px 0; background: #fff; }
 .features { display: grid; grid-template-columns: repeat(4, 1fr); }
@@ -47,14 +52,14 @@ h1 { margin-top: 14px; font: 400 92px/1 Dela; letter-spacing: -0.03em; }
 .anthracite { justify-self: end; width: 150px; aspect-ratio: 920 / 118; background: #00a14b; mask: url("data:image/svg+xml;base64,${(await readFile(`${root}public/anthracite.svg`)).toString("base64")}") center / contain no-repeat; }`;
 
 /** `headline` and `about` are two lines each, `features` are [icon, word, rest of the line]. Saves ad/<name>.png, 2160 by 2700. */
-export async function save(name, { background, headline, about, style, picture, features }) {
+export async function save(name, { background, headline, about, style, picture, features, call = ["Contributors wanted!", "Apply at mychouchou.pages.dev/apply (18 or older)"], address = "mychouchou.pages.dev" }) {
   await writeFile(`${temp}/${name}.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><style>${css}
 body { background: ${background}; }${style}</style>
 <img class="logo" src="${file("public/logo.svg")}">
 <h1>${headline.join("<br>")}</h1><p class="about">${about[0]}</p><p class="more">${about[1]}</p>${picture}
-<p class="call"><b>Contributors wanted!</b>Apply at mychouchou.pages.dev/apply (18 or older)</p>
+<p class="call"><b>${call[0]}</b>${call[1]}</p>
 <div class="foot"><div class="features">${features.map(([art, a, b]) => `<div>${art}<b>${a}</b><span>${b}</span></div>`).join("")}</div>
-<div class="end"><p>Fan-made. Not affiliated<br>with any artist or agency.</p><div class="url">mychouchou.pages.dev</div><div class="anthracite"></div></div></div></html>`);
+<div class="end"><p>Fan-made. Not affiliated<br>with any artist or agency.</p><div class="url">${address}</div><div class="anthracite"></div></div></div></html>`);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
   await page.goto(pathToFileURL(`${temp}/${name}.html`).href);
   await page.evaluate(() => document.fonts.ready);
