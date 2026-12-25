@@ -112,6 +112,9 @@ const en = {
 
   loading: "Loading…", loadingSlow: "This is taking longer than usual. Please keep this page open.", loadFailed: "That did not load", loadFailedHint: "Check your connection and try again.", tryAgain: "Try again", close: "Close",
 
+  noticeTitle: "Photos are on the way!", noticePhotos: "Many member and group photos are not here yet. We are still uploading them.",
+  noticeCommunity: "Chouchou is a community project. Applications for moderators and contributors open soon.", gotIt: "Got it",
+
   aboutTitle: "About Chouchou", aboutDescription: "What Chouchou is for: its vision and its mission.",
   aboutSay: "Say it “shoo-shoo”.", aboutMeaning: "Chouchou is French for “the favorite one”.", whoIsYours: "Who is yours?",
   aboutIntro: "Chouchou is a fan-made home for people who love girl groups and boy groups, wherever those groups come from.",
@@ -227,6 +230,9 @@ const ko: Words = {
 
   loading: "불러오는 중…", loadingSlow: "평소보다 오래 걸리고 있어요. 이 페이지를 닫지 말아 주세요.", loadFailed: "불러오지 못했어요", loadFailedHint: "인터넷 연결을 확인하고 다시 시도해 주세요.", tryAgain: "다시 시도", close: "닫기",
 
+  noticeTitle: "사진을 준비하고 있어요!", noticePhotos: "멤버와 그룹 사진을 올리는 중이라 아직 보이지 않는 사진이 많아요.",
+  noticeCommunity: "Chouchou는 팬들이 함께 만드는 커뮤니티 사이트예요. 운영진과 기여자 모집이 곧 시작돼요.", gotIt: "알겠어요",
+
   aboutTitle: "Chouchou 소개", aboutDescription: "Chouchou의 비전과 미션을 소개해요.",
   aboutSay: "“슈슈”라고 읽어요.", aboutMeaning: "Chouchou는 프랑스어로 “가장 아끼는 사람”이라는 뜻이에요.", whoIsYours: "당신의 최애는 누구인가요?",
   aboutIntro: "Chouchou는 어느 나라 그룹이든 걸그룹과 보이그룹을 사랑하는 사람들을 위해 팬이 만든 공간이에요.",
@@ -340,6 +346,9 @@ const ja: Words = {
   follows: "フォロー中", noStickersYet: "まだシールがありません。", lookAround: "見てみる",
 
   loading: "読み込み中…", loadingSlow: "いつもより時間がかかっています。このページを開いたままお待ちください。", loadFailed: "読み込めませんでした", loadFailedHint: "接続を確認して、もう一度お試しください。", tryAgain: "もう一度", close: "閉じる",
+
+  noticeTitle: "写真を準備中です!", noticePhotos: "メンバーとグループの写真をアップロードしているため、まだ表示されない写真が多くあります。",
+  noticeCommunity: "Chouchouは、みんなで作るコミュニティサイトです。モデレーターと協力メンバーの募集をもうすぐ始めます。", gotIt: "わかりました",
 
   aboutTitle: "Chouchouについて", aboutDescription: "Chouchouのビジョンとミッション。",
   aboutSay: "「シュシュ」と読みます。", aboutMeaning: "Chouchouは、フランス語で「お気に入りの人」という意味です。", whoIsYours: "あなたの推しは誰?",

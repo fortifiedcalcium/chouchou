@@ -7,6 +7,7 @@ import "@/app/globals.css";
 import { Footer } from "./footer";
 import { GuessLang, LangProvider } from "./lang";
 import { Loading } from "./loading";
+import { Notice } from "./notice";
 import { ScallopCutout } from "./photo";
 import { BottomMenu, Header, Problem, Sky } from "./site";
 import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
@@ -45,6 +46,7 @@ export function Shell({ lang, children }: { lang: Lang | "guess"; children: Reac
         {children}
         <Footer />
         <Problem />
+        <Notice />
         <Loading />
         <BottomMenu />
       </div>
