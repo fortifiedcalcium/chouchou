@@ -84,8 +84,8 @@ export function Account() {
       <p role="alert" className="account-problem">{shown}</p>
       <div className="row">
         {mine && <Button look="pink" onClick={() => setStyling(true)}>{t.makeItYours}</Button>}
+        {me.team && <ButtonLink href="/team">{t.tools[me.team]}<Icon name="right" /></ButtonLink>}
         <ButtonLink href="/fan">{me.asks > 0 ? t.newAsks(me.asks) : t.fanCard}<Icon name="right" /></ButtonLink>
-        {me.team && <ButtonLink href="/team">{t.team}</ButtonLink>}
         <ButtonLink href="/stickers">{t.openSheet}</ButtonLink>
         <Button disabled={busy} onClick={() => run(() => leave("sign-out"))}>{t.signOut}</Button>
       </div>

@@ -73,7 +73,7 @@ export function Apply() {
           {me.login && <Button look="pink" disabled={busy} onClick={() => run(() => signIn(inLang(lang, "/apply")))}>{t.signInGoogle}</Button>}
         </>
       )}
-      {me?.team && <ButtonLink look="pink" href="/team">{t.team}</ButtonLink>}
+      {me?.team && <ButtonLink look="pink" href="/team">{t.tools[me.team]}</ButtonLink>}
       {sent && (
         <>
           <p className="apply-text">{sent.why}</p>

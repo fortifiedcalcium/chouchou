@@ -46,7 +46,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
       <p className="admin-intro">
         {view === "team"
           ? "These people can open the team page, where moderators hide nicknames and contributors send you things to check. Pink is the role someone has now. Nobody here can see this admin page."
-          : "People who want to help run Chouchou, newest first. They cannot see how you sort them. Someone gets access only when you add them to the team, and the site sends no email, so write to them too."}
+          : "People who want to help run Chouchou, newest first. They cannot see how you sort them. Someone gets access only when you add them to the team, and then their tools appear by themselves: in a welcome the next time they open Chouchou, in My account and in the footer. The site sends no email, so write to them too."}
       </p>
       <p role="alert" className="is-problem">{problem}</p>
       <div role="group" aria-label="Which people" className="view-switch admin-tabs">

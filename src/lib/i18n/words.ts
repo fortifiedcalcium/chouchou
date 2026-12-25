@@ -115,7 +115,8 @@ const en = {
   noticeTitle: "Photos are on the way!", noticePhotos: "Many member and group photos are not here yet. We are still uploading them.",
   noticeCommunity: "Chouchou is a community project. You can apply to be a moderator or a contributor.", notNow: "Not now",
 
-  team: "Team page", teamSignIn: "Sign in to open the team page.", teamNotYet: "This page is for people on the team. You can apply to join.", teamIn: "You are on the team!", teamInHint: "Thank you for helping. Your tools are on the team page.",
+  team: "Team page", teamSignIn: "Sign in to open the team page.", teamNotYet: "This page is for people on the team. You can apply to join.", teamIn: "You are on the team!", teamInHint: "Thank you for helping. Your tools are ready.", teamWhere: "You can always open them from My account.",
+  tools: { moderator: "Moderator tools", contributor: "Contributor tools" },
   namesTitle: "Fan names", namesIntro: "Nicknames fans picked for their cards, newest first. Hide one if it is rude or gives away who someone is. The fan is asked to pick another, and their card stays closed until the name is shown again.",
   namesSearch: "Find a nickname", namesNone: "No nicknames here.", namesHide: "Hide", namesShow: "Show again", namesLocked: "Hidden by the owner", newer: "Newer", older: "Older",
   sendTitle: "Send something", sendIntro: "The site owner looks at everything before it shows on Chouchou.", sendKind: "What do you have?",
@@ -255,7 +256,8 @@ const ko: Words = {
   noticeTitle: "사진을 준비하고 있어요!", noticePhotos: "멤버와 그룹 사진을 올리는 중이라 아직 보이지 않는 사진이 많아요.",
   noticeCommunity: "Chouchou는 팬들이 함께 만드는 커뮤니티 사이트예요. 운영진이나 기여자로 지원할 수 있어요.", notNow: "나중에",
 
-  team: "팀 페이지", teamSignIn: "로그인하면 팀 페이지를 열 수 있어요.", teamNotYet: "팀원을 위한 페이지예요. 팀에 지원할 수 있어요.", teamIn: "우리 팀이에요!", teamInHint: "도와주셔서 고마워요. 필요한 도구는 팀 페이지에 있어요.",
+  team: "팀 페이지", teamSignIn: "로그인하면 팀 페이지를 열 수 있어요.", teamNotYet: "팀원을 위한 페이지예요. 팀에 지원할 수 있어요.", teamIn: "우리 팀이에요!", teamInHint: "도와주셔서 고마워요. 필요한 도구가 준비됐어요.", teamWhere: "언제든지 내 계정에서 열 수 있어요.",
+  tools: { moderator: "운영진 도구", contributor: "기여자 도구" },
   namesTitle: "팬 닉네임", namesIntro: "팬들이 카드에 쓴 닉네임이에요. 최신순으로 보여요. 무례하거나 누구인지 드러나는 닉네임은 가려 주세요. 그 팬에게는 다른 닉네임을 고르라고 안내하고, 다시 표시할 때까지 카드는 닫혀 있어요.",
   namesSearch: "닉네임 찾기", namesNone: "닉네임이 없어요.", namesHide: "가리기", namesShow: "다시 표시", namesLocked: "운영자가 가림", newer: "최신", older: "이전",
   sendTitle: "자료 보내기", sendIntro: "Chouchou에 올라가기 전에 사이트 운영자가 모두 확인해요.", sendKind: "무엇을 보내시나요?",
@@ -394,7 +396,8 @@ const ja: Words = {
   noticeTitle: "写真を準備中です!", noticePhotos: "メンバーとグループの写真をアップロードしているため、まだ表示されない写真が多くあります。",
   noticeCommunity: "Chouchouは、みんなで作るコミュニティサイトです。モデレーターや協力スタッフに応募できます。", notNow: "あとで",
 
-  team: "チームページ", teamSignIn: "ログインすると、チームページを開けます。", teamNotYet: "チームメンバーのためのページです。チームに応募できます。", teamIn: "チームの一員です!", teamInHint: "手伝ってくれてありがとうございます。必要な道具はチームページにあります。",
+  team: "チームページ", teamSignIn: "ログインすると、チームページを開けます。", teamNotYet: "チームメンバーのためのページです。チームに応募できます。", teamIn: "チームの一員です!", teamInHint: "手伝ってくれてありがとうございます。必要なツールが使えるようになりました。", teamWhere: "マイアカウントからいつでも開けます。",
+  tools: { moderator: "モデレーター用ツール", contributor: "協力スタッフ用ツール" },
   namesTitle: "ファンのニックネーム", namesIntro: "ファンがカードに付けたニックネームです。新しい順に並んでいます。失礼なものや、誰かわかってしまうものは非表示にしてください。そのファンには別のニックネームを選ぶようお願いし、再び表示するまでカードは閉じたままになります。",
   namesSearch: "ニックネームを探す", namesNone: "ニックネームはありません。", namesHide: "非表示にする", namesShow: "再び表示", namesLocked: "運営者が非表示にしました", newer: "新しい", older: "古い",
   sendTitle: "情報を送る", sendIntro: "Chouchouに載せる前に、サイトの運営者がすべて確認します。", sendKind: "何を送りますか?",
