@@ -12,7 +12,9 @@ Good to know:
 - Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). That site asks for a link when its facts are used, so keep every `source`. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
+- The site is lively on purpose. The star is `src/components/mascot.tsx`, celebrations are `src/lib/feel.ts`, and everything that moves by itself is under "Living things" in `globals.css`. Nothing may move for people whose device asks for reduced motion. The logo keeps its shape.
 - The footer is `src/components/footer.tsx`. Link only to pages that exist.
+- `/about` holds the vision and mission (a first draft, 2026-12-25; the owner may reword it) and says Chouchou is part of Anthracite Systems. Add no other claims about that company.
 - `/privacy` and `/terms` are linked from Google's sign-in screen. `/privacy` must match what the site really stores, so update it with any change to stored data.
 - The poll counts votes from signed-in people only.
 - `src/lib/saved.ts` is the one place in the browser that reads and writes saved choices. `/api/me` is its server side.

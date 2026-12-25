@@ -6,57 +6,49 @@ export const STAR_200 =
 
 export type Animal = "bunny" | "bear" | "cat" | "chick";
 
-const animals: Record<Animal, React.ReactNode> = {
-  bunny: (
-    <><g stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"><ellipse cx="17" cy="13" rx="5" ry="12" fill="var(--bunny)" transform="rotate(-10 17 13)" /><ellipse cx="31" cy="13" rx="5" ry="12" fill="var(--bunny)" transform="rotate(10 31 13)" /><circle cx="24" cy="31" r="14" fill="var(--bunny)" /></g><ellipse cx="17" cy="13" rx="5" ry="12" fill="var(--bunny)" transform="rotate(-10 17 13)" /><ellipse cx="31" cy="13" rx="5" ry="12" fill="var(--bunny)" transform="rotate(10 31 13)" /><circle cx="24" cy="31" r="14" fill="var(--bunny)" /><ellipse cx="17" cy="13" rx="2.2" ry="8" fill="#FF9EC4" transform="rotate(-10 17 13)" /><ellipse cx="31" cy="13" rx="2.2" ry="8" fill="#FF9EC4" transform="rotate(10 31 13)" /><circle cx="18.5" cy="30" r="1.7" fill="#231F20" /><circle cx="29.5" cy="30" r="1.7" fill="#231F20" /><path d="M21.6 32.6q2.4 2.6 4.8 0" fill="none" stroke="#231F20" strokeWidth="1.5" strokeLinecap="round" /><circle cx="15.1" cy="33" r="1.8" fill="#FF9EC4" /><circle cx="32.9" cy="33" r="1.8" fill="#FF9EC4" /></>
-  ),
-  bear: (
-    <><g stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"><circle cx="12" cy="14" r="7" fill="#C98F5E" /><circle cx="36" cy="14" r="7" fill="#C98F5E" /><circle cx="24" cy="27" r="17" fill="#C98F5E" /></g><circle cx="12" cy="14" r="7" fill="#C98F5E" /><circle cx="36" cy="14" r="7" fill="#C98F5E" /><circle cx="24" cy="27" r="17" fill="#C98F5E" /><circle cx="12" cy="14" r="3.4" fill="#F3D3B3" /><circle cx="36" cy="14" r="3.4" fill="#F3D3B3" /><ellipse cx="24" cy="32" rx="8" ry="6" fill="#F3D3B3" transform="rotate(0 24 32)" /><circle cx="16.5" cy="27" r="1.7" fill="#231F20" /><circle cx="31.5" cy="27" r="1.7" fill="#231F20" /><path d="M21.6 29.6q2.4 2.6 4.8 0" fill="none" stroke="#231F20" strokeWidth="1.5" strokeLinecap="round" /><circle cx="13.1" cy="30" r="1.8" fill="#FF9EC4" /><circle cx="34.9" cy="30" r="1.8" fill="#FF9EC4" /></>
-  ),
-  cat: (
-    <><g stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"><path d="M8 27L9 6L21 13zM40 27L39 6L27 13z" fill="#D9D5DE" /><circle cx="24" cy="28" r="16" fill="#D9D5DE" /></g><path d="M8 27L9 6L21 13zM40 27L39 6L27 13z" fill="#D9D5DE" /><circle cx="24" cy="28" r="16" fill="#D9D5DE" /><path d="M12 17L12.500 10.500L17.500 14zM36 17L35.500 10.500L30.500 14z" fill="#FF9EC4" /><circle cx="17.5" cy="28" r="1.7" fill="#231F20" /><circle cx="30.5" cy="28" r="1.7" fill="#231F20" /><path d="M21.6 30.6q2.4 2.6 4.8 0" fill="none" stroke="#231F20" strokeWidth="1.5" strokeLinecap="round" /><circle cx="14.1" cy="31" r="1.8" fill="#FF9EC4" /><circle cx="33.9" cy="31" r="1.8" fill="#FF9EC4" /><path d="M4 27l7 1M4 33l7-1M44 27l-7 1M44 33l-7-1" stroke="#231F20" strokeWidth="1.200" strokeLinecap="round" /></>
-  ),
-  chick: (
-    <><g stroke="#FFFFFF" strokeWidth="7" strokeLinejoin="round" strokeLinecap="round"><path d="M22 10c-3-7 3-8 3-3 3-5 7-1 2 4z" fill="#FFD84A" /><circle cx="24" cy="28" r="17" fill="#FFE66B" /></g><path d="M22 10c-3-7 3-8 3-3 3-5 7-1 2 4z" fill="#FFD84A" /><circle cx="24" cy="28" r="17" fill="#FFE66B" /><circle cx="17" cy="26" r="1.900" fill="#231F20" /><circle cx="31" cy="26" r="1.900" fill="#231F20" /><path d="M20 28.500h8l-4 5.500z" fill="#FF9838" stroke="#FF9838" strokeLinejoin="round" /><circle cx="13" cy="31" r="2.200" fill="#FF9EC4" /><circle cx="35" cy="31" r="2.200" fill="#FF9EC4" /></>
-  ),
-};
-
-export function AnimalFace({ animal, size, className }: { animal: Animal; size: number; className?: string }) {
+/** Three pairs of eyes in the same place. CSS shows one: open, happy or asleep. */
+function Eyes({ left, right, y, r = 1.7 }: { left: number; right: number; y: number; r?: number }) {
+  const arcs = (bend: number) => [left, right].map((x) => `M${x - 2} ${y - 0.8 - bend / 4}q2 ${bend} 4 0`).join("");
   return (
-    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" className={className} style={{ overflow: "visible", flex: "none" }}>
-      {animals[animal]}
-    </svg>
+    <>
+      <g className="eyes-open blink"><circle cx={left} cy={y} r={r} fill="#231F20" /><circle cx={right} cy={y} r={r} fill="#231F20" /></g>
+      <path className="eyes-happy" d={arcs(-3.6)} fill="none" stroke="#231F20" strokeWidth="1.5" strokeLinecap="round" />
+      <path className="eyes-asleep" d={arcs(2.8)} fill="none" stroke="#231F20" strokeWidth="1.5" strokeLinecap="round" />
+    </>
   );
 }
 
-export type Mood = "happy" | "calm" | "sleepy" | "wow";
+const outline = { stroke: "#FFFFFF", strokeWidth: 7, strokeLinejoin: "round", strokeLinecap: "round" } as const;
+const mouth = (y: number) => <path d={`M21.6 ${y}q2.4 2.6 4.8 0`} fill="none" stroke="#231F20" strokeWidth="1.5" strokeLinecap="round" />;
 
-const faces: Record<Mood, React.ReactNode> = {
-  happy: (
-    <><path d="M70 98q9-13 18 0M112 98q9-13 18 0" fill="none" stroke="#231F20" strokeLinecap="round" strokeLinejoin="round" strokeWidth="6" /><path d="M90 109q10 16 20 0z" fill="#231F20" stroke="#231F20" strokeWidth="5" strokeLinejoin="round" /></>
+// The ears are drawn twice, once for the white outline and once on top, and both copies move together.
+const bunnyEars = <><g className="ear ear-left"><ellipse cx="17" cy="13" rx="5" ry="12" fill="var(--bunny)" transform="rotate(-10 17 13)" /></g><g className="ear ear-right"><ellipse cx="31" cy="13" rx="5" ry="12" fill="var(--bunny)" transform="rotate(10 31 13)" /></g></>;
+const bearEars = <><g className="ear ear-left"><circle cx="12" cy="14" r="7" fill="#C98F5E" /></g><g className="ear ear-right"><circle cx="36" cy="14" r="7" fill="#C98F5E" /></g></>;
+const catEars = <><path className="ear ear-left" d="M8 27L9 6L21 13z" fill="#D9D5DE" /><path className="ear ear-right" d="M40 27L39 6L27 13z" fill="#D9D5DE" /></>;
+const chickTuft = <path className="ear ear-left" d="M22 10c-3-7 3-8 3-3 3-5 7-1 2 4z" fill="#FFD84A" />;
+
+const animals: Record<Animal, React.ReactNode> = {
+  bunny: (
+    <><g {...outline}>{bunnyEars}<circle cx="24" cy="31" r="14" fill="var(--bunny)" /></g>{bunnyEars}<circle cx="24" cy="31" r="14" fill="var(--bunny)" /><g className="ear ear-left"><ellipse cx="17" cy="13" rx="2.2" ry="8" fill="#FF9EC4" transform="rotate(-10 17 13)" /></g><g className="ear ear-right"><ellipse cx="31" cy="13" rx="2.2" ry="8" fill="#FF9EC4" transform="rotate(10 31 13)" /></g><Eyes left={18.5} right={29.5} y={30} />{mouth(32.6)}<circle cx="15.1" cy="33" r="1.8" fill="#FF9EC4" /><circle cx="32.9" cy="33" r="1.8" fill="#FF9EC4" /></>
   ),
-  calm: (
-    <><circle cx="79" cy="96" r="8" fill="#231F20" /><circle cx="121" cy="96" r="8" fill="#231F20" /><circle cx="82" cy="93" r="2.8" fill="#FFFFFF" /><circle cx="124" cy="93" r="2.8" fill="#FFFFFF" /><path d="M92 115q8-7 16 0" fill="none" stroke="#231F20" strokeWidth="5.5" strokeLinecap="round" /></>
+  bear: (
+    <><g {...outline}>{bearEars}<circle cx="24" cy="27" r="17" fill="#C98F5E" /></g>{bearEars}<circle cx="24" cy="27" r="17" fill="#C98F5E" /><circle className="ear ear-left" cx="12" cy="14" r="3.4" fill="#F3D3B3" /><circle className="ear ear-right" cx="36" cy="14" r="3.4" fill="#F3D3B3" /><ellipse cx="24" cy="32" rx="8" ry="6" fill="#F3D3B3" /><Eyes left={16.5} right={31.5} y={27} />{mouth(29.6)}<circle cx="13.1" cy="30" r="1.8" fill="#FF9EC4" /><circle cx="34.9" cy="30" r="1.8" fill="#FF9EC4" /></>
   ),
-  sleepy: (
-    <><path d="M70 96q9 9 18 0M112 96q9 9 18 0" fill="none" stroke="#231F20" strokeLinecap="round" strokeLinejoin="round" strokeWidth="6" /><ellipse cx="100" cy="113" rx="5" ry="6" fill="#231F20" /><path d="M150 40h16l-16 18h16M178 14h12l-12 13h12" fill="none" stroke="var(--text)" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" /></>
+  cat: (
+    <><g {...outline}>{catEars}<circle cx="24" cy="28" r="16" fill="#D9D5DE" /></g>{catEars}<circle cx="24" cy="28" r="16" fill="#D9D5DE" /><path className="ear ear-left" d="M12 17L12.5 10.5L17.5 14z" fill="#FF9EC4" /><path className="ear ear-right" d="M36 17L35.5 10.5L30.5 14z" fill="#FF9EC4" /><Eyes left={17.5} right={30.5} y={28} />{mouth(30.6)}<circle cx="14.1" cy="31" r="1.8" fill="#FF9EC4" /><circle cx="33.9" cy="31" r="1.8" fill="#FF9EC4" /><path d="M4 27l7 1M4 33l7-1M44 27l-7 1M44 33l-7-1" stroke="#231F20" strokeWidth="1.2" strokeLinecap="round" /></>
   ),
-  wow: (
-    <><circle cx="79" cy="94" r="10" fill="#231F20" /><circle cx="121" cy="94" r="10" fill="#231F20" /><circle cx="83" cy="90" r="3.600" fill="#FFFFFF" /><circle cx="125" cy="90" r="3.600" fill="#FFFFFF" /><ellipse cx="100" cy="117" rx="6" ry="8" fill="#231F20" /></>
+  chick: (
+    <><g {...outline}>{chickTuft}<circle cx="24" cy="28" r="17" fill="#FFE66B" /></g>{chickTuft}<circle cx="24" cy="28" r="17" fill="#FFE66B" /><Eyes left={17} right={31} y={26} r={1.9} /><path d="M20 28.5h8l-4 5.5z" fill="#FF9838" stroke="#FF9838" strokeLinejoin="round" /><circle cx="13" cy="31" r="2.2" fill="#FF9EC4" /><circle cx="35" cy="31" r="2.2" fill="#FF9EC4" /></>
   ),
 };
 
-export function Mascot({ mood = "happy", size, hat }: { mood?: Mood; size: number; hat?: boolean }) {
+export type Feeling = "happy" | "asleep";
+
+/** An animal blinks now and then. It is happy when its member is picked, or while its `.lively` parent is pointed at. */
+export function AnimalFace({ animal, size, feeling }: { animal: Animal; size: number; feeling?: Feeling }) {
   return (
-    <svg viewBox="-12 -12 224 224" width={size} height={size} aria-hidden="true" style={{ overflow: "visible", flex: "none" }}>
-      <path d={STAR_200} fill="#FFF200" stroke="#FFFFFF" strokeWidth="22" strokeLinejoin="round" />
-      <path d={STAR_200} fill="#FFF200" stroke="var(--mascot-edge)" strokeWidth="10" strokeLinejoin="round" />
-      {faces[mood]}
-      <circle cx="63" cy="110" r="8" fill="#FF9EC4" />
-      <circle cx="137" cy="110" r="8" fill="#FF9EC4" />
-      {hat && (
-        <g transform="translate(128 6) rotate(17)"><path d="M-26 26L0-38L26 26Q0 36-26 26z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="14" strokeLinejoin="round" /><path d="M-26 26L0-38L26 26Q0 36-26 26z" fill="#FF9ACB" /><path d="M-17 5L10-12M-24 22L19 2" stroke="#FFFFFF" strokeWidth="6" /><circle cx="0" cy="-40" r="9" fill="#00A14B" stroke="#FFFFFF" strokeWidth="4" /></g>
-      )}
+    <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" className={`animal animal-${animal} ${feeling ? `is-${feeling}` : ""}`}>
+      {animals[animal]}
     </svg>
   );
 }

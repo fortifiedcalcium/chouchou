@@ -2,10 +2,12 @@
 
 import { useState, type ReactNode } from "react";
 import { coverSlot, memberId, memberSlot, type Group } from "@/lib/data";
+import { feel } from "@/lib/feel";
 import { fullDate, monthDay, nextBirthdays } from "@/lib/dates";
 import { toggle, useSaved } from "@/lib/saved";
 import { useToday } from "@/lib/use-today";
-import { Mascot, STAR_24 } from "./art";
+import { STAR_24 } from "./art";
+import { Mascot } from "./mascot";
 import { Frame, Photo } from "./photo";
 import { Bubble, ButtonLink, Icon, StarButton } from "./ui";
 
@@ -61,14 +63,14 @@ export function GroupShowcase({ group, heading: Heading, children }: { group: Gr
           {members.map((m) => {
             const id = memberId(group, m);
             return (
-              <div key={id} className="showcase-member">
+              <div key={id} className="showcase-member lively">
                 <div className="pop" style={{ transform: has(id) ? "scale(1.05)" : undefined }}>
-                  <Frame className="frame-home" shape={m.shape} tint={m.tint} animal={m.animal}>
+                  <Frame className="frame-home" shape={m.shape} tint={m.tint} animal={m.animal} feeling={has(id) ? "happy" : undefined}>
                     <Photo slot={memberSlot(group, m)} label="Photo" alt={m.name} />
                   </Frame>
                 </div>
                 <div className="showcase-name">{m.name}</div>
-                <StarButton on={has(id)} yes="Collected" no="Collect" name={m.name} onClick={() => { setTapped(id); toggle("stickers", id); }} />
+                <StarButton on={has(id)} yes="Collected" no="Collect" name={m.name} last={count === total - 1} onClick={() => { if (has(id)) feel("sad"); setTapped(id); toggle("stickers", id); }} />
               </div>
             );
           })}

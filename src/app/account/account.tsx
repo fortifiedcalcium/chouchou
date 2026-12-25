@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import Link from "next/link";
-import { Mascot } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import { leave, signIn, useAccount } from "@/lib/saved";
 

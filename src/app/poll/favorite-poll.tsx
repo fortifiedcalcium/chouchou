@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimalFace, Mascot } from "@/components/art";
+import { AnimalFace } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { GroupTabs } from "@/components/group-tabs";
 import { Bar, Bubble, Button, ButtonLink, StarButton } from "@/components/ui";
 import { memberHref, memberId, type Group } from "@/lib/data";
+import { feel } from "@/lib/feel";
 import { setVote, useAccount } from "@/lib/saved";
 
 type Counts = { votes: Record<string, number>; mine?: string };
@@ -54,8 +56,8 @@ export function FavoritePoll({ group }: { group: Group }) {
           const on = m === picked;
           const votes = votesFor(id);
           return (
-            <div key={id} className={on ? "poll-row is-picked" : "poll-row"}>
-              <AnimalFace animal={m.animal} size={76} />
+            <div key={id} className={on ? "poll-row lively is-picked" : "poll-row lively"}>
+              <AnimalFace animal={m.animal} size={76} feeling={on ? "happy" : undefined} />
               <div className="poll-bar">
                 <div><b>{m.name}</b><span>{plural(votes)}</span></div>
                 <Bar percent={total ? (votes / total) * 100 : 0} />
@@ -68,7 +70,7 @@ export function FavoritePoll({ group }: { group: Group }) {
       <div className="row poll-links">
         {picked && me?.login && !signedIn && <ButtonLink href="/account">Sign in</ButtonLink>}
         <ButtonLink href={memberHref(group, members[0])}>See profiles<span className="desktop-only"> first</span></ButtonLink>
-        {picked && <Button onClick={() => setVote(slug, null)}>Remove my vote</Button>}
+        {picked && <Button onClick={() => { feel("sad"); setVote(slug, null); }}>Remove my vote</Button>}
       </div>
     </>
   );

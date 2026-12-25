@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimalFace, STAR_200, type Animal } from "./art";
+import { AnimalFace, STAR_200, type Animal, type Feeling } from "./art";
 import type { Shape } from "@/lib/data";
 
 // Pages are pre-built, so the list of uploaded photos is fetched once per visit.
@@ -24,8 +24,8 @@ export function Photo({ slot, label, alt, large }: { slot: string; label: string
 }
 
 /** A photo in a sticker frame. Sizes come from the CSS class. */
-export function Frame({ className, shape, tint, ring = "var(--pink)", animal, animalClass, children }: {
-  className: string; shape: Shape | "egg" | "dome" | "tall"; tint: string; ring?: string; animal?: Animal; animalClass?: string; children: React.ReactNode;
+export function Frame({ className, shape, tint, ring = "var(--pink)", animal, animalClass, feeling, children }: {
+  className: string; shape: Shape | "egg" | "dome" | "tall"; tint: string; ring?: string; animal?: Animal; animalClass?: string; feeling?: Feeling; children: React.ReactNode;
 }) {
   const colors = { "--tint": tint, "--ring": ring } as React.CSSProperties;
   return (
@@ -37,7 +37,7 @@ export function Frame({ className, shape, tint, ring = "var(--pink)", animal, an
         </svg>
       )}
       <div className="frame-photo">{children}</div>
-      {animal && <span className={`frame-animal ${animalClass ?? ""}`}><AnimalFace animal={animal} size={48} /></span>}
+      {animal && <span className={`frame-animal ${animalClass ?? ""}`}><AnimalFace animal={animal} size={48} feeling={feeling} /></span>}
     </div>
   );
 }

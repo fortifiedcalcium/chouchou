@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimalFace, Mascot, STAR_24 } from "@/components/art";
+import { AnimalFace, STAR_24 } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { Button, Icon, Star } from "@/components/ui";
 import { everyone, memberId } from "@/lib/data";
 import { daysBetween, monthDay, MONTHS, nextBirthdays } from "@/lib/dates";
@@ -80,8 +81,8 @@ export function BirthdayCalendar() {
                 const id = memberId(group, member);
                 const on = reminders.includes(id);
                 return (
-                  <li key={id}>
-                    <AnimalFace animal={member.animal} size={58} />
+                  <li key={id} className="lively">
+                    <AnimalFace animal={member.animal} size={58} feeling={on ? "happy" : undefined} />
                     <span className="coming-up-who"><b>{member.name}</b><span>{monthDay(member.born)}</span><span className="muted">{group.name}</span></span>
                     <Button look={on ? "pink" : "quiet"} className="btn-star" aria-pressed={on} aria-label={on ? `Turn off reminder for ${member.name}` : `Remind me about ${member.name}`} onClick={() => toggle("reminders", id)}>
                       <Icon name="bell" />{on ? "On" : "Remind me"}

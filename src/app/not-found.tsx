@@ -1,4 +1,4 @@
-import { Mascot } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { ButtonLink, Icon } from "@/components/ui";
 
 export default function NotFound() {

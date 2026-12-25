@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { Mascot } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { Button, ButtonLink, Icon, SearchBox } from "@/components/ui";
 import { everyone, groups, memberHref } from "@/lib/data";
 import { matches } from "@/lib/match";

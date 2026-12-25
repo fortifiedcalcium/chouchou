@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { celebrate } from "@/lib/feel";
 import { STAR_24 } from "./art";
 
 const paths = {
@@ -19,7 +20,7 @@ export type IconName = keyof typeof paths;
 
 export function Icon({ name, size = 22, stroke = 2.8 }: { name: IconName; size?: number; stroke?: number }) {
   return (
-    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className="icon" strokeWidth={stroke}>
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" className={`icon icon-${name}`} strokeWidth={stroke}>
       {paths[name]}
     </svg>
   );
@@ -28,7 +29,7 @@ export function Icon({ name, size = 22, stroke = 2.8 }: { name: IconName; size?:
 /** The four-point star used on Collect, Follow and Vote. Yellow when on. */
 export function Star({ on = false, size = 24, stroke = 2 }: { on?: boolean; size?: number; stroke?: number }) {
   return (
-    <svg viewBox="-2 -2 28 28" width={size} height={size} aria-hidden="true" style={{ flex: "none" }}>
+    <svg viewBox="-2 -2 28 28" width={size} height={size} aria-hidden="true" className={on ? "star is-on" : "star"}>
       <path d={STAR_24} fill={on ? "var(--yellow)" : "none"} stroke="currentColor" strokeWidth={stroke} strokeLinejoin="round" />
     </svg>
   );
@@ -46,13 +47,13 @@ export function ButtonLink({ look = "surface", className, children, href }: Extr
   return <Link href={href} className={cls(look, className)}>{children}</Link>;
 }
 
-/** Collect, Follow and Vote. `name` completes the label for screen readers. */
-export function StarButton({ on, yes, no, name, onLook = "pink", offLook = "surface", onClick }: {
-  on: boolean; yes: string; no: string; name?: string; onLook?: Look; offLook?: Look; onClick: () => void;
+/** Collect, Follow and Vote. `name` completes the label for screen readers. `last` marks the tap that finishes a sheet. */
+export function StarButton({ on, yes, no, name, last, onLook = "pink", offLook = "surface", onClick }: {
+  on: boolean; yes: string; no: string; name?: string; last?: boolean; onLook?: Look; offLook?: Look; onClick: () => void;
 }) {
   const label = on ? yes : no;
   return (
-    <Button look={on ? onLook : offLook} className="btn-star" aria-pressed={on} aria-label={name && `${label} ${name}`} onClick={onClick}>
+    <Button look={on ? onLook : offLook} className="btn-star" aria-pressed={on} aria-label={name && `${label} ${name}`} onClick={(e) => { if (!on) celebrate(e.currentTarget, last); onClick(); }}>
       <Star on={on} />
       {label}
     </Button>

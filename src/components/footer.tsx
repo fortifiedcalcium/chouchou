@@ -4,7 +4,7 @@ import { groups } from "@/lib/data";
 const columns = [
   { title: "Explore", links: [["Groups", "/groups"], ["Birthdays", "/birthdays"], ["Stickers", "/stickers"], ["Poll", "/poll"], ["Search", "/search"]] },
   { title: "Groups", links: groups.map((g) => [g.name, `/groups/${g.slug}`]), wide: true },
-  { title: "Chouchou", links: [["My account", "/account"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
+  { title: "Chouchou", links: [["About", "/about"], ["My account", "/account"], ["Privacy", "/privacy"], ["Terms", "/terms"]] },
 ];
 
 export function Footer() {

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mascot } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
 import { photoSlots } from "@/lib/data";
 import { convertPhoto } from "@/lib/convert-photo";

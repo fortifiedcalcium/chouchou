@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Mascot } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { Frame, Photo } from "@/components/photo";
 import { Button, ButtonLink, SearchBox, StarButton } from "@/components/ui";
 import { groups, groupSlot } from "@/lib/data";
@@ -30,7 +30,7 @@ export function GroupPicker() {
       </div>
       <div className="groups-grid">
         {shown.map((g) => (
-          <div key={g.slug} className="group-card">
+          <div key={g.slug} className="group-card lively">
             <Frame className="frame-card" shape={shapes[groups.indexOf(g) % 4]} tint={g.tint} ring={g.ring}>
               <Photo slot={groupSlot(g)} label="Photo" alt={g.name} />
             </Frame>

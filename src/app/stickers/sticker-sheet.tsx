@@ -1,10 +1,13 @@
 "use client";
 
-import { AnimalFace, Mascot } from "@/components/art";
+import { useState } from "react";
+import { AnimalFace } from "@/components/art";
+import { Mascot } from "@/components/mascot";
 import { Frame, Photo } from "@/components/photo";
 import { GroupTabs } from "@/components/group-tabs";
 import { Bar, Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import { groups, memberId, memberSlot, type Group } from "@/lib/data";
+import { celebrate, feel } from "@/lib/feel";
 import { toggle, useSaved } from "@/lib/saved";
 
 const shapes = ["circle", "square", "egg", "dome"] as const;
@@ -13,6 +16,7 @@ const words = ["", "One", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight
 /** One group's sheet. Without a group it shows the one you added to last. */
 export function StickerSheet({ group: chosen }: { group?: Group }) {
   const { stickers, follows } = useSaved();
+  const [fresh, setFresh] = useState<string>(); // The sticker just collected here. It lands on the sheet.
   const group = chosen ?? groups.find((g) => stickers.at(-1)?.startsWith(`${g.slug}/`)) ?? groups[0];
   const { members } = group;
   const count = members.filter((m) => stickers.includes(memberId(group, m))).length;
@@ -43,16 +47,16 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
             const has = stickers.includes(id);
             const shape = shapes[i % 4];
             return (
-              <div key={id} className="sticker">
+              <div key={id} className="sticker lively">
                 {has ? (
-                  <Frame className="frame-sheet" shape={shape} tint={m.tint} animal={m.animal}>
+                  <Frame className={id === fresh ? "frame-sheet is-landing" : "frame-sheet"} shape={shape} tint={m.tint} animal={m.animal} feeling="happy">
                     <Photo slot={memberSlot(group, m)} label="Photo" alt={m.name} />
                   </Frame>
                 ) : (
-                  <div className={`sticker-gap shape-${shape}`}><AnimalFace animal={m.animal} size={95} /></div>
+                  <div className={`sticker-gap shape-${shape}`}><AnimalFace animal={m.animal} size={95} feeling="asleep" /></div>
                 )}
                 <b>{m.name}</b>
-                <Button look={has ? "outline" : "pink"} aria-label={`${has ? "Remove" : "Collect"} ${m.name}`} onClick={() => toggle("stickers", id)}>{has ? "Remove" : "Collect"}</Button>
+                <Button look={has ? "outline" : "pink"} aria-label={`${has ? "Remove" : "Collect"} ${m.name}`} onClick={(e) => { if (has) feel("sad"); else celebrate(e.currentTarget, left === 1); setFresh(id); toggle("stickers", id); }}>{has ? "Remove" : "Collect"}</Button>
               </div>
             );
           })}

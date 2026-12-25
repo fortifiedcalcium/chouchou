@@ -61,6 +61,66 @@ button { font-family: inherit; cursor: pointer; }
 .btn.round { width: 48px; height: 48px; min-height: 0; padding: 0; border-radius: 50%; flex: none; }
 .btn.wide { width: 100%; }
 
+/* Living things. Everything that moves by itself is here, and only for people who have not asked for less motion. */
+.mascot, .animal, .star { flex: none; overflow: visible; }
+.mascot { cursor: pointer; transform-origin: 50% 80%; -webkit-tap-highlight-color: transparent; }
+.mascot-face { transform: translate(var(--look-x, 0), var(--look-y, 0)); }
+.eyes-happy, .eyes-asleep, .is-happy .eyes-open, .is-asleep .eyes-open { display: none; }
+.is-happy .eyes-happy, .is-asleep .eyes-asleep { display: inline; }
+.burst { position: fixed; z-index: 20; width: 0; height: 0; pointer-events: none; }
+.burst svg { position: absolute; left: 0; top: 0; overflow: visible; }
+.burst path { stroke: var(--mascot-edge); stroke-width: 1.6; stroke-linejoin: round; }
+
+@media (hover: hover) {
+  .lively:hover .eyes-open, .lively:hover .eyes-asleep { display: none; }
+  .lively:hover .eyes-happy { display: inline; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mascot { animation: breathe 4.4s ease-in-out infinite; }
+  .mascot.is-sleepy { animation-duration: 6.5s; }
+  .mascot-face { transition: transform 180ms ease-out; }
+  .mascot-mood { transform-box: fill-box; transform-origin: center; animation: face-pop 260ms cubic-bezier(0.3, 1.8, 0.5, 1); }
+  .snore { transform-box: fill-box; transform-origin: center; animation: snore 6.5s ease-in-out infinite; }
+  .snooze { animation: snooze 3.2s ease-in-out infinite; } .snooze + .snooze { animation-delay: 0.7s; }
+  .blink { transform-box: fill-box; transform-origin: center; animation: blink 5.3s linear infinite; }
+  .animal-bear .blink { animation-duration: 6.1s; animation-delay: -2.2s; }
+  .animal-cat .blink { animation-duration: 7.3s; animation-delay: -4s; }
+  .animal-chick .blink { animation-duration: 4.7s; animation-delay: -1.3s; }
+  .ear-left { transform-origin: 19px 21px; } .ear-right { transform-origin: 29px 21px; }
+  .animal { transform-origin: 50% 85%; }
+  .animal.is-happy { animation: hop 520ms ease-out; }
+  .animal.is-asleep { animation: breathe 5s ease-in-out infinite; }
+  .star.is-on { animation: star-on 480ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .is-landing { animation: land 420ms cubic-bezier(0.3, 1.5, 0.5, 1); }
+  .frame, .icon-right, .icon-left, .menu-icon { transition: rotate 260ms cubic-bezier(0.3, 2, 0.5, 1), scale 260ms cubic-bezier(0.3, 2, 0.5, 1), translate 200ms ease-out; }
+  .btn[aria-pressed="true"] .icon-bell { transform-origin: 50% 10%; animation: ring 700ms ease-in-out; }
+  .sky path { animation: twinkle 5s ease-in-out infinite; }
+  .sky path:nth-child(3n) { animation-delay: -1.7s; } .sky path:nth-child(3n + 1) { animation-delay: -3.4s; animation-duration: 6.5s; }
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .btn:not(:disabled, .btn-outline):hover:not(:active) { transform: translateY(-2px); box-shadow: 0 6px 0 var(--edge); }
+  .lively:hover .frame { rotate: -3deg; scale: 1.03; }
+  .lively:hover .ear-left { animation: ear-left 560ms ease-in-out; }
+  .lively:hover .ear-right { animation: ear-right 560ms ease-in-out; }
+  .btn:hover .icon-right { translate: 4px; } .btn:hover .icon-left { translate: -4px; }
+  .top-menu a:hover .menu-icon { rotate: -10deg; scale: 1.12; }
+  .site-logo:hover { animation: wiggle 520ms ease-in-out; }
+}
+@keyframes breathe { 0%, 100% { rotate: -2deg; scale: 1; } 50% { rotate: 2deg; scale: 1.02 0.975; } }
+@keyframes face-pop { from { transform: scale(0.7); } }
+@keyframes snore { 50% { transform: scale(1.5); } }
+@keyframes snooze { 0% { opacity: 0; transform: translate(-6px, 10px); } 50% { opacity: 1; } 100% { opacity: 0; transform: translate(5px, -10px); } }
+@keyframes blink { 0%, 95%, 100% { transform: none; } 97.5% { transform: scaleY(0.1); } }
+@keyframes hop { 30% { translate: 0 -16%; scale: 0.96 1.06; } 60% { translate: 0; scale: 1.08 0.9; } }
+@keyframes star-on { from { transform: rotate(-140deg) scale(0.4); } }
+@keyframes land { from { scale: 1.5; rotate: 12deg; opacity: 0; } }
+@keyframes ring { 20% { transform: rotate(18deg); } 40% { transform: rotate(-15deg); } 60% { transform: rotate(10deg); } 80% { transform: rotate(-6deg); } }
+@keyframes ear-left { 30% { transform: rotate(-12deg); } 65% { transform: rotate(6deg); } }
+@keyframes ear-right { 30% { transform: rotate(12deg); } 65% { transform: rotate(-6deg); } }
+@keyframes twinkle { 50% { opacity: 0.35; } }
+@keyframes wiggle { 25% { rotate: -3deg; } 60% { rotate: 2.5deg; } }
+
 /* Page, header and menus */
 .page { position: relative; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; overflow: clip; }
 .page > main { position: relative; width: 100%; max-width: 720px; margin: 0 auto; padding: 10px 20px 32px; }
@@ -215,6 +275,20 @@ button { font-family: inherit; cursor: pointer; }
 .member-info dt { color: var(--muted); }
 .member-info dd { font-weight: 700; text-align: right; }
 .member-actions { display: flex; flex-direction: column; gap: 14px; }
+
+/* About */
+.about .title { font-size: 38px; margin-bottom: 18px; }
+.about-intro { font-size: 20px; max-width: 34em; margin: 0 auto 28px; }
+.about-cards { display: flex; flex-wrap: wrap; gap: 14px; }
+.about-cards h2 { font-size: 17px; font-weight: 600; margin-bottom: 8px; }
+.about-cards p { font-size: 23px; line-height: 1.3; font-weight: 700; }
+.about-vision { background: var(--pink); color: var(--on-pink); }
+.about-promises { margin-top: 40px; }
+.about-promises ul { margin-top: 14px; display: grid; gap: 14px; }
+.about-promises b { display: block; }
+.about-anthracite { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; font-weight: 600; }
+.about-anthracite .footer-anthracite { width: 210px; }
+.about-links { margin-top: 32px; justify-content: center; }
 
 /* Birthdays */
 .birthday-hero { background: var(--pink); color: var(--on-pink); border-radius: 32px; padding: 22px 20px 26px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin: 6px 0 30px; font-weight: 600; }
@@ -414,6 +488,11 @@ button { font-family: inherit; cursor: pointer; }
   .home .facts { display: flex; } .home .fine-print { display: block; }
   .facts { margin-top: 48px; gap: 20px; }
   .release, .solos { flex-basis: 320px; }
+  .about .title { font-size: 60px; text-align: center; }
+  .about-intro { font-size: 23px; text-align: center; margin-bottom: 40px; }
+  .about-cards { gap: 20px; } .about-cards .card { padding: 34px 38px 40px; } .about-cards p { font-size: 30px; }
+  .about-promises { margin-top: 56px; } .about-promises .subtitle { font-size: 28px; text-align: center; }
+  .about-promises ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
   .fact-list { margin-top: 48px; padding: 32px 38px; }
   .fact-list h2 { font-size: 28px; }
   .fact-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px 0; font-size: 18px; }

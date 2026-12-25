@@ -48,14 +48,14 @@ export default async function MemberPage({ params }: Props) {
         <ButtonLink href={`/groups/${group.slug}`}><Icon name="left" />{group.name}</ButtonLink>
         <nav aria-label="Choose a member" className="member-tabs">
           {members.map((x) => (
-            <Link key={x.slug} href={memberHref(group, x)} aria-current={x === m ? "page" : undefined} className={`btn ${x === m ? "btn-pink" : "btn-surface"}`}>
-              <AnimalFace animal={x.animal} size={32} />{x.name}
+            <Link key={x.slug} href={memberHref(group, x)} aria-current={x === m ? "page" : undefined} className={`btn lively ${x === m ? "btn-pink" : "btn-surface"}`}>
+              <AnimalFace animal={x.animal} size={32} feeling={x === m ? "happy" : undefined} />{x.name}
             </Link>
           ))}
         </nav>
       </div>
       <div className="member">
-        <div className="member-photo">
+        <div className="member-photo lively">
           <Link href={memberHref(group, prev)} aria-label={`Previous: ${prev.name}`} className="btn btn-surface round"><Icon name="left" /></Link>
           <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
             <Photo slot={memberSlot(group, m)} label={`Photo of ${m.name}`} alt={m.name} large />
