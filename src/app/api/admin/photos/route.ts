@@ -1,24 +1,9 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { fail, refuse } from "@/lib/admin";
 import { photoSlots } from "@/lib/data";
 import { isWebp, MAX_BYTES, MAX_TOTAL, photoKey, SIZES, type PhotoRow } from "@/lib/photo-rules";
 
 export const dynamic = "force-dynamic";
-
-const fail = (status: number, error: string) => Response.json({ error }, { status, headers: { "Cache-Control": "no-store" } });
-
-async function sameText(a: string, b: string) {
-  const hash = async (s: string) => new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(s)));
-  const [x, y] = await Promise.all([hash(a), hash(b)]);
-  let difference = 0;
-  x.forEach((byte, i) => { difference |= byte ^ y[i]; });
-  return difference === 0;
-}
-
-/** Returns a refusal, or null when the request carries the right key. Every handler here must call it first. */
-async function refuse(request: Request, env: CloudflareEnv) {
-  if (!env.ADMIN_KEY) return fail(503, "Uploads are off: the ADMIN_KEY secret is not set.");
-  return (await sameText(request.headers.get("x-admin-key") ?? "", env.ADMIN_KEY)) ? null : fail(401, "That key is not right.");
-}
 
 const findPhoto = (env: CloudflareEnv, slot: string) =>
   env.DB.prepare("SELECT slot, version, bytes FROM photos WHERE slot = ?").bind(slot).first<PhotoRow>();

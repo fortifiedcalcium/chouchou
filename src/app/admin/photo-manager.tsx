@@ -4,8 +4,8 @@ import { useState } from "react";
 import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
 import { photoSlots } from "@/lib/data";
-import { convertPhoto } from "@/lib/convert-photo";
 import { MAX_TOTAL, type PhotoRow } from "@/lib/photo-rules";
+import { PhotoDialog, type ReadyPhoto } from "./photo-dialog";
 
 const readable = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} KB` : bytes < 1e9 ? `${(bytes / 1e6).toFixed(1)} MB` : `${(bytes / 1e9).toFixed(1)} GB`);
 
@@ -22,6 +22,7 @@ export function PhotoManager() {
   const [photos, setPhotos] = useState<Record<string, PhotoRow>>();
   const [notes, setNotes] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string>();
+  const [adding, setAdding] = useState<(typeof photoSlots)[number]>();
   const [problem, setProblem] = useState("");
   const note = (slot: string, text: string) => setNotes((n) => ({ ...n, [slot]: text }));
 
@@ -36,22 +37,20 @@ export function PhotoManager() {
     }
   }
 
-  async function upload(slot: string, file: File) {
-    setBusy(slot);
-    note(slot, "Making it smaller…");
-    try {
-      const sizes = await convertPhoto(file);
-      const form = new FormData();
-      form.set("slot", slot);
-      for (const [size, blob] of Object.entries(sizes)) form.set(size, blob, `${size}.webp`);
-      note(slot, "Uploading…");
-      const saved = await send<PhotoRow>(key, "POST", "", form);
-      setPhotos((p) => ({ ...p, [slot]: saved }));
-      note(slot, `Saved. Before: ${readable(file.size)}. After: ${readable(saved.bytes)} for both sizes.`);
-    } catch (error) {
-      note(slot, message(error));
-    }
-    setBusy(undefined);
+  async function save(slot: string, { sizes, before }: ReadyPhoto) {
+    const form = new FormData();
+    form.set("slot", slot);
+    for (const [size, blob] of Object.entries(sizes)) form.set(size, blob, `${size}.webp`);
+    const saved = await send<PhotoRow>(key, "POST", "", form);
+    setPhotos((p) => ({ ...p, [slot]: saved }));
+    note(slot, `Saved. Before: ${readable(before)}. After: ${readable(saved.bytes)} for both sizes.`);
+  }
+
+  async function getPicture(link: string) {
+    const response = await fetch("/api/admin/picture", { method: "POST", headers: { "x-admin-key": key, "Content-Type": "application/json" }, body: JSON.stringify({ link }) });
+    if (!response.ok) throw new Error((await response.json().catch(() => null))?.error ?? "Something went wrong. Please try again.");
+    const picture = await response.blob();
+    return new File([picture], "linked", { type: picture.type });
   }
 
   async function remove(slot: string) {
@@ -94,17 +93,19 @@ export function PhotoManager() {
               <div className="admin-thumb">{photo ? <img src={`/photos/${slot}/${photo.version}-480.webp`} alt="" className="photo-img" /> : "Photo"}</div>
               <div className="admin-text"><b>{label}</b><span aria-live="polite" className="muted">{notes[slot] ?? (photo ? readable(photo.bytes) : "No photo yet")}</span></div>
               <div className="row">
-                <label className={`btn ${photo ? "btn-quiet" : "btn-pink"}${busy ? " is-off" : ""}`}>
-                  {photo ? "Replace" : "Add photo"}
-                  <span className="vh"> for {label}</span>
-                  <input type="file" accept="image/*,.heic,.heif" className="vh" disabled={Boolean(busy)} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ""; if (f) upload(slot, f); }} />
-                </label>
+                <Button look={photo ? "quiet" : "pink"} disabled={Boolean(busy)} onClick={() => setAdding({ slot, label })}>{photo ? "Replace" : "Add photo"}<span className="vh"> for {label}</span></Button>
                 {photo && <Button look="outline" disabled={Boolean(busy)} aria-label={`Remove photo for ${label}`} onClick={() => remove(slot)}>Remove</Button>}
               </div>
             </li>
           );
         })}
       </ul>
+      {adding && (
+        <PhotoDialog
+          key={adding.slot} label={adding.label} replaces={Boolean(photos[adding.slot])} getPicture={getPicture}
+          onSave={(photo) => save(adding.slot, photo)} onClose={() => setAdding(undefined)}
+        />
+      )}
     </>
   );
 }
