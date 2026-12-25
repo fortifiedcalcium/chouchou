@@ -192,6 +192,10 @@ button { font-family: inherit; cursor: pointer; }
 .footer-links.is-wide { order: 1; }
 .footer-links.is-wide ul { columns: 2; column-gap: 20px; }
 .footer-end { order: 2; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
+/* The same in every language: the words on their own line, then the languages, with the logo at the end. */
+.footer-end p { flex: 1 0 100%; }
+@media (max-width: 999px) { .footer-end .lang-row { flex: 1 0 100%; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 600px) and (max-width: 999px) { .footer-end .lang-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .footer-anthracite { width: 132px; aspect-ratio: 920 / 118; background: var(--green); mask: url("/anthracite.svg") center / contain no-repeat; }
 
 /* Mascot bubble */
