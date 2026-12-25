@@ -160,6 +160,8 @@ button { font-family: inherit; cursor: pointer; }
 .next-name { font-size: 34px; line-height: 1.25; }
 .next-date { font-size: 18px; margin-bottom: 14px; }
 .next-birthday .btn { margin-top: auto; }
+.site-footer { position: relative; margin-top: auto; padding: 12px 20px 32px; display: flex; justify-content: center; }
+.site-footer img { width: 132px; height: auto; }
 .fine-print { margin-top: 34px; text-align: center; color: var(--muted); }
 
 /* Groups */
