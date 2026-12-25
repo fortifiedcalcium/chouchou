@@ -20,6 +20,7 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">Without an account</h2>
       <p>Your stickers, follows, reminders, poll picks, language and light or dark setting are saved in your own browser. They are not sent to us. Clearing your browser data removes them.</p>
+      <p>The calendar file for birthdays is made in your browser. If you tap a Google Calendar link, Google opens with that birthday filled in.</p>
 
       <h2 className="subtitle">When you sign in with Google</h2>
       <p>We save this so your choices follow you to every device:</p>
@@ -58,6 +59,7 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">계정이 없을 때</h2>
       <p>스티커, 팔로우, 알림, 투표 선택, 언어, 라이트 또는 다크 설정은 사용 중인 브라우저에 저장돼요. 저희에게 전송되지 않아요. 브라우저 데이터를 지우면 함께 사라져요.</p>
+      <p>생일 캘린더 파일은 브라우저 안에서 만들어져요. Google 캘린더 링크를 누르면 그 생일이 입력된 상태로 Google이 열려요.</p>
 
       <h2 className="subtitle">Google로 로그인할 때</h2>
       <p>어느 기기에서든 선택한 내용을 이어서 볼 수 있도록 다음 정보를 저장해요.</p>
@@ -96,6 +98,7 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">アカウントがない場合</h2>
       <p>シール、フォロー、お知らせ、投票の選択、言語、ライトまたはダークの設定は、お使いのブラウザに保存されます。私たちには送信されません。ブラウザのデータを消去すると、一緒に消えます。</p>
+      <p>誕生日のカレンダーファイルは、ブラウザの中で作られます。Googleカレンダーのリンクを押すと、その誕生日が入力された状態でGoogleが開きます。</p>
 
       <h2 className="subtitle">Googleでログインした場合</h2>
       <p>どの端末でも続きから使えるように、次の情報を保存します。</p>

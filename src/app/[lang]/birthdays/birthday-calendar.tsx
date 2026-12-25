@@ -12,6 +12,7 @@ import { daysBetween, firstOf, nextBirthdays } from "@/lib/dates";
 import { everyoneIn } from "@/lib/i18n/names";
 import { toggle, useSaved } from "@/lib/saved";
 import { useToday } from "@/lib/use-today";
+import { MyReminders, REMINDERS_ID } from "./my-reminders";
 
 const BLANK = "\u00a0";
 type Person = { group: Group; member: Member };
@@ -143,9 +144,12 @@ export function BirthdayCalendar() {
           {stars.map(({ group, member }) => <BirthdayPhoto key={memberId(group, member)} group={group} member={member} />)}
           <Mascot size={220} hat />
         </div>
-        <Button look="track" aria-pressed={nextOn} disabled={!next} onClick={() => ids.filter((id) => reminders.includes(id) === nextOn).forEach((id) => toggle("reminders", id))}>
-          <Icon name="bell" />{nextOn ? t.reminderOn : t.remindMe}
-        </Button>
+        <div className="birthday-hero-buttons">
+          <Button look="track" aria-pressed={nextOn} disabled={!next} onClick={() => ids.filter((id) => reminders.includes(id) === nextOn).forEach((id) => toggle("reminders", id))}>
+            <Icon name="bell" />{nextOn ? t.reminderOn : t.remindMe}
+          </Button>
+          {nextOn && <a href={`#${REMINDERS_ID}`} className="btn btn-surface"><Icon name="birthdays" />{t.addToCalendar}</a>}
+        </div>
       </section>
       {today && next && daysBetween(today, next.date) === 0 && stars.map(({ group, member }) => <CheerBox key={memberId(group, member)} id={memberId(group, member)} name={member.name} born={member.born} />)}
       {today && month && (
@@ -163,6 +167,7 @@ export function BirthdayCalendar() {
           </section>
         </div>
       )}
+      {today && <MyReminders people={people.filter(({ group, member }) => reminders.includes(memberId(group, member)))} />}
     </>
   );
 }

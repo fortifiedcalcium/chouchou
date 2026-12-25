@@ -338,7 +338,14 @@ button { font-family: inherit; cursor: pointer; }
 .birthday-stage .frame + .frame { margin-left: 8px; }
 .birthday-stage .frame ~ .mascot { width: 72px; height: 72px; margin: 64px 0 0 -40px; }
 .birthday-hero .title.is-shared { font-size: 30px; }
-.birthday-hero > .btn { width: 100%; }
+.birthday-hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; } .birthday-hero-buttons .btn { flex: 1 1 auto; }
+.my-reminders { margin-top: 32px; padding: 24px 20px; border-radius: 28px; background: var(--surface); scroll-margin-top: 96px; }
+.my-reminders:focus { outline: none; }
+.my-reminders-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; }
+.my-reminders-top > div { flex: 1 1 240px; } .my-reminders-top .subtitle { margin-bottom: 4px; }
+.my-reminders > .muted { margin-top: 12px; }
+.my-reminders h3 { margin-top: 24px; font-size: 18px; } .my-reminders h3 + .muted { margin-top: 4px; }
+.my-reminders .google-row { margin-top: 12px; } .google-day { font-weight: 400; }
 .birthday-when { margin-top: 6px; font-size: 18px; }
 .birthday-columns { display: flex; flex-wrap: wrap; gap: 32px 64px; }
 .calendar { flex: 1 1 280px; min-width: 0; } .coming-up { flex: 1 1 340px; min-width: 0; }
@@ -687,7 +694,8 @@ button { font-family: inherit; cursor: pointer; }
   .birthday-stage .frame ~ .mascot { width: 168px; height: 168px; margin: 72px 0 0 -32px; }
   .birthday-stage:has(.frame + .frame) .frame-birthday { --w: 176px; }
   .birthday-hero .title.is-shared { font-size: 48px; }
-  .birthday-hero > .btn { width: auto; justify-self: start; }
+  .birthday-hero-buttons { width: auto; justify-self: start; }
+  .my-reminders { margin-top: 48px; padding: 32px 40px; border-radius: 40px; }
   .birthday-when { font-size: 22px; }
   .calendar { flex: 1 1 380px; } .coming-up { flex: 1 1 340px; }
   .day { height: 54px; }
