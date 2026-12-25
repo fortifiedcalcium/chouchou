@@ -10,6 +10,8 @@ import { toggle, useSaved } from "@/lib/saved";
 import { useToday } from "@/lib/use-today";
 
 const BLANK = "\u00a0";
+type Person = (typeof everyone)[number];
+const shortDay = (born: { month: number; day: number }) => `${MONTHS[born.month - 1].slice(0, 3)} ${born.day}`;
 const countdown = (days: number) => (days === 0 ? "It is today!" : days === 1 ? "1 day to go" : `${days} days to go`);
 
 /** One month as a calendar. `shown` can be any day in it. */
@@ -75,10 +77,42 @@ function MonthList({ month, reminders }: { month: number; reminders: string[] })
   );
 }
 
+const PAGE = 12;
+
+/** Everyone else in birthday order, as small tiles. The arrows swap the tiles, so the list never grows longer. */
+function NextUp({ people, reminders }: { people: Person[]; reminders: string[] }) {
+  const [page, setPage] = useState(0);
+  const tiles = people.slice(page * PAGE, (page + 1) * PAGE);
+  return (
+    <>
+      <ul className="tiles">
+        {tiles.map(({ group, member }) => {
+          const id = memberId(group, member);
+          const on = reminders.includes(id);
+          return (
+            <li key={id} className="lively">
+              <AnimalFace animal={member.animal} size={28} feeling={on ? "happy" : undefined} />
+              <b>{member.name}</b>
+              <button type="button" className="tile-bell" aria-pressed={on} aria-label={on ? `Turn off reminder for ${member.name}` : `Remind me about ${member.name}`} onClick={() => toggle("reminders", id)}>
+                <Icon name="bell" size={20} />
+              </button>
+              <span className="tile-when"><span>{shortDay(member.born)}</span> <span className="muted">{group.name}</span></span>
+            </li>
+          );
+        })}
+      </ul>
+      <div className="tiles-pager">
+        <Button className="round" aria-label="Earlier birthdays" disabled={page === 0} onClick={() => setPage(page - 1)}><Icon name="left" /></Button>
+        <span aria-live="polite">{shortDay(tiles[0].member.born)} to {shortDay(tiles[tiles.length - 1].member.born)}</span>
+        <Button className="round" aria-label="Later birthdays" disabled={(page + 1) * PAGE >= people.length} onClick={() => setPage(page + 1)}><Icon name="right" /></Button>
+      </div>
+    </>
+  );
+}
+
 export function BirthdayCalendar() {
   const today = useToday();
   const { reminders } = useSaved();
-  const [shown, setShown] = useState(8);
   const [byMonth, setByMonth] = useState(false);
   const [picked, setPicked] = useState<Date>(); // The month chosen with the arrows. Starts at the next birthday.
   const [next, ...later] = today ? nextBirthdays(everyone, today) : [];
@@ -110,22 +144,7 @@ export function BirthdayCalendar() {
                 <button type="button" aria-pressed={byMonth} onClick={() => setByMonth(true)}>Month</button>
               </div>
             </div>
-            {byMonth ? <MonthList month={month.getMonth()} reminders={reminders} /> : <ul>
-              {later.slice(0, shown).map(({ group, member }) => {
-                const id = memberId(group, member);
-                const on = reminders.includes(id);
-                return (
-                  <li key={id} className="lively">
-                    <AnimalFace animal={member.animal} size={58} feeling={on ? "happy" : undefined} />
-                    <span className="coming-up-who"><b>{member.name}</b><span>{monthDay(member.born)}</span><span className="muted">{group.name}</span></span>
-                    <Button look={on ? "pink" : "quiet"} className="btn-star" aria-pressed={on} aria-label={on ? `Turn off reminder for ${member.name}` : `Remind me about ${member.name}`} onClick={() => toggle("reminders", id)}>
-                      <Icon name="bell" />{on ? "On" : "Remind me"}
-                    </Button>
-                  </li>
-                );
-              })}
-            </ul>}
-            {!byMonth && shown < later.length && <Button className="show-more" onClick={() => setShown(shown + 8)}>Show more</Button>}
+            {byMonth ? <MonthList month={month.getMonth()} reminders={reminders} /> : <NextUp people={later} reminders={reminders} />}
           </section>
         </div>
       )}

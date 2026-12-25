@@ -10,7 +10,7 @@ Good to know:
 - Group and member content is in `src/lib/data.ts`. Adding a group there also makes its page, stickers, poll, birthdays and photo spaces.
 - Longer facts for the group and member pages are in `src/lib/facts.ts`.
 - Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). That site asks for a link when its facts are used, so keep every `source`. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.
-- Birthdays has two views: "Next up" (big cards, soonest first) and "Month" (small rows, everyone in the month the calendar shows).
+- Birthdays has two views: "Next up" (small tiles, 12 at a time, soonest first; arrows swap them so the page never gets longer) and "Month" (small rows, everyone in the month the calendar shows).
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The site is lively on purpose. The star is `src/components/mascot.tsx`, celebrations are `src/lib/feel.ts`, and everything that moves by itself is under "Living things" in `globals.css`. Nothing may move for people whose device asks for reduced motion. The logo keeps its shape.
