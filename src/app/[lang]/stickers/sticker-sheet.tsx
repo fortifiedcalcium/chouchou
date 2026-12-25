@@ -12,6 +12,7 @@ import { celebrate, feel } from "@/lib/feel";
 import { groupsIn } from "@/lib/i18n/names";
 import { toggle, useSaved } from "@/lib/saved";
 
+// Three in a row for 5, 6 or 9 members and four for 4, 7 or 8, so nobody ends up alone on the last line.
 const shapes = ["circle", "square", "egg", "dome"] as const;
 
 /** One group's sheet. Without a group it shows the one you added to last. */
@@ -44,7 +45,7 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
           <b>{t.countOf(count, members.length)}</b>
         </div>
         <Bar percent={(count / members.length) * 100} />
-        <div className="sheet-grid">
+        <div className="sheet-grid" style={{ "--cols": members.length % 4 === 0 || members.length % 4 === 3 ? 4 : 3 } as React.CSSProperties}>
           {members.map((m, i) => {
             const id = memberId(group, m);
             const has = stickers.includes(id);

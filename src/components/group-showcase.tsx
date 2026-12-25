@@ -10,6 +10,7 @@ import { STAR_24 } from "./art";
 import { useWords } from "./lang";
 import { Mascot } from "./mascot";
 import { BirthdayPhoto, Frame, Photo, WeekPhoto } from "./photo";
+import { SwipeRow } from "./swipe-row";
 import { Bubble, ButtonLink, Icon, StarButton } from "./ui";
 
 function SheetStar({ on }: { on: boolean }) {
@@ -65,7 +66,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
           </div>
         </div>
         <p className="phone-only showcase-about">{group.about}</p>
-        <div className="showcase-members">
+        <SwipeRow className="showcase-members">
           {members.map((m) => {
             const id = memberId(group, m);
             return (
@@ -80,7 +81,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
               </div>
             );
           })}
-        </div>
+        </SwipeRow>
       </section>
 
       <section className="comment" aria-label={t.mySheet}>

@@ -6,6 +6,7 @@ import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
 import { Frame, Photo } from "@/components/photo";
 import { pageMetadata } from "@/components/shell";
+import { SwipeRow } from "@/components/swipe-row";
 import { ButtonLink, Icon } from "@/components/ui";
 import { everyone, findGroup, memberHref, memberId, memberSlot } from "@/lib/data";
 import { factsAboutMember } from "@/lib/facts";
@@ -56,13 +57,13 @@ export default async function MemberPage({ params }: Props) {
     <main>
       <div className="member-head">
         <ButtonLink href={`/groups/${group.slug}`}><Icon name="left" />{group.name}</ButtonLink>
-        <nav aria-label={t.chooseMember} className="member-tabs">
+        <SwipeRow label={t.chooseMember} className="member-tabs" current={m.slug}>
           {members.map((x) => (
             <Link key={x.slug} href={memberHref(group, x)} aria-current={x === m ? "page" : undefined} className={`btn lively ${x === m ? "btn-pink" : "btn-surface"}`}>
               <AnimalFace animal={x.animal} size={32} feeling={x === m ? "happy" : undefined} />{x.name}
             </Link>
           ))}
-        </nav>
+        </SwipeRow>
       </div>
       <div className="member">
         <div className="member-photo lively">

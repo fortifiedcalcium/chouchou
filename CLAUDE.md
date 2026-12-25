@@ -14,6 +14,7 @@ Good to know:
 - The birthday banner and the pink "Next birthday" card show the photo of whoever is next, or everyone who shares that day. Without a photo they show only the star.
 - The site is in English, Korean and Japanese. English is at the plain addresses, the others under `/ko` and `/ja`. The real pages are in `src/app/[lang]`; `src/app/(en)` only points to them. A new page needs both. The globe button remembers the choice in the browser, and `/admin` is English only.
 - All interface words are in `src/lib/i18n/words.ts`, names in `names.ts`, facts in `facts.ko.ts` and `facts.ja.ts`. Change every language together, then run `npm run fonts`, which rebuilds the small Korean and Japanese font files (Noto Sans KR, Black Han Sans, M PLUS Rounded 1c, Dela Gothic One). Use spellings published in Korea or Japan, never guessed ones.
+- Pages must look the same for 4 members as for 9. Members and groups to choose from sit on one line (`src/components/swipe-row.tsx`), never two. The sticker sheet and the poll show everyone, with the last line centered.
 - Home features a "Group of the week" (`src/lib/week.ts`): the groups take turns in the order of `data.ts`, Monday to Sunday in UTC, the same for everyone. It needs no upkeep. The group photo shows beside the name once it is uploaded.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
