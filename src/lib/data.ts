@@ -170,8 +170,10 @@ export const groupSlot = (group: Group) => `group-${group.slug}`;
 export const memberSlot = (group: Group, member: Member) => `member-${group.slug}-${member.slug}`;
 export const coverSlot = (group: Group) => `cover-${group.slug}`;
 
-export const photoSlots: { slot: string; label: string }[] = groups.flatMap((g) => [
-  { slot: groupSlot(g), label: `${g.name}, group photo` },
-  ...g.members.map((m) => ({ slot: memberSlot(g, m), label: `${g.name}, ${m.name}` })),
-  { slot: coverSlot(g), label: `${g.name}, album cover` },
-]);
+export type PhotoSlot = { slot: string; label: string };
+export const photoSlotsOf = (g: Group): PhotoSlot[] => [
+  { slot: groupSlot(g), label: "Group photo" },
+  ...g.members.map((m) => ({ slot: memberSlot(g, m), label: m.name })),
+  { slot: coverSlot(g), label: "Album cover" },
+];
+export const photoSlots = groups.flatMap(photoSlotsOf);

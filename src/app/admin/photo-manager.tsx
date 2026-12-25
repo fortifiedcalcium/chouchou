@@ -3,11 +3,9 @@
 import { useState } from "react";
 import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
-import { photoSlots } from "@/lib/data";
-import { MAX_TOTAL, type PhotoRow } from "@/lib/photo-rules";
-import { PhotoDialog, type ReadyPhoto } from "./photo-dialog";
-
-const readable = (bytes: number) => (bytes < 1e6 ? `${Math.max(1, Math.round(bytes / 1e3))} KB` : bytes < 1e9 ? `${(bytes / 1e6).toFixed(1)} MB` : `${(bytes / 1e9).toFixed(1)} GB`);
+import { groups, photoSlotsOf, type Group } from "@/lib/data";
+import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
+import { GroupPhotos, type ReadyPhoto } from "./group-photos";
 
 async function send<T>(key: string, method: string, query = "", body?: FormData): Promise<T> {
   const response = await fetch(`/api/admin/photos${query}`, { method, body, headers: { "x-admin-key": key } });
@@ -20,11 +18,9 @@ const message = (error: unknown) => (error instanceof Error ? error.message : "S
 export function PhotoManager() {
   const [key, setKey] = useState("");
   const [photos, setPhotos] = useState<Record<string, PhotoRow>>();
-  const [notes, setNotes] = useState<Record<string, string>>({});
   const [busy, setBusy] = useState<string>();
-  const [adding, setAdding] = useState<(typeof photoSlots)[number]>();
+  const [adding, setAdding] = useState<{ group: Group; first?: string }>();
   const [problem, setProblem] = useState("");
-  const note = (slot: string, text: string) => setNotes((n) => ({ ...n, [slot]: text }));
 
   async function open(e: React.FormEvent) {
     e.preventDefault();
@@ -37,13 +33,12 @@ export function PhotoManager() {
     }
   }
 
-  async function save(slot: string, { sizes, before }: ReadyPhoto) {
+  async function save(slot: string, { sizes }: ReadyPhoto) {
     const form = new FormData();
     form.set("slot", slot);
     for (const [size, blob] of Object.entries(sizes)) form.set(size, blob, `${size}.webp`);
     const saved = await send<PhotoRow>(key, "POST", "", form);
     setPhotos((p) => ({ ...p, [slot]: saved }));
-    note(slot, `Saved. Before: ${readable(before)}. After: ${readable(saved.bytes)} for both sizes.`);
   }
 
   async function getPicture(link: string) {
@@ -55,12 +50,12 @@ export function PhotoManager() {
 
   async function remove(slot: string) {
     setBusy(slot);
+    setProblem("");
     try {
       await send(key, "DELETE", `?slot=${encodeURIComponent(slot)}`);
       setPhotos((p) => { const { [slot]: _, ...rest } = p ?? {}; return rest; });
-      note(slot, "Removed.");
     } catch (error) {
-      note(slot, message(error));
+      setProblem(message(error));
     }
     setBusy(undefined);
   }
@@ -85,25 +80,37 @@ export function PhotoManager() {
       <p className="admin-intro">Only upload photos you are allowed to use. New photos show on the site within about a minute.</p>
       <Bar percent={(used / MAX_TOTAL) * 100} />
       <p className="muted admin-used">{readable(used)} of {readable(MAX_TOTAL)} used</p>
-      <ul className="admin-list">
-        {photoSlots.map(({ slot, label }) => {
-          const photo = photos[slot];
-          return (
-            <li key={slot}>
-              <div className="admin-thumb">{photo ? <img src={`/photos/${slot}/${photo.version}-480.webp`} alt="" className="photo-img" /> : "Photo"}</div>
-              <div className="admin-text"><b>{label}</b><span aria-live="polite" className="muted">{notes[slot] ?? (photo ? readable(photo.bytes) : "No photo yet")}</span></div>
-              <div className="row">
-                <Button look={photo ? "quiet" : "pink"} disabled={Boolean(busy)} onClick={() => setAdding({ slot, label })}>{photo ? "Replace" : "Add photo"}<span className="vh"> for {label}</span></Button>
-                {photo && <Button look="outline" disabled={Boolean(busy)} aria-label={`Remove photo for ${label}`} onClick={() => remove(slot)}>Remove</Button>}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+      <p role="alert" className="is-problem">{problem}</p>
+      {groups.map((group) => {
+        const slots = photoSlotsOf(group);
+        const done = slots.filter(({ slot }) => photos[slot]).length;
+        return (
+          <section key={group.slug} className="admin-group">
+            <div className="admin-group-head">
+              <div><h2>{group.name}</h2><p className="muted">{done} of {slots.length} photos added</p></div>
+              <Button look="pink" onClick={() => setAdding({ group })}>Add photos<span className="vh"> for {group.name}</span></Button>
+            </div>
+            <ul className="admin-spaces">
+              {slots.map(({ slot, label }) => {
+                const photo = photos[slot];
+                return (
+                  <li key={slot}>
+                    <button type="button" className={photo ? "admin-thumb" : "admin-thumb is-empty"} aria-label={`${photo ? "Replace" : "Add"} ${group.name}, ${label}`} onClick={() => setAdding({ group, first: slot })}>
+                      {photo ? <img src={`/photos/${slot}/${photo.version}-480.webp`} alt="" className="photo-img" /> : "+"}
+                    </button>
+                    {label}
+                    {photo && <button type="button" className="admin-remove" disabled={Boolean(busy)} aria-label={`Remove ${group.name}, ${label}`} onClick={() => remove(slot)}>Remove</button>}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        );
+      })}
       {adding && (
-        <PhotoDialog
-          key={adding.slot} label={adding.label} replaces={Boolean(photos[adding.slot])} getPicture={getPicture}
-          onSave={(photo) => save(adding.slot, photo)} onClose={() => setAdding(undefined)}
+        <GroupPhotos
+          title={adding.group.name} slots={photoSlotsOf(adding.group)} first={adding.first} taken={(slot) => Boolean(photos[slot])}
+          getPicture={getPicture} onSave={save} onClose={() => setAdding(undefined)}
         />
       )}
     </>

@@ -56,7 +56,7 @@ Good to know:
 - The server accepts only real WebP (check the RIFF/WEBP bytes) under a size cap, and only for known photo slots.
 - Record each file's bytes in D1 and refuse uploads that would pass 8 GB in total.
 - Replacing a photo deletes the old files. Give each upload a new versioned file name so it can be cached for a year.
-- `/admin` takes a photo three ways: a file, a pasted or dropped picture, or a pasted link. All go through the same conversion, and the owner sees a preview before saving.
+- `/admin` has one section per group. The owner adds many photos at once (files, dropped or pasted pictures, pasted links), says which space each is for, and saves them together. File names can pre-fill the space (`src/lib/match-photo.ts`). Never guess who is in a picture.
 - For links, `/api/admin/picture` fetches the picture. Keep it behind the key, https and public sites only (each redirect is checked), 15 MB at most, and check the file's own bytes (`src/lib/fetch-picture.ts`). It stores nothing.
 - Upload lives on an `/admin` page protected by an `ADMIN_KEY` secret until login exists. Show size before and after.
 - HEIC files may not open in every browser: show a clear message asking for JPG or PNG.
