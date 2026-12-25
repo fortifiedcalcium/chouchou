@@ -20,7 +20,7 @@ async function open(path, { today = TODAY, ...options } = {}) {
   const page = await context.newPage();
   // The same day every time, so the ad can be made again.
   await page.clock.setFixedTime(new Date(today));
-  await page.route("**/api/photos", (r) => r.fulfill({ json: Object.fromEntries(photos.map((p) => [p, "ad"])) }));
+  await page.route("**/api/photos", (r) => r.fulfill({ json: Object.fromEntries(photos.map((p) => [p, "ad 50 0 100"])) }));
   await page.route("**/photos/*/*", (r) => r.fulfill({ path: `${PHOTOS}${r.request().url().split("/").at(-2)}.webp`, contentType: "image/webp" }));
   await page.goto(SITE + path);
   await page.addStyleTag({ content: ".site-footer, .bottom-menu, nav[aria-label='Main'] { visibility: hidden !important; }" });

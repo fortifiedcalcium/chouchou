@@ -1,4 +1,4 @@
-import { isWebp, MAX_BYTES, MAX_TOTAL, photoKey, SIZES, type PhotoRow, type Size } from "./photo-rules";
+import { isWebp, MAX_BYTES, MAX_TOTAL, photoKey, SIZES, START, type PhotoRow, type Size } from "./photo-rules";
 
 // Server side of photo files, for the owner's uploads and for photos contributors send.
 export type PhotoFile = { size: Size; data: Uint8Array<ArrayBuffer> };
@@ -9,7 +9,7 @@ const bytesOf = (files: PhotoFile[]) => files.reduce((sum, f) => sum + f.data.le
 export const waitingKey = (id: string, size: Size) => `waiting/${id}-${size}.webp`;
 export const deleteWaiting = (env: CloudflareEnv, ids: string[]) => (ids.length ? env.PHOTOS.delete(ids.flatMap((id) => SIZES.map((s) => waitingKey(id, s)))) : undefined);
 export const deleteFiles = (env: CloudflareEnv, slot: string, version: string) => env.PHOTOS.delete(SIZES.map((s) => photoKey(slot, version, s)));
-export const findPhoto = (env: CloudflareEnv, slot: string) => env.DB.prepare("SELECT slot, version, bytes FROM photos WHERE slot = ?").bind(slot).first<PhotoRow>();
+export const findPhoto = (env: CloudflareEnv, slot: string) => env.DB.prepare("SELECT slot, version, bytes, place, zoom FROM photos WHERE slot = ?").bind(slot).first<PhotoRow>();
 const put = (env: CloudflareEnv, files: PhotoFile[], key: (size: Size) => string) => Promise.all(files.map((f) => env.PHOTOS.put(key(f.size), f.data, { httpMetadata: { contentType: "image/webp" } })));
 
 /** Both sizes from a form, checked by their own bytes. */
@@ -30,15 +30,17 @@ export async function readPhoto(form: FormData | null): Promise<PhotoFile[] | Re
 export async function storePhoto(env: CloudflareEnv, slot: string, files: PhotoFile[]): Promise<PhotoRow | Refusal> {
   const bytes = bytesOf(files);
   const version = crypto.randomUUID();
+  // A new picture starts in the usual place: the old one's spot would not fit it.
+  const place = `${START.x} ${START.y}`;
   const old = await findPhoto(env, slot);
   try {
     await put(env, files, (size) => photoKey(slot, version, size));
     // The storage limit is checked inside the write itself, so two uploads at once cannot both slip under it.
     const saved = await env.DB.prepare(
-      `INSERT INTO photos (slot, version, bytes)
-       SELECT ?1, ?2, ?3 WHERE (SELECT COALESCE(SUM(bytes), 0) FROM photos WHERE slot <> ?1) + (SELECT COALESCE(SUM(bytes), 0) FROM suggestions) + ?3 <= ?4
-       ON CONFLICT (slot) DO UPDATE SET version = excluded.version, bytes = excluded.bytes, updated_at = CURRENT_TIMESTAMP`,
-    ).bind(slot, version, bytes, MAX_TOTAL).run();
+      `INSERT INTO photos (slot, version, bytes, place, zoom)
+       SELECT ?1, ?2, ?3, ?5, ?6 WHERE (SELECT COALESCE(SUM(bytes), 0) FROM photos WHERE slot <> ?1) + (SELECT COALESCE(SUM(bytes), 0) FROM suggestions) + ?3 <= ?4
+       ON CONFLICT (slot) DO UPDATE SET version = excluded.version, bytes = excluded.bytes, place = excluded.place, zoom = excluded.zoom, updated_at = CURRENT_TIMESTAMP`,
+    ).bind(slot, version, bytes, MAX_TOTAL, place, START.zoom).run();
     if (saved.meta.changes === 0) {
       await deleteFiles(env, slot, version);
       return { status: 507, error: "Photo storage is full (8 GB). Remove a photo first." };
@@ -48,7 +50,7 @@ export async function storePhoto(env: CloudflareEnv, slot: string, files: PhotoF
     throw error;
   }
   if (old) await deleteFiles(env, slot, old.version);
-  return { slot, version, bytes };
+  return { slot, version, bytes, place, zoom: START.zoom };
 }
 
 /** Keeps a contributor's photo out of sight until the owner looks at it. False when they have too many waiting or storage is full. */

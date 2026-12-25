@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimalFace, SCALLOP_200, type Animal, type Feeling } from "./art";
-import { groupSlot, memberSlot, type Group, type Member, type Shape } from "@/lib/data";
+import { sizeFor, spotOf, spotStyle } from "@/lib/photo-rules";
+import { groups, groupSlot, memberSlot, type Group, type Member, type Shape } from "@/lib/data";
 
 // Pages are pre-built, so the list of uploaded photos is fetched once per visit.
 let request: Promise<Record<string, string>> | undefined;
@@ -23,10 +24,15 @@ function usePhoto(slot: string) {
 
 /** The uploaded photo for a slot, or a labelled placeholder. */
 export function Photo({ slot, label, alt, large }: { slot: string; label: React.ReactNode; alt: string; large?: boolean }) {
-  const [version, setVersion] = usePhoto(slot);
-  if (!version) return <>{label}</>;
-  return <img src={`/photos/${slot}/${version}-${large ? 1200 : 480}.webp`} alt={alt} className="photo-img" onError={() => setVersion(undefined)} />;
+  const [saved, setSaved] = usePhoto(slot);
+  if (!saved) return <>{label}</>;
+  const [version, x, y, zoom] = saved.split(" ");
+  const spot = spotOf({ place: `${x} ${y}`, zoom: Number(zoom) });
+  return <img src={`/photos/${slot}/${version}-${sizeFor(spot, large)}.webp`} alt={alt} className="photo-img" style={spotStyle(spot)} onError={() => setSaved(undefined)} />;
 }
+
+/** The shape of a group's photo on the Groups page. */
+export const groupShape = (g: Group) => (["circle", "square", "egg", "dome"] as const)[groups.indexOf(g) % 4];
 
 /** A photo in a sticker frame. Sizes come from the CSS class. */
 export function Frame({ className, shape, tint, ring = "var(--pink)", animal, animalClass, feeling, children }: {

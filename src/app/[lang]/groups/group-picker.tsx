@@ -3,13 +3,12 @@
 import { useState } from "react";
 import { useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
-import { Frame, Photo } from "@/components/photo";
+import { Frame, groupShape, Photo } from "@/components/photo";
 import { SiteSearch } from "@/components/site-search";
 import { Button, ButtonLink, StarButton } from "@/components/ui";
 import { groups, groupSlot } from "@/lib/data";
 import { toggle, useSaved } from "@/lib/saved";
 
-const shapes = ["circle", "square", "egg", "dome"] as const;
 
 export function GroupPicker() {
   const t = useWords();
@@ -32,7 +31,7 @@ export function GroupPicker() {
       <div className="groups-grid">
         {shown.map((g) => (
           <div key={g.slug} className="group-card lively">
-            <Frame className="frame-card" shape={shapes[groups.indexOf(g) % 4]} tint={g.tint} ring={g.ring}>
+            <Frame className="frame-card" shape={groupShape(g)} tint={g.tint} ring={g.ring}>
               <Photo slot={groupSlot(g)} label={t.photo} alt={g.name} />
             </Frame>
             <h2 className={g.name.length > 10 ? "is-long" : undefined}>{g.name}</h2>

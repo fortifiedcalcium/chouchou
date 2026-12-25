@@ -66,7 +66,7 @@ The build starts with the checks in `tests/` (`npm test`, about a second) and en
 - `public/anthracite.svg` is the owner's own Anthracite logo, shown small in the footer. Never redraw it. It takes the site's green (`--green`) through a CSS mask, as the owner asked.
 - Member photos on the group pages take turns in a circle, a rounded square, a scalloped circle and a pill. The design had a star instead of the scallop, but it cut off faces, so the owner had it changed.
 - Spacing uses one scale on every page: 4, 8, 12, 16, 20, 24, 32, 40, 48, 56, 64, 80 px. The pink ring of a photo frame counts as part of the frame, so gaps between frames are what you see.
-- Photos are lined up from the top in every frame (`.photo-img`), so a tall photo loses its bottom, never the face.
+- Photos are lined up from the top in every frame, so a tall photo loses its bottom, never the face. The owner can move and zoom each one with Adjust on `/admin` (`adjust-photo.tsx`): only the place is saved (`place` and `zoom` in the `photos` table), the file stays whole, and a new photo starts from the top again. `spotStyle` in `src/lib/photo-rules.ts` draws it everywhere.
 - Photo spaces stay as labelled placeholders until the owner uploads photos they may use.
 - Never invent votes, quotes or facts about real people. Vote counts start at 0.
 

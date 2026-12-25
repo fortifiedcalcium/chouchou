@@ -4,15 +4,16 @@ import { useState } from "react";
 import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
-import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
+import { MAX_TOTAL, readable, spotOf, spotStyle, type PhotoRow, type Spot } from "@/lib/photo-rules";
 import { rememberOwner } from "@/lib/owner";
 import { during } from "@/lib/waiting";
 import { Applications } from "./applications";
+import { AdjustPhoto } from "./adjust-photo";
 import { AdminNames } from "./admin-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
 import { Suggestions } from "./suggestions";
 
-async function send<T>(key: string, method: string, query = "", body?: FormData): Promise<T> {
+async function send<T>(key: string, method: string, query = "", body?: FormData | string): Promise<T> {
   const response = await fetch(`/api/admin/photos${query}`, { method, body, headers: { "x-admin-key": key } });
   const data = await response.json().catch(() => null);
   if (!response.ok) throw new Error(data?.error ?? "Something went wrong. Please try again.");
@@ -28,6 +29,7 @@ export function PhotoManager() {
   const [photos, setPhotos] = useState<Record<string, PhotoRow>>();
   const [busy, setBusy] = useState<string>();
   const [adding, setAdding] = useState<{ group: Group; first?: string }>();
+  const [adjusting, setAdjusting] = useState<{ group: Group; label: string; photo: PhotoRow }>();
   const [problem, setProblem] = useState("");
   const [view, setView] = useState<View>("Photos");
 
@@ -52,6 +54,11 @@ export function PhotoManager() {
     form.set("slot", slot);
     for (const [size, blob] of Object.entries(sizes)) form.set(size, blob, `${size}.webp`);
     const saved = await during(send<PhotoRow>(key, "POST", "", form));
+    setPhotos((p) => ({ ...p, [slot]: saved }));
+  }
+
+  async function adjust({ slot, version }: PhotoRow, spot: Spot) {
+    const saved = await during(send<PhotoRow>(key, "PATCH", "", JSON.stringify({ slot, version, spot })));
     setPhotos((p) => ({ ...p, [slot]: saved }));
   }
 
@@ -98,7 +105,7 @@ export function PhotoManager() {
     <>
       <h1 className="title">Photos</h1>
       {tabs}
-      <p className="admin-intro">Only upload photos you are allowed to use. New photos show on the site within about a minute.</p>
+      <p className="admin-intro">Only upload photos you are allowed to use. To move or zoom a photo, tap Adjust under it. Changes show on the site within about a minute.</p>
       <Bar percent={(used / MAX_TOTAL) * 100} />
       <p className="muted admin-used">{readable(used)} of {readable(MAX_TOTAL)} used</p>
       <p role="alert" className="is-problem">{problem}</p>
@@ -117,10 +124,11 @@ export function PhotoManager() {
                 return (
                   <li key={slot}>
                     <button type="button" className={photo ? "admin-thumb" : "admin-thumb is-empty"} aria-label={`${photo ? "Replace" : "Add"} ${group.name}, ${label}`} onClick={() => setAdding({ group, first: slot })}>
-                      {photo ? <img src={`/photos/${slot}/${photo.version}-480.webp`} alt="" className="photo-img" /> : "+"}
+                      {photo ? <img src={`/photos/${slot}/${photo.version}-480.webp`} alt="" className="photo-img" style={spotStyle(spotOf(photo))} /> : "+"}
                     </button>
                     {label}
-                    {photo && <button type="button" className="admin-remove" disabled={Boolean(busy)} aria-label={`Remove ${group.name}, ${label}`} onClick={() => remove(slot)}>Remove</button>}
+                    {photo && <button type="button" className="admin-link" disabled={Boolean(busy)} aria-label={`Adjust ${group.name}, ${label}`} onClick={() => setAdjusting({ group, label, photo })}>Adjust</button>}
+                    {photo && <button type="button" className="admin-link" disabled={Boolean(busy)} aria-label={`Remove ${group.name}, ${label}`} onClick={() => remove(slot)}>Remove</button>}
                   </li>
                 );
               })}
@@ -128,6 +136,7 @@ export function PhotoManager() {
           </section>
         );
       })}
+      {adjusting && <AdjustPhoto {...adjusting} onSave={(spot) => adjust(adjusting.photo, spot)} onClose={() => setAdjusting(undefined)} />}
       {adding && (
         <GroupPhotos
           title={adding.group.name} slots={photoSlotsOf(adding.group)} first={adding.first} taken={(slot) => Boolean(photos[slot])}

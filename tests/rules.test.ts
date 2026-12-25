@@ -9,7 +9,7 @@ import { cleanStyle, isCode, PLAIN } from "@/lib/fan-rules";
 import { pictureType, publicAddress } from "@/lib/fetch-picture";
 import { slotFromName } from "@/lib/match-photo";
 import { checkNickname } from "@/lib/nickname";
-import { isWebp } from "@/lib/photo-rules";
+import { cleanSpot, isWebp, spotOf, START } from "@/lib/photo-rules";
 import { groups, photoSlotsOf } from "@/lib/data";
 import { cleanChange, cleanSaved, NOTHING } from "@/lib/saved-rules";
 
@@ -71,6 +71,13 @@ test("only real WebP files are stored", () => {
   assert.ok(!isWebp(new Uint8Array([0xff, 0xd8, 0xff, ...new Array(30).fill(0)])));
   assert.equal(pictureType(new Uint8Array([0xff, 0xd8, 0xff])), "image/jpeg");
   assert.equal(pictureType(new Uint8Array(Buffer.from("<svg onload=x>"))), null);
+});
+
+test("a photo's place stays inside its frame", () => {
+  assert.deepEqual(cleanSpot({ x: 33.333, y: 0, zoom: 150.4 }), { x: 33.3, y: 0, zoom: 150 });
+  for (const bad of [null, {}, { x: -1, y: 0, zoom: 100 }, { x: 0, y: 101, zoom: 100 }, { x: 0, y: 0, zoom: 99 }, { x: 0, y: 0, zoom: 301 }, { x: "0", y: 0, zoom: 100 }, { x: NaN, y: 0, zoom: 100 }]) assert.equal(cleanSpot(bad), null, JSON.stringify(bad));
+  assert.deepEqual(spotOf({ place: "12.5 40", zoom: 200 }), { x: 12.5, y: 40, zoom: 200 });
+  assert.deepEqual(spotOf({ place: "oops", zoom: 100 }), START);
 });
 
 test("pasted links may only lead to public websites", () => {
