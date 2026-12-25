@@ -39,12 +39,15 @@ function statements(env: CloudflareEnv, userId: string, change: Change) {
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getUser(request);
-  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0 } satisfies Me);
-  const [saved, asks] = await Promise.all([
+  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0, face: null } satisfies Me);
+  const [saved, fan] = await Promise.all([
     load(env, user.id),
-    env.DB.prepare("SELECT COUNT(*) AS n FROM friends WHERE other = ? AND accepted = 0").bind(user.id).first<{ n: number }>(),
+    env.DB.prepare(
+      `SELECT (SELECT COUNT(*) FROM friends WHERE other = ?1 AND accepted = 0) AS asks,
+         (SELECT json_object('animal', animal, 'color', color, 'wears', wears) FROM fans WHERE user_id = ?1) AS face`,
+    ).bind(user.id).first<{ asks: number; face: string | null }>(),
   ]);
-  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: asks?.n ?? 0 } satisfies Me);
+  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: fan?.asks ?? 0, face: fan?.face ? JSON.parse(fan.face) : null } satisfies Me);
 }
 
 export async function POST(request: Request) {

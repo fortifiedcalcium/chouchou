@@ -1,4 +1,5 @@
 import { everyone, groups, memberId } from "./data";
+import type { Face } from "./fan-rules";
 
 // Shared by the browser and the server.
 export const LISTS = ["follows", "stickers", "reminders"] as const;
@@ -8,7 +9,7 @@ export type Saved = Record<ListName, string[]> & { votes: Record<string, string>
 export const NOTHING: Saved = { follows: [], stickers: [], reminders: [], votes: {} };
 
 export type Change = { list: ListName; item: string; on: boolean } | { group: string; vote: string | null } | { merge: Saved };
-export type Me = { login: boolean; user: { name: string; email: string } | null; saved: Saved | null; /** Friend requests waiting for an answer. */ asks: number };
+export type Me = { login: boolean; user: { name: string; email: string } | null; saved: Saved | null; /** Friend requests waiting for an answer. */ asks: number; /** The dressed-up animal for the account button. Null without a fan card. */ face: Face | null };
 
 const groupIds = new Set(groups.map((g) => g.slug));
 const memberIds = new Set(everyone.map(({ group, member }) => memberId(group, member)));

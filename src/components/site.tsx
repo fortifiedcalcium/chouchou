@@ -3,7 +3,8 @@
 import { useTheme } from "next-themes";
 import { useAccount } from "@/lib/saved";
 import { skies } from "@/lib/sky";
-import { STAR_24 } from "./art";
+import { AnimalFace, STAR_24 } from "./art";
+import { colorsOf } from "./fan-look";
 import { LangSwitch, Link, usePath, useWords } from "./lang";
 import { PhoneLogo } from "./logo";
 import { Icon, Star, type IconName } from "./ui";
@@ -54,7 +55,7 @@ function AccountLink() {
   const asks = me?.asks ?? 0;
   return (
     <Link href="/account" aria-label={name ? (asks ? `${t.account}, ${t.newAsks(asks)}` : t.account) : t.signIn} className="btn btn-surface round account-link">
-      {name ? <span aria-hidden="true">{[...name][0].toUpperCase()}</span> : <Icon name="person" />}
+      {me?.face ? <span className="account-face" style={{ background: colorsOf(me.face.color).tint }}><AnimalFace animal={me.face.animal} wears={me.face.wears} size={36} /></span> : name ? <span aria-hidden="true">{[...name][0].toUpperCase()}</span> : <Icon name="person" />}
       {asks > 0 && <span aria-hidden="true" className="asks-dot">{asks}</span>}
     </Link>
   );

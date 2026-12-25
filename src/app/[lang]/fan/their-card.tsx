@@ -2,9 +2,10 @@
 
 import { useEffect, useState } from "react";
 import { AnimalFace } from "@/components/art";
+import { FanFavorite, FanLook } from "@/components/fan-look";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
-import { Frame, Photo } from "@/components/photo";
+import { Photo } from "@/components/photo";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import { memberHref, memberId, memberSlot } from "@/lib/data";
 import { fanPath, type FanCard, type FriendAction } from "@/lib/fan-rules";
@@ -65,7 +66,7 @@ export function TheirCard({ code }: { code: string }) {
   }
   const act = (action: FriendAction) => run(() => friend(code, action));
 
-  const { nickname, animal, follows, stickers, relation } = card;
+  const { nickname, favorite, follows, stickers, relation } = card;
   const groups = groupsIn(lang);
   const sheets = groups.map((group) => ({ group, has: group.members.filter((m) => stickers.includes(memberId(group, m))) })).filter(({ has }) => has.length > 0);
   const add = <Button look="pink" disabled={busy || !mine} onClick={(e) => { if (!mine?.fan) return setMaking(true); celebrate(e.currentTarget); act("add"); }}>{relation === "asked" ? t.accept : t.addFriend}</Button>;
@@ -73,9 +74,10 @@ export function TheirCard({ code }: { code: string }) {
   return (
     <div className="fan-page">
       <div className="account">
-        <Frame className="frame-fan" shape="scallop" tint="var(--yellow)"><AnimalFace animal={animal} size={118} feeling="happy" /></Frame>
+        <FanLook {...card} />
         <h1 className="title">{nickname}</h1>
         <p className="muted">{t.cardFan}</p>
+        <FanFavorite id={favorite} />
         {relation === "asked" && <p>{t.wantsFriend(nickname)}</p>}
         {relation === "me" ? (
           <><p>{t.itsYou}</p><ButtonLink look="pink" href="/fan">{t.myFanCard}<Icon name="right" /></ButtonLink></>

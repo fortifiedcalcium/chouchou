@@ -1,12 +1,15 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { FanFavorite, FanLook } from "@/components/fan-look";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import { inLang } from "@/lib/i18n/lang";
-import { leave, signIn, useAccount, useWaitForAccount } from "@/lib/saved";
+import { leave, signIn, useAccount, useSaved } from "@/lib/saved";
+import { useMyFan } from "@/lib/use-my-fan";
 import { during } from "@/lib/waiting";
+import { CardForm } from "../fan/card-form";
 
 const never = () => () => {};
 
@@ -25,7 +28,9 @@ export function Account() {
   const lang = useLang();
   const t = useWords();
   const { me } = useAccount();
-  useWaitForAccount();
+  const { mine, failed, change } = useMyFan();
+  const { stickers, follows } = useSaved();
+  const [styling, setStyling] = useState(false);
   const [busy, setBusy] = useState(false);
   const [sure, setSure] = useState(false);
   const [problem, setProblem] = useState("");
@@ -44,7 +49,7 @@ export function Account() {
     setBusy(false);
   }
 
-  if (!me) return <div className="account" aria-busy="true"><Mascot size={150} /><h1 className="title">{t.account}</h1></div>;
+  if (!me || (me.user && !mine && !failed)) return <div className="account" aria-busy="true"><Mascot size={150} /><h1 className="title">{t.account}</h1></div>;
 
   if (!me.user) {
     return (
@@ -59,14 +64,27 @@ export function Account() {
     );
   }
 
+  const fan = mine?.fan;
+  if (styling) {
+    return (
+      <div className="account">
+        <h1 className="title">{t.makeItYours}</h1>
+        <CardForm fan={fan} saveWord={t.save} onSave={async (card) => { await change(card); setStyling(false); }} onCancel={() => setStyling(false)} />
+      </div>
+    );
+  }
+
   return (
     <div className="account">
-      <Mascot size={150} />
-      <h1 className="title">{t.hi(me.user.name)}</h1>
+      {fan ? <FanLook {...fan} /> : <Mascot size={150} />}
+      <h1 className="title">{t.hi(fan?.nickname ?? me.user.name)}</h1>
+      {fan && <FanFavorite id={fan.favorite} />}
+      <p>{t.cardStickers(stickers.length)} · {t.followingCount(follows.length)}</p>
       <p className="muted">{me.user.email}</p>
       <p role="alert" className="account-problem">{shown}</p>
       <div className="row">
-        <ButtonLink look="pink" href="/fan">{me.asks > 0 ? t.newAsks(me.asks) : t.fanCard}<Icon name="right" /></ButtonLink>
+        {mine && <Button look="pink" onClick={() => setStyling(true)}>{t.makeItYours}</Button>}
+        <ButtonLink href="/fan">{me.asks > 0 ? t.newAsks(me.asks) : t.fanCard}<Icon name="right" /></ButtonLink>
         <ButtonLink href="/stickers">{t.openSheet}</ButtonLink>
         <Button disabled={busy} onClick={() => run(() => leave("sign-out"))}>{t.signOut}</Button>
       </div>

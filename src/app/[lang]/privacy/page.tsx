@@ -27,15 +27,15 @@ const text: Record<Lang, React.ReactNode> = {
       <ul>
         <li>your name, your email address and the ID number Google gives your account</li>
         <li>your stickers, follows, reminders, poll votes and cheers</li>
-        <li>if you make a fan card: your nickname, your animal, your friends, friend requests and anyone you block</li>
+        <li>if you make a fan card: your nickname, your animal, its color and outfit, the favorite and the line you picked, your friends, friend requests and anyone you block</li>
         <li>when you signed in, and until when you stay signed in</li>
       </ul>
       <p>We do not keep your Google photo, and we never see your Google password. We cannot read your Gmail, contacts or anything else in your Google account.</p>
       <p>Other visitors see only the total number of votes and cheers, never who sent them. Beside the cheers we show the animals of the latest fans, without nicknames.</p>
 
       <h2 className="subtitle">Your fan card</h2>
-      <p>A fan card is private until you choose to share it. While you share it, anyone who has your card, QR code or link can see your nickname, your animal, the groups you follow and the stickers you collected. They never see your real name, email, votes, cheers or reminders.</p>
-      <p>The QR code holds only a link with a random code. If you ask someone to be friends, they see your nickname and animal, even if your card is private. Friends keep seeing those until one of you removes the other. The site owner can see nicknames and hide ones that break the rules.</p>
+      <p>A fan card is private until you choose to share it. While you share it, anyone who has your card, QR code or link can see your nickname, your animal with its color and outfit, the favorite and the line you picked, the groups you follow and the stickers you collected. They never see your real name, email, votes, cheers or reminders.</p>
+      <p>The QR code holds only a link with a random code. If you ask someone to be friends, they see your nickname and your animal with its outfit, even if your card is private. Friends keep seeing those until one of you removes the other. The site owner can see nicknames and hide ones that break the rules.</p>
       <p>On <Link href="/fan">your fan card</Link> you can stop sharing, get a new code, block someone or delete the card. Pictures of your card that you already gave to others stay with them, but the old code stops working.</p>
 
       <h2 className="subtitle">Cookies</h2>
@@ -66,15 +66,15 @@ const text: Record<Lang, React.ReactNode> = {
       <ul>
         <li>이름, 이메일 주소, Google이 계정에 부여한 ID 번호</li>
         <li>스티커, 팔로우, 알림, 투표, 응원</li>
-        <li>팬 카드를 만들었다면 닉네임, 동물, 친구, 친구 신청, 차단한 사람</li>
+        <li>팬 카드를 만들었다면 닉네임, 동물, 색과 소품, 골라 둔 최애와 한마디, 친구, 친구 신청, 차단한 사람</li>
         <li>로그인한 시각과 로그인이 유지되는 기한</li>
       </ul>
       <p>Google 프로필 사진은 보관하지 않고, Google 비밀번호는 볼 수 없어요. Gmail, 연락처 등 Google 계정의 다른 내용도 읽을 수 없어요.</p>
       <p>다른 방문자에게는 전체 투표수와 응원 수만 보이고, 누가 보냈는지는 보이지 않아요. 응원 옆에는 최근에 응원한 팬들의 동물만 닉네임 없이 보여요.</p>
 
       <h2 className="subtitle">팬 카드</h2>
-      <p>팬 카드는 직접 공유하기 전까지 비공개예요. 공유하는 동안에는 카드, QR 코드, 링크를 가진 사람이 닉네임, 동물, 팔로우한 그룹, 모은 스티커를 볼 수 있어요. 실명, 이메일, 투표, 응원, 알림은 절대 보이지 않아요.</p>
-      <p>QR 코드에는 무작위 코드가 들어간 링크만 있어요. 친구 신청을 하면 카드가 비공개여도 상대에게 닉네임과 동물이 보여요. 친구에게는 둘 중 한 명이 친구를 삭제할 때까지 계속 보여요. 사이트 운영자는 닉네임을 볼 수 있고, 규칙에 맞지 않으면 가릴 수 있어요.</p>
+      <p>팬 카드는 직접 공유하기 전까지 비공개예요. 공유하는 동안에는 카드, QR 코드, 링크를 가진 사람이 닉네임, 색과 소품으로 꾸민 동물, 골라 둔 최애와 한마디, 팔로우한 그룹, 모은 스티커를 볼 수 있어요. 실명, 이메일, 투표, 응원, 알림은 절대 보이지 않아요.</p>
+      <p>QR 코드에는 무작위 코드가 들어간 링크만 있어요. 친구 신청을 하면 카드가 비공개여도 상대에게 닉네임과 꾸민 동물이 보여요. 친구에게는 둘 중 한 명이 친구를 삭제할 때까지 계속 보여요. 사이트 운영자는 닉네임을 볼 수 있고, 규칙에 맞지 않으면 가릴 수 있어요.</p>
       <p><Link href="/fan">내 팬 카드</Link>에서 공유를 멈추거나, 새 코드를 받거나, 다른 사람을 차단하거나, 카드를 삭제할 수 있어요. 이미 다른 사람에게 준 카드 이미지는 그 사람에게 남지만, 이전 코드는 작동하지 않아요.</p>
 
       <h2 className="subtitle">쿠키</h2>
@@ -105,15 +105,15 @@ const text: Record<Lang, React.ReactNode> = {
       <ul>
         <li>名前、メールアドレス、Googleがアカウントに付けたID番号</li>
         <li>シール、フォロー、お知らせ、投票、応援</li>
-        <li>ファンカードを作った場合は、ニックネーム、動物、友だち、友だち申請、ブロックした人</li>
+        <li>ファンカードを作った場合は、ニックネーム、動物、色と小物、選んだ推しとひとこと、友だち、友だち申請、ブロックした人</li>
         <li>ログインした日時と、ログインが続く期限</li>
       </ul>
       <p>Googleのプロフィール写真は保存しません。Googleのパスワードを見ることもありません。Gmailや連絡先など、Googleアカウントのほかの内容を読むこともできません。</p>
       <p>ほかの人に見えるのは投票と応援の合計数だけで、誰が送ったかは見えません。応援の横には、最近応援したファンの動物だけを、ニックネームなしで表示します。</p>
 
       <h2 className="subtitle">ファンカード</h2>
-      <p>ファンカードは、自分で共有するまで非公開です。共有している間は、カード、QRコード、リンクを持っている人が、ニックネーム、動物、フォロー中のグループ、集めたシールを見られます。本名、メールアドレス、投票、応援、お知らせは見えません。</p>
-      <p>QRコードに入っているのは、ランダムなコードが付いたリンクだけです。友だち申請をすると、カードが非公開でも、相手にニックネームと動物が見えます。友だちには、どちらかが友だちから削除するまで表示されます。サイトの運営者はニックネームを見ることができ、ルールに合わないものを非表示にできます。</p>
+      <p>ファンカードは、自分で共有するまで非公開です。共有している間は、カード、QRコード、リンクを持っている人が、ニックネーム、色と小物で飾った動物、選んだ推しとひとこと、フォロー中のグループ、集めたシールを見られます。本名、メールアドレス、投票、応援、お知らせは見えません。</p>
+      <p>QRコードに入っているのは、ランダムなコードが付いたリンクだけです。友だち申請をすると、カードが非公開でも、相手にニックネームと飾った動物が見えます。友だちには、どちらかが友だちから削除するまで表示されます。サイトの運営者はニックネームを見ることができ、ルールに合わないものを非表示にできます。</p>
       <p><Link href="/fan">マイファンカード</Link>で、共有をやめる、新しいコードにする、人をブロックする、カードを削除することができます。すでに渡したカードの画像は相手の手元に残りますが、前のコードは使えなくなります。</p>
 
       <h2 className="subtitle">Cookie</h2>

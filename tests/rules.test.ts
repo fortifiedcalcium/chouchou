@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { refuse } from "@/lib/admin";
 import { cheersFor, isBirthdaySomewhere } from "@/lib/cheer-rules";
-import { isCode } from "@/lib/fan-rules";
+import { cleanStyle, isCode, PLAIN } from "@/lib/fan-rules";
 import { pictureType, publicAddress } from "@/lib/fetch-picture";
 import { slotFromName } from "@/lib/match-photo";
 import { checkNickname } from "@/lib/nickname";
@@ -85,4 +85,11 @@ test("file names find the right photo space, and never guess", () => {
   assert.equal(find("stray-kids", "BangChan.jpg"), "member-stray-kids-bang-chan");
   assert.equal(find("stray-kids", "I.N.jpg"), "member-stray-kids-in");
   for (const [group, file] of [["stray-kids", "in the rain.jpg"], ["bts", "V.jpg"], ["izna", "email.jpg"], ["blackpink", "jisoo and lisa.jpg"], ["bts", "IMG_0001.jpg"]]) assert.equal(find(group, file), undefined, file);
+});
+
+test("a fan's style comes only from our lists", () => {
+  const style = { color: "mint", wears: "crown", says: "music", favorite: "bts/v" };
+  assert.deepEqual(cleanStyle({ ...style, email: "x" }), style);
+  assert.deepEqual(cleanStyle(PLAIN), PLAIN);
+  for (const bad of [{ color: "#fff" }, { wears: "hat" }, { says: "write to me" }, { favorite: "bts/nobody" }, { favorite: undefined }]) assert.equal(cleanStyle({ ...style, ...bad }), null, JSON.stringify(bad));
 });

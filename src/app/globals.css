@@ -518,7 +518,7 @@ button { font-family: inherit; cursor: pointer; }
 .fan-people { display: grid; align-content: start; gap: 32px; min-width: 0; }
 .fan-people .subtitle { margin-bottom: 12px; }
 .fan-picture { display: flex; flex-direction: column; align-items: center; gap: 20px; width: 100%; }
-.fan-picture canvas { width: min(100%, 340px); height: auto; border-radius: 30px; box-shadow: 0 6px 0 var(--pink-edge); }
+.fan-picture canvas { width: min(100%, 340px); height: auto; border-radius: 30px; box-shadow: 0 6px 0 color-mix(in srgb, var(--edge, var(--pink)) 80%, black); }
 .account .fan-picture .row { gap: 12px; margin-top: 0; }
 .fan-me { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 24px; }
 .fan-settings { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 8px; }
@@ -545,6 +545,20 @@ button { font-family: inherit; cursor: pointer; }
 .animal-pick input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer; }
 .animal-pick:has(:checked) { border-color: var(--pink); }
 .animal-pick:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
+.card-form .pick-color { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.pick-color .animal-pick { padding: 10px 4px; border-radius: 22px; }
+.color-dot { width: 32px; height: 32px; border-radius: 50%; }
+.card-form .pick-wears { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.card-form > label[for="favorite"], .card-form > label[for="says"] { margin-top: 12px; }
+.card-form select { width: min(100%, 340px); height: 54px; border: 3px solid var(--input-edge); border-radius: 27px; padding: 0 48px 0 20px; appearance: none; background: linear-gradient(45deg, transparent 50%, var(--photo-ink) 50%) right 26px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--photo-ink) 50%) right 20px center / 7px 7px no-repeat, var(--field); color: var(--photo-ink); font: 600 17px var(--body); text-overflow: ellipsis; }
+.card-form > input:focus-visible, .card-form select:focus-visible { outline: none; border-color: var(--focus); }
+.card-form > .fan-look { margin-bottom: 12px; }
+.fan-look { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.fan-says { max-width: 100%; padding: 10px 20px; border-radius: 24px; background: var(--bubble); color: var(--bubble-ink); font-weight: 700; }
+.fan-favorite { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px 10px 12px; border-radius: 36px; background: var(--surface); text-align: left; text-decoration: none; }
+.fan-favorite > span:last-child > * { display: block; font-size: 15px; line-height: 1.3; }
+.fan-favorite > span:last-child > b { font-size: 18px; }
+.account-face { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; }
 .account-delete ul { margin: 8px 0; padding-left: 24px; list-style: disc; text-align: left; }
 .admin-tabs { width: fit-content; margin-top: 16px; }
 

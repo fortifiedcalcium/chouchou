@@ -141,10 +141,10 @@ export function setVote(group: string, vote: string | null) {
   change({ ...saved, votes: vote ? { ...others, [group]: vote } : others }, { group, vote });
 }
 
-/** Keeps the number on the account button right after answering a friend request. */
-export function setAsks(asks: number) {
+/** Keeps the account button right after changing the fan card or answering a friend request. */
+export function setFan(asks: number, face: Me["face"]) {
   const { me } = get();
-  if (me && me.asks !== asks) set({ me: { ...me, asks } });
+  if (me) set({ me: { ...me, asks, face } });
 }
 
 /** Leaves the page for Google. Throws if that is not possible. */
@@ -169,5 +169,5 @@ export async function leave(how: "sign-out" | "delete") {
       : await fetch("/api/auth/sign-out", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
   if (!response.ok) throw new Error(String(response.status));
   const { me } = get();
-  set({ saved: NOTHING, fromAccount: false, countedVotes: {}, problem: false, me: me && { ...me, user: null, saved: null, asks: 0 } });
+  set({ saved: NOTHING, fromAccount: false, countedVotes: {}, problem: false, me: me && { ...me, user: null, saved: null, asks: 0, face: null } });
 }

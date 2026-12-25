@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getUser, getWriter, reply } from "@/lib/auth";
-import { isAnimal } from "@/lib/fan-rules";
+import { cleanStyle, isAnimal } from "@/lib/fan-rules";
 import { loadMyFan, newCode } from "@/lib/fans";
 import { checkNickname } from "@/lib/nickname";
 
@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   return user ? reply(await loadMyFan(env, user.id)) : reply({ error: "Please sign in." }, 401);
 }
 
-/** One of { nickname, animal }, { shared: true or false } or { newCode: true }. */
+/** One of { nickname, animal, color, wears, says, favorite }, { shared: true or false } or { newCode: true }. */
 export async function POST(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getWriter(request, env);
@@ -24,10 +24,12 @@ export async function POST(request: Request) {
     const checked = checkNickname(body.nickname);
     if ("problem" in checked) return reply(checked, 422);
     if (!isAnimal(body.animal)) return reply({ error: "Pick an animal." }, 400);
+    const style = cleanStyle(body);
+    if (!style) return reply({ error: "That could not be saved." }, 400);
     await env.DB.prepare(
-      `INSERT INTO fans (user_id, code, nickname, animal) VALUES (?, ?, ?, ?)
-       ON CONFLICT (user_id) DO UPDATE SET animal = excluded.animal, named_at = CASE WHEN nickname = excluded.nickname THEN named_at ELSE unixepoch() END, nickname = excluded.nickname`,
-    ).bind(user.id, newCode(), checked.nickname, body.animal).run();
+      `INSERT INTO fans (user_id, code, nickname, animal, color, wears, says, favorite) VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT (user_id) DO UPDATE SET animal = excluded.animal, color = excluded.color, wears = excluded.wears, says = excluded.says, favorite = excluded.favorite, named_at = CASE WHEN nickname = excluded.nickname THEN named_at ELSE unixepoch() END, nickname = excluded.nickname`,
+    ).bind(user.id, newCode(), checked.nickname, body.animal, style.color, style.wears, style.says, style.favorite).run();
   } else if (typeof body.shared === "boolean") {
     await env.DB.prepare("UPDATE fans SET shared = ? WHERE user_id = ?").bind(body.shared ? 1 : 0, user.id).run();
   } else if (body.newCode === true) {

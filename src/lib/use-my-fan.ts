@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import type { FriendAction, MyFan, NicknameProblem } from "./fan-rules";
-import { setAsks, useAccount, useWaitForAccount } from "./saved";
+import type { FanStyle, FriendAction, MyFan, NicknameProblem } from "./fan-rules";
+import { setFan, useAccount, useWaitForAccount } from "./saved";
 import { during, patience, useWait } from "./waiting";
 
 export class BadNickname extends Error {
@@ -12,7 +12,7 @@ async function ask(path: string, method: string, body?: object): Promise<MyFan> 
   const data = await response.json().catch(() => null);
   if (data?.problem) throw new BadNickname(data.problem);
   if (!response.ok) throw new Error(String(response.status));
-  setAsks(data.asks.length);
+  setFan(data.asks.length, data.fan && { animal: data.fan.animal, color: data.fan.color, wears: data.fan.wears });
   return data;
 }
 
@@ -38,7 +38,7 @@ export function useMyFan() {
     mine: me && !me.user ? null : mine,
     failed,
     again,
-    change: (body: { nickname: string; animal: string } | { shared: boolean } | { newCode: true }) => send("/api/fan", "POST", body),
+    change: (body: ({ nickname: string; animal: string } & FanStyle) | { shared: boolean } | { newCode: true }) => send("/api/fan", "POST", body),
     remove: () => send("/api/fan", "DELETE"),
     friend: (code: string, action: FriendAction) => send(`/api/fan/${code}`, "POST", { action }),
   };

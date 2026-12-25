@@ -2,13 +2,15 @@
 
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { AnimalFace } from "@/components/art";
+import { colorsOf, FanFavorite, FanLook } from "@/components/fan-look";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import type { FanFace, MyFan } from "@/lib/fan-rules";
+import { everyone, memberId } from "@/lib/data";
 import { fanPath } from "@/lib/fan-rules";
 import { celebrate } from "@/lib/feel";
-import { groupsIn } from "@/lib/i18n/names";
+import { everyoneIn, groupsIn } from "@/lib/i18n/names";
 import { useAccount, useSaved } from "@/lib/saved";
 import { useMyFan } from "@/lib/use-my-fan";
 import { CardForm } from "./card-form";
@@ -34,8 +36,11 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
     const paper = document.createElement("canvas"); // Drawn aside first, so an older drawing never lands on a newer one.
     const groups = groupsIn(lang).filter((g) => followed.split(",").includes(g.slug));
     const color = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name.slice(4, -1));
+    const { ring, tint } = colorsOf(fan.color);
+    const favorite = everyoneIn(lang)[everyone.findIndex(({ group, member }) => memberId(group, member) === fan.favorite)]?.member.name;
     import("@/lib/draw-card").then(({ drawCard }) => drawCard(paper, {
       nickname: fan.nickname, animal: animal.current!.querySelector("svg")!, groups: groups.map((g) => ({ name: g.name, color: color(g.ring) })),
+      ring: color(ring), tint: color(tint), says: fan.says === "none" ? "" : t.sayings[fan.says], favorite: favorite ? `${t.myFavorite}: ${favorite}` : "",
       words: { fan: t.cardFan, stickers: t.cardStickers(stickers.length), scan: t.cardScan, more: t.more }, link: link(),
     })).then(() => {
       if (!live || !canvas.current) return;
@@ -45,7 +50,7 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
       setDrawn(true);
     }).catch(() => live && setNote(t.didNotWork));
     return () => { live = false; };
-  }, [fan.code, fan.nickname, fan.animal, followed, stickers.length, lang, t]);
+  }, [fan.code, fan.nickname, fan.animal, fan.color, fan.wears, fan.says, fan.favorite, followed, stickers.length, lang, t]);
 
   const file = async () => {
     const blob = await new Promise<Blob | null>((done) => canvas.current!.toBlob(done, "image/png"));
@@ -75,8 +80,8 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
 
   return (
     <div className="fan-picture">
-      <span ref={animal} hidden><AnimalFace animal={fan.animal} size={48} /></span>
-      <canvas ref={canvas} width={1080} height={1680} role="img" aria-label={t.cardPicture(fan.nickname)} />
+      <span ref={animal} hidden><AnimalFace animal={fan.animal} wears={fan.wears} size={48} /></span>
+      <canvas style={{ "--edge": colorsOf(fan.color).ring } as React.CSSProperties} ref={canvas} width={1080} height={1680} role="img" aria-label={t.cardPicture(fan.nickname)} />
       <div className="row">
         {shareable && <Button look="pink" disabled={!drawn} onClick={share}>{t.shareCard}</Button>}
         <Button look={shareable ? "surface" : "pink"} disabled={!drawn} onClick={save}>{t.saveImage}</Button>
@@ -100,7 +105,7 @@ function Faces({ title, faces, children, actions }: { title: string; faces: FanF
           const name = f.nickname ?? t.aFan;
           return (
             <li key={f.code} className="lively">
-              <AnimalFace animal={f.animal} size={36} />
+              <AnimalFace animal={f.animal} wears={f.wears} size={36} />
               {f.shared ? <Link href={fanPath(f.code)}>{name}</Link> : <b>{name}</b>}
               <span className="fan-actions">{actions(f, name)}</span>
             </li>
@@ -152,7 +157,7 @@ export function MyCard() {
       <div className="account">
         <h1 className="title">{t.myFanCard}</h1>
         {!fan && <p>{t.fanWhy}</p>}
-        <CardForm nickname={fan?.nickname} animal={fan?.animal} onSave={async (card) => { await change(card); setEditing(false); }} onCancel={fan ? () => setEditing(false) : undefined} />
+        <CardForm fan={fan} onSave={async (card) => { await change(card); setEditing(false); }} onCancel={fan ? () => setEditing(false) : undefined} />
       </div>
     );
   }
@@ -174,7 +179,8 @@ export function MyCard() {
         <h1 className="title">{t.myFanCard}</h1>
         {visible ? <CardPicture fan={fan} /> : (
           <>
-            <div className="fan-me lively"><AnimalFace animal={fan.animal} size={120} /><b>{fan.nickname}</b></div>
+            <div className="fan-me"><FanLook {...fan} /><b>{fan.nickname}</b></div>
+            <FanFavorite id={fan.favorite} />
             <p>{fan.hidden ? t.cardHidden : t.cardOff}</p>
             {!fan.hidden && asking !== "share" && <Button look="pink" onClick={() => setAsking("share")}>{t.shareCard}</Button>}
           </>
@@ -191,7 +197,7 @@ export function MyCard() {
           </Bubble>
         )}
         <div className="fan-settings">
-          <button type="button" className="text-button" onClick={() => { setAsking(undefined); setEditing(true); }}>{t.edit}</button>
+          <button type="button" className="text-button" onClick={() => { setAsking(undefined); setEditing(true); }}>{t.makeItYours}</button>
           {fan.shared && <button type="button" className="text-button" onClick={() => setAsking("new")}>{t.newQr}</button>}
           {fan.shared && <button type="button" className="text-button" disabled={busy} onClick={() => run(() => change({ shared: false }))}>{t.stopSharing}</button>}
           <button type="button" className="text-button" onClick={() => setAsking("delete")}>{t.deleteCard}</button>

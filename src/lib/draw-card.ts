@@ -2,10 +2,11 @@ import { encode } from "uqr";
 import { SCALLOP_200, STAR_24 } from "@/components/art";
 
 export const CARD = { width: 1080, height: 1680 };
-const C = { pink: "#ff9acb", soft: "#ffeaf3", rose: "#ffc4dc", green: "#00a14b", ink: "#00401e", yellow: "#fff200", white: "#ffffff" };
+const C = { green: "#00a14b", ink: "#00401e", yellow: "#fff200", white: "#ffffff" };
 
 type Look = {
   nickname: string; animal: SVGSVGElement; groups: { name: string; color: string }[];
+  ring: string; tint: string; /** Empty when not picked. */ says: string; favorite: string;
   words: { fan: string; stickers: string; scan: string; more: (n: number) => string }; link: string;
 };
 
@@ -28,13 +29,13 @@ function animalPicture(from: SVGSVGElement) {
 }
 
 /** Draws the fan card: the size of a photocard, with a QR code that holds only the link. */
-export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, words, link }: Look) {
+export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, ring, tint, says, favorite, words, link }: Look) {
   const css = getComputedStyle(document.documentElement);
   const display = css.getPropertyValue("--display");
   const body = css.getPropertyValue("--body");
   const [logo, face] = await Promise.all([
     picture("/logo.svg"), animalPicture(animal),
-    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + groups.map((g) => g.name).join("")),
+    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + says + favorite + groups.map((g) => g.name).join("")),
   ]);
 
   const { width: W, height: H } = CARD;
@@ -66,27 +67,31 @@ export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, gr
     x.fillText(text, cx, y);
   };
 
-  box(0, 0, W, H, 96, C.pink);
+  box(0, 0, W, H, 96, ring);
   box(30, 30, W - 60, H - 60, 72, C.white);
-  box(44, 44, W - 88, H - 88, 60, C.soft);
-  for (const [cx, cy, size, turn] of [[130, 420, 64, 10], [940, 380, 44, -12], [180, 760, 40, -8], [915, 720, 72, 14], [115, 1010, 50, 0], [965, 985, 38, 20]]) shape(STAR_24, size, 24, cx, cy, C.rose, 0, turn);
+  box(44, 44, W - 88, H - 88, 60, tint);
+  x.globalAlpha = 0.45;
+  for (const [cx, cy, size, turn] of [[130, 420, 64, 10], [940, 380, 44, -12], [180, 760, 40, -8], [915, 720, 72, 14], [115, 1010, 50, 0], [965, 985, 38, 20]]) shape(STAR_24, size, 24, cx, cy, ring, 0, turn);
+  x.globalAlpha = 1;
 
   x.drawImage(logo, (W - 620) / 2, 92, 620, 620 * (191.8 / 607.2));
 
   // Without group labels, the animal and the name move down into their place.
-  const drop = groups.length ? 0 : 44;
-  const animalAt = 560 + drop;
-  shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.pink, 34, -3);
+  const drop = groups.length || favorite ? 0 : 44;
+  const animalAt = (says ? 536 : 560) + drop;
+  shape(SCALLOP_200, 400, 200, W / 2, animalAt, ring, 34, -3);
   shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.white, 9, -3);
   shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.yellow, 0, -3);
   x.drawImage(face, W / 2 - 170, animalAt - 170, 340, 340);
 
-  write(nickname, W / 2, 872 + drop, 104, W - 200, 400, display);
-  write(`${words.fan} · ${words.stickers}`, W / 2, 968 + drop, 40, W - 200, 700, body);
+  write(nickname, W / 2, (says ? 822 : 872) + drop, says ? 96 : 104, W - 200, 400, display);
+  if (says) write(says, W / 2, 916 + drop, 46, W - 200, 700, body);
+  write(`${words.fan} · ${words.stickers}`, W / 2, (says ? 976 : 968) + drop, says ? 34 : 40, W - 200, 700, body);
 
-  // Favorite groups in one or two rows of labels.
-  const shown = groups.slice(0, groups.length > 4 ? 3 : 4);
-  const labels = [...shown, ...(groups.length > shown.length ? [{ name: words.more(groups.length - shown.length), color: C.white }] : [])];
+  // The favorite and the groups, in one or two rows of labels.
+  const most = favorite ? 3 : 4;
+  const shown = groups.slice(0, groups.length > most ? most - 1 : most);
+  const labels = [...(favorite ? [{ name: favorite, color: C.yellow }] : []), ...shown, ...(groups.length > shown.length ? [{ name: words.more(groups.length - shown.length), color: C.white }] : [])];
   x.font = `700 36px ${body}`;
   const rows: { name: string; color: string; w: number }[][] = [[]];
   for (const label of labels) {
@@ -97,7 +102,7 @@ export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, gr
   }
   rows.forEach((row, i) => {
     let left = (W - row.reduce((sum, l) => sum + l.w + 20, -20)) / 2;
-    const top = (rows.length > 1 ? 1020 : 1056) + i * 84;
+    const top = (rows.length > 1 ? (says ? 1026 : 1020) : 1056) + i * 84;
     for (const { name, color, w } of row) {
       box(left, top, w, 68, 34, color);
       write(name, left + w / 2, top + 36, 36, w, 700, body);

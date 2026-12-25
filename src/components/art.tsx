@@ -46,13 +46,33 @@ const animals: Record<Animal, React.ReactNode> = {
   ),
 };
 
+export type Wears = "none" | "bow" | "flower" | "crown" | "glasses" | "headphones";
+/** Where each head is: its top, its size, and its eyes. */
+const heads: Record<Animal, { top: number; r: number; eyes: number; apart: number }> = {
+  bunny: { top: 17, r: 14, eyes: 30, apart: 5.5 }, bear: { top: 10, r: 17, eyes: 27, apart: 7.5 }, cat: { top: 12, r: 16, eyes: 28, apart: 6.5 }, chick: { top: 11, r: 17, eyes: 26, apart: 7 },
+};
+/** What a fan's animal wears, drawn to fit its head. */
+function Worn({ animal, wears }: { animal: Animal; wears: Wears }) {
+  const { top, r, eyes, apart } = heads[animal];
+  if (wears === "bow") return <g transform={`translate(24 ${top + 1.5})`} stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round"><path d="M0 0C-3-6-9-7-10-5C-11-2-11 3-10 5C-9 7-3 6 0 0zM0 0C3-6 9-7 10-5C11-2 11 3 10 5C9 7 3 6 0 0z" fill="#F0407F" /><circle r="2.8" fill="#C81E5E" /></g>;
+  if (wears === "crown") return <g transform={`translate(24 ${top + 2.5})`}><path d="M-8 0L-9.5-8.500L-4.5-5L0-11L4.5-5L9.5-8.500L8 0Q0 2.5-8 0z" fill="#FFC72C" stroke="#FFFFFF" strokeWidth="1.2" strokeLinejoin="round" /><circle cy="-3" r="1.5" fill="#F0407F" /><circle cx="-5" cy="-2.3" r="1.1" fill="#4FA8F5" /><circle cx="5" cy="-2.3" r="1.1" fill="#4FA8F5" /></g>;
+  if (wears === "flower") return <g transform={`translate(${24 + r * 0.62} ${top + r * 0.3})`}>{[0, 72, 144, 216, 288].map((a) => <circle key={a} cy="-3.8" r="3.2" fill="#FFFFFF" stroke="#F78DB8" strokeWidth="0.9" transform={`rotate(${a})`} />)}<circle r="2.7" fill="#FFC72C" /></g>;
+  if (wears === "glasses") return <g fill="#FFFFFF" fillOpacity="0.35" stroke="#F0407F" strokeWidth="1.6" strokeLinecap="round"><circle cx={24 - apart} cy={eyes} r="4.6" /><circle cx={24 + apart} cy={eyes} r="4.6" /><path d={`M${24 - apart + 4.6} ${eyes}q${apart - 4.6} -1.8 ${2 * (apart - 4.6)} 0`} fill="none" /></g>;
+  if (wears === "headphones") {
+    const y = top + r;
+    return <g fill="#7A5CFF" stroke="#FFFFFF" strokeWidth="1"><path d={`M${24 - r} ${y}A${r} ${r + 0.5} 0 0 1 ${24 + r} ${y}`} fill="none" stroke="#7A5CFF" strokeWidth="3" /><rect x={24 - r - 3} y={y - 5} width="6.5" height="11" rx="3" /><rect x={24 + r - 3.5} y={y - 5} width="6.5" height="11" rx="3" /></g>;
+  }
+  return null;
+}
+
 export type Feeling = "happy" | "asleep";
 
 /** An animal blinks now and then. It is happy when its member is picked, or while its `.lively` parent is pointed at. */
-export function AnimalFace({ animal, size, feeling }: { animal: Animal; size: number; feeling?: Feeling }) {
+export function AnimalFace({ animal, size, feeling, wears = "none" }: { animal: Animal; size: number; feeling?: Feeling; wears?: Wears }) {
   return (
     <svg viewBox="0 0 48 48" width={size} height={size} aria-hidden="true" className={`animal animal-${animal} ${feeling ? `is-${feeling}` : ""}`}>
       {animals[animal]}
+      <Worn animal={animal} wears={wears} />
     </svg>
   );
 }
