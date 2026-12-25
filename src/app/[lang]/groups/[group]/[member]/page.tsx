@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
 import { CheerBox } from "@/components/cheer-box";
-import { EditPage, Editable } from "@/components/edit-page";
+import { EditPage, Editable, MissingRow } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
 import { Frame, Photo } from "@/components/photo";
@@ -14,6 +14,7 @@ import { factsAboutMember } from "@/lib/facts";
 import type { Lang } from "@/lib/i18n/lang";
 import { findGroupIn, valueIn } from "@/lib/i18n/names";
 import { words } from "@/lib/i18n/words";
+import { socialRows } from "@/lib/social";
 import { CollectButton } from "./collect-button";
 
 type Props = { params: Promise<{ lang: string; group: string; member: string }> };
@@ -49,11 +50,15 @@ export default async function MemberPage({ params }: Props) {
   const written = [findGroup(group.slug)?.members[at].name, ...(more?.script.split(", ") ?? [])].filter((name) => name !== m.name).join(", ");
   // In the visitor's language, then in English for the owner when a contributor suggests a change.
   const en = words.en;
-  const facts = [
+  const rows: [string, string | undefined, string][] = [
     [t.birthName, m.birthName, en.birthName], [t.alsoWritten, written, en.alsoWritten], [t.birthday, t.date(m.born), en.birthday], [t.zodiac, m.zodiac, en.zodiac],
     [t.bornIn, t.place(valueIn(lang, more?.city), m.country), en.bornIn], [t.nationality, valueIn(lang, more?.nationality), en.nationality], [t.mbti, more?.mbti, en.mbti],
     [t.soloLabel, m.label, en.soloLabel], [t.soloRelease, m.solo, en.soloRelease],
-  ].filter((row): row is [string, string, string] => Boolean(row[1]));
+  ];
+  const facts = rows.filter((row): row is [string, string, string] => Boolean(row[1]));
+  const social = socialRows(memberId(group, m));
+  // Contributors can fill in what is not here yet.
+  const missing = [...(m.positions.length ? [] : [[t.positions, "", "Positions"] as const]), ...rows.filter((row) => !row[1]), ...(social.length ? [] : [["Instagram", "", "Instagram"] as const])];
 
   return (
     <main>
@@ -78,7 +83,7 @@ export default async function MemberPage({ params }: Props) {
         <div className="member-info">
           <h1 className="title">{m.name}</h1>
           <p className="member-position">{m.positions.length > 0 && <Editable label={t.positions} en="Positions" value={t.listed(m.positions)}>{t.listed(m.positions)}</Editable>}</p>
-          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}</dl>
+          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}{social.map(([site, shown, link]) => <div key={site}><dt>{site}</dt><dd><Editable label={site} en={site} value={shown}><a href={link}>{shown}</a></Editable></dd></div>)}{missing.map(([k, , inEnglish]) => <MissingRow key={k} label={k} en={inEnglish} />)}</dl>
           <div className="member-actions">
             <CollectButton id={memberId(group, m)} />
             <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />{t.voteFor(m.name)}</ButtonLink>

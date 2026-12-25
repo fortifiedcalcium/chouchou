@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { SentText } from "@/components/changed";
 import { useLang, useWords } from "@/components/lang";
 import { PhotoPick, type PickedPhoto } from "@/components/photo-pick";
 import { Button } from "@/components/ui";
@@ -114,7 +115,7 @@ export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onId
           <li key={s.id} className="admin-group">
             <h3>{nameOf(s.about)}</h3>
             <p className="muted">{t.sendKinds[s.kind]} · {t.sentStates[s.state]}</p>
-            <p className="apply-text">{s.text}</p>
+            <SentText text={s.text} t={t} />
           </li>
         ))}
       </ul>

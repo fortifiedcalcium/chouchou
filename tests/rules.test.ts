@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { refuse } from "@/lib/admin";
 import { cheersFor, isBirthdaySomewhere } from "@/lib/cheer-rules";
 import { cleanApplication } from "@/lib/apply-rules";
+import { compare, readChange, writeChange } from "@/lib/changes";
 import { cleanIdea, isSlot } from "@/lib/team-rules";
 import { cleanStyle, isCode, PLAIN } from "@/lib/fan-rules";
 import { pictureType, publicAddress } from "@/lib/fetch-picture";
@@ -116,4 +117,20 @@ test("what contributors send is about something on the site, and a new fact has 
   assert.deepEqual(cleanIdea({ ...ok, kind: "mistake", about: "site", source: "" }), { ...ok, kind: "mistake", about: "site", source: "" });
   for (const bad of [{ kind: "photo" }, { about: "bts/nobody" }, { about: "" }, { text: "short" }, { text: "a".repeat(1001) }, { source: "" }, { source: "javascript:alert(1)" }, { source: "http://example.com" }]) assert.equal(cleanIdea({ ...ok, ...bad }), null, JSON.stringify(bad));
   assert.ok(isSlot("member-bts-v") && isSlot("cover-bts") && !isSlot("waiting") && !isSlot("../x"));
+});
+
+test("a change is read back as it was written, and shows only the words that differ", () => {
+  for (const change of [
+    { en: "Birthday", page: "English", old: "May 1, 2000", now: "May 2, 2000" },
+    { en: "MBTI", page: "日本語", old: "", now: "ISTJ" },
+    { en: "Fact", page: "한국어", old: "A wrong fact.", now: "" },
+  ]) assert.deepEqual(readChange(writeChange(change)), change);
+  assert.equal(readChange("He was born in Daegu."), null);
+  const show = (a: string, b: string) => compare(a, b).map((p) => ({ same: "", old: "-", new: "+" })[p.kind] + p.text).join("|");
+  assert.equal(show("Born in Seoul in 2000", "Born in Busan in 2000"), "Born in |-Seoul|+Busan| in 2000");
+  assert.equal(show("She likes red tea a lot", "She likes green apples a lot"), "She likes |-red tea|+green apples| a lot");
+  assert.equal(show("ソウル出身です", "釜山出身です"), "-ソウル|+釜山|出身です");
+  assert.equal(show("ISTJ", "ENFP"), "-ISTJ|+ENFP");
+  assert.equal(show("Gone", ""), "-Gone");
+  assert.equal(show("", "New"), "+New");
 });

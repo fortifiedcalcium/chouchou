@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import { everyone, groups, memberId, photoSlots } from "@/lib/data";
 import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
+import { socials } from "@/lib/social";
 import { LANGS, OTHERS } from "@/lib/i18n/lang";
 import { everyoneIn, groupsIn, hangulNames } from "@/lib/i18n/names";
 import { words } from "@/lib/i18n/words";
@@ -97,4 +98,14 @@ test("every word is translated", () => {
 
 test("the words suit groups from anywhere", () => {
   for (const [key, value] of Object.entries(words.en)) assert.doesNotMatch(String(value), /\b(bias|biases|idols?|k-?pop)\b/i, key);
+});
+
+test("social accounts belong to members on the site, one account for one member", () => {
+  const ids = new Set(everyone.map(({ group, member }) => memberId(group, member)));
+  for (const [id, { instagram, tiktok }] of Object.entries(socials)) {
+    assert.ok(ids.has(id), `${id} is not a member`);
+    for (const name of [instagram, tiktok]) if (name) assert.match(name, /^[a-zA-Z0-9_.]{2,30}$/, id);
+  }
+  const names = Object.values(socials).flatMap((s) => s.instagram ?? []);
+  assert.equal(new Set(names).size, names.length);
 });

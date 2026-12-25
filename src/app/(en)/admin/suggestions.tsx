@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { SentText } from "@/components/changed";
 import { Button } from "@/components/ui";
 import { everyone, groups, memberId, photoSlotsOf } from "@/lib/data";
 import { en as t } from "@/lib/i18n/words/en";
@@ -60,7 +61,7 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
 
   return (
     <>
-      <p className="admin-intro">What contributors sent, oldest first. Using a photo puts it on the site and replaces the one there. Facts, mistakes and translations do not change the site by themselves: accept the good ones, and have them added.</p>
+      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. Facts, mistakes and translations do not change the site by themselves: accept the good ones, and have them added.</p>
       <p role="alert" className="is-problem">{problem}</p>
       {rows?.length === 0 && <p className="admin-intro">Nothing is waiting.</p>}
       <ul className="applicants">
@@ -71,7 +72,7 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
               <h2>{name}</h2>
               <p className="muted">{t.sendKinds[r.kind]} · {r.email}</p>
               {r.kind === "photo" && <WaitingPhoto adminKey={adminKey} id={r.id} name={name} />}
-              <p className="apply-text">{r.text}</p>
+              <SentText text={r.text} t={t} />
               {r.source && <p><a href={r.source} target="_blank" rel="noopener noreferrer nofollow">{r.source}</a></p>}
               <div className="fan-actions">
                 <Button look="quiet" disabled={busy} onClick={() => answer(r, true)}>{r.kind === "photo" ? "Use this photo" : "Accept"}<span className="vh"> for {name}</span></Button>
