@@ -1,6 +1,6 @@
 # The Chouchou ad
 
-A 23 second vertical film (1080 × 1920, 60 pictures a second) of the real site. To make it again, with Playwright, FFmpeg and Python with numpy:
+A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real site. To make it again, with Playwright, FFmpeg and Python with numpy:
 
 1. `npm run build && npx next start -p 3100`, then `node ad/capture.mjs` takes pictures of the site.
 2. `python3 ad/sound.py` makes the music and sounds.

@@ -4,7 +4,7 @@ import wave
 from pathlib import Path
 import numpy as np
 
-R, LONG = 48000, 23.0
+R, LONG = 48000, 25.5
 N = int(R * LONG)
 music, sounds = np.zeros((N, 2)), np.zeros((N, 2))
 rng = np.random.default_rng(4)
@@ -40,11 +40,11 @@ def clap():
 def shake():
     t = T(.05); n = rng.standard_normal(len(t)); return (n - smooth(n, 6)) * np.exp(-t*85) * fade(t, .004)
 
-chords = [[60,64,67],[57,60,64],[65,69,72],[67,71,74]] * 2 + [[60,64,67],[65,69,72],[60,64,67],[60,64,67]]
+chords = [[60,64,67],[57,60,64],[65,69,72],[67,71,74]] * 2 + [[60,64,67],[65,69,72],[60,64,67],[65,69,72],[67,71,74],[60,64,67]]
 tune = [[79,None,76,None,72,74,76,None],[76,None,72,None,69,72,76,None],[77,None,81,79,77,None,72,None],[74,77,79,None,83,None,79,None]]
 for step in range(int(LONG / .25)):  # Eighth notes at 120 beats a minute.
     at, bar, e = step * .25, step // 8, step % 8
-    if at >= 21.5 or 18.5 <= at < 19: continue  # A breath before the name.
+    if at >= 22.5 or 18.5 <= at < 19: continue  # A breath before the name.
     c = chords[bar]; soft = .55 if at < .5 else 1
     swing = .018 if e % 2 else 0
     if e in (2, 3, 6, 7) or at < 2:
@@ -56,8 +56,8 @@ for step in range(int(LONG / .25)):  # Eighth notes at 120 beats a minute.
     n = tune[bar % 4][e]
     if n and at >= 1: add(music, at + swing, bell(n), .17, .22); 
     if n and at >= 9: add(music, at + swing, bell(n + 12, .6), .045, -.4)
-for k, n in enumerate([48, 60, 64, 67, 72, 76, 84]): add(music, 21.5 + k*.028, bell(n, 1.5), .15, -.4 + .13*k)
-add(music, 19, kick(), .55)
+for k, n in enumerate([48, 60, 64, 67, 72, 76, 84]): add(music, 23.75 + k*.028, bell(n, 1.5), .15, -.4 + .13*k)
+add(music, 19, kick(), .55); add(music, 23.75, kick(), .5)
 
 def pop(f=520, s=.13):
     t = T(s); return np.sin(2*np.pi*(f*t + f*.9*t*t/s)) * np.exp(-t*26) * fade(t, .002)
@@ -95,6 +95,11 @@ for i in range(4): fx(18.25 + i*.125, pop(480 + 80*i), .28, -.45 + .3*i)
 
 add(sounds, 4.74, whoosh(.36), .32); add(sounds, 5.7, whoosh(.2), .2)
 for i in range(6): add(sounds, 5.77 + i*.075, pop(440 + 70*i), .34, -.5 if i % 2 == 0 else .5)
+
+# The star rolls past the Anthracite logo.
+fx(20.48, whoosh(.42), .4); fx(20.96, whoosh(.5, .7), .22)
+for i in range(3): fx(21.24 + i*.24, pop(400 + 90*i), .3, -.5 + .5*i)
+sparkle(21.77, [84, 88, 91, 96, 100, 103], .05, .12)
 
 # A small, soft room.
 def room(x):
