@@ -31,6 +31,15 @@ test("every page exists in English and in the other languages", () => {
   assert.deepEqual(english, others);
 });
 
+test("every team address looks up the role after the sign-in", () => {
+  for (const file of ["src/app/api/team/route.ts", "src/app/api/team/photo/route.ts"]) {
+    for (const part of read(file).split("export async function ").slice(1)) {
+      const [signIn, role, data] = [part.search(/await get(User|Writer)\(request/), part.search(/await roleOf\(env, user\.id\)/), part.search(/env\.(DB|PHOTOS)|storeWaiting|load\(env/)];
+      assert.ok(signIn > 0 && role > signIn && (data === -1 || data > role), `${file}: ${part.slice(0, 40)}`);
+    }
+  }
+});
+
 test("nobody can write without permission", () => {
   for (const folder of find("src/app/api", "route.ts")) {
     if (folder.startsWith("auth/")) continue; // Better Auth checks its own.
@@ -72,8 +81,9 @@ test("the database: one vote each, cheers add up, and deleting an account leaves
   db.exec("UPDATE cheers SET cheer = 'rest' WHERE user_id = 'a'");
   assert.deepEqual([total("love"), total("rest")], [1, 1]);
 
-  db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks VALUES ('b', 'a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x')");
+  db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks VALUES ('b', 'a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x'); INSERT INTO helpers (user_id, role) VALUES ('a', 'moderator'); INSERT INTO suggestions (id, user_id, kind, about, text) VALUES ('1', 'a', 'fact', 'bts', 'x'); INSERT INTO hidden_fans (user_id, by_user) VALUES ('b', 'a')");
   db.exec(`DELETE FROM "user" WHERE id = 'a'`);
-  for (const table of ["votes", "choices", "friends", "blocks", "applications"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
+  for (const table of ["votes", "choices", "friends", "blocks", "applications", "helpers", "suggestions"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
   assert.deepEqual([total("love"), total("rest")], [1, 0]);
+  assert.equal(db.prepare("SELECT by_user FROM hidden_fans WHERE user_id = 'b'").get()!.by_user, null, "a hidden name stays hidden when the moderator leaves");
 });

@@ -85,6 +85,7 @@ export function Account() {
       <div className="row">
         {mine && <Button look="pink" onClick={() => setStyling(true)}>{t.makeItYours}</Button>}
         <ButtonLink href="/fan">{me.asks > 0 ? t.newAsks(me.asks) : t.fanCard}<Icon name="right" /></ButtonLink>
+        {me.team && <ButtonLink href="/team">{t.team}</ButtonLink>}
         <ButtonLink href="/stickers">{t.openSheet}</ButtonLink>
         <Button disabled={busy} onClick={() => run(() => leave("sign-out"))}>{t.signOut}</Button>
       </div>

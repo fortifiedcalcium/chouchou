@@ -529,7 +529,7 @@ button { font-family: inherit; cursor: pointer; }
 .fan-list li { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 12px 16px; border-radius: 28px; background: var(--surface); }
 .fan-list li > a, .fan-list li > b { flex: 1 1 120px; min-width: 0; font-weight: 700; overflow-wrap: anywhere; }
 .fan-list .is-hidden { color: var(--muted); text-decoration: line-through; }
-.fan-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.fan-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .fan-actions .btn { min-height: 44px; padding: 0 16px; font-size: 15px; }
 .fan-follows { gap: 12px; }
 .fan-dot { width: 16px; height: 16px; border-radius: 50%; }
@@ -562,7 +562,8 @@ button { font-family: inherit; cursor: pointer; }
 .fan-favorite > span:last-child > b { font-size: 18px; }
 .account-face { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; border-radius: 50%; }
 .account-delete ul { margin: 8px 0; padding-left: 24px; list-style: disc; text-align: left; }
-.admin-tabs { width: fit-content; margin-top: 16px; }
+.admin-tabs { flex-wrap: wrap; width: fit-content; max-width: 100%; margin-top: 16px; } .admin-tabs button { flex: 1 0 auto; white-space: nowrap; }
+@media (max-width: 560px) { .admin-tabs button { flex-basis: 40%; } }
 
 .applicants { display: grid; gap: 16px; margin-top: 24px; }
 .applicants .admin-group { display: grid; gap: 8px; margin: 0; } .applicants h2 { font-size: 20px; } .applicants a { color: inherit; font-weight: 600; overflow-wrap: anywhere; }
@@ -574,8 +575,15 @@ button { font-family: inherit; cursor: pointer; }
 .card-form textarea { width: 100%; padding: 16px 20px; border: 3px solid var(--input-edge); border-radius: 27px; background: var(--field); color: var(--photo-ink); font: 500 17px/1.4 var(--body); resize: vertical; }
 .card-form textarea:focus-visible { outline: none; border-color: var(--focus); }
 .card-form > label[for="why"] { margin-top: 12px; }
+.team { max-width: 720px; margin: 0 auto; }
+.team-role { width: fit-content; margin-bottom: 8px; padding: 4px 16px; border-radius: 20px; background: var(--pink); color: var(--on-pink); font-size: 15px; font-weight: 700; }
+.team > .title + p, .team > .subtitle + p { margin-top: 12px; }
+.team .card-form { margin: 24px auto 48px; }
+.team .photo-drop { width: 100%; } .team .card-form > label:not(.apply-adult) { text-align: center; }
+.team-photo { display: block; max-width: 100%; max-height: 320px; border-radius: 24px; }
+.applicants h3 { font: 700 18px var(--body); }
 .apply-adult { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
-.apply-adult input { width: 24px; height: 24px; accent-color: var(--pink); }
+.apply-adult input { flex: none; width: 24px; height: 24px; accent-color: var(--pink); }
 
 /* Account */
 .account { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }

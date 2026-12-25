@@ -2,57 +2,79 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
-import type { Applicant } from "@/lib/apply-rules";
+import type { Applicant, Helper } from "@/lib/apply-rules";
 import { LANG_NAMES } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
-import { during, patience } from "@/lib/waiting";
+import type { Role } from "@/lib/team-rules";
+import { during } from "@/lib/waiting";
+import { askAdmin, PROBLEM } from "./ask";
 
-const PROBLEM = "Something went wrong. Please try again.";
-const VIEWS = { new: "New", yes: "Yes", no: "No" } as const;
-type View = keyof typeof VIEWS;
+const MARKS = { new: "New", yes: "Yes", no: "No" } as const;
+type Mark = keyof typeof MARKS;
+type Data = { applications: Applicant[]; team: Helper[] };
+const day = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("en", { dateStyle: "medium" });
 
-/** Everyone who applied, newest first. The marks are only for the owner. */
+/** Everyone who applied, newest first, and who is on the team. */
 export function Applications({ adminKey }: { adminKey: string }) {
-  const [rows, setRows] = useState<Applicant[]>();
-  const [view, setView] = useState<View>("new");
+  const [data, setData] = useState<Data>({ applications: [], team: [] });
+  const [ready, setReady] = useState(false);
+  const [view, setView] = useState<Mark | "team">("new");
+  const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const t = words.en;
 
   useEffect(() => {
-    during(fetch("/api/admin/applications", { headers: { "x-admin-key": adminKey }, signal: patience() }))
-      .then(async (r) => { if (!r.ok) throw new Error(); setRows(((await r.json()) as { applications: Applicant[] }).applications); })
-      .catch(() => setProblem(PROBLEM));
+    during(askAdmin<Data>(adminKey, "applications")).then((d) => { setData(d); setReady(true); }, () => setProblem(PROBLEM));
   }, [adminKey]);
 
-  async function put(id: string, mark: View) {
+  /** { id, mark } sorts an application. { id, role } puts someone on the team, changes their role, or with null takes them off. */
+  async function change(body: { id: string; mark: Mark } | { id: string; role: Role | null }) {
+    setBusy(true);
     setProblem("");
     try {
-      const response = await during(fetch("/api/admin/applications", { method: "POST", signal: patience(), headers: { "x-admin-key": adminKey, "Content-Type": "application/json" }, body: JSON.stringify({ id, mark }) }));
-      if (!response.ok) throw new Error();
-      setRows((all) => all?.map((r) => (r.id === id ? { ...r, mark } : r)));
+      setData(await during(askAdmin<Data>(adminKey, "applications", body)));
     } catch {
       setProblem(PROBLEM);
     }
+    setBusy(false);
   }
 
-  const shown = rows?.filter((r) => r.mark === view) ?? [];
-  const t = words.en;
+  const shown = data.applications.filter((r) => r.mark === view);
+  const count = (v: Mark | "team") => (v === "team" ? data.team.length : data.applications.filter((r) => r.mark === v).length);
+  const other = (role: Role): Role => (role === "moderator" ? "contributor" : "moderator");
   return (
     <>
-      <p className="admin-intro">People who want to help run Chouchou, newest first. Sort them into Yes and No for yourself: they cannot see it, and nobody gets any access or email from it. Write to the ones you like.</p>
+      <p className="admin-intro">
+        {view === "team"
+          ? "These people can open the team page, where moderators hide nicknames and contributors send you things to check. Nobody here can see this admin page."
+          : "People who want to help run Chouchou, newest first. They cannot see how you sort them. Someone gets access only when you add them to the team, and the site sends no email, so write to them too."}
+      </p>
       <p role="alert" className="is-problem">{problem}</p>
-      <div role="group" aria-label="Which applications" className="view-switch admin-tabs">
-        {(Object.keys(VIEWS) as View[]).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{VIEWS[v]} ({rows?.filter((r) => r.mark === v).length ?? 0})</button>)}
+      <div role="group" aria-label="Which people" className="view-switch admin-tabs">
+        {([...Object.keys(MARKS), "team"] as (Mark | "team")[]).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === "team" ? "Team" : MARKS[v]} ({count(v)})</button>)}
       </div>
-      {rows && shown.length === 0 && <p className="admin-intro">None here.</p>}
+      {ready && count(view) === 0 && <p className="admin-intro">None here.</p>}
       <ul className="applicants">
-        {shown.map((r) => (
+        {view === "team" && data.team.map((h) => (
+          <li key={h.id} className="admin-group">
+            <h2>{t.roles[h.role][0]}</h2>
+            <p><a href={`mailto:${h.email}`}>{h.email}</a>{h.nickname && ` · ${h.nickname}`}</p>
+            <p className="muted">On the team since {day(h.since)}</p>
+            <div className="fan-actions">
+              <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, role: other(h.role) })}>Make {t.roles[other(h.role)][0].toLowerCase()}<span className="vh">: {h.email}</span></Button>
+              <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, role: null })}>Take off the team<span className="vh">: {h.email}</span></Button>
+            </div>
+          </li>
+        ))}
+        {view !== "team" && shown.map((r) => (
           <li key={r.id} className="admin-group">
             <h2>{t.roles[r.role][0]}</h2>
             <p><a href={`mailto:${r.email}`}>{r.email}</a>{r.nickname && ` · ${r.nickname}`}</p>
-            <p className="muted">{new Date(r.sentAt * 1000).toLocaleDateString("en", { dateStyle: "medium" })} · {r.languages.map((l) => LANG_NAMES[l]).join(", ")}{r.helps.length > 0 && ` · ${r.helps.map((h) => t.helps[h]).join(", ")}`}</p>
+            <p className="muted">{day(r.sentAt)} · {r.languages.map((l) => LANG_NAMES[l]).join(", ")}{r.helps.length > 0 && ` · ${r.helps.map((h) => t.helps[h]).join(", ")}`}</p>
             <p className="apply-text">{r.why}</p>
             <div className="fan-actions">
-              {(Object.keys(VIEWS) as View[]).filter((v) => v !== view).map((v) => <Button key={v} look="quiet" onClick={() => put(r.id, v)}>{v === "new" ? "Back to New" : VIEWS[v]}<span className="vh"> for {r.email}</span></Button>)}
+              {view === "yes" && (data.team.some((h) => h.id === r.id) ? <span className="muted">On the team</span> : <Button look="quiet" disabled={busy} onClick={() => change({ id: r.id, role: r.role })}>Add to the team<span className="vh">: {r.email}</span></Button>)}
+              {(Object.keys(MARKS) as Mark[]).filter((v) => v !== view).map((v) => <Button key={v} look="quiet" disabled={busy} onClick={() => change({ id: r.id, mark: v })}>{v === "new" ? "Back to New" : MARKS[v]}<span className="vh"> for {r.email}</span></Button>)}
             </div>
           </li>
         ))}

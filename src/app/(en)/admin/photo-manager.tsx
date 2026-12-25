@@ -7,8 +7,9 @@ import { groups, photoSlotsOf, type Group } from "@/lib/data";
 import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
 import { during } from "@/lib/waiting";
 import { Applications } from "./applications";
-import { FanNames } from "./fan-names";
+import { AdminNames } from "./admin-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
+import { Suggestions } from "./suggestions";
 
 async function send<T>(key: string, method: string, query = "", body?: FormData): Promise<T> {
   const response = await fetch(`/api/admin/photos${query}`, { method, body, headers: { "x-admin-key": key } });
@@ -18,7 +19,7 @@ async function send<T>(key: string, method: string, query = "", body?: FormData)
 }
 const message = (error: unknown) => (error instanceof Error ? error.message : "Something went wrong. Please try again.");
 
-const VIEWS = ["Photos", "Fan names", "Applications"] as const;
+const VIEWS = ["Photos", "Suggestions", "Fan names", "Applications"] as const;
 type View = (typeof VIEWS)[number];
 
 export function PhotoManager() {
@@ -29,12 +30,16 @@ export function PhotoManager() {
   const [problem, setProblem] = useState("");
   const [view, setView] = useState<View>("Photos");
 
+  async function load() {
+    const data = await during(send<{ photos: PhotoRow[] }>(key, "GET"));
+    setPhotos(Object.fromEntries(data.photos.map((p) => [p.slot, p])));
+  }
+
   async function open(e: React.FormEvent) {
     e.preventDefault();
     setProblem("");
     try {
-      const data = await during(send<{ photos: PhotoRow[] }>(key, "GET"));
-      setPhotos(Object.fromEntries(data.photos.map((p) => [p.slot, p])));
+      await load();
     } catch (error) {
       setProblem(message(error));
     }
@@ -86,7 +91,7 @@ export function PhotoManager() {
       {VIEWS.map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
     </div>
   );
-  if (view !== "Photos") return <><h1 className="title">{view}</h1>{tabs}{view === "Fan names" ? <FanNames adminKey={key} /> : <Applications adminKey={key} />}</>;
+  if (view !== "Photos") return <><h1 className="title">{view}</h1>{tabs}{view === "Fan names" ? <AdminNames adminKey={key} /> : view === "Suggestions" ? <Suggestions adminKey={key} onPhoto={load} /> : <Applications adminKey={key} />}</>;
   return (
     <>
       <h1 className="title">Photos</h1>

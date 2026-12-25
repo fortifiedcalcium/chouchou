@@ -1,5 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getUser, getWriter, loginIsOn, reply } from "@/lib/auth";
+import { deleteWaiting } from "@/lib/photo-store";
 import { cleanChange, cleanSaved, LISTS, type Change, type Me, type Saved } from "@/lib/saved-rules";
 
 export const dynamic = "force-dynamic";
@@ -39,15 +40,16 @@ function statements(env: CloudflareEnv, userId: string, change: Change) {
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getUser(request);
-  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0, face: null } satisfies Me);
+  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0, face: null, team: null } satisfies Me);
   const [saved, fan] = await Promise.all([
     load(env, user.id),
     env.DB.prepare(
       `SELECT (SELECT COUNT(*) FROM friends WHERE other = ?1 AND accepted = 0) AS asks,
-         (SELECT json_object('animal', animal, 'color', color, 'wears', wears) FROM fans WHERE user_id = ?1) AS face`,
-    ).bind(user.id).first<{ asks: number; face: string | null }>(),
+         (SELECT json_object('animal', animal, 'color', color, 'wears', wears) FROM fans WHERE user_id = ?1) AS face,
+         (SELECT role FROM helpers WHERE user_id = ?1) AS team`,
+    ).bind(user.id).first<{ asks: number; face: string | null; team: Me["team"] }>(),
   ]);
-  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: fan?.asks ?? 0, face: fan?.face ? JSON.parse(fan.face) : null } satisfies Me);
+  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: fan?.asks ?? 0, face: fan?.face ? JSON.parse(fan.face) : null, team: fan?.team ?? null } satisfies Me);
 }
 
 export async function POST(request: Request) {
@@ -60,11 +62,13 @@ export async function POST(request: Request) {
   return reply(await load(env, user.id));
 }
 
-/** Deletes the account. Its sessions, choices, votes, cheers, fan card and friends go with it. */
+/** Deletes the account. Its sessions, choices, votes, cheers, fan card, friends, application and suggestions go with it. */
 export async function DELETE(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getWriter(request, env);
   if (user instanceof Response) return user;
+  const { results } = await env.DB.prepare("SELECT id FROM suggestions WHERE user_id = ? AND kind = 'photo' AND state = 'waiting'").bind(user.id).all<{ id: string }>();
+  await deleteWaiting(env, results.map((r) => r.id));
   await env.DB.prepare(`DELETE FROM "user" WHERE id = ?`).bind(user.id).run();
   return reply({ deleted: true });
 }

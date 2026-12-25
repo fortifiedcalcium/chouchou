@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { refuse } from "@/lib/admin";
 import { cheersFor, isBirthdaySomewhere } from "@/lib/cheer-rules";
 import { cleanApplication } from "@/lib/apply-rules";
+import { cleanIdea, isSlot } from "@/lib/team-rules";
 import { cleanStyle, isCode, PLAIN } from "@/lib/fan-rules";
 import { pictureType, publicAddress } from "@/lib/fetch-picture";
 import { slotFromName } from "@/lib/match-photo";
@@ -100,4 +101,12 @@ test("applications need a role, a language and a reason", () => {
   assert.deepEqual(cleanApplication({ ...ok, mark: "yes" }), ok);
   assert.deepEqual(cleanApplication({ ...ok, role: "moderator" }), { ...ok, role: "moderator", helps: [] });
   for (const bad of [{ role: "owner" }, { helps: [] }, { helps: ["money"] }, { languages: [] }, { why: "hi" }, { why: "a".repeat(501) }]) assert.equal(cleanApplication({ ...ok, ...bad }), null, JSON.stringify(bad));
+});
+
+test("what contributors send is about something on the site, and a new fact has a link", () => {
+  const ok = { kind: "fact", about: "bts/v", text: "He was born in Daegu.", source: "https://example.com/v" };
+  assert.deepEqual(cleanIdea({ ...ok, state: "used" }), ok);
+  assert.deepEqual(cleanIdea({ ...ok, kind: "mistake", about: "site", source: "" }), { ...ok, kind: "mistake", about: "site", source: "" });
+  for (const bad of [{ kind: "photo" }, { about: "bts/nobody" }, { about: "" }, { text: "short" }, { text: "a".repeat(1001) }, { source: "" }, { source: "javascript:alert(1)" }, { source: "http://example.com" }]) assert.equal(cleanIdea({ ...ok, ...bad }), null, JSON.stringify(bad));
+  assert.ok(isSlot("member-bts-v") && isSlot("cover-bts") && !isSlot("waiting") && !isSlot("../x"));
 });

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
-import { Button } from "@/components/ui";
+import { Button, ButtonLink } from "@/components/ui";
 import { APPLICATIONS_OPEN, cleanApplication, HELPS, ROLES, WHY, type Application } from "@/lib/apply-rules";
 import { inLang, LANG_NAMES, LANGS } from "@/lib/i18n/lang";
 import { signIn, useAccount, useWaitForAccount } from "@/lib/saved";
@@ -50,7 +50,7 @@ export function Apply() {
     setBusy(false);
   }
 
-  if (me && email && sent !== undefined && APPLICATIONS_OPEN && (!sent || editing)) {
+  if (me && email && !me.team && sent !== undefined && APPLICATIONS_OPEN && (!sent || editing)) {
     return (
       <div className="account">
         <h1 className="title">{t.apply}</h1>
@@ -64,8 +64,8 @@ export function Apply() {
   return (
     <div className="account" aria-busy={!me || (Boolean(email) && sent === undefined)}>
       <Mascot size={150} />
-      <h1 className="title">{sent ? t.applySent : t.apply}</h1>
-      <p>{sent ? t.applySentHint(email!) : APPLICATIONS_OPEN ? t.applyWhy : t.applyClosed}</p>
+      <h1 className="title">{me?.team ? t.teamIn : sent ? t.applySent : t.apply}</h1>
+      <p>{me?.team ? t.teamInHint : sent ? t.applySentHint(email!) : APPLICATIONS_OPEN ? t.applyWhy : t.applyClosed}</p>
       <p role="alert" className="account-problem">{problem}</p>
       {me && !me.user && APPLICATIONS_OPEN && (
         <>
@@ -73,11 +73,12 @@ export function Apply() {
           {me.login && <Button look="pink" disabled={busy} onClick={() => run(() => signIn(inLang(lang, "/apply")))}>{t.signInGoogle}</Button>}
         </>
       )}
+      {me?.team && <ButtonLink look="pink" href="/team">{t.team}</ButtonLink>}
       {sent && (
         <>
           <p className="apply-text">{sent.why}</p>
           <div className="row">
-            {APPLICATIONS_OPEN && <Button look="pink" disabled={busy} onClick={() => setEditing(true)}>{t.applyChange}</Button>}
+            {APPLICATIONS_OPEN && !me?.team && <Button look="pink" disabled={busy} onClick={() => setEditing(true)}>{t.applyChange}</Button>}
             <Button disabled={busy} onClick={() => run(async () => setSent(await ask("DELETE")))}>{t.applyTakeBack}</Button>
           </div>
         </>

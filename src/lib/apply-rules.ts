@@ -12,6 +12,8 @@ export const WHY = { min: 20, max: 500 };
 export type Application = { role: (typeof ROLES)[number]; /** What a contributor offers. Empty for moderators. */ helps: (typeof HELPS)[number][]; languages: Lang[]; why: string };
 /** What the owner sees. The nickname is null without a fan card. */
 export type Applicant = Application & { id: string; email: string; nickname: string | null; mark: (typeof MARKS)[number]; sentAt: number };
+/** Someone the owner added to the team. */
+export type Helper = { id: string; email: string; nickname: string | null; role: (typeof ROLES)[number]; since: number };
 
 const pick = <T extends string>(list: readonly T[], x: unknown) => (Array.isArray(x) ? list.filter((i) => x.includes(i)) : []);
 

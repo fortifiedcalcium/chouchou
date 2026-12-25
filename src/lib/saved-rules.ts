@@ -9,7 +9,7 @@ export type Saved = Record<ListName, string[]> & { votes: Record<string, string>
 export const NOTHING: Saved = { follows: [], stickers: [], reminders: [], votes: {} };
 
 export type Change = { list: ListName; item: string; on: boolean } | { group: string; vote: string | null } | { merge: Saved };
-export type Me = { login: boolean; user: { name: string; email: string } | null; saved: Saved | null; /** Friend requests waiting for an answer. */ asks: number; /** The dressed-up animal for the account button. Null without a fan card. */ face: Face | null };
+export type Me = { login: boolean; user: { name: string; email: string } | null; saved: Saved | null; /** Friend requests waiting for an answer. */ asks: number; /** The dressed-up animal for the account button. Null without a fan card. */ face: Face | null; /** Set for people the owner added to the team. */ team: "moderator" | "contributor" | null };
 
 const groupIds = new Set(groups.map((g) => g.slug));
 const memberIds = new Set(everyone.map(({ group, member }) => memberId(group, member)));

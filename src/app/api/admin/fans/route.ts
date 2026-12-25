@@ -1,6 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { fail, refuse } from "@/lib/admin";
-import { isCode } from "@/lib/fan-rules";
+import { loadNames } from "@/lib/team";
 
 export const dynamic = "force-dynamic";
 
@@ -11,21 +11,20 @@ export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   const refusal = await refuse(request, env);
   if (refusal) return refusal;
-  const { results } = await env.DB.prepare("SELECT f.code, f.nickname, f.animal, h.user_id IS NOT NULL AS hidden FROM fans f LEFT JOIN hidden_fans h ON h.user_id = f.user_id ORDER BY f.named_at DESC LIMIT 500").all();
-  return Response.json({ fans: results }, NOT_STORED);
+  return Response.json({ names: await loadNames(env) }, NOT_STORED);
 }
 
-/** { code, hidden } */
+/** { id, hidden }. What the owner hides, moderators cannot show again. */
 export async function POST(request: Request) {
   const { env } = getCloudflareContext();
   const refusal = await refuse(request, env);
   if (refusal) return refusal;
-  const body = (await request.json().catch(() => null)) as { code?: unknown; hidden?: unknown } | null;
-  if (!isCode(body?.code) || typeof body.hidden !== "boolean") return fail(400, "That could not be saved.");
+  const body = (await request.json().catch(() => null)) as { id?: unknown; hidden?: unknown } | null;
+  if (typeof body?.id !== "string" || typeof body.hidden !== "boolean") return fail(400, "That could not be saved.");
   await env.DB.prepare(
     body.hidden
-      ? "INSERT INTO hidden_fans (user_id) SELECT user_id FROM fans WHERE code = ? ON CONFLICT DO NOTHING"
-      : "DELETE FROM hidden_fans WHERE user_id = (SELECT user_id FROM fans WHERE code = ?)",
-  ).bind(body.code).run();
-  return Response.json({ code: body.code, hidden: body.hidden }, NOT_STORED);
+      ? "INSERT INTO hidden_fans (user_id) SELECT user_id FROM fans WHERE user_id = ? ON CONFLICT DO UPDATE SET by_user = NULL"
+      : "DELETE FROM hidden_fans WHERE user_id = ?",
+  ).bind(body.id).run();
+  return Response.json({ names: await loadNames(env) }, NOT_STORED);
 }
