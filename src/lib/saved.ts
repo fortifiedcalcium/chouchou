@@ -1,4 +1,5 @@
 import { useSyncExternalStore } from "react";
+import { patience, useWait } from "./waiting";
 import { cleanSaved, NOTHING, type Change, type ListName, type Me, type Saved } from "./saved-rules";
 
 // Choices show at once from this browser's copy. When someone is signed in, the account in D1 is the
@@ -14,10 +15,12 @@ type State = {
   countedVotes: Saved["votes"];
   /** True when the last choice could not be saved to the account. */
   problem: boolean;
+  /** True when the server could not be asked who is signed in. */
+  lost: boolean;
 };
 
 const KEY = "chouchou";
-const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVotes: {}, problem: false };
+const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVotes: {}, problem: false, lost: false };
 
 let state: State | null = null;
 let ready: Promise<void> | null = null;
@@ -63,18 +66,20 @@ async function send(change: Change): Promise<Saved> {
 
 async function connect() {
   try {
-    const response = await fetch("/api/me");
-    if (!response.ok) return;
+    const response = await fetch("/api/me", { signal: patience() });
+    if (!response.ok) throw new Error(String(response.status));
     const me: Me = await response.json();
     if (!me.user || !me.saved) {
       // Signed out, or the session ended: the account's choices should not stay behind in this browser.
-      set({ me, countedVotes: {}, ...(get().fromAccount ? { saved: NOTHING, fromAccount: false } : {}) });
+      set({ me, lost: false, countedVotes: {}, ...(get().fromAccount ? { saved: NOTHING, fromAccount: false } : {}) });
       return;
     }
     const { saved, fromAccount } = get();
     const real = !fromAccount && !isEmpty(saved) ? await send({ merge: saved }) : me.saved;
-    set({ me, fromAccount: true, countedVotes: real.votes, ...(waiting ? {} : { saved: real }) });
-  } catch {} // Offline. The copy in this browser still works.
+    set({ me, lost: false, fromAccount: true, countedVotes: real.votes, ...(waiting ? {} : { saved: real }) });
+  } catch {
+    set({ lost: true }); // Offline. The copy in this browser still works.
+  }
 }
 
 function change(next: Saved, message: Change) {
@@ -118,6 +123,12 @@ export const useSaved = () => useStore().saved;
 /** Who is signed in. `me` is null until the server has answered. */
 export const useAccount = () => useStore();
 
+/** Shows the pop-up while a page that needs the account waits for it. */
+export function useWaitForAccount() {
+  const { me, lost } = useStore();
+  useWait(me ? "done" : lost ? "failed" : "loading", () => { set({ lost: false }); ready = connect(); });
+}
+
 export function toggle(list: ListName, item: string) {
   const { saved } = get();
   const on = !saved[list].includes(item);
@@ -146,6 +157,7 @@ export async function signIn(comeBackTo: string) {
   const { url } = response.ok ? await response.json() : {};
   if (!url) throw new Error("Sign-in could not start.");
   window.location.assign(url);
+  await new Promise((done) => setTimeout(done, 5000)); // Google takes a moment to open.
 }
 
 /** Signs out, or deletes the account, then forgets its choices in this browser. */

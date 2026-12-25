@@ -116,7 +116,7 @@ type Question = "share" | "new" | "delete";
 export function MyCard() {
   const t = useWords();
   const { me } = useAccount();
-  const { mine, failed, change, remove, friend } = useMyFan();
+  const { mine, failed, again, change, remove, friend } = useMyFan();
   const [editing, setEditing] = useState(false);
   const [asking, setAsking] = useState<Question>();
   const [busy, setBusy] = useState(false);
@@ -144,7 +144,7 @@ export function MyCard() {
       </div>
     );
   }
-  if (!mine) return <div className="account" aria-busy={!failed}><Mascot size={150} mood={failed ? "sad" : "happy"} /><h1 className="title">{t.myFanCard}</h1>{failed && <p role="alert" className="account-problem">{t.didNotWork}</p>}</div>;
+  if (!mine) return <div className="account" aria-busy={!failed}><Mascot size={150} mood={failed ? "sad" : "happy"} /><h1 className="title">{t.myFanCard}</h1>{failed && <><p>{t.loadFailed}</p><Button look="pink" onClick={again}>{t.tryAgain}</Button></>}</div>;
 
   const { fan, friends, asks, sent, blocked } = mine;
   if (!fan || editing) {

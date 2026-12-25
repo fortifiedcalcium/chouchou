@@ -99,6 +99,9 @@ button { font-family: inherit; cursor: pointer; }
   .animal.is-happy { animation: hop 520ms ease-out; }
   .animal.is-asleep { animation: breathe 5s ease-in-out infinite; }
   .star.is-on { animation: star-on 480ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .loading { animation: face-pop 260ms cubic-bezier(0.3, 1.6, 0.5, 1); }
+  .loading:not(.is-failed) .loading-star { animation: hop 1.1s ease-in-out infinite; }
+  .loading-dots .star { animation: twinkle 1.2s ease-in-out infinite; } .loading-dots .star:nth-child(2) { animation-delay: 0.2s; } .loading-dots .star:nth-child(3) { animation-delay: 0.4s; }
   .is-landing { animation: land 420ms cubic-bezier(0.3, 1.5, 0.5, 1); }
   .frame, .icon-right, .icon-left, .menu-icon { transition: rotate 260ms cubic-bezier(0.3, 2, 0.5, 1), scale 260ms cubic-bezier(0.3, 2, 0.5, 1), translate 200ms ease-out; }
   [aria-pressed="true"] .icon-bell { transform-origin: 50% 10%; animation: ring 700ms ease-in-out; }
@@ -470,6 +473,15 @@ button { font-family: inherit; cursor: pointer; }
 .plain-page p, .plain-page ul { margin-top: 12px; }
 .plain-page h2 { margin-top: 32px; }
 .plain-page ul { padding-left: 24px; list-style: disc; }
+
+/* The loading pop-up */
+.loading { width: min(320px, calc(100vw - 40px)); padding: 28px 24px 32px; border: 0; border-radius: 40px; background: var(--surface); color: var(--text); text-align: center; outline: none; box-shadow: 0 8px 0 var(--surface-edge); }
+.loading::backdrop { background: color-mix(in srgb, var(--bg) 55%, transparent); backdrop-filter: blur(6px); }
+.loading-star .mascot { display: block; margin: 0 auto 12px; }
+.loading h2 { font-size: 21px; line-height: 1.3; }
+.loading p { margin-top: 8px; }
+.loading .row { justify-content: center; gap: 12px; margin-top: 20px; }
+.loading-dots { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
 
 /* Cheers */
 .cheer-box { margin: 40px 0; padding: 24px; border-radius: 34px; background: var(--surface); }

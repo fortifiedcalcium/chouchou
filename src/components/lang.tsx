@@ -1,10 +1,11 @@
 "use client";
 
-import NextLink from "next/link";
+import NextLink, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import { createContext, useContext, useEffect, useId, useRef, useSyncExternalStore } from "react";
 import { inLang, isLang, LANG_KEY, LANG_NAMES, LANGS, splitLang, type Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
+import { useWait } from "@/lib/waiting";
 import { Icon } from "./ui";
 
 const Current = createContext<Lang>("en");
@@ -32,9 +33,15 @@ export function GuessLang({ children }: { children: React.ReactNode }) {
   return <LangProvider lang={lang}>{children}</LangProvider>;
 }
 
+/** Counts as waiting while its link is opening a page. */
+function Opening() {
+  useWait(useLinkStatus().pending ? "loading" : "done");
+  return null;
+}
+
 /** A link that stays in the visitor's language. */
-export function Link({ href, ...rest }: Omit<React.ComponentProps<typeof NextLink>, "href"> & { href: string }) {
-  return <NextLink {...rest} href={inLang(useLang(), href)} />;
+export function Link({ href, children, ...rest }: Omit<React.ComponentProps<typeof NextLink>, "href"> & { href: string }) {
+  return <NextLink {...rest} href={inLang(useLang(), href)}>{children}<Opening /></NextLink>;
 }
 
 /** The address of this page without its language. */

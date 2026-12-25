@@ -13,6 +13,7 @@ import { inLang } from "@/lib/i18n/lang";
 import { groupsIn } from "@/lib/i18n/names";
 import { signIn, useAccount } from "@/lib/saved";
 import { useMyFan } from "@/lib/use-my-fan";
+import { during, patience, useWait } from "@/lib/waiting";
 import { CardForm } from "./card-form";
 
 /** What someone sees after scanning a card. */
@@ -29,21 +30,24 @@ export function TheirCard({ code }: { code: string }) {
 
   useEffect(() => {
     let live = true;
-    fetch(`/api/fan/${encodeURIComponent(code)}`)
+    fetch(`/api/fan/${encodeURIComponent(code)}`, { signal: patience() })
       .then(async (r) => (r.ok ? ((await r.json()) as FanCard) : r.status === 404 ? "missing" : "failed"))
       .catch(() => "failed" as const)
       .then((c) => live && setCard(c));
     return () => { live = false; };
   }, [code, turn]);
 
+  const again = () => { setCard(undefined); setTurn((n) => n + 1); };
+  useWait(!card ? "loading" : card === "failed" ? "failed" : "done", again);
+
   if (!card) return <div className="account" aria-busy="true"><Mascot size={150} /><h1 className="title">{t.fanCard}</h1></div>;
   if (typeof card === "string") {
     return (
       <div className="account">
         <Mascot size={150} mood="sad" />
-        <h1 className="title">{t.noCard}</h1>
-        <p>{card === "missing" ? t.noCardHint : t.didNotWork}</p>
-        <ButtonLink look="pink" href="/groups">{t.lookAround}<Icon name="right" /></ButtonLink>
+        <h1 className="title">{card === "missing" ? t.noCard : t.loadFailed}</h1>
+        <p>{card === "missing" ? t.noCardHint : t.loadFailedHint}</p>
+        {card === "missing" ? <ButtonLink look="pink" href="/groups">{t.lookAround}<Icon name="right" /></ButtonLink> : <Button look="pink" onClick={again}>{t.tryAgain}</Button>}
       </div>
     );
   }
@@ -76,7 +80,7 @@ export function TheirCard({ code }: { code: string }) {
         {relation === "me" ? (
           <><p>{t.itsYou}</p><ButtonLink look="pink" href="/fan">{t.myFanCard}<Icon name="right" /></ButtonLink></>
         ) : me && !me.user ? (
-          me.login && <><p>{t.signInToAdd}</p><Button look="pink" disabled={busy} onClick={() => run(() => signIn(inLang(lang, fanPath(code))))}>{t.signInGoogle}</Button></>
+          me.login && <><p>{t.signInToAdd}</p><Button look="pink" disabled={busy} onClick={() => run(() => during(signIn(inLang(lang, fanPath(code)))))}>{t.signInGoogle}</Button></>
         ) : relation === "friends" ? (
           <p className="fan-status">{t.areFriends}</p>
         ) : relation === "sent" ? (

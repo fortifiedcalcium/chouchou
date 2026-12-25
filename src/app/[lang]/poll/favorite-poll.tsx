@@ -9,30 +9,34 @@ import { Bar, Bubble, Button, ButtonLink, StarButton } from "@/components/ui";
 import { memberHref, memberId, type Group } from "@/lib/data";
 import { feel } from "@/lib/feel";
 import { setVote, useAccount } from "@/lib/saved";
+import { patience, useWait } from "@/lib/waiting";
 
 type Counts = { votes: Record<string, number>; mine?: string };
 
 export function FavoritePoll({ group }: { group: Group }) {
   const t = useWords();
-  const { saved, me, countedVotes } = useAccount();
+  const { saved, me, lost, countedVotes } = useAccount();
   const { members, slug } = group;
   const vote = saved.votes[slug];
   const countedVote = countedVotes[slug];
   const picked = members.find((m) => memberId(group, m) === vote);
   const signedIn = Boolean(me?.user);
-  const known = me !== null;
+  const known = me !== null || lost;
 
   // Count again each time the server confirms our vote.
   const [counts, setCounts] = useState<Counts>({ votes: {} });
+  const [loaded, setLoaded] = useState<{ slug: string; failed?: boolean }>();
+  const [turn, setTurn] = useState(0);
+  useWait(loaded?.slug !== slug ? "loading" : loaded.failed ? "failed" : "done", () => { setLoaded(undefined); setTurn((n) => n + 1); });
   useEffect(() => {
     if (!known) return;
     let live = true;
-    fetch(`/api/votes?group=${slug}`)
-      .then((r) => (r.ok ? r.json() : {}))
-      .then((votes) => live && setCounts({ votes, mine: countedVote }))
-      .catch(() => {});
+    fetch(`/api/votes?group=${slug}`, { signal: patience() })
+      .then((r) => { if (!r.ok) throw new Error(String(r.status)); return r.json(); })
+      .then((votes) => { if (live) { setCounts({ votes, mine: countedVote }); setLoaded({ slug }); } })
+      .catch(() => live && setLoaded((l) => (l?.slug === slug && !l.failed ? l : { slug, failed: true })));
     return () => { live = false; };
-  }, [known, countedVote, slug]);
+  }, [known, countedVote, slug, turn]);
 
   // Everyone else's votes, plus ours. A vote counts only when it belongs to an account.
   const votesFor = (id: string) => (counts.votes[id] ?? 0) - (counts.mine === id ? 1 : 0) + (signedIn && vote === id ? 1 : 0);

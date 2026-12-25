@@ -6,6 +6,7 @@ import type { Member } from "@/lib/data";
 import { isAnimal } from "@/lib/fan-rules";
 import { celebrate, feel } from "@/lib/feel";
 import { useAccount } from "@/lib/saved";
+import { during, patience } from "@/lib/waiting";
 import { useToday } from "@/lib/use-today";
 import { AnimalFace } from "./art";
 import { useWords } from "./lang";
@@ -24,7 +25,7 @@ export function CheerBox({ id, name, born }: { id: string; name: string; born: M
 
   useEffect(() => {
     let live = true;
-    fetch(`/api/cheers?member=${encodeURIComponent(id)}`).then((r) => (r.ok ? r.json() : undefined)).then((c) => live && setCheers(c), () => {});
+    fetch(`/api/cheers?member=${encodeURIComponent(id)}`).then((r) => (r.ok ? r.json() : Promise.reject())).then((c) => live && setCheers(c), () => live && setNote("failed"));
     return () => { live = false; };
   }, [id]);
 
@@ -35,7 +36,7 @@ export function CheerBox({ id, name, born }: { id: string; name: string; born: M
     else celebrate(button);
     setBusy(true);
     try {
-      const response = await fetch("/api/cheers", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member: id, cheer: off ? null : cheer }) });
+      const response = await during(fetch("/api/cheers", { method: "POST", signal: patience(), headers: { "Content-Type": "application/json" }, body: JSON.stringify({ member: id, cheer: off ? null : cheer }) }));
       if (!response.ok) throw new Error(String(response.status));
       setCheers(await response.json());
       setNote(off ? undefined : "sent");
@@ -54,7 +55,7 @@ export function CheerBox({ id, name, born }: { id: string; name: string; born: M
     <section className="cheer-box">
       <div className="cheer-head">
         <h2 className="subtitle">{t.cheerFor(name)}</h2>
-        <p className="muted">{cheers ? t.cheerCount(total) : "\u00a0"}</p>
+        <p className="muted">{cheers ? t.cheerCount(total) : note === "failed" ? "\u00a0" : t.loading}</p>
       </div>
       <p>{birthday ? t.cheerDay : t.cheerOnce}</p>
       <ul className="cheer-list">

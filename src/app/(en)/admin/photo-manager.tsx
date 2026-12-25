@@ -5,6 +5,7 @@ import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
 import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
+import { during } from "@/lib/waiting";
 import { FanNames } from "./fan-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
 
@@ -28,7 +29,7 @@ export function PhotoManager() {
     e.preventDefault();
     setProblem("");
     try {
-      const data = await send<{ photos: PhotoRow[] }>(key, "GET");
+      const data = await during(send<{ photos: PhotoRow[] }>(key, "GET"));
       setPhotos(Object.fromEntries(data.photos.map((p) => [p.slot, p])));
     } catch (error) {
       setProblem(message(error));
@@ -39,7 +40,7 @@ export function PhotoManager() {
     const form = new FormData();
     form.set("slot", slot);
     for (const [size, blob] of Object.entries(sizes)) form.set(size, blob, `${size}.webp`);
-    const saved = await send<PhotoRow>(key, "POST", "", form);
+    const saved = await during(send<PhotoRow>(key, "POST", "", form));
     setPhotos((p) => ({ ...p, [slot]: saved }));
   }
 
@@ -54,7 +55,7 @@ export function PhotoManager() {
     setBusy(slot);
     setProblem("");
     try {
-      await send(key, "DELETE", `?slot=${encodeURIComponent(slot)}`);
+      await during(send(key, "DELETE", `?slot=${encodeURIComponent(slot)}`));
       setPhotos((p) => { const { [slot]: _, ...rest } = p ?? {}; return rest; });
     } catch (error) {
       setProblem(message(error));

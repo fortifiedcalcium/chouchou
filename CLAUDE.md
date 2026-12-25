@@ -19,6 +19,7 @@ Good to know:
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The site is lively on purpose. The star is `src/components/mascot.tsx`, celebrations are `src/lib/feel.ts`, and everything that moves by itself is under "Living things" in `globals.css`. Nothing may move for people whose device asks for reduced motion. The logo keeps its shape: `public/logo-moving.svg` and `logo-small-moving.svg` are made from the still logos by `npm run logo`, which only splits them into letters and adds motion, and at rest they match the originals.
+- The loading pop-up (`src/components/loading.tsx`) shows when a page or button waits longer than a moment. For data a page needs, use `useWait` from `src/lib/waiting.ts`; for a button, wrap the work in `during`. Small extras, like cheer totals, say so in their own place instead of covering the page.
 - The footer is `src/components/footer.tsx`. Link only to pages that exist.
 - `/about` holds the vision and mission (a first draft, 2026-12-25; the owner may reword it) and says Chouchou is part of Anthracite Systems. Add no other claims about that company.
 - `/privacy` and `/terms` are linked from Google's sign-in screen. `/privacy` must match what the site really stores, so update it with any change to stored data.

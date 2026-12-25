@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimalFace, type Animal } from "@/components/art";
 import { Button, Icon, SearchBox } from "@/components/ui";
+import { during, patience } from "@/lib/waiting";
 
 type Row = { code: string; nickname: string; animal: Animal; hidden: number };
 const PAGE = 20;
@@ -16,7 +17,7 @@ export function FanNames({ adminKey }: { adminKey: string }) {
   const [problem, setProblem] = useState("");
 
   useEffect(() => {
-    fetch("/api/admin/fans", { headers: { "x-admin-key": adminKey } })
+    during(fetch("/api/admin/fans", { headers: { "x-admin-key": adminKey }, signal: patience() }))
       .then(async (r) => { if (!r.ok) throw new Error(); setRows(((await r.json()) as { fans: Row[] }).fans); })
       .catch(() => setProblem(PROBLEM));
   }, [adminKey]);
@@ -24,7 +25,7 @@ export function FanNames({ adminKey }: { adminKey: string }) {
   async function hide(code: string, hidden: boolean) {
     setProblem("");
     try {
-      const response = await fetch("/api/admin/fans", { method: "POST", headers: { "x-admin-key": adminKey, "Content-Type": "application/json" }, body: JSON.stringify({ code, hidden }) });
+      const response = await during(fetch("/api/admin/fans", { method: "POST", signal: patience(), headers: { "x-admin-key": adminKey, "Content-Type": "application/json" }, body: JSON.stringify({ code, hidden }) }));
       if (!response.ok) throw new Error();
       setRows((all) => all?.map((r) => (r.code === code ? { ...r, hidden: hidden ? 1 : 0 } : r)));
     } catch {

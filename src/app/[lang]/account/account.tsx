@@ -5,7 +5,8 @@ import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import { inLang } from "@/lib/i18n/lang";
-import { leave, signIn, useAccount } from "@/lib/saved";
+import { leave, signIn, useAccount, useWaitForAccount } from "@/lib/saved";
+import { during } from "@/lib/waiting";
 
 const never = () => () => {};
 
@@ -24,6 +25,7 @@ export function Account() {
   const lang = useLang();
   const t = useWords();
   const { me } = useAccount();
+  useWaitForAccount();
   const [busy, setBusy] = useState(false);
   const [sure, setSure] = useState(false);
   const [problem, setProblem] = useState("");
@@ -35,7 +37,7 @@ export function Account() {
     setBusy(true);
     setProblem("");
     try {
-      await action();
+      await during(action());
     } catch {
       setProblem(t.didNotWork);
     }
