@@ -28,12 +28,13 @@ export const socials: Record<string, Social> = {
   "enhypen/sunghoon": { instagram: "sunghoon_pxrk" }, "enhypen/sunoo": { instagram: "sunuo.0" }, "enhypen/ni-ki": { instagram: "nlllilllkllli" },
 };
 
-/** Site name, what to show, and the link. The site names are the same in every language. */
-export function socialRows(id: string): [site: string, shown: string, link: string][] {
+type Row = { site: string; icon: "instagram" | "tiktok" | "youtube"; shown: string; link: string };
+/** The site names are the same in every language. */
+export function socialRows(id: string): Row[] {
   const { instagram, tiktok, youtube } = socials[id] ?? {};
-  const rows: [string, string, string][] = [];
-  if (instagram) rows.push(["Instagram", `@${instagram}`, `https://www.instagram.com/${instagram}/`]);
-  if (tiktok) rows.push(["TikTok", `@${tiktok}`, `https://www.tiktok.com/@${tiktok}`]);
-  if (youtube) rows.push(["YouTube", youtube[0], `https://www.youtube.com/${youtube[1]}`]);
+  const rows: Row[] = [];
+  if (instagram) rows.push({ site: "Instagram", icon: "instagram", shown: `@${instagram}`, link: `https://www.instagram.com/${instagram}/` });
+  if (tiktok) rows.push({ site: "TikTok", icon: "tiktok", shown: `@${tiktok}`, link: `https://www.tiktok.com/@${tiktok}` });
+  if (youtube) rows.push({ site: "YouTube", icon: "youtube", shown: youtube[0], link: `https://www.youtube.com/${youtube[1]}` });
   return rows;
 }

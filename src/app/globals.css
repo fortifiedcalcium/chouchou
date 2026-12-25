@@ -336,7 +336,8 @@ button { font-family: inherit; cursor: pointer; }
 .member-position { margin: 6px 0 16px; font-size: 19px; font-weight: 600; color: var(--accent-text); }
 .member-info dl { margin-bottom: 24px; }
 .member-info dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
-.member-info dt { color: var(--muted); }
+.member-info dt { color: var(--muted); overflow-wrap: break-word; }
+.social-link { text-decoration: none; } .social-link span { text-decoration: underline; } .social-link .icon { margin-right: 8px; vertical-align: -4px; }
 .member-info dd { min-width: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
 .member-actions { display: flex; flex-direction: column; gap: 16px; }
 

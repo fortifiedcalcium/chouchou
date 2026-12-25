@@ -83,7 +83,7 @@ export default async function MemberPage({ params }: Props) {
         <div className="member-info">
           <h1 className="title">{m.name}</h1>
           <p className="member-position">{m.positions.length > 0 && <Editable label={t.positions} en="Positions" value={t.listed(m.positions)}>{t.listed(m.positions)}</Editable>}</p>
-          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}{social.map(([site, shown, link]) => <div key={site}><dt>{site}</dt><dd><Editable label={site} en={site} value={shown}><a href={link}>{shown}</a></Editable></dd></div>)}{missing.map(([k, , inEnglish]) => <MissingRow key={k} label={k} en={inEnglish} />)}</dl>
+          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}{social.map(({ site, icon, shown, link }) => <div key={site}><dt>{site}</dt><dd><Editable label={site} en={site} value={shown}><a href={link} className="social-link"><Icon name={icon} size={20} stroke={2.4} /><span>{shown}</span></a></Editable></dd></div>)}{missing.map(([k, , inEnglish]) => <MissingRow key={k} label={k} en={inEnglish} />)}</dl>
           <div className="member-actions">
             <CollectButton id={memberId(group, m)} />
             <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />{t.voteFor(m.name)}</ButtonLink>
