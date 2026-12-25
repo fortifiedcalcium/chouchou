@@ -89,6 +89,8 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  /* Their own layer: without it the browser draws the page around them again on every frame, which slows weak phones. */
+  .mascot, .animal.is-asleep { will-change: transform; }
   .mascot { animation: breathe 4.4s ease-in-out infinite; }
   .mascot.is-sleepy { animation-duration: 6.5s; }
   .mascot-face { transition: transform 180ms ease-out; }

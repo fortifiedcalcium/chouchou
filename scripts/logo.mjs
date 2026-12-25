@@ -9,13 +9,14 @@ const HOLES = { 8: 2, 9: 6 };
 // Small glints on the letters: x, y, size, delay in seconds. Invisible except for a moment now and then.
 const glints = [[121, 112, 0.42, 3.4], [395, 96, 0.5, 5.2], [540, 92, 0.42, 7.1]];
 
+// The sparkles play twice and then rest. A loop makes the browser draw the whole logo again on every frame, for ever.
 const css = `
 .base{transform-origin:330px 120px;animation:base .5s cubic-bezier(.3,1.1,.5,1) both}
 .letter{transform-box:fill-box;transform-origin:50% 100%;animation:drop .68s both;animation-delay:calc(.28s + var(--i)*.075s)}
 .pop,.twinkle,.glint{transform-box:fill-box;transform-origin:50% 50%}
 .pop{animation:pop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(1.2s + var(--i)*.16s)}
-.twinkle{animation:twinkle 8s ease-in-out infinite;animation-delay:calc(2.4s + var(--i)*3.1s)}
-.glint{opacity:0;animation:glint 9s ease-in-out infinite;animation-delay:var(--d)}
+.twinkle{animation:twinkle 8s ease-in-out 2;animation-delay:calc(2.4s + var(--i)*3.1s)}
+.glint{opacity:0;animation:glint 9s ease-in-out 2;animation-delay:var(--d)}
 @keyframes base{from{transform:scale(.55) rotate(-5deg);opacity:0}}
 @keyframes drop{0%{transform:translateY(-46px) scale(.8,1.15);opacity:0;animation-timing-function:ease-in}25%{opacity:1}48%{transform:scale(1.14,.8);animation-timing-function:ease-out}70%{transform:translateY(-8px) scale(.96,1.06);animation-timing-function:ease-in}86%{transform:scale(1.04,.95)}100%{transform:none}}
 @keyframes pop{from{transform:scale(0) rotate(-170deg)}}

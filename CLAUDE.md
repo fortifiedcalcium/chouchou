@@ -52,7 +52,7 @@ Cloudflare builds and publishes every change to `main` by itself (Workers Builds
 
 The build starts with the checks in `tests/` (`npm test`, about a second) and ends with `scripts/check-pages.mjs`, which reads every finished page. If one fails, nothing is published and the old version stays live. Never remove or weaken a check to get a build through: fix the cause. When a rule in this file can be checked, add it there.
 
-For about a minute after a publish, pages and files of the old and new version can mix. `src/lib/recover.ts` gets a fresh page when a file is missing, so visitors are not left with a page that does not respond. Missing files in a check right after publishing are normal; check again after two minutes.
+For about a minute after a publish, pages and files of the old and new version can mix. `src/lib/recover.ts` gets a fresh page when a file is missing, and makes an open tab notice a new version (`/api/version`), so visitors are not left with a page that does not respond. Missing files in a check right after publishing are normal; check again after two minutes.
 
 `npm run deploy` still works from a computer signed in to Cloudflare.
 
