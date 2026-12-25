@@ -12,6 +12,7 @@ import { ScallopCutout } from "./photo";
 import { BottomMenu, Header, Problem, Sky } from "./site";
 import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
+import { recoverScript } from "@/lib/recover";
 import { visitCounterScript } from "@/lib/visit-counter";
 import { PREVIEW, previewImage } from "@/lib/preview-image";
 
@@ -56,6 +57,7 @@ export function Shell({ lang, children }: { lang: Lang | "guess"; children: Reac
     <html lang={lang === "guess" ? "en" : lang} suppressHydrationWarning>
       <head>
         {lang !== "guess" && <script dangerouslySetInnerHTML={{ __html: chosenLangScript }} />}
+        <script dangerouslySetInnerHTML={{ __html: recoverScript }} />
         <script dangerouslySetInnerHTML={{ __html: visitCounterScript }} />
       </head>
       <body>{lang === "guess" ? <GuessLang>{site}</GuessLang> : <LangProvider lang={lang}>{site}</LangProvider>}</body>
