@@ -10,7 +10,7 @@ import { patience } from "@/lib/waiting";
 import { Changed } from "./changed";
 import { useLang, useWords } from "./lang";
 import { PhotoPick, type PickedPhoto } from "./photo-pick";
-import { Button, Icon } from "./ui";
+import { Button, Icon, type IconName } from "./ui";
 
 /** One thing on the page. `label` is what the reader sees, `en` is what the owner reads. Without a value it is something new, with a slot it is a photo. */
 type Sent = Pick<Suggestion, "kind" | "about" | "text">;
@@ -86,6 +86,11 @@ function Adds({ label, en, many }: { label: string; en: string; many?: boolean }
 /** A detail that has nothing yet. */
 export function MissingRow({ label, en }: { label: string; en: string }) {
   return use(Editing) && <div><dt>{label}</dt><dd><Adds label={label} en={en} /></dd></div>;
+}
+
+/** A member without a link to their own account yet. */
+export function MissingLink({ site, icon }: { site: string; icon: IconName }) {
+  return use(Editing) && <div><span className="social-link"><Icon name={icon} size={22} stroke={2.4} />{site}</span> <Adds label={site} en={site} /></div>;
 }
 
 /** Room for one more fact under a list of facts. */

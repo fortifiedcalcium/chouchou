@@ -36,8 +36,8 @@ await save("chouchou-fan-poster", {
   about: ["Dress it up, share your code and make fan friends.", "Your card stays private until you share it."],
   style: `
 .card { position: absolute; border-radius: 42px; } .card img { display: block; width: 100%; border-radius: inherit; }
-.left { left: 116px; top: 478px; width: 312px; transform: rotate(-9deg); } .right { right: 116px; top: 478px; width: 312px; transform: rotate(9deg); }
-.front { left: 365px; top: 437px; width: 350px; }`,
+.left { left: 92px; top: 486px; width: 344px; transform: rotate(-9deg); } .right { right: 92px; top: 486px; width: 344px; transform: rotate(9deg); }
+.front { left: 348px; top: 441px; width: 384px; }`,
   picture: `<div class="card left"><img src="${cards[0]}"></div><div class="card right"><img src="${cards[2]}"></div><div class="card front"><img src="${cards[1]}"></div>`,
   features: [
     [icon("M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"), "Color", "pick one of six"],

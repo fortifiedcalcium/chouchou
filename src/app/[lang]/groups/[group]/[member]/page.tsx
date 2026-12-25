@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
 import { CheerBox } from "@/components/cheer-box";
-import { EditPage, Editable, MissingRow } from "@/components/edit-page";
+import { EditPage, Editable, MissingLink, MissingRow } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
 import { Frame, Photo } from "@/components/photo";
@@ -58,7 +58,7 @@ export default async function MemberPage({ params }: Props) {
   const facts = rows.filter((row): row is [string, string, string] => Boolean(row[1]));
   const social = socialRows(memberId(group, m));
   // Contributors can fill in what is not here yet.
-  const missing = [...(m.positions.length ? [] : [[t.positions, "", "Positions"] as const]), ...rows.filter((row) => !row[1]), ...(social.length ? [] : [["Instagram", "", "Instagram"] as const])];
+  const missing = [...(m.positions.length ? [] : [[t.positions, "", "Positions"] as const]), ...rows.filter((row) => !row[1])];
 
   return (
     <main>
@@ -74,16 +74,24 @@ export default async function MemberPage({ params }: Props) {
       </div>
       <EditPage about={memberId(group, m)}>
       <div className="member">
-        <div className="member-photo lively">
-          <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
-            <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={m.name} large />
-          </Frame>
-          <Editable label={t.photoOf(m.name)} en="Photo" slot={memberSlot(group, m)} />
+        <div className="member-side">
+          <div className="member-photo lively">
+            <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
+              <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={m.name} large />
+            </Frame>
+            <Editable label={t.photoOf(m.name)} en="Photo" slot={memberSlot(group, m)} />
+          </div>
+          <div className="socials">
+            {social.map(({ site, icon, shown, link }) => (
+              <div key={site}><Editable label={site} en={site} value={shown}><a href={link} className="social-link" aria-label={`${site}: ${shown}`}><Icon name={icon} size={22} stroke={2.4} /><span>{shown}</span></a></Editable></div>
+            ))}
+            {social.length === 0 && <MissingLink site="Instagram" icon="instagram" />}
+          </div>
         </div>
         <div className="member-info">
           <h1 className="title">{m.name}</h1>
           <p className="member-position">{m.positions.length > 0 && <Editable label={t.positions} en="Positions" value={t.listed(m.positions)}>{t.listed(m.positions)}</Editable>}</p>
-          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}{social.map(({ site, icon, shown, link }) => <div key={site}><dt>{site}</dt><dd><Editable label={site} en={site} value={shown}><a href={link} className="social-link"><Icon name={icon} size={20} stroke={2.4} /><span>{shown}</span></a></Editable></dd></div>)}{missing.map(([k, , inEnglish]) => <MissingRow key={k} label={k} en={inEnglish} />)}</dl>
+          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}{missing.map(([k, , inEnglish]) => <MissingRow key={k} label={k} en={inEnglish} />)}</dl>
           <div className="member-actions">
             <CollectButton id={memberId(group, m)} />
             <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />{t.voteFor(m.name)}</ButtonLink>

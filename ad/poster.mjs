@@ -21,7 +21,8 @@ await save("chouchou-poster", {
   headline: ["MEET YOUR", "FAVORITE ONE"],
   about: ["A fan-made home for girl groups and boy groups, from anywhere.", "Chouchou is French for “the favorite one”."],
   style: `
-.hello { left: 442px; top: 680px; width: 196px; transform: rotate(-6deg); }`,
+.phones { gap: 32px; } .phone { width: 424px; }
+.hello { left: 442px; top: 700px; width: 196px; transform: rotate(-6deg); }`,
   picture: `<div class="phones">${phone("stickers")}${phone("birthdays")}</div><div class="hello">${art.star}</div>`,
   features: [
     [art.icons["/groups"], "Meet", "every member"], [art.icons["/stickers"], "Collect", "them as stickers"],

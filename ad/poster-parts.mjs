@@ -28,7 +28,6 @@ export async function open(path, saved, setUp) {
   return page;
 }
 
-// The line about contributors is true while APPLICATIONS_OPEN in src/lib/apply-rules.ts is. Take it out when that closes.
 const css = `
 @font-face { font-family: Dela; src: url("${file("node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2")}"); }
 @font-face { font-family: Fig; font-weight: 300 900; src: url("${file("node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2")}"); }
@@ -51,13 +50,13 @@ h1 { margin-top: 14px; font: 400 92px/1 Dela; letter-spacing: -0.03em; }
 .url { padding: 11px 26px 13px; border-radius: 40px; background: #ff9acb; border-bottom: 5px solid #c7608f; color: #00401e; font-size: 27px; font-weight: 700; }
 .anthracite { justify-self: end; width: 150px; aspect-ratio: 920 / 118; background: #00a14b; mask: url("data:image/svg+xml;base64,${(await readFile(`${root}public/anthracite.svg`)).toString("base64")}") center / contain no-repeat; }`;
 
-/** `headline` and `about` are two lines each, `features` are [icon, word, rest of the line]. Saves ad/<name>.png, 2160 by 2700. */
-export async function save(name, { background, headline, about, style, picture, features, call = ["Contributors wanted!", "Apply at mychouchou.pages.dev/apply (18 or older)"], address = "mychouchou.pages.dev" }) {
+/** `headline` and `about` are two lines each, `features` are [icon, word, rest of the line], `call` is an extra dark strip. Saves ad/<name>.png, 2160 by 2700. */
+export async function save(name, { background, headline, about, style, picture, features, call, address = "mychouchou.pages.dev" }) {
   await writeFile(`${temp}/${name}.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><style>${css}
 body { background: ${background}; }${style}</style>
 <img class="logo" src="${file("public/logo.svg")}">
 <h1>${headline.join("<br>")}</h1><p class="about">${about[0]}</p><p class="more">${about[1]}</p>${picture}
-<p class="call"><b>${call[0]}</b>${call[1]}</p>
+${call ? `<p class="call"><b>${call[0]}</b>${call[1]}</p>` : ""}
 <div class="foot"><div class="features">${features.map(([art, a, b]) => `<div>${art}<b>${a}</b><span>${b}</span></div>`).join("")}</div>
 <div class="end"><p>Fan-made. Not affiliated<br>with any artist or agency.</p><div class="url">${address}</div><div class="anthracite"></div></div></div></html>`);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });

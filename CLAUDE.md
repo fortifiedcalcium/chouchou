@@ -10,7 +10,7 @@ Good to know:
 - Group and member content is in `src/lib/data.ts`. Adding a group there also makes its page, stickers, poll, birthdays and photo spaces.
 - There are 12 groups: 8 girl groups, then BTS, Stray Kids, TXT and ENHYPEN.
 - Longer facts for the group and member pages are in `src/lib/facts.ts`.
-- Members' own social accounts are in `src/lib/social.ts`, shown in the details on member pages. Add only accounts confirmed by two sources, never fan pages or guesses.
+- Members' own social accounts are in `src/lib/social.ts`, shown with their icons under the photo on member pages. Add only accounts confirmed by two sources, never fan pages or guesses.
 - Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). That site asks for a link when its facts are used, so keep every `source`. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.
 - Birthdays has two views: "Next up" (small tiles, 12 at a time, soonest first; arrows swap them so the page never gets longer) and "Month" (small rows, everyone in the month the calendar shows).
 - The birthday banner and the pink "Next birthday" card show the photo of whoever is next, or everyone who shares that day. Without a photo they show only the star.

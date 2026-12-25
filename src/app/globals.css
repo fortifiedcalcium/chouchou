@@ -332,12 +332,14 @@ button { font-family: inherit; cursor: pointer; }
 .member-tabs svg { width: 34px; height: 34px; }
 .member { display: flex; flex-direction: column; gap: 32px; }
 .member-photo { display: flex; justify-content: center; }
+.socials { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 24px; margin-top: 12px; } .socials:empty { display: none; }
+.socials > div { display: flex; align-items: center; gap: 8px; } .socials :is(.edit-pencil, .edit-sent) { flex: none; margin: 0; }
+.social-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 700; text-decoration: none; white-space: nowrap; } .social-link span { text-decoration: underline; text-underline-offset: 3px; }
 .member .title { font-size: 44px; }
 .member-position { margin: 6px 0 16px; font-size: 19px; font-weight: 600; color: var(--accent-text); }
 .member-info dl { margin-bottom: 24px; }
 .member-info dl div { display: flex; justify-content: space-between; gap: 16px; padding: 8px 0; border-bottom: 1px solid var(--line); }
 .member-info dt { color: var(--muted); overflow-wrap: break-word; }
-.social-link { text-decoration: none; } .social-link span { text-decoration: underline; } .social-link .icon { margin-right: 8px; vertical-align: -4px; }
 .member-info dd { min-width: 0; font-weight: 700; text-align: right; overflow-wrap: anywhere; }
 .member-actions { display: flex; flex-direction: column; gap: 16px; }
 
@@ -772,7 +774,7 @@ button { font-family: inherit; cursor: pointer; }
   .member-tabs .swipe-row > .btn { min-width: 0; min-height: 50px; padding: 0 20px; flex-direction: row; gap: 12px; font-size: 17px; }
   .member-tabs svg { width: 32px; height: 32px; }
   .member { flex-direction: row; align-items: center; gap: clamp(32px, 5vw, 64px); }
-  .member-photo { flex: none; }
+  .member-side { flex: none; width: min-content; }
   .member-info { flex: 1; min-width: 0; }
   .member .title { font-size: 84px; }
   .member-position { margin-bottom: 20px; font-size: 22px; }
