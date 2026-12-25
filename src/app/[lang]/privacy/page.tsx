@@ -41,6 +41,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Cookies</h2>
       <p>We use cookies only for signing in and staying signed in. There are no ads and no tracking cookies.</p>
 
+      <h2 className="subtitle">Counting visits</h2>
+      <p>Cloudflare Web Analytics counts visits, with or without an account, so we know which pages people like. It notes the page, how fast it loaded, the country, the kind of device and browser, and the site that led you here. It uses no cookies and does not try to recognize you. Cloudflare discards your IP address after receiving the count. We see only totals, and we do not connect them to your account.</p>
+
       <h2 className="subtitle">Who else is involved</h2>
       <p>We do not sell your information or share it for advertising. Google handles the sign-in. Cloudflare runs the site and stores its data for us. Like any web host, it handles technical details of each visit, such as your IP address, and we can see short-lived technical logs to fix problems.</p>
 
@@ -80,6 +83,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">쿠키</h2>
       <p>쿠키는 로그인하고 로그인 상태를 유지하는 데만 써요. 광고도, 추적 쿠키도 없어요.</p>
 
+      <h2 className="subtitle">방문 수 세기</h2>
+      <p>어떤 페이지가 인기 있는지 알기 위해, 계정이 있든 없든 Cloudflare Web Analytics로 방문 수를 세요. 방문한 페이지, 열리는 속도, 국가, 기기와 브라우저 종류, 어느 사이트에서 왔는지를 기록해요. 쿠키를 쓰지 않고, 누구인지 알아내려고 하지 않아요. Cloudflare는 기록을 받은 뒤 IP 주소를 버려요. 저희는 합계만 볼 수 있고, 계정과 연결하지 않아요.</p>
+
       <h2 className="subtitle">함께하는 회사</h2>
       <p>저희는 정보를 팔거나 광고 목적으로 공유하지 않아요. 로그인은 Google이 처리해요. 사이트 운영과 데이터 보관은 Cloudflare가 맡아요. 다른 웹 호스팅 회사처럼 Cloudflare도 IP 주소 등 방문에 관한 기술 정보를 처리하고, 저희는 문제를 고치기 위해 짧은 기간만 남는 기술 기록을 볼 수 있어요.</p>
 
@@ -118,6 +124,9 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">Cookie</h2>
       <p>Cookieは、ログインとログイン状態の維持だけに使います。広告も、追跡用のCookieもありません。</p>
+
+      <h2 className="subtitle">訪問数の集計</h2>
+      <p>どのページが人気かを知るために、アカウントの有無にかかわらず、Cloudflare Web Analyticsで訪問数を数えます。見たページ、表示の速さ、国、端末とブラウザの種類、どのサイトから来たかを記録します。Cookieは使わず、あなたが誰かを特定しようとすることもありません。Cloudflareは、記録を受け取ったあとIPアドレスを破棄します。私たちに見えるのは合計だけで、アカウントとは結び付けません。</p>
 
       <h2 className="subtitle">関係する会社</h2>
       <p>情報を販売したり、広告のために共有したりすることはありません。ログインはGoogleが処理します。サイトの運用とデータの保管はCloudflareが行います。ほかのウェブホスティングと同じように、CloudflareはIPアドレスなど訪問に関する技術的な情報を処理します。私たちは問題を直すために、短期間だけ残る技術的な記録を見ることがあります。</p>
