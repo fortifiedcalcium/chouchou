@@ -19,6 +19,7 @@ export default async function Page({ params }: Props) {
       <div className="say say-center">
         <Mascot size={140} />
         <Bubble>
+          <div className="say-sub">{t.aboutSay}</div>
           <div className="say-main">{t.aboutMeaning}</div>
           <div className="say-sub">{t.whoIsYours}</div>
         </Bubble>
