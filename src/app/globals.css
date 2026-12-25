@@ -1,0 +1,17 @@
+:root {
+  --bg: #ffeaf3; --surface: #ffffff; --text: #00401e; --muted: #46604f; --line: #f6bdd5;
+  --quiet: #ffe3ef; --quiet-edge: #f6bdd5; --surface-edge: #f6bdd5; --sky: #ffc4dc; --track: #ffe0ec;
+  --bubble: #fff9a6; --bubble-ink: #00401e; --accent-text: #be1558; --input-edge: #ee5c9b; --dash: #c86a93;
+  --mascot-edge: #00401e; --bunny: #ffddea; --on-pink: #00401e;
+  --pink: #ff9acb; --pink-edge: #c7608f; --yellow: #fff200; --green: #00a14b; --focus: #00612d;
+}
+[data-theme="dark"] {
+  --bg: #231f20; --surface: #353032; --text: #f3f5f2; --muted: #bdb8b6; --line: #544d4f;
+  --quiet: #4a4345; --quiet-edge: #5f5759; --surface-edge: #544d4f; --sky: #4b4446; --track: #231f20;
+  --bubble: #f3f5f2; --bubble-ink: #231f20; --accent-text: #ff9acb; --input-edge: #ff9acb; --dash: #7b7274;
+  --mascot-edge: #fff200; --bunny: #fff7fa; --on-pink: #231f20; --focus: #fff200;
+}
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.4 "Figtree Variable", sans-serif; }
+h1, h2 { font-family: "Dela Gothic One", sans-serif; font-weight: 400; letter-spacing: -0.02em; }
+.start { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; padding: 24px; box-sizing: border-box; text-align: center; }
+.start img { width: min(100%, 620px); height: auto; }
