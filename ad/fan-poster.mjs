@@ -1,6 +1,6 @@
 // Makes the fan card poster (ad/chouchou-fan-poster.png). The cards are drawn by the live site itself, for three made-up fans.
 // Run `node ad/fan-poster.mjs`. It uses no photos of members. The QR codes open the scanner's own fan card.
-import { file, open, save } from "./poster-parts.mjs";
+import { open, save } from "./poster-parts.mjs";
 
 const fans = [
   { nickname: "Mochi", animal: "bear", color: "blue", wears: "headphones", says: "music", favorite: "bts/v", follows: ["bts", "txt"], stickers: 11 },
@@ -16,37 +16,33 @@ async function card({ follows, stickers, ...fan }) {
   await page.waitForSelector(".fan-picture .btn:not([disabled])");
   await page.waitForTimeout(800);
   const picture = await page.evaluate(() => document.querySelector(".fan-picture canvas").toDataURL("image/png"));
-  await page.locator(".fan-settings .text-button").first().click();
-  const parts = await page.evaluate(() => ({
-    wears: [...document.querySelectorAll(".pick-wears svg")].map((s) => s.outerHTML),
-    dots: [...document.querySelectorAll(".color-dot")].map((d) => getComputedStyle(d).backgroundColor),
-  }));
-  return { picture, ...parts };
+  return picture;
 }
 
-const cards = await Promise.all(fans.map(card));
-const { wears, dots } = cards[1];
+async function star() {
+  const page = await open("/stickers");
+  await page.waitForSelector("svg.mascot");
+  return page.evaluate(() => {
+    const svg = document.querySelector("svg.mascot");
+    return { hello: svg.outerHTML, heart: document.querySelector('.bottom-menu a[href="/poll"] svg').outerHTML };
+  });
+}
+const [art, ...cards] = await Promise.all([star(), ...fans.map(card)]);
+const icon = (path) => `<svg viewBox="0 0 24 24"><path d="${path}"/></svg>`;
 
-await save("chouchou-fan-poster", `
-body { display: flow-root; background: #fff200; }
-.logo { display: block; width: 236px; margin: 36px auto 0; }
-h1 { margin-top: 14px; font: 400 92px/1 Dela; letter-spacing: -0.03em; }
-.about { margin-top: 18px; font-size: 31px; font-weight: 600; }
-.card { position: absolute; border-radius: 44px; }
-.card img { display: block; width: 100%; border-radius: inherit; }
-.left { left: 74px; top: 462px; width: 366px; transform: rotate(-9deg); } .right { right: 74px; top: 462px; width: 366px; transform: rotate(9deg); }
-.front { left: 336px; top: 402px; width: 408px; }
-.features > div > :first-child { display: flex; align-items: center; justify-content: center; height: 58px; margin-bottom: 8px; }
-.features svg { width: 58px; height: 58px; overflow: visible; } .features svg + svg { margin-left: 8px; } .eyes-happy, .eyes-asleep { display: none; }
-.dot { width: 26px; height: 26px; margin: 0 2px; border-radius: 50%; }
-.line { height: 40px; padding: 0 16px; border-radius: 20px; background: #fff9a6; font-size: 19px; font-weight: 700; line-height: 40px; white-space: nowrap; }
-.heart { fill: #ff9acb; stroke: #00401e; stroke-width: 2.4; stroke-linejoin: round; }`, `
-<img class="logo" src="${file("public/logo.svg")}">
-<h1>YOUR FAN CARD,<br>YOUR STYLE</h1>
-<p class="about">Dress it up, share your code and make fan friends.</p>
-<div class="card left"><img src="${cards[0].picture}"></div><div class="card right"><img src="${cards[2].picture}"></div><div class="card front"><img src="${cards[1].picture}"></div>`, [
-  [`<div>${dots.map((color) => `<span class="dot" style="display:block;background:${color}"></span>`).join("")}</div>`, "Color", "pick one of six"],
-  [`<div>${wears[1]}${wears[3]}</div>`, "Outfit", "bow, crown and more"],
-  [`<div><svg viewBox="0 0 24 24"><path class="heart" d="M12 21S3 15 3 9A4.500 4.500 0 0 1 12 6.500A4.500 4.500 0 0 1 21 9C21 15 12 21 12 21Z"/></svg></div>`, "Favorite", "show who you love"],
-  [`<div><span class="line">New fan here</span></div>`, "Your line", "pick a ready-made one"],
-]);
+await save("chouchou-fan-poster", {
+  background: "#fff200",
+  headline: ["YOUR FAN CARD,", "YOUR STYLE"],
+  about: ["Dress it up, share your code and make fan friends.", "Your card stays private until you share it."],
+  style: `
+.card { position: absolute; border-radius: 42px; } .card img { display: block; width: 100%; border-radius: inherit; }
+.left { left: 92px; top: 486px; width: 344px; transform: rotate(-9deg); } .right { right: 92px; top: 486px; width: 344px; transform: rotate(9deg); }
+.front { left: 348px; top: 441px; width: 384px; }`,
+  picture: `<div class="card left"><img src="${cards[0]}"></div><div class="card right"><img src="${cards[2]}"></div><div class="card front"><img src="${cards[1]}"></div>`,
+  features: [
+    [icon("M12 3c4 5 6.500 8 6.500 11.500a6.500 6.500 0 0 1-13 0C5.500 11 8 8 12 3z"), "Color", "pick one of six"],
+    [icon("M3 18V7l5 4 4-7 4 7 5-4v11z"), "Outfit", "bow, crown and more"],
+    [art.heart, "Favorite", "show who you love"],
+    [icon("M4 5h16v11h-9l-5 4v-4H4z"), "Your line", "pick a ready-made one"],
+  ],
+});

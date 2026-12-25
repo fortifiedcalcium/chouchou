@@ -14,4 +14,4 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 
 `node ad/poster.mjs` makes `ad/chouchou-poster.png` (2160 × 2700, for Instagram and X) from the live site: real screens, with the photos and the next birthday as they are that day. The picture is not saved in the repo.
 
-`node ad/fan-poster.mjs` makes `ad/chouchou-fan-poster.png`, the same size, about fan cards. The site draws the cards itself, for three made-up fans, and they use no photos. What both posters share is in `ad/poster-parts.mjs`.
+`node ad/fan-poster.mjs` makes `ad/chouchou-fan-poster.png`, the same size, about fan cards. The site draws the cards itself, for three made-up fans, and they use no photos. Everything both posters share (logo, headline, icons, bottom strip) is in `ad/poster-parts.mjs`, so change the look there and make both again.
