@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Button, ButtonLink, Icon, SearchBox } from "@/components/ui";
@@ -12,6 +12,8 @@ export function Search() {
   const t = useWords();
   const people = everyoneIn(useLang());
   const [query, setQuery] = useState("");
+  // Coming from the search button on Home, people can type right away.
+  useEffect(() => { if (window.location.hash === "#search") document.getElementById("search")?.focus(); }, []);
   // Every spelling finds a person, whatever language the page is in.
   const found = [
     ...groups.map((g) => ({ name: g.name, kind: t.group, href: `/groups/${g.slug}`, spelled: [g.name, hangulNames[g.slug]] })),

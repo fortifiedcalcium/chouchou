@@ -8,3 +8,8 @@ node_modules
 *.tsbuildinfo
 next-env.d.ts
 .DS_Store
+
+# Made by the scripts in ad/
+ad/art
+ad/sound.wav
+*.mp4

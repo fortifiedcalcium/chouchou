@@ -287,6 +287,9 @@ button { font-family: inherit; cursor: pointer; }
 .search:has(input:focus-visible) { outline: 3px solid var(--focus); outline-offset: 3px; }
 .search input { flex: 1; min-width: 0; height: 48px; border: 0; background: transparent; color: inherit; font: 500 17px var(--body); padding: 0 12px; outline: none; }
 .search input::placeholder { color: var(--placeholder); opacity: 1; }
+.home-search { min-height: 62px; margin: 8px 0 24px; padding-right: 16px; font-weight: 500; text-decoration: none; }
+.home-search span { flex: 1; min-width: 0; padding: 0 12px; color: var(--placeholder); }
+.home-search:active { translate: 0 2px; }
 .search-clear { width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent; color: inherit; }
 .groups-head { display: flex; flex-direction: column; gap: 20px; }
 .groups-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 12px; margin: 20px 0 24px; }
@@ -570,7 +573,8 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Desktop */
 @media (min-width: 900px) {
-  .phone-only, .bottom-menu, .search-link { display: none !important; }
+  .phone-only, .bottom-menu { display: none !important; }
+  .search-link { background: var(--surface); color: var(--text); --edge: var(--surface-edge); }
   .btn { min-height: 50px; padding: 0 24px; border-radius: 25px; font-size: 17px; }
   .btn-star { padding: 0 20px; }
   .btn-big { min-height: 58px; border-radius: 29px; padding: 0 30px; font-size: 19px; }
@@ -589,7 +593,7 @@ button { font-family: inherit; cursor: pointer; }
   .on-home .site-logo { visibility: hidden; }
   .site-logo .logo-desktop { display: block; width: clamp(150px, 17vw, 218px); height: auto; }
   .site-logo .logo-phone { display: none; }
-  .site-tools { gap: clamp(8px, 1.4vw, 18px); }
+  .site-tools { gap: clamp(8px, 1vw, 12px); }
   .top-menu { display: flex; gap: 4px; }
   .top-menu a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 clamp(9px, 1.33vw, 17px); border-radius: 24px; font-weight: 600; text-decoration: none; white-space: nowrap; transition: filter 120ms ease; }
   .top-menu a:hover { filter: brightness(1.07); }
@@ -622,6 +626,7 @@ button { font-family: inherit; cursor: pointer; }
   .hero img { display: block; width: 100%; height: auto; }
   .hero > p { display: block; margin: 20px 0 24px; font-size: 22px; text-align: center; }
   .hero > .row { display: flex; justify-content: center; gap: 16px; }
+  .home-search { max-width: 440px; margin: 24px auto 0; }
   .home .showcase { margin-top: 80px; }
   .group-page > .btn { margin-bottom: 32px; }
   .showcase-head { flex-wrap: wrap; gap: 16px 32px; margin-bottom: 48px; }
@@ -739,6 +744,7 @@ button { font-family: inherit; cursor: pointer; }
 @media (min-width: 1180px) { .tiles { min-height: 336px; } }
 
 /* Small laptops: a shorter menu, and the four members on one line. */
+@media (min-width: 1180px) and (max-width: 1279px) { .theme-switch { width: 48px; padding: 0; border-radius: 50%; } .theme-word { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } }
 @media (min-width: 900px) and (max-width: 1179px) {
   .top-menu .menu-icon { display: none; }
   .birthday-stage:has(.frame + .frame) .frame-birthday { --w: 140px; }

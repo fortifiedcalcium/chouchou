@@ -1,0 +1,329 @@
+<!doctype html>
+<!-- Step 2 of the ad: the whole film as one page. draw(t) shows the picture at t seconds. Open it in a browser with ?play to watch. -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../node_modules/@fontsource/dela-gothic-one/latin-400.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/figtree/index.css" />
+<link rel="stylesheet" href="../src/app/fonts/fonts.css" />
+<link rel="stylesheet" href="../src/app/globals.css" />
+<style>
+*, *::before, *::after { animation: none !important; transition: none !important; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+#stage, .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.a { position: absolute; left: 0; top: 0; will-change: transform; }
+.line { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Dela Gothic One", "Chouchou Korean Display", "Chouchou Japanese Display", sans-serif; line-height: 1.2; white-space: nowrap; color: var(--ink-green); --ink-green: #00401e; }
+.crop { background-repeat: no-repeat; }
+.c svg { display: block; width: 100%; height: 100%; }
+#fx { position: absolute; inset: 0; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="rush" x="0" y="-10%" width="100%" height="120%"><feGaussianBlur id="rushBy" stdDeviation="0 0" /></filter></svg>
+<div id="stage"></div>
+<script type="module">
+const [art, boxes] = await Promise.all(["art", "boxes"].map((n) => window[`AD_${n}`] ?? fetch(`art/${n}.json`).then((r) => r.json())));
+const STAR = window.AD_star;
+const stage = document.getElementById("stage");
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const part = (t, from, long) => clamp((t - from) / long);
+const out = (x) => 1 - (1 - x) ** 3;
+const inn = (x) => x ** 3;
+const both = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const mix = (a, b, x) => a + (b - a) * x;
+/** Pops past its size, then settles. */
+const pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2);
+
+const make = (parent, html = "", css = "") => {
+  const e = document.createElement("div");
+  e.className = "a c";
+  e.style.cssText = css;
+  e.innerHTML = html;
+  parent.append(e);
+  return e;
+};
+const put = (e, x, y, scale = 1, turn = 0, alpha = 1, sy = scale) => {
+  e.style.opacity = alpha;
+  e.style.visibility = alpha <= 0 || scale <= 0 ? "hidden" : "visible";
+  e.style.transform = `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${scale}, ${sy})`;
+};
+/** Placed by its middle. */
+const thing = (parent, html, w, h, css = "") => make(parent, html, `width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;${css}`);
+const picture = (parent, name, w, h, css = "") => thing(parent, `<img src="${name}" style="display:block;width:100%;height:100%">`, w, h, css);
+/** A piece of a picture, in the picture's own pixels. */
+const crop = (parent, name, full, [x, y, w, h], css = "") => { const e = thing(parent, "", w, h, `background:url(art/${name}.png) ${-x}px ${-y}px / ${full}px auto no-repeat;${css}`); return e; };
+const scene = (background) => { const e = document.createElement("div"); e.className = "scene"; e.style.background = background; stage.append(e); return e; };
+const line = (parent, text, y, max = 88) => {
+  const e = document.createElement("div");
+  e.className = "line";
+  e.style.top = `${y}px`;
+  e.textContent = text;
+  parent.append(e);
+  const probe = document.createElement("canvas").getContext("2d");
+  probe.font = '100px "Dela Gothic One", "Chouchou Korean Display", "Chouchou Japanese Display"';
+  e.style.fontSize = `${Math.min(max, (930 / probe.measureText(text).width) * 100)}px`;
+  return e;
+};
+const say = (e, t, from, to = 99) => {
+  const x = out(part(t, from, 0.22));
+  e.style.opacity = t < from || t >= to ? 0 : clamp(x * 1.6);
+  e.style.transform = `translateY(${(1 - x) * 34}px)`;
+  e.style.filter = x < 1 ? `blur(${(1 - x) * 7}px)` : "none";
+};
+
+await Promise.all(["400 80px 'Dela Gothic One'", "700 40px 'Figtree Variable'"].map((f) => document.fonts.load(f, "Aa")).concat(document.fonts.load("400 80px 'Chouchou Korean Display'", "한국어"), document.fonts.load("400 80px 'Chouchou Japanese Display'", "日本語")));
+
+const PINK = "#ff9acb", SOFT = "#ffeaf3", YELLOW = "#fff200", CREAM = "#fff9a6", GREEN = "#00a14b", INK = "#00401e";
+const mascot = (hat) => (hat ? art.hat : art.hat.replace(/<g transform="translate\(128 6\)[\s\S]*?<\/g>/, ""));
+const star = mascot(false);
+const HEART = "M12 21S2 14 2 7.6A5.3 5.3 0 0 1 12 5a5.3 5.3 0 0 1 10 2.600C22 14 12 21 12 21Z";
+const lovely = star.replace(/<g class="mascot-mood">[\s\S]*?<\/g>/, `<g><path d="${HEART}" transform="translate(66 83) scale(1.1)" fill="#D6246E"/><path d="${HEART}" transform="translate(108 83) scale(1.1)" fill="#D6246E"/><path d="M90 109q10 16 20 0z" fill="#231F20" stroke="#231F20" stroke-width="5" stroke-linejoin="round"/></g>`);
+const animals = ["bunny", "bear", "cat", "chick"];
+
+/* 1. The star lands and wakes the animals. */
+const A = scene(PINK);
+const aLine = line(A, "Who’s your favorite?", 300);
+const aFaces = animals.map((n) => thing(A, art[n], 250, 250));
+const aHappy = animals.map((n) => thing(A, art[n].replace(/class="animal /, 'class="is-happy animal '), 250, 250));
+const aShadow = thing(A, "", 420, 60, "border-radius:50%;background:#c7608f");
+const aStar = thing(A, star, 560, 560, "transform-origin:50% 88%");
+const aSpots = [[215, 760], [865, 720], [225, 1420], [860, 1440]];
+
+/* 2. Every group goes by. */
+const B = scene(SOFT);
+const bRoll = document.createElement("div");
+bRoll.className = "scene";
+B.append(bRoll);
+const order = ["blackpink", "bts", "twice", "stray-kids", "aespa", "enhypen", "ive", "babymonster", "izna", "illit", "le-sserafim", "txt"];
+const bCards = order.map((g) => picture(bRoll, `../public/previews/en/${g}.jpg`, 960, 504, "border-radius:52px;overflow:hidden;box-shadow:0 14px 0 rgb(0 64 30 / .12)"));
+const bTop = make(B, "", `width:1080px;height:440px;background:linear-gradient(${SOFT} 86%, transparent)`);
+const bLine = line(B, "Meet every member", 270);
+
+/* 3. The sticker sheet fills up. */
+const C = scene(PINK);
+const cSheet = make(C, "", "width:1050px;height:2802px;transform-origin:0 0;border-radius:84px;overflow:hidden");
+const cStates = [0, 1, 2, 3, 4, 5].map((i) => make(cSheet, `<img src="art/sheet${i}.png" style="display:block">`));
+const cPops = [0, 1, 2, 3, 4].map((i) => { const [x, y, w, h] = boxes[`sheet${i + 1}.frame`][i]; const e = crop(cSheet, `sheet${i + 1}`, 1050, [x, y, w, h], "border-radius:42%"); e.at = [x + w / 2, y + h / 2]; return e; });
+const cTop = make(C, "", `width:1080px;height:440px;background:linear-gradient(${PINK} 88%, transparent)`);
+const cLine = line(C, "Collect your favorites", 270);
+const cLine2 = line(C, "Sheet complete!", 270);
+const cStar = thing(C, star, 420, 420, "transform-origin:50% 88%");
+const taps = [5.75, 6.25, 6.75, 7.0, 7.5];
+
+/* 4. One vote. */
+const D = scene("#fff3c4");
+const dLine = line(D, "Vote for your favorite", 270);
+const dRows = [0, 1, 2, 3].map((i) => crop(D, "poll0", 1050, [0, i * 306, 1050, 252], "border-radius:84px"));
+const dVoted = crop(D, "poll1", 1050, [0, 306, 1050, 252], "border-radius:84px");
+const dStar = thing(D, lovely, 520, 520, "transform-origin:50% 88%");
+const VOTE = 10;
+
+/* 5. Birthdays, and the bell. */
+const E = scene(SOFT);
+const eLine = line(E, "Never miss a birthday", 270);
+const eCal = make(E, "", "width:1050px;height:1182px;transform-origin:0 0");
+make(eCal, '<img src="art/calendar0.png" style="display:block">');
+const eDays = boxes["calendar.day"].map((b) => { const e = crop(eCal, "calendar", 1050, [b[0] - 4, b[1] - 4, Math.min(b[2] + 8, 1054 - b[0]), b[3] + 8]); e.at = [b[0] - 4 + Math.min(b[2] + 8, 1054 - b[0]) / 2, b[1] + b[3] / 2]; return e; });
+const eHero0 = picture(E, "art/hero0.png", 1050, 705, "border-radius:96px;overflow:hidden");
+const eHero1 = picture(E, "art/hero1.png", 1050, 885, "border-radius:96px;overflow:hidden");
+const BELL = 13;
+
+/* 6. Three languages, light and dark. */
+const F = scene(SOFT);
+const fPages = [["en", "English", SOFT, 14.5], ["ko", "한국어", CREAM, 15], ["ja", "日本語", "#dff7ee", 15.5], ["dark", "Light or dark", "#4a4345", 16]].map(([n, text, color, at]) => {
+  const e = line(F, text, 230, 104);
+  if (n === "dark") e.style.color = "#f3f5f2";
+  return { text: e, color, at, page: picture(F, `art/page-${n}.png`, 900, 1599, "border-radius:72px;overflow:hidden;box-shadow:0 18px 0 rgb(0 0 0 / .1)") };
+});
+
+/* 7. The name. It lies under the others, so scene 6 can close like a star around the mascot. */
+const G = scene(PINK);
+stage.prepend(G);
+const gStar = thing(G, star, 470, 470, "transform-origin:50% 88%");
+const gLogo = picture(G, "../public/logo.svg", 880, 278);
+const gLine = line(G, "Find your favorite", 1130, 76);
+const gLink = thing(G, "mychouchou.pages.dev", 720, 116, `display:grid;place-items:center;border-radius:58px;background:#fff;color:${INK};box-shadow:0 8px 0 #c7608f;font:700 50px/1 "Figtree Variable"`);
+const gFaces = animals.map((n) => thing(G, art[n].replace(/class="animal /, 'class="is-happy animal '), 170, 170));
+const gNote = make(G, "Fan-made. Not affiliated with any artist or agency.", `width:1080px;top:1660px;text-align:center;font:600 30px/1.3 "Figtree Variable";color:${INK}`);
+
+const canvas = document.createElement("canvas");
+canvas.id = "fx"; canvas.width = 1080; canvas.height = 1920;
+stage.append(canvas);
+const x2d = canvas.getContext("2d");
+const starPath = new Path2D(STAR), heartPath = new Path2D(HEART);
+const drawShape = (path, x, y, size, turn, color, alpha = 1, edge) => {
+  x2d.save(); x2d.globalAlpha = alpha; x2d.translate(x, y); x2d.rotate(turn); x2d.scale(size / 24, size / 24); x2d.translate(-12, -12);
+  x2d.lineJoin = "round";
+  if (edge) { x2d.strokeStyle = edge; x2d.lineWidth = 2.4; x2d.stroke(path); }
+  x2d.fillStyle = color; x2d.fill(path); x2d.restore();
+};
+const random = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+/** Little shapes fly out of a point and fall. */
+const burst = (t, at, x, y, count, { reach = 300, size = 44, colors = [YELLOW, "#ffffff", GREEN], path = starPath, long = 0.7, seed = 0 } = {}) => {
+  const p = (t - at) / long;
+  if (p < 0 || p >= 1) return;
+  for (let i = 0; i < count; i++) {
+    const a = (i / count) * Math.PI * 2 + random(i + seed) * 0.7;
+    const far = reach * (0.55 + 0.6 * random(i + seed + 50)) * out(p);
+    drawShape(path, x + Math.cos(a) * far, y + Math.sin(a) * far + 190 * p * p, size * (0.6 + 0.8 * random(i + seed + 90)) * (1 - inn(p)), (path === heartPath ? 0.3 : 3) * p * (random(i + seed) - 0.5) * 2, colors[i % colors.length]);
+  }
+};
+const finger = (t, at, x, y) => {
+  const p = t - at;
+  if (p < -0.2 || p > 0.22) return;
+  const press = p < 0 ? 1 + 0.5 * inn(-p / 0.2) : 1 + p * 1.2;
+  x2d.globalAlpha = p < 0 ? 0.42 * (1 - inn(-p / 0.2)) : 0.42 * (1 - p / 0.22);
+  x2d.fillStyle = INK; x2d.beginPath(); x2d.arc(x, y, 44 * press, 0, 7); x2d.fill(); x2d.globalAlpha = 1;
+};
+/** Squash on landing, stretch in the air. */
+const jumpy = (t, land) => { const p = t - land; return p < 0 ? 1.08 : p < 0.42 ? 1 - 0.26 * Math.exp(-p * 9) * Math.cos(p * 24) : 1; };
+/** The star that grows until it is the whole picture. */
+const flood = (t, from, long, x, y, size, color) => { const p = part(t, from, long); if (p > 0 && p < 1) drawShape(starPath, x, y, mix(size, 6200, inn(p)), p * 0.9, color, 1); };
+
+window.LENGTH = 21;
+window.draw = (t) => {
+  x2d.clearRect(0, 0, 1080, 1920);
+  const show = (e, on) => { e.style.visibility = on ? "visible" : "hidden"; e.style.display = on ? "block" : "none"; };
+  show(A, t < 2); show(B, t >= 2 && t < 5); show(C, t >= 4.75 && t < 9); show(D, t >= 9 && t < 11.5); show(E, t >= 11.5 && t < 14.5); show(F, t >= 14.5 && t < 17); show(G, t >= 16.4);
+
+  if (t < 2) {
+    say(aLine, t, 0.3);
+    const y = t < 0.36 ? mix(420, 1090, (t / 0.36) ** 1.8) : 1090;
+    const q = jumpy(t, 0.36), grow = 1 + 0.12 * out(part(t, 1.2, 0.3));
+    put(aShadow, 540, 1345, mix(0.4, 1, clamp(t / 0.36)) * grow, 0, 1);
+    put(aStar, 540, y, (2 - q) * grow, Math.sin(t * 7) * (t < 0.36 ? 0 : 2), 1, q * grow);
+    aFaces.forEach((e, i) => {
+      const at = 0.42 + i * 0.09, x = pop(part(t, at, 0.34)), wake = 1 + i * 0.11;
+      const hop = t > wake ? Math.abs(Math.sin(clamp((t - wake) / 0.3) * Math.PI)) * 70 : 0;
+      const px = mix(540, aSpots[i][0], clamp(x, 0, 1.1)), py = mix(1050, aSpots[i][1], clamp(x, 0, 1.1)) - hop;
+      put(e, px, py, x, [-10, 9, 8, -9][i], t < wake ? 1 : 0);
+      put(aHappy[i], px, py, x, [-10, 9, 8, -9][i], t < wake ? 0 : 1);
+    });
+    burst(t, 0.36, 540, 1330, 12, { reach: 520, size: 50, colors: ["#fff", "#ffc4dc", YELLOW] });
+    flood(t, 1.6, 0.42, 540, 1060, 460, YELLOW);
+  }
+
+  if (t >= 2 && t < 5) {
+    B.style.background = SOFT;
+    say(bLine, t, 2.06);
+    const long = 2.35, p = part(t, 2, long), roll = (v) => both(v);
+    const step = 560, travel = step * 11 + 330, at = -330 + travel * roll(p);
+    const speed = (travel * (roll(clamp(p + 0.004)) - roll(clamp(p - 0.004)))) / (0.008 * long * 60);
+    document.getElementById("rushBy").setAttribute("stdDeviation", `0 ${Math.min(16, speed * 0.16).toFixed(2)}`);
+    bRoll.style.filter = speed > 6 ? "url(#rush)" : "none";
+    const leave = inn(part(t, 4.75, 0.25));
+    bCards.forEach((e, i) => {
+      const last = i === 11, y = 1130 + i * step - at;
+      const cheer = last ? 0.08 * pop(part(t, 4.35, 0.25)) : 0;
+      put(e, 540 + (last ? 0 : i % 2 ? 26 : -26), y - (last ? leave * 1100 : leave * 500), 1 + cheer, last ? 0 : i % 2 ? 2.4 : -2.4, y > -300 && y < 2300 ? 1 : 0);
+    });
+    put(bTop, 0, 0);
+    flood(t, 0, 0, 0, 0, 0, YELLOW);
+    const veil = 1 - out(part(t, 2, 0.2));
+    if (veil > 0) { x2d.globalAlpha = veil; x2d.fillStyle = YELLOW; x2d.fillRect(0, 0, 1080, 1920); x2d.globalAlpha = 1; }
+  }
+
+  if (t >= 4.75 && t < 9) {
+    // The pink comes up with the sheet, under the last card.
+    const up = out(part(t, 4.75, 0.42));
+    C.style.transform = `translateY(${(1 - up) * 1920}px)`;
+    const n = taps.filter((at) => t >= at).length;
+    cStates.forEach((e, i) => put(e, 0, 0, 1, 0, i === n ? 1 : 0));
+    const row2 = both(part(t, 6.36, 0.3)), row3 = both(part(t, 7.1, 0.32)), whole = out(part(t, 7.72, 0.34));
+    const scale = mix(0.9, 0.5, whole);
+    const left = mix(67, 277, whole);
+    const top = mix(mix(mix(450, 60, row2), -700, row3), 430, whole);
+    cSheet.style.transform = `translate(${left}px, ${top}px) scale(${scale})`;
+    cPops.forEach((e, i) => {
+      const p = part(t, taps[i], 0.36), q = pop(p);
+      put(e, e.at[0], e.at[1], mix(0.5, 1, q) + 0.3 * Math.sin(p * Math.PI), mix(-24, 0, q), p > 0 && p < 1 ? 1 : 0);
+      const b = boxes["sheet0.button"][i];
+      const bx = left + (b[0] + b[2] / 2) * scale, by = top + (b[1] + b[3] / 2) * scale;
+      finger(t, taps[i], bx, by);
+      burst(t, taps[i], left + e.at[0] * scale, top + e.at[1] * scale, 10, { reach: 290, seed: i * 20, long: 0.6, colors: [YELLOW, PINK, GREEN] });
+    });
+    put(cTop, 0, 0);
+    say(cLine, t, 5.0, 7.72); say(cLine2, t, 7.74);
+    const p = part(t, 7.8, 0.4), q = jumpy(t, 8.2);
+    put(cStar, 850, mix(2200, 1660, out(p)) - Math.sin(p * Math.PI) * 160, 2 - q, 8, p > 0 ? 1 : 0, q);
+    for (let i = 0; i < 3; i++) burst(t, 7.98 + i * 0.12, [540, 200, 880][i], [900, 1250, 700][i], 18, { reach: 560, size: 62, long: 0.95, seed: i * 31 + 200, colors: [YELLOW, "#fff", GREEN, "#8cc8ff"] });
+    flood(t, 8.66, 0.36, 850, 1640, 380, YELLOW);
+  }
+
+  if (t >= 9 && t < 11.5) {
+    say(dLine, t, 9.04);
+    const chosen = pop(part(t, VOTE, 0.32));
+    const y = (i) => 610 + i * 270;
+    dRows.forEach((e, i) => {
+      const x = out(part(t, 9.02 + i * 0.09, 0.36));
+      put(e, mix(i % 2 ? 1700 : -620, 540, x), y(i) + (i === 1 ? 0 : (i - 1) * 26 * chosen), 0.92 - (i === 1 ? 0 : 0.06 * chosen), mix(i % 2 ? 10 : -10, 0, x), i === 1 && t >= VOTE ? 0 : 1 - (i === 1 ? 0 : 0.45 * clamp(chosen)));
+    });
+    put(dVoted, 540, y(1), 0.92 + 0.06 * chosen + 0.1 * Math.sin(part(t, VOTE, 0.3) * Math.PI), 0, t >= VOTE ? 1 : 0);
+    const b = boxes["poll0.button"][1], bx = 540 + (b[0] + b[2] / 2 - 525) * 0.92;
+    finger(t, VOTE, bx, y(1));
+    burst(t, VOTE, bx, y(1), 14, { reach: 420, size: 74, path: heartPath, colors: ["#ff9acb", "#d6246e", "#fff"], long: 0.95, seed: 400 });
+    burst(t, VOTE + 0.28, 540, 1560, 12, { reach: 480, size: 60, path: heartPath, colors: ["#ff9acb", "#d6246e"], long: 0.9, seed: 440 });
+    const p = part(t, VOTE + 0.08, 0.32), q = jumpy(t, VOTE + 0.4);
+    put(dStar, 540, mix(2300, 1650, out(p)), 2 - q, Math.sin((t - VOTE) * 9) * 4, p > 0 ? 1 : 0, q);
+    flood(t, 11.12, 0.4, 540, 1640, 430, PINK);
+  }
+
+  if (t >= 11.5 && t < 14.5) {
+    say(eLine, t, 11.54);
+    const down = both(part(t, 12.42, 0.36));
+    eCal.style.transform = `translate(${mix(56, 56, down)}px, ${mix(510, 1330, down)}px) scale(${mix(0.92, 0.92, down)})`;
+    eDays.forEach((e, i) => { const p = part(t, 11.66 + i * 0.125, 0.26); put(e, e.at[0], e.at[1], pop(p) + 0.5 * Math.sin(p * Math.PI), (1 - p) * -50, p > 0 ? 1 : 0); });
+    const x = pop(part(t, 12.48, 0.4));
+    const on = pop(part(t, BELL, 0.3));
+    const y0 = 460, s = 0.93;
+    put(eHero0, 540, mix(-500, y0 + 352 * s, x), s, mix(-7, 0, clamp(x)), t < BELL && t > 12.48 ? 1 : 0);
+    put(eHero1, 540, y0 + 442 * s, s, 0, t >= BELL ? 1 : 0);
+    if (t >= BELL) eHero1.style.clipPath = `inset(0 0 ${(1 - clamp(on)) * 180}px 0 round 96px)`;
+    finger(t, BELL, 540, y0 + 560 * s);
+    burst(t, BELL, 540, y0 + 560 * s, 14, { reach: 460, size: 52, colors: [YELLOW, "#fff", GREEN], seed: 600, long: 0.8 });
+    finger(t, 13.75, 540, y0 + 740 * s);
+    burst(t, 13.75, 540, y0 + 740 * s, 14, { reach: 520, size: 60, colors: [YELLOW, PINK, GREEN, "#8cc8ff"], seed: 660, long: 0.7 });
+    const veil = 1 - out(part(t, 11.5, 0.2));
+    if (veil > 0) { x2d.globalAlpha = veil; x2d.fillStyle = PINK; x2d.fillRect(0, 0, 1080, 1920); x2d.globalAlpha = 1; }
+  }
+
+  if (t >= 14.5 && t < 17) {
+    const now = fPages.findLastIndex((p) => t >= p.at);
+    F.style.background = fPages[now].color;
+    fPages.forEach((p, i) => {
+      const x = out(part(t, p.at, 0.24)), side = i % 2 ? 1 : -1;
+      put(p.page, 540 + (1 - x) * 420 * side, 1240, mix(1.08, 1, x), (1 - x) * 9 * side + (i % 2 ? 1.2 : -1.2), i === now ? 1 : 0);
+      say(p.text, t, p.at, fPages[i + 1]?.at);
+    });
+    const close = both(part(t, 16.48, 0.4));
+    if (close > 0) {
+      const size = mix(5200, 200, close), k = size / 24, turn = (1 - close) * 0.8, cx = 540, cy = mix(960, 590, close);
+      const m = new DOMMatrix().translate(cx, cy).rotate((turn * 180) / Math.PI).scale(k).translate(-12, -12);
+      const moved = STAR.replace(/(-?[\d.]+) (-?[\d.]+)/g, (_, x, y) => { const q = m.transformPoint({ x: +x, y: +y }); return `${q.x.toFixed(1)} ${q.y.toFixed(1)}`; });
+      F.style.clipPath = `path("${moved}")`;
+      if (t >= 16.88) F.style.visibility = "hidden";
+    } else F.style.clipPath = "none";
+  }
+
+  if (t >= 16.4) {
+    const p = pop(part(t, 16.8, 0.36)), q = jumpy(t, 17);
+    put(gStar, 540, 590, mix(0.35, 1, p) * (2 - q), 0, t >= 16.82 ? 1 : 0, mix(0.35, 1, p) * q);
+    const l = pop(part(t, 17, 0.4));
+    put(gLogo, 540, 960, l, mix(-10, 0, clamp(l)), l > 0 ? 1 : 0);
+    say(gLine, t, 17.5);
+    put(gLink, 540, 1320, pop(part(t, 18, 0.34)), 0, t > 18 ? 1 : 0);
+    gFaces.forEach((e, i) => {
+      const at = 18.25 + i * 0.125, x = pop(part(t, at, 0.34));
+      put(e, 540 + (i - 1.5) * 205, 1510 - Math.sin(part(t, at, 0.4) * Math.PI) * 60, x, 0, x > 0 ? 1 : 0);
+    });
+    gNote.style.opacity = out(part(t, 18.6, 0.3));
+    burst(t, 17, 540, 900, 20, { reach: 640, size: 66, long: 1, seed: 800, colors: [YELLOW, "#fff", "#ffc4dc"] });
+  }
+};
+await Promise.all([...document.images].map((i) => i.decode().catch(() => { throw new Error(i.src); })));
+for (const t of [0, 3, 6, 10, 13, 15, 18]) draw(t);
+window.READY = true;
+if (location.search.includes("play")) { const from = performance.now(); const go = () => { draw(((performance.now() - from) / 1000) % LENGTH); requestAnimationFrame(go); }; go(); }
+</script>
+</body>
+</html>
