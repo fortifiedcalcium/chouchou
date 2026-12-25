@@ -11,6 +11,7 @@ Good to know:
 - Facts for every group except BLACKPINK (from the design) come from kprofiles.com, checked on 2026-12-25. That site asks for a link when its facts are used, so keep each group's `source`. Copy facts only, never its text or photos.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
+- `/privacy` and `/terms` are linked from Google's sign-in screen. `/privacy` must match what the site really stores, so update it with any change to stored data.
 - The poll counts votes from signed-in people only.
 - `src/lib/saved.ts` is the one place in the browser that reads and writes saved choices. `/api/me` is its server side.
 - `SITE_URL` in `wrangler.jsonc` must be the address people use. If it changes, also change the redirect address in the Google client to `<SITE_URL>/api/auth/callback/google`.

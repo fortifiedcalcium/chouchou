@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import Link from "next/link";
 import { Mascot } from "@/components/art";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import { leave, signIn, useAccount } from "@/lib/saved";
@@ -48,7 +49,7 @@ export function Account() {
         <p>{me.login ? "Keep your stickers, follows and reminders on every device, and make your vote count." : "Sign-in is not ready yet. Your choices are saved in this browser for now."}</p>
         <p role="alert" className="account-problem">{shown}</p>
         {me.login && <Button className="btn-google" disabled={busy} onClick={() => run(signIn)}><GoogleLogo />Sign in with Google</Button>}
-        {me.login && <p className="muted account-small">Chouchou keeps your name and email from Google, and nothing else. What you already picked in this browser moves to your account.</p>}
+        {me.login && <p className="muted account-small">Chouchou keeps only your name, email and account ID from Google. What you already picked in this browser moves to your account. <Link href="/privacy">How we handle your data</Link></p>}
       </div>
     );
   }

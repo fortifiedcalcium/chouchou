@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { ThemeProvider } from "next-themes";
 import "@fontsource/dela-gothic-one/latin-400.css";
 import "@fontsource-variable/figtree";
@@ -22,7 +23,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <StarCutout />
             <Header />
             {children}
-            <footer className="site-footer"><span role="img" aria-label="Anthracite" /></footer>
+            <footer className="site-footer">
+              <span role="img" aria-label="Anthracite" />
+              <div><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link></div>
+            </footer>
             <Problem />
             <BottomMenu />
           </div>
