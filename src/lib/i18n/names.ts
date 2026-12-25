@@ -1,0 +1,132 @@
+import { everyone, groups, memberId, type Group } from "../data";
+import type { Lang } from "./lang";
+
+// The Korean and Japanese side of data.ts. Names use the spellings published in Korea and Japan, checked on 2026-12-25.
+// Where Japanese sources disagree on the kanji of a birth name (Koko, Rei), it is written in kana. Never guess a spelling.
+// Group names stay in Latin letters in every language, as the groups write them. After a change, run `npm run fonts`.
+
+type Pair = [ko: string, ja: string];
+
+/** Stage name, then birth name. */
+const people: Record<string, [name: Pair, birthName: Pair]> = {
+  "blackpink/jisoo": [["지수", "ジス"], ["김지수", "キム・ジス"]],
+  "blackpink/jennie": [["제니", "ジェニー"], ["김제니", "キム・ジェニー"]],
+  "blackpink/rose": [["로제", "ロゼ"], ["박채영", "パク・チェヨン"]],
+  "blackpink/lisa": [["리사", "リサ"], ["라리사 마노반", "ラリサ・マノバン"]],
+  "izna/mai": [["마이", "マイ"], ["토미오카 마이", "富岡茉衣"]],
+  "izna/jeemin": [["지민", "ジミン"], ["방지민", "バン・ジミン"]],
+  "izna/koko": [["코코", "ココ"], ["나라이 코코", "ならい ここ"]],
+  "izna/sarang": [["사랑", "サラン"], ["유사랑", "ユ・サラン"]],
+  "izna/jungeun": [["정은", "ジョンウン"], ["최정은", "チェ・ジョンウン"]],
+  "izna/saebi": [["세비", "セビ"], ["정세비", "チョン・セビ"]],
+  "twice/jihyo": [["지효", "ジヒョ"], ["박지수", "パク・ジス"]],
+  "twice/nayeon": [["나연", "ナヨン"], ["임나연", "イム・ナヨン"]],
+  "twice/jeongyeon": [["정연", "ジョンヨン"], ["유경완", "ユ・ギョンワン"]],
+  "twice/momo": [["모모", "モモ"], ["히라이 모모", "平井もも"]],
+  "twice/sana": [["사나", "サナ"], ["미나토자키 사나", "湊﨑紗夏"]],
+  "twice/mina": [["미나", "ミナ"], ["묘이 미나", "名井南"]],
+  "twice/dahyun": [["다현", "ダヒョン"], ["김다현", "キム・ダヒョン"]],
+  "twice/chaeyoung": [["채영", "チェヨン"], ["손채영", "ソン・チェヨン"]],
+  "twice/tzuyu": [["쯔위", "ツウィ"], ["저우쯔위", "周子瑜"]],
+  "aespa/karina": [["카리나", "カリナ"], ["유지민", "ユ・ジミン"]],
+  "aespa/giselle": [["지젤", "ジゼル"], ["우치나가 애리", "内永枝利"]],
+  "aespa/winter": [["윈터", "ウィンター"], ["김민정", "キム・ミンジョン"]],
+  "aespa/ningning": [["닝닝", "ニンニン"], ["닝이줘", "ニン・イーチュオ"]],
+  "ive/yujin": [["유진", "ユジン"], ["안유진", "アン・ユジン"]],
+  "ive/gaeul": [["가을", "ガウル"], ["김가을", "キム・ガウル"]],
+  "ive/rei": [["레이", "レイ"], ["나오이 레이", "なおい れい"]],
+  "ive/wonyoung": [["원영", "ウォニョン"], ["장원영", "チャン・ウォニョン"]],
+  "ive/liz": [["리즈", "リズ"], ["김지원", "キム・ジウォン"]],
+  "ive/leeseo": [["이서", "イソ"], ["이현서", "イ・ヒョンソ"]],
+  "babymonster/ruka": [["루카", "ルカ"], ["카와이 루카", "河井瑠花"]],
+  "babymonster/pharita": [["파리타", "パリタ"], ["파리타 분팍디타위욧", "パリタ・ブンパクディータウィヨット"]],
+  "babymonster/asa": [["아사", "アサ"], ["에나미 아사", "榎並杏紗"]],
+  "babymonster/ahyeon": [["아현", "アヒョン"], ["정아현", "チョン・アヒョン"]],
+  "babymonster/rami": [["라미", "ラミ"], ["신하람", "シン・ハラム"]],
+  "babymonster/rora": [["로라", "ローラ"], ["이다인", "イ・ダイン"]],
+  "babymonster/chiquita": [["치키타", "チキータ"], ["리라차 폰데차피팟", "リラチャ・フォンデチャピファト"]],
+  "illit/yunah": [["윤아", "ユナ"], ["노윤아", "ノ・ユナ"]],
+  "illit/minju": [["민주", "ミンジュ"], ["박민주", "パク・ミンジュ"]],
+  "illit/moka": [["모카", "モカ"], ["사카이 모카", "境萌花"]],
+  "illit/wonhee": [["원희", "ウォンヒ"], ["이원희", "イ・ウォンヒ"]],
+  "illit/iroha": [["이로하", "イロハ"], ["호카조노 이로하", "外薗彩羽"]],
+  "le-sserafim/chaewon": [["채원", "チェウォン"], ["김채원", "キム・チェウォン"]],
+  "le-sserafim/sakura": [["사쿠라", "サクラ"], ["미야와키 사쿠라", "宮脇咲良"]],
+  "le-sserafim/yunjin": [["윤진", "ユンジン"], ["허윤진", "ホ・ユンジン"]],
+  "le-sserafim/kazuha": [["카즈하", "カズハ"], ["나카무라 카즈하", "中村一葉"]],
+  "le-sserafim/eunchae": [["은채", "ウンチェ"], ["홍은채", "ホン・ウンチェ"]],
+};
+
+/** How Koreans may type a group's name in search. */
+export const hangulNames: Record<string, string> = {
+  blackpink: "블랙핑크", izna: "이즈나", twice: "트와이스", aespa: "에스파", ive: "아이브", babymonster: "베이비몬스터", illit: "아일릿", "le-sserafim": "르세라핌",
+};
+
+/** Words that repeat across members, by their English text in lower case. */
+const values: Record<string, Pair> = {
+  leader: ["리더", "リーダー"], center: ["센터", "センター"], visual: ["비주얼", "ビジュアル"], "youngest member": ["막내", "マンネ(最年少)"],
+  vocalist: ["보컬", "ボーカル"], "main vocalist": ["메인보컬", "メインボーカル"], "lead vocalist": ["리드보컬", "リードボーカル"], "sub-vocalist": ["서브보컬", "サブボーカル"],
+  rapper: ["래퍼", "ラッパー"], "main rapper": ["메인래퍼", "メインラッパー"], "lead rapper": ["리드래퍼", "リードラッパー"], "sub-rapper": ["서브래퍼", "サブラッパー"],
+  dancer: ["댄서", "ダンサー"], "main dancer": ["메인댄서", "メインダンサー"], "lead dancer": ["리드댄서", "リードダンサー"],
+
+  capricorn: ["염소자리", "やぎ座"], aquarius: ["물병자리", "みずがめ座"], pisces: ["물고기자리", "うお座"], aries: ["양자리", "おひつじ座"],
+  taurus: ["황소자리", "おうし座"], gemini: ["쌍둥이자리", "ふたご座"], cancer: ["게자리", "かに座"], leo: ["사자자리", "しし座"],
+  virgo: ["처녀자리", "おとめ座"], libra: ["천칭자리", "てんびん座"], scorpio: ["전갈자리", "さそり座"],
+
+  "south korea": ["대한민국", "韓国"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
+  "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"],
+  "south korean": ["대한민국", "韓国"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
+  "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"],
+
+  gunpo: ["군포", "軍浦"], seongnam: ["성남", "城南"], auckland: ["오클랜드", "オークランド"], "buriram province": ["부리람주", "ブリーラム県"],
+  "gotō, nagasaki": ["나가사키현 고토시", "長崎県五島市"], busan: ["부산", "釜山"], incheon: ["인천", "仁川"], seoul: ["서울", "ソウル"], guri: ["구리", "九里"], suwon: ["수원", "水原"],
+  "kyōtanabe": ["교타나베", "京田辺"], osaka: ["오사카", "大阪"], "san antonio, texas": ["텍사스주 샌안토니오", "テキサス州サンアントニオ"], tainan: ["타이난", "台南"], harbin: ["하얼빈", "ハルビン"],
+  daejeon: ["대전", "大田"], nagoya: ["나고야", "名古屋"], jeju: ["제주", "済州"], "yamaguchi prefecture": ["야마구치현", "山口県"], bangkok: ["방콕", "バンコク"], tokyo: ["도쿄", "東京"],
+  chuncheon: ["춘천", "春川"], gangneung: ["강릉", "江陵"], "nakhon ratchasima": ["나콘랏차시마", "ナコーンラーチャシーマー"], chungju: ["충주", "忠州"], fukuoka: ["후쿠오카", "福岡"],
+  kagoshima: ["가고시마", "鹿児島"], kochi: ["고치", "高知"],
+
+  "mini-album, 2026": ["미니 앨범, 2026", "ミニアルバム、2026年"], "digital single, 2026": ["디지털 싱글, 2026", "デジタルシングル、2026年"], "best album, 2026": ["베스트 앨범, 2026", "ベストアルバム、2026年"],
+  "japanese mini-album, 2026": ["일본 미니 앨범, 2026", "日本ミニアルバム、2026年"], "ep, 2026": ["EP, 2026", "EP、2026年"], "single album, 2026": ["싱글 앨범, 2026", "シングルアルバム、2026年"],
+};
+
+const abouts: Record<string, Pair> = {
+  blackpink: ["멤버는 4명, 2016년 8월 8일에 데뷔했어요. 팬덤 이름은 블링크(BLINK)예요.", "メンバーは4人、2016年8月8日にデビュー。ファンの名前はBLINKです。"],
+  izna: ["멤버는 6명, 2024년 11월 25일에 데뷔했어요. 팬덤 이름은 나야(naya)예요.", "メンバーは6人、2024年11月25日にデビュー。ファンの名前はnayaです。"],
+  twice: ["멤버는 9명, 2015년 10월 20일에 데뷔했어요. 팬덤 이름은 원스(ONCE)예요.", "メンバーは9人、2015年10月20日にデビュー。ファンの名前はONCEです。"],
+  aespa: ["멤버는 4명, 2020년 11월 17일에 데뷔했어요. 팬덤 이름은 마이(MY)예요.", "メンバーは4人、2020年11月17日にデビュー。ファンの名前はMYです。"],
+  ive: ["멤버는 6명, 2021년 12월 1일에 데뷔했어요. 팬덤 이름은 다이브(DIVE)예요.", "メンバーは6人、2021年12月1日にデビュー。ファンの名前はDIVEです。"],
+  babymonster: ["멤버는 7명, 2023년 11월 27일에 데뷔했어요. 팬덤 이름은 MONSTIEZ예요.", "メンバーは7人、2023年11月27日にデビュー。ファンの名前はMONSTIEZです。"],
+  illit: ["멤버는 5명, 2024년 3월 25일에 데뷔했어요. 팬덤 이름은 글릿(GLLIT)이에요.", "メンバーは5人、2024年3月25日にデビュー。ファンの名前はGLLITです。"],
+  "le-sserafim": ["멤버는 5명, 2022년 5월 2일에 데뷔했어요. 팬덤 이름은 피어나(FEARNOT)예요.", "メンバーは5人、2022年5月2日にデビュー。ファンの名前はFEARNOTです。"],
+};
+
+const pick = (lang: "ko" | "ja", pair: Pair | undefined) => pair?.[lang === "ko" ? 0 : 1];
+
+/** A repeated word in the visitor's language. Anything without a translation stays in English. */
+export const valueIn = <T extends string | undefined>(lang: Lang, value: T): T => (lang === "en" || !value ? value : ((pick(lang, values[value.toLowerCase()]) ?? value) as T));
+
+const translate = (lang: "ko" | "ja"): Group[] =>
+  groups.map((g) => ({
+    ...g,
+    about: pick(lang, abouts[g.slug]) ?? g.about,
+    release: { ...g.release, detail: valueIn(lang, g.release.detail) },
+    members: g.members.map((m) => {
+      const known = people[memberId(g, m)];
+      return {
+        ...m, name: pick(lang, known?.[0]) ?? m.name, birthName: pick(lang, known?.[1]) ?? m.birthName,
+        positions: m.positions.map((p) => valueIn(lang, p)), zodiac: valueIn(lang, m.zodiac), country: valueIn(lang, m.country),
+      };
+    }),
+  }));
+
+const all: Record<Lang, Group[]> = { en: groups, ko: translate("ko"), ja: translate("ja") };
+const crowds = { en: everyone, ko: [] as typeof everyone, ja: [] as typeof everyone };
+for (const lang of ["ko", "ja"] as const) crowds[lang] = all[lang].flatMap((group) => group.members.map((member) => ({ group, member })));
+
+/** Groups and members with their names and facts in one language. Slugs and saved choices are the same in all of them. */
+export const groupsIn = (lang: Lang) => all[lang];
+export const everyoneIn = (lang: Lang) => crowds[lang];
+export const findGroupIn = (lang: Lang, slug: string) => all[lang].find((g) => g.slug === slug);
+
+/** Every spelling of a member's name, so search works in any language. */
+export const spellings = (id: string, english: string) => [english, ...(people[id]?.[0] ?? [])];

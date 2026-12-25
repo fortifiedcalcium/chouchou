@@ -159,6 +159,7 @@ export const groups: Group[] = [
 
 export const everyone = groups.flatMap((group) => group.members.map((member) => ({ group, member })));
 
+/** In English. For the visitor's language use groupsIn, everyoneIn and findGroupIn in i18n/names.ts. */
 export const findGroup = (slug: string) => groups.find((g) => g.slug === slug);
 
 /** The id used for saved stickers, votes and reminders. */

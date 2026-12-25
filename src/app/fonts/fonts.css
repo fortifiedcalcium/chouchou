@@ -1,0 +1,6 @@
+/* Made by scripts/fonts.mjs. Do not edit. */
+@font-face { font-family: "Chouchou Korean"; font-weight: 400 700; font-display: swap; src: url("./korean.woff2") format("woff2"); }
+@font-face { font-family: "Chouchou Korean Display"; font-weight: 400; font-display: swap; src: url("./korean-display.woff2") format("woff2"); }
+@font-face { font-family: "Chouchou Japanese"; font-weight: 400; font-display: swap; src: url("./japanese.woff2") format("woff2"); }
+@font-face { font-family: "Chouchou Japanese"; font-weight: 700; font-display: swap; src: url("./japanese-bold.woff2") format("woff2"); }
+@font-face { font-family: "Chouchou Japanese Display"; font-weight: 400; font-display: swap; src: url("./japanese-display.woff2") format("woff2"); }

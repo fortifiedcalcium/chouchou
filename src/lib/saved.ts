@@ -12,11 +12,12 @@ type State = {
   me: Me | null;
   /** The votes the server last confirmed, so the poll knows when to count again. */
   countedVotes: Saved["votes"];
-  problem: string;
+  /** True when the last choice could not be saved to the account. */
+  problem: boolean;
 };
 
 const KEY = "chouchou";
-const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVotes: {}, problem: "" };
+const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVotes: {}, problem: false };
 
 let state: State | null = null;
 let ready: Promise<void> | null = null;
@@ -78,7 +79,7 @@ async function connect() {
 
 function change(next: Saved, message: Change) {
   const { fromAccount } = get();
-  set({ saved: next, problem: "" });
+  set({ saved: next, problem: false });
   if (!fromAccount) return;
   waiting += 1;
   queue = queue.then(async () => {
@@ -89,7 +90,7 @@ function change(next: Saved, message: Change) {
       set({ countedVotes: real.votes, ...(waiting ? {} : { saved: real }) });
     } catch {
       waiting -= 1;
-      set({ problem: "That was not saved. Please check your connection and try again." });
+      set({ problem: true });
       if (!waiting) await connect();
     }
   });
@@ -130,11 +131,11 @@ export function setVote(group: string, vote: string | null) {
 }
 
 /** Leaves the page for Google. Throws if that is not possible. */
-export async function signIn() {
+export async function signIn(comeBackTo: string) {
   const response = await fetch("/api/auth/sign-in/social", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ provider: "google", callbackURL: "/account", errorCallbackURL: "/account" }),
+    body: JSON.stringify({ provider: "google", callbackURL: comeBackTo, errorCallbackURL: comeBackTo }),
   });
   const { url } = response.ok ? await response.json() : {};
   if (!url) throw new Error("Sign-in could not start.");
@@ -150,5 +151,5 @@ export async function leave(how: "sign-out" | "delete") {
       : await fetch("/api/auth/sign-out", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
   if (!response.ok) throw new Error(String(response.status));
   const { me } = get();
-  set({ saved: NOTHING, fromAccount: false, countedVotes: {}, problem: "", me: me && { ...me, user: null, saved: null } });
+  set({ saved: NOTHING, fromAccount: false, countedVotes: {}, problem: false, me: me && { ...me, user: null, saved: null } });
 }

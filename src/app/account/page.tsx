@@ -1,8 +1,0 @@
-import type { Metadata } from "next";
-import { Account } from "./account";
-
-export const metadata: Metadata = { title: "My account" };
-
-export default function Page() {
-  return <main><Account /></main>;
-}

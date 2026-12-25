@@ -1,0 +1,37 @@
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { FactList } from "@/components/fact-list";
+import { GroupShowcase } from "@/components/group-showcase";
+import { pageMetadata } from "@/components/shell";
+import { ButtonLink, Icon } from "@/components/ui";
+import { groups } from "@/lib/data";
+import { factsAboutGroup } from "@/lib/facts";
+import type { Lang } from "@/lib/i18n/lang";
+import { findGroupIn } from "@/lib/i18n/names";
+import { words } from "@/lib/i18n/words";
+
+type Props = { params: Promise<{ lang: string; group: string }> };
+
+export const dynamicParams = false;
+export const generateStaticParams = () => groups.map((g) => ({ group: g.slug }));
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { lang, group } = await params;
+  return pageMetadata(lang as Lang, `/groups/${group}`, findGroupIn(lang as Lang, group)?.name);
+}
+
+export default async function GroupPage({ params }: Props) {
+  const { lang: l, group: slug } = await params;
+  const lang = l as Lang;
+  const t = words[lang];
+  const group = findGroupIn(lang, slug);
+  if (!group) notFound();
+  return (
+    <main className="group-page">
+      <ButtonLink href="/groups"><Icon name="left" />{t.groups}</ButtonLink>
+      <GroupShowcase group={group} heading="h1">
+        <FactList title={t.aboutName(group.name)} facts={factsAboutGroup(lang, group)} />
+      </GroupShowcase>
+    </main>
+  );
+}

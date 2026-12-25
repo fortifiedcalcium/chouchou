@@ -6,6 +6,7 @@
     "dev": "next dev",
     "build": "next build",
     "typecheck": "next typegen && tsc --noEmit",
+    "fonts": "node scripts/fonts.mjs",
     "db:local": "wrangler d1 migrations apply chouchou --local",
     "db:remote": "wrangler d1 migrations apply chouchou --remote",
     "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
@@ -27,6 +28,7 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
+    "subset-font": "^2.10.0",
     "typescript": "^7.1.2",
     "wrangler": "^4.177.0"
   }

@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { AnimalFace, SCALLOP_200, type Animal, type Feeling } from "./art";
-import type { Shape } from "@/lib/data";
+import { memberSlot, type Group, type Member, type Shape } from "@/lib/data";
 
 // Pages are pre-built, so the list of uploaded photos is fetched once per visit.
 let request: Promise<Record<string, string>> | undefined;
@@ -11,14 +11,19 @@ const loadPhotos = (): Promise<Record<string, string>> =>
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 
-/** The uploaded photo for a slot, or a labelled placeholder. */
-export function Photo({ slot, label, alt, large }: { slot: string; label: string; alt: string; large?: boolean }) {
+function usePhoto(slot: string) {
   const [version, setVersion] = useState<string>();
   useEffect(() => {
     let live = true;
     loadPhotos().then((all) => live && setVersion(all[slot]));
     return () => { live = false; };
   }, [slot]);
+  return [version, setVersion] as const;
+}
+
+/** The uploaded photo for a slot, or a labelled placeholder. */
+export function Photo({ slot, label, alt, large }: { slot: string; label: string; alt: string; large?: boolean }) {
+  const [version, setVersion] = usePhoto(slot);
   if (!version) return <>{label}</>;
   return <img src={`/photos/${slot}/${version}-${large ? 1200 : 480}.webp`} alt={alt} className="photo-img" onError={() => setVersion(undefined)} />;
 }
@@ -40,6 +45,14 @@ export function Frame({ className, shape, tint, ring = "var(--pink)", animal, an
       {animal && <span className={`frame-animal ${animalClass ?? ""}`}><AnimalFace animal={animal} size={48} feeling={feeling} /></span>}
     </div>
   );
+}
+
+/** The photo of someone whose birthday is next, in a white frame. Shows nothing until there is a photo. */
+export function BirthdayPhoto({ group, member }: { group: Group; member: Member }) {
+  const slot = memberSlot(group, member);
+  const [version] = usePhoto(slot);
+  if (!version) return null;
+  return <Frame className="frame-birthday" shape="scallop" tint={member.tint} ring="var(--field)"><Photo slot={slot} label="" alt={member.name} /></Frame>;
 }
 
 /** The flower-edged cutout, shared by every scallop frame on the page. */

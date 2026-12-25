@@ -11,6 +11,9 @@ Good to know:
 - Longer facts for the group and member pages are in `src/lib/facts.ts`.
 - Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). That site asks for a link when its facts are used, so keep every `source`. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.
 - Birthdays has two views: "Next up" (small tiles, 12 at a time, soonest first; arrows swap them so the page never gets longer) and "Month" (small rows, everyone in the month the calendar shows).
+- The birthday banner and the pink "Next birthday" card show the photo of whoever is next, or everyone who shares that day. Without a photo they show only the star.
+- The site is in English, Korean and Japanese. English is at the plain addresses, the others under `/ko` and `/ja`. The real pages are in `src/app/[lang]`; `src/app/(en)` only points to them. A new page needs both. The globe button remembers the choice in the browser, and `/admin` is English only.
+- All interface words are in `src/lib/i18n/words.ts`, names in `names.ts`, facts in `facts.ko.ts` and `facts.ja.ts`. Change every language together, then run `npm run fonts`, which rebuilds the small Korean and Japanese font files (Noto Sans KR, Black Han Sans, M PLUS Rounded 1c, Dela Gothic One). Use spellings published in Korea or Japan, never guessed ones.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The site is lively on purpose. The star is `src/components/mascot.tsx`, celebrations are `src/lib/feel.ts`, and everything that moves by itself is under "Living things" in `globals.css`. Nothing may move for people whose device asks for reduced motion. The logo keeps its shape.

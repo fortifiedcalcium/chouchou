@@ -1,0 +1,49 @@
+import type { Metadata, Viewport } from "next";
+import { ThemeProvider } from "next-themes";
+import "@fontsource/dela-gothic-one/latin-400.css";
+import "@fontsource-variable/figtree";
+import "@/app/fonts/fonts.css";
+import "@/app/globals.css";
+import { Footer } from "./footer";
+import { GuessLang, LangProvider } from "./lang";
+import { ScallopCutout } from "./photo";
+import { BottomMenu, Header, Problem, Sky } from "./site";
+import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
+import { words } from "@/lib/i18n/words";
+
+export const siteViewport: Viewport = { viewportFit: "cover" };
+
+export const siteMetadata = (lang: Lang): Metadata => ({
+  metadataBase: new URL("https://mychouchou.pages.dev"),
+  title: { default: "Chouchou", template: "%s | Chouchou" },
+  description: words[lang].tagline,
+});
+
+/** A page's title, and where to find the same page in the other languages. */
+export const pageMetadata = (lang: Lang, path: string, title?: string): Metadata => ({
+  ...(title && { title }),
+  alternates: { canonical: inLang(lang, path), languages: { ...Object.fromEntries(LANGS.map((l) => [l, inLang(l, path)])), "x-default": path } },
+});
+
+/** Everything around a page. Each language has its own, so the page says which language it is in from the start. */
+export function Shell({ lang, children }: { lang: Lang | "guess"; children: React.ReactNode }) {
+  const site = (
+    <ThemeProvider attribute="data-theme">
+      <div className="page">
+        <Sky />
+        <ScallopCutout />
+        <Header />
+        {children}
+        <Footer />
+        <Problem />
+        <BottomMenu />
+      </div>
+    </ThemeProvider>
+  );
+  return (
+    <html lang={lang === "guess" ? "en" : lang} suppressHydrationWarning>
+      <head>{lang !== "guess" && <script dangerouslySetInnerHTML={{ __html: chosenLangScript }} />}</head>
+      <body>{lang === "guess" ? <GuessLang>{site}</GuessLang> : <LangProvider lang={lang}>{site}</LangProvider>}</body>
+    </html>
+  );
+}

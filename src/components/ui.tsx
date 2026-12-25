@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { celebrate } from "@/lib/feel";
 import { STAR_24 } from "./art";
+import { Link } from "./lang";
 
 const paths = {
   home: <path d="M3 11l9-8 9 8M5 10v10h14V10M10 20v-6h4v6" />,
@@ -13,6 +13,7 @@ const paths = {
   left: <path d="M14 5l-7 7 7 7" />,
   right: <path d="M10 5l7 7-7 7" />,
   person: <><circle cx="12" cy="8" r="4.5" /><path d="M4 21c0-9 16-9 16 0" /></>,
+  globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></>,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   bell: <path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />,
 };
@@ -47,13 +48,13 @@ export function ButtonLink({ look = "surface", className, children, href }: Extr
   return <Link href={href} className={cls(look, className)}>{children}</Link>;
 }
 
-/** Collect, Follow and Vote. `name` completes the label for screen readers. `last` marks the tap that finishes a sheet. */
+/** Collect, Follow and Vote. `name` is the full label for screen readers. `last` marks the tap that finishes a sheet. */
 export function StarButton({ on, yes, no, name, last, onLook = "pink", offLook = "surface", onClick }: {
   on: boolean; yes: string; no: string; name?: string; last?: boolean; onLook?: Look; offLook?: Look; onClick: () => void;
 }) {
   const label = on ? yes : no;
   return (
-    <Button look={on ? onLook : offLook} className="btn-star" aria-pressed={on} aria-label={name && `${label} ${name}`} onClick={(e) => { if (!on) celebrate(e.currentTarget, last); onClick(); }}>
+    <Button look={on ? onLook : offLook} className="btn-star" aria-pressed={on} aria-label={name} onClick={(e) => { if (!on) celebrate(e.currentTarget, last); onClick(); }}>
       <Star on={on} />
       {label}
     </Button>
@@ -75,8 +76,8 @@ export function Bar({ percent }: { percent: number }) {
   return <div aria-hidden="true" className="bar"><div style={{ width: `${percent}%` }} /></div>;
 }
 
-export function SearchBox({ id, label, placeholder, value, onChange }: {
-  id: string; label: string; placeholder: string; value: string; onChange: (value: string) => void;
+export function SearchBox({ id, label, clear, placeholder, value, onChange }: {
+  id: string; label: string; clear: string; placeholder: string; value: string; onChange: (value: string) => void;
 }) {
   return (
     <form role="search" className="search" onSubmit={(e) => e.preventDefault()}>
@@ -84,7 +85,7 @@ export function SearchBox({ id, label, placeholder, value, onChange }: {
       <Icon name="search" size={24} />
       <input id={id} placeholder={placeholder} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
       {value !== "" && (
-        <button type="button" aria-label="Clear search" className="search-clear" onClick={() => { onChange(""); document.getElementById(id)?.focus(); }}>
+        <button type="button" aria-label={clear} className="search-clear" onClick={() => { onChange(""); document.getElementById(id)?.focus(); }}>
           <Icon name="close" />
         </button>
       )}
