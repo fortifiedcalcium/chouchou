@@ -7,6 +7,7 @@ import { firstOf, nextBirthdays } from "@/lib/dates";
 import { toggle, useSaved } from "@/lib/saved";
 import { useToday } from "@/lib/use-today";
 import { STAR_24 } from "./art";
+import { Editable } from "./edit-page";
 import { useWords } from "./lang";
 import { Mascot } from "./mascot";
 import { BirthdayPhoto, Frame, Photo, WeekPhoto } from "./photo";
@@ -57,7 +58,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
             <div>
               {weekly && <p className="week-label">{t.groupOfTheWeek}</p>}
               <Heading className="group-title">{group.name}</Heading>
-              <p className="desktop-only">{group.about}</p>
+              <p className="desktop-only"><Editable label={group.name} en="About" value={group.about}>{group.about}</Editable></p>
             </div>
           </div>
           <div className="row">
@@ -65,7 +66,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
             <ButtonLink look="pink" href={`/groups/${group.slug}/${members[0].slug}`} className="desktop-only">{t.seeProfiles}<Icon name="right" /></ButtonLink>
           </div>
         </div>
-        <p className="phone-only showcase-about">{group.about}</p>
+        <p className="phone-only showcase-about"><Editable label={group.name} en="About" value={group.about}>{group.about}</Editable></p>
         <SwipeRow className="showcase-members">
           {members.map((m) => {
             const id = memberId(group, m);
@@ -112,10 +113,11 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
       <section aria-label={t.releases} className="facts">
         <div className="card release">
           <div className="cover"><Photo slot={coverSlot(group)} label={t.cover} alt={t.coverOf(group.release.title)} /></div>
+          <Editable label={t.cover} en="Cover" slot={coverSlot(group)} />
           <div>
             <div className="muted">{t.latestRelease}</div>
-            <div className="release-title">{group.release.title}</div>
-            <div>{group.release.detail}</div>
+            <div className="release-title"><Editable label={t.latestRelease} en="Latest release" value={group.release.title}>{group.release.title}</Editable></div>
+            <div><Editable label={t.latestRelease} en="Kind of release" value={group.release.detail}>{group.release.detail}</Editable></div>
           </div>
         </div>
         {solos.length > 0 && (

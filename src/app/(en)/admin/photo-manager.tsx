@@ -5,6 +5,7 @@ import { Mascot } from "@/components/mascot";
 import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
 import { MAX_TOTAL, readable, type PhotoRow } from "@/lib/photo-rules";
+import { rememberOwner } from "@/lib/owner";
 import { during } from "@/lib/waiting";
 import { Applications } from "./applications";
 import { AdminNames } from "./admin-names";
@@ -40,6 +41,7 @@ export function PhotoManager() {
     setProblem("");
     try {
       await load();
+      rememberOwner();
     } catch (error) {
       setProblem(message(error));
     }

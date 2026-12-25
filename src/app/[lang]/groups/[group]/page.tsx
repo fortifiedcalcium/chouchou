@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { EditPage } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { GroupShowcase } from "@/components/group-showcase";
 import { pageMetadata } from "@/components/shell";
@@ -30,9 +31,11 @@ export default async function GroupPage({ params }: Props) {
   return (
     <main className="group-page">
       <ButtonLink href="/groups"><Icon name="left" />{t.groups}</ButtonLink>
+      <EditPage about={group.slug}>
       <GroupShowcase group={group} heading="h1">
         <FactList title={t.aboutName(group.name)} facts={factsAboutGroup(lang, group)} />
       </GroupShowcase>
+      </EditPage>
     </main>
   );
 }

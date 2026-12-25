@@ -1,6 +1,7 @@
 "use client";
 
 import { useTheme } from "next-themes";
+import { useOwner } from "@/lib/owner";
 import { useAccount } from "@/lib/saved";
 import { skies } from "@/lib/sky";
 import { AnimalFace, STAR_24 } from "./art";
@@ -61,6 +62,17 @@ function AccountLink() {
   );
 }
 
+/** One button on every page for the owner or a moderator. The owner's page has everything a moderator has, so nobody gets two. */
+function ToolsLink() {
+  const team = useAccount().me?.team;
+  const owner = useOwner();
+  const path = usePath();
+  const t = useWords();
+  if (!owner && team !== "moderator") return null;
+  const [href, name, icon] = owner ? (["/admin", "Admin", "crown"] as const) : (["/team", t.tools.moderator, "shield"] as const);
+  return <Link href={href} aria-label={name} title={name} aria-current={path === href ? "page" : undefined} className="btn btn-surface round tools-link"><Icon name={icon} /></Link>;
+}
+
 /** Shows up only when a choice could not be saved to the account. */
 export function Problem() {
   const { problem } = useAccount();
@@ -84,6 +96,7 @@ export function Header() {
         <Menu className="top-menu" />
         <LangSwitch />
         <ThemeSwitch />
+        <ToolsLink />
         <AccountLink />
         {/* Pages with a search bar get no search button: one search per page. */}
         {!hasSearchBar.includes(path) && <Link href="/search" aria-label={t.search} className="btn btn-pink round search-link"><Icon name="search" size={24} /></Link>}

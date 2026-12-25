@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
 import { CheerBox } from "@/components/cheer-box";
+import { EditPage, Editable } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
 import { Frame, Photo } from "@/components/photo";
@@ -46,11 +47,13 @@ export default async function MemberPage({ params }: Props) {
   const more = factsAboutMember(lang, group, m);
   // Every other way the name is written: in English letters, in Hangul, in the member's own script.
   const written = [findGroup(group.slug)?.members[at].name, ...(more?.script.split(", ") ?? [])].filter((name) => name !== m.name).join(", ");
+  // In the visitor's language, then in English for the owner when a contributor suggests a change.
+  const en = words.en;
   const facts = [
-    [t.birthName, m.birthName], [t.alsoWritten, written], [t.birthday, t.date(m.born)], [t.zodiac, m.zodiac],
-    [t.bornIn, t.place(valueIn(lang, more?.city), m.country)], [t.nationality, valueIn(lang, more?.nationality)], [t.mbti, more?.mbti],
-    [t.soloLabel, m.label], [t.soloRelease, m.solo],
-  ].filter(([, v]) => v);
+    [t.birthName, m.birthName, en.birthName], [t.alsoWritten, written, en.alsoWritten], [t.birthday, t.date(m.born), en.birthday], [t.zodiac, m.zodiac, en.zodiac],
+    [t.bornIn, t.place(valueIn(lang, more?.city), m.country), en.bornIn], [t.nationality, valueIn(lang, more?.nationality), en.nationality], [t.mbti, more?.mbti, en.mbti],
+    [t.soloLabel, m.label, en.soloLabel], [t.soloRelease, m.solo, en.soloRelease],
+  ].filter((row): row is [string, string, string] => Boolean(row[1]));
 
   return (
     <main>
@@ -64,16 +67,18 @@ export default async function MemberPage({ params }: Props) {
           ))}
         </SwipeRow>
       </div>
+      <EditPage about={memberId(group, m)}>
       <div className="member">
         <div className="member-photo lively">
           <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
             <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={m.name} large />
           </Frame>
+          <Editable label={t.photoOf(m.name)} en="Photo" slot={memberSlot(group, m)} />
         </div>
         <div className="member-info">
           <h1 className="title">{m.name}</h1>
-          <p className="member-position">{t.listed(m.positions)}</p>
-          <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          <p className="member-position">{m.positions.length > 0 && <Editable label={t.positions} en="Positions" value={t.listed(m.positions)}>{t.listed(m.positions)}</Editable>}</p>
+          <dl>{facts.map(([k, v, inEnglish]) => <div key={k}><dt>{k}</dt><dd><Editable label={k} en={inEnglish} value={v}>{v}</Editable></dd></div>)}</dl>
           <div className="member-actions">
             <CollectButton id={memberId(group, m)} />
             <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />{t.voteFor(m.name)}</ButtonLink>
@@ -82,6 +87,7 @@ export default async function MemberPage({ params }: Props) {
       </div>
       <CheerBox id={memberId(group, m)} name={m.name} born={m.born} />
       <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} source={more?.source} />
+      </EditPage>
     </main>
   );
 }

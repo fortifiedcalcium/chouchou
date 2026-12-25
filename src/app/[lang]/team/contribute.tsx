@@ -1,19 +1,18 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { useLang, useWords } from "@/components/lang";
+import { PhotoPick, type PickedPhoto } from "@/components/photo-pick";
 import { Button } from "@/components/ui";
-import { convertPhoto } from "@/lib/convert-photo";
 import { coverSlot, groupSlot, memberId, memberSlot, type Group } from "@/lib/data";
 import { groupsIn } from "@/lib/i18n/names";
 import type { Words } from "@/lib/i18n/words";
-import type { Size } from "@/lib/photo-rules";
+import { sendPhoto } from "@/lib/send";
 import { cleanIdea, cleanLink, cleanText, KINDS, TEXT, type Kind, type Suggestion } from "@/lib/team-rules";
-import { during, patience } from "@/lib/waiting";
+import { during } from "@/lib/waiting";
 
 const ORDER: Kind[] = ["photo", ...KINDS];
 type Idea = Pick<Suggestion, "kind" | "about" | "text" | "source">;
-type Ready = { sizes: Record<Size, Blob>; preview: string };
 
 /** What a suggestion can be about inside one group, as [value, label]. */
 const placesOf = (g: Group, kind: Kind, t: Words): [string, string][] =>
@@ -32,12 +31,10 @@ export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onId
   const [text, setText] = useState("");
   const [link, setLink] = useState("");
   const [allowed, setAllowed] = useState(false);
-  const [photo, setPhoto] = useState<Ready>();
+  const [photo, setPhoto] = useState<PickedPhoto>();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [thanks, setThanks] = useState(false);
-  const preview = photo?.preview;
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   const g = groups.find((x) => x.slug === group);
   const places = g ? placesOf(g, kind, t) : [];
@@ -50,19 +47,6 @@ export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onId
     return about;
   };
 
-  async function choose(file: File | undefined) {
-    if (!file) return;
-    setBusy(true);
-    setProblem("");
-    try {
-      const sizes = await during(convertPhoto(file));
-      setPhoto({ sizes, preview: URL.createObjectURL(sizes[480]) });
-    } catch {
-      setProblem(t.sendBadPhoto);
-    }
-    setBusy(false);
-  }
-
   async function send(e: React.FormEvent) {
     e.preventDefault();
     const about = group === "site" ? "site" : place;
@@ -73,13 +57,7 @@ export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onId
     setProblem("");
     try {
       if (kind === "photo") {
-        const form = new FormData();
-        form.set("slot", about);
-        form.set("text", text);
-        form.set("allowed", allowed ? "yes" : "");
-        for (const [size, blob] of Object.entries(photo!.sizes)) form.set(size, blob, `${size}.webp`);
-        const response = await during(fetch("/api/team/photo", { method: "POST", body: form, signal: AbortSignal.timeout(60_000) }));
-        if (!response.ok) throw new Error(String(response.status));
+        await sendPhoto(about, text, photo!);
         await onPhoto();
       } else {
         await during(onIdea(cleanIdea({ kind, about, text, source: link })!));
@@ -114,13 +92,7 @@ export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onId
           </select>
         )}
         {kind === "photo" && (
-          <div className="photo-drop">
-            {photo && <img src={photo.preview} alt="" className="team-photo" />}
-            <label className={`btn btn-quiet${busy ? " is-off" : ""}`}>
-              {photo ? t.sendOtherPhoto : t.sendChoosePhoto}
-              <input type="file" accept="image/*" className="vh" disabled={busy} onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ""; }} />
-            </label>
-          </div>
+          <PhotoPick photo={photo} onPhoto={setPhoto} onProblem={setProblem} />
         )}
         <label htmlFor="send-text">{t.sendTexts[kind]}</label>
         <textarea id="send-text" required rows={4} maxLength={TEXT.max} value={text} onChange={(e) => setText(e.target.value)} />
