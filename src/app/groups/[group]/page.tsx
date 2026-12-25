@@ -1,9 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Mascot } from "@/components/art";
 import { GroupShowcase } from "@/components/group-showcase";
 import { ButtonLink, Icon } from "@/components/ui";
-import { findGroup, groups, isFull } from "@/lib/data";
+import { findGroup, groups } from "@/lib/data";
 
 type Props = { params: Promise<{ group: string }> };
 
@@ -20,16 +19,7 @@ export default async function GroupPage({ params }: Props) {
   return (
     <main className="group-page">
       <ButtonLink href="/groups"><Icon name="left" />Groups</ButtonLink>
-      {isFull(group) ? (
-        <GroupShowcase group={group} heading="h1" />
-      ) : (
-        <div className="empty">
-          <Mascot size={160} mood="sleepy" />
-          <h1 className="group-title">{group.name}</h1>
-          <p>{group.name} is not filled in yet. BLACKPINK is the sample group.</p>
-          <ButtonLink look="pink" href="/groups/blackpink">See BLACKPINK</ButtonLink>
-        </div>
-      )}
+      <GroupShowcase group={group} heading="h1" />
     </main>
   );
 }

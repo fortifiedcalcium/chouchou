@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useState } from "react";
 import { Mascot } from "@/components/art";
 import { Button, ButtonLink, Icon, SearchBox } from "@/components/ui";
-import { groups, isFull, memberHref } from "@/lib/data";
+import { everyone, groups, memberHref } from "@/lib/data";
 import { matches } from "@/lib/match";
 
 const everything = [
   ...groups.map((g) => ({ name: g.name, kind: "Group", href: `/groups/${g.slug}` })),
-  ...groups.filter(isFull).flatMap((g) => g.profile.members.map((m) => ({ name: m.name, kind: g.name, href: memberHref(g, m) }))),
+  ...everyone.map(({ group, member }) => ({ name: member.name, kind: group.name, href: memberHref(group, member) })),
 ];
 
 export function Search() {

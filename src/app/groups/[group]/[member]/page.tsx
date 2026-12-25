@@ -4,37 +4,36 @@ import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
 import { Frame, Photo } from "@/components/photo";
 import { ButtonLink, Icon } from "@/components/ui";
-import { findGroup, groups, isFull, memberHref, memberId, memberSlot } from "@/lib/data";
+import { everyone, findGroup, memberHref, memberId, memberSlot } from "@/lib/data";
 import { fullDate } from "@/lib/dates";
 import { CollectButton } from "./collect-button";
 
 type Props = { params: Promise<{ group: string; member: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () =>
-  groups.filter(isFull).flatMap((g) => g.profile.members.map((m) => ({ group: g.slug, member: m.slug })));
+export const generateStaticParams = () => everyone.map(({ group, member }) => ({ group: group.slug, member: member.slug }));
 
 async function find(params: Props["params"]) {
   const { group: groupSlug, member } = await params;
   const group = findGroup(groupSlug);
-  const at = isFull(group) ? group.profile.members.findIndex((m) => m.slug === member) : -1;
-  return isFull(group) && at >= 0 ? { group, at } : null;
+  const at = group?.members.findIndex((m) => m.slug === member) ?? -1;
+  return group && at >= 0 ? { group, at } : null;
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await find(params);
-  return { title: found?.group.profile.members[found.at].name };
+  return { title: found?.group.members[found.at].name };
 }
 
 export default async function MemberPage({ params }: Props) {
   const found = await find(params);
   if (!found) notFound();
   const { group, at } = found;
-  const { members } = group.profile;
+  const { members } = group;
   const m = members[at];
   const prev = members[(at + members.length - 1) % members.length];
   const next = members[(at + 1) % members.length];
-  const facts = [["Birth name", m.birthName], ["Birthday", fullDate(m.born)], ["Zodiac sign", m.zodiac], ["Born in", m.country], ["Solo label", m.label], ["Solo release", m.solo]];
+  const facts = [["Birth name", m.birthName], ["Birthday", fullDate(m.born)], ["Zodiac sign", m.zodiac], ["Born in", m.country], ["Solo label", m.label], ["Solo release", m.solo]].filter(([, v]) => v);
 
   return (
     <main>
@@ -58,11 +57,12 @@ export default async function MemberPage({ params }: Props) {
         </div>
         <div className="member-info">
           <h1 className="title">{m.name}</h1>
-          <p className="member-position">{m.position}</p>
+          <p className="member-position">{m.positions.join(", ")}</p>
           <dl>{facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+          {group.source && <p className="muted member-source">Facts from <a href={group.source}>Kprofiles</a></p>}
           <div className="member-actions">
             <CollectButton id={memberId(group, m)} />
-            <ButtonLink href="/poll"><Icon name="poll" size={25} stroke={2.5} />Vote for {m.name}</ButtonLink>
+            <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />Vote for {m.name}</ButtonLink>
           </div>
         </div>
       </div>

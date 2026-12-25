@@ -10,13 +10,13 @@ type State = {
   fromAccount: boolean;
   /** Null until the server has answered. */
   me: Me | null;
-  /** The vote the server last confirmed, so the poll knows when to count again. */
-  countedVote: string | null;
+  /** The votes the server last confirmed, so the poll knows when to count again. */
+  countedVotes: Saved["votes"];
   problem: string;
 };
 
 const KEY = "chouchou";
-const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVote: null, problem: "" };
+const START: State = { saved: NOTHING, fromAccount: false, me: null, countedVotes: {}, problem: "" };
 
 let state: State | null = null;
 let ready: Promise<void> | null = null;
@@ -52,7 +52,7 @@ function set(change: Partial<State>) {
   listeners.forEach((l) => l());
 }
 
-const isEmpty = (s: Saved) => !s.vote && !s.follows.length && !s.stickers.length && !s.reminders.length;
+const isEmpty = (s: Saved) => !Object.keys(s.votes).length && !s.follows.length && !s.stickers.length && !s.reminders.length;
 
 async function send(change: Change): Promise<Saved> {
   const response = await fetch("/api/me", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(change) });
@@ -67,12 +67,12 @@ async function connect() {
     const me: Me = await response.json();
     if (!me.user || !me.saved) {
       // Signed out, or the session ended: the account's choices should not stay behind in this browser.
-      set({ me, countedVote: null, ...(get().fromAccount ? { saved: NOTHING, fromAccount: false } : {}) });
+      set({ me, countedVotes: {}, ...(get().fromAccount ? { saved: NOTHING, fromAccount: false } : {}) });
       return;
     }
     const { saved, fromAccount } = get();
     const real = !fromAccount && !isEmpty(saved) ? await send({ merge: saved }) : me.saved;
-    set({ me, fromAccount: true, countedVote: real.vote, ...(waiting ? {} : { saved: real }) });
+    set({ me, fromAccount: true, countedVotes: real.votes, ...(waiting ? {} : { saved: real }) });
   } catch {} // Offline. The copy in this browser still works.
 }
 
@@ -86,7 +86,7 @@ function change(next: Saved, message: Change) {
     try {
       const real = await send(message);
       waiting -= 1;
-      set({ countedVote: real.vote, ...(waiting ? {} : { saved: real }) });
+      set({ countedVotes: real.votes, ...(waiting ? {} : { saved: real }) });
     } catch {
       waiting -= 1;
       set({ problem: "That was not saved. Please check your connection and try again." });
@@ -123,7 +123,11 @@ export function toggle(list: ListName, item: string) {
   change({ ...saved, [list]: on ? [...saved[list], item] : saved[list].filter((x) => x !== item) }, { list, item, on });
 }
 
-export const setVote = (vote: string | null) => change({ ...get().saved, vote }, { vote });
+export function setVote(group: string, vote: string | null) {
+  const { saved } = get();
+  const { [group]: _, ...others } = saved.votes;
+  change({ ...saved, votes: vote ? { ...others, [group]: vote } : others }, { group, vote });
+}
 
 /** Leaves the page for Google. Throws if that is not possible. */
 export async function signIn() {
@@ -146,5 +150,5 @@ export async function leave(how: "sign-out" | "delete") {
       : await fetch("/api/auth/sign-out", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
   if (!response.ok) throw new Error(String(response.status));
   const { me } = get();
-  set({ saved: NOTHING, fromAccount: false, countedVote: null, problem: "", me: me && { ...me, user: null, saved: null } });
+  set({ saved: NOTHING, fromAccount: false, countedVotes: {}, problem: "", me: me && { ...me, user: null, saved: null } });
 }

@@ -7,7 +7,8 @@ Done: all five build steps. Google login (Better Auth) saves stickers, follows, 
 Live since 2026-12-25. The address is https://mychouchou.pages.dev: a tiny Pages project (`front-door/_worker.js`) that passes every visit to the `chouchou` Worker. The first address, https://chouchou.chouchou-app.workers.dev, redirects to it (`next.config.ts`). The D1 database and R2 bucket are in place.
 Photo uploads need the `ADMIN_KEY` secret. Login needs `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them the site works and says sign-in is not ready yet.
 Good to know:
-- Only BLACKPINK is filled in. Group and member content is in `src/lib/data.ts`; adding a `profile` to a group fills in its page.
+- Group and member content is in `src/lib/data.ts`. Adding a group there also makes its page, stickers, poll, birthdays and photo spaces.
+- Facts for every group except BLACKPINK (from the design) come from kprofiles.com, checked on 2026-12-25. That site asks for a link when its facts are used, so keep each group's `source`. Copy facts only, never its text or photos.
 - "Remind me" only remembers the choice in the browser. Nothing sends a reminder yet.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The poll counts votes from signed-in people only.
@@ -27,7 +28,7 @@ Good to know:
 - Colors are CSS variables in `src/app/globals.css`. Use them, never raw hex in components.
 - Headings: Dela Gothic One. Body: Figtree. Buttons are pills with a 4px solid bottom edge that press down on click. Pink = main action, one per area; other buttons use `--surface`, or `--quiet` on top of cards.
 - `public/logo.svg` for large sizes, `public/logo-small.svg` below about 60px high. Never redraw the logo.
-- `public/anthracite.svg` is the owner's own Anthracite logo, shown small in the footer. Never redraw or recolor it.
+- `public/anthracite.svg` is the owner's own Anthracite logo, shown small in the footer. Never redraw it. It takes the site's green (`--green`) through a CSS mask, as the owner asked.
 - Photo spaces stay as labelled placeholders until the owner uploads photos they may use.
 - Never invent votes, quotes or facts about real people. Vote counts start at 0.
 

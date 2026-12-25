@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { coverSlot, memberId, memberSlot, type FullGroup } from "@/lib/data";
+import { coverSlot, memberId, memberSlot, type Group } from "@/lib/data";
 import { fullDate, monthDay, nextBirthdays } from "@/lib/dates";
 import { toggle, useSaved } from "@/lib/saved";
 import { useToday } from "@/lib/use-today";
@@ -24,23 +24,24 @@ function SheetStar({ on }: { on: boolean }) {
 }
 
 /** A group with its members, the mascot's comment and the latest releases. Used on Home and on the group page. */
-export function GroupShowcase({ group, heading: Heading }: { group: FullGroup; heading: "h1" | "h2" }) {
-  const { profile } = group;
+export function GroupShowcase({ group, heading: Heading }: { group: Group; heading: "h1" | "h2" }) {
+  const { members } = group;
   const saved = useSaved();
   const today = useToday();
   const [tapped, setTapped] = useState<string>();
 
   const has = (id: string) => saved.stickers.includes(id);
-  const ids = profile.members.map((m) => memberId(group, m));
+  const ids = members.map((m) => memberId(group, m));
   const count = ids.filter(has).length;
   const total = ids.length;
 
   // The mascot talks about the member you tapped, or the one you collected last.
   const aboutId = tapped ?? saved.stickers.findLast((id) => ids.includes(id));
-  const about = profile.members.find((m) => memberId(group, m) === aboutId);
+  const about = members.find((m) => memberId(group, m) === aboutId);
   const happy = !aboutId || has(aboutId);
-  const say = count === total ? "You found everyone!" : happy ? "Yay, she is on your sheet!" : "Aw, see you again soon!";
-  const next = today && nextBirthdays(profile.members, today)[0];
+  const say = count === total ? "You found everyone!" : happy ? "Yay, a new sticker on your sheet!" : "Aw, see you again soon!";
+  const solos = members.filter((m) => m.solo);
+  const next = today && nextBirthdays(members.map((member) => ({ member })), today)[0];
 
   return (
     <>
@@ -48,16 +49,16 @@ export function GroupShowcase({ group, heading: Heading }: { group: FullGroup; h
         <div className="showcase-head">
           <div>
             <Heading className="group-title">{group.name}</Heading>
-            <p className="desktop-only">{profile.about}</p>
+            <p className="desktop-only">{group.about}</p>
           </div>
           <div className="row">
             <StarButton on={saved.follows.includes(group.slug)} yes="Following" no="Follow" onLook="surface" onClick={() => toggle("follows", group.slug)} />
-            <ButtonLink look="pink" href={`/groups/${group.slug}/${profile.members[0].slug}`} className="desktop-only">See profiles<Icon name="right" /></ButtonLink>
+            <ButtonLink look="pink" href={`/groups/${group.slug}/${members[0].slug}`} className="desktop-only">See profiles<Icon name="right" /></ButtonLink>
           </div>
         </div>
-        <p className="phone-only showcase-about">{profile.shortAbout}</p>
+        <p className="phone-only showcase-about">{group.about}</p>
         <div className="showcase-members">
-          {profile.members.map((m) => {
+          {members.map((m) => {
             const id = memberId(group, m);
             return (
               <div key={id} className="showcase-member">
@@ -79,7 +80,7 @@ export function GroupShowcase({ group, heading: Heading }: { group: FullGroup; h
         <Bubble className="comment-bubble">
           <div aria-live="polite" className="comment-text">
             {about ? (
-              <><div className="comment-say">{say}</div><div className="comment-name">{about.name}</div><div>{about.intro}. Born {fullDate(about.born)}.</div></>
+              <><div className="comment-say">{say}</div><div className="comment-name">{about.name}</div><div>{about.positions.length > 0 && `${about.positions.join(", ")}. `}Born {fullDate(about.born)}.</div></>
             ) : (
               <><div className="comment-name">Your sheet is empty</div><div>Tap Collect to put your favorites on your sheet.</div></>
             )}
@@ -90,28 +91,30 @@ export function GroupShowcase({ group, heading: Heading }: { group: FullGroup; h
             <span>My sheet, {count} of {total}</span>
             <span className="sheet-stars">{ids.map((id, i) => <SheetStar key={id} on={i < count} />)}</span>
           </div>
-          <ButtonLink look="pink" href="/stickers">Open my sheet<Icon name="right" /></ButtonLink>
+          <ButtonLink look="pink" href={`/stickers/${group.slug}`}>Open my sheet<Icon name="right" /></ButtonLink>
         </div>
       </section>
 
       <div className="phone-only showcase-links">
-        <ButtonLink href={`/groups/${group.slug}/${profile.members[0].slug}`}>See profiles</ButtonLink>
-        <ButtonLink href="/poll">Vote now</ButtonLink>
+        <ButtonLink href={`/groups/${group.slug}/${members[0].slug}`}>See profiles</ButtonLink>
+        <ButtonLink href={`/poll/${group.slug}`}>Vote now</ButtonLink>
       </div>
 
       <section aria-label="Releases and birthdays" className="facts">
         <div className="card release">
-          <div className="cover"><Photo slot={coverSlot(group)} label="Cover" alt={`${profile.release.title} cover`} /></div>
+          <div className="cover"><Photo slot={coverSlot(group)} label="Cover" alt={`${group.release.title} cover`} /></div>
           <div>
             <div className="muted">Latest group release</div>
-            <div className="release-title">{profile.release.title}</div>
-            <div>{profile.release.detail}</div>
+            <div className="release-title">{group.release.title}</div>
+            <div>{group.release.detail}</div>
           </div>
         </div>
-        <div className="card solos">
-          <h3>Solo releases</h3>
-          <dl>{profile.members.map((m) => <div key={m.slug}><dt>{m.name}</dt><dd>{m.solo}</dd></div>)}</dl>
-        </div>
+        {solos.length > 0 && (
+          <div className="card solos">
+            <h3>Solo releases</h3>
+            <dl>{solos.map((m) => <div key={m.slug}><dt>{m.name}</dt><dd>{m.solo}</dd></div>)}</dl>
+          </div>
+        )}
         <div className="card next-birthday">
           <div>Next birthday</div>
           <div className="next-name">{next ? next.member.name : "\u00a0"}</div>
@@ -119,7 +122,7 @@ export function GroupShowcase({ group, heading: Heading }: { group: FullGroup; h
           <ButtonLink look="track" href="/birthdays">See calendar<Icon name="right" /></ButtonLink>
         </div>
       </section>
-      <p className="fine-print">Fan-made sample. Not affiliated with {group.name} or {profile.agency}.</p>
+      <p className="fine-print">Fan-made sample. Not affiliated with {group.name} or {group.agency}.{group.source && <> Facts from <a href={group.source}>Kprofiles</a>.</>}</p>
     </>
   );
 }

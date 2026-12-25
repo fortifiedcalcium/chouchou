@@ -1,6 +1,6 @@
 import { GroupShowcase } from "@/components/group-showcase";
 import { ButtonLink, Icon } from "@/components/ui";
-import { sampleGroup } from "@/lib/data";
+import { groups } from "@/lib/data";
 
 export default function Home() {
   return (
@@ -13,7 +13,7 @@ export default function Home() {
           <ButtonLink href="/poll" className="btn-big">Vote for your favorite</ButtonLink>
         </div>
       </div>
-      <GroupShowcase group={sampleGroup} heading="h2" />
+      <GroupShowcase group={groups[0]} heading="h2" />
     </main>
   );
 }

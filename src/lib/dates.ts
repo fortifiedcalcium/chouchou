@@ -2,16 +2,14 @@ import type { Member } from "./data";
 
 export const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
-export type Birthday = { member: Member; date: Date };
-
 /** Everyone's next birthday, soonest first. */
-export function nextBirthdays(members: Member[], today: Date): Birthday[] {
-  return members
-    .map((member) => {
-      const { month, day } = member.born;
+export function nextBirthdays<T extends { member: Member }>(people: T[], today: Date): (T & { date: Date })[] {
+  return people
+    .map((person) => {
+      const { month, day } = person.member.born;
       let date = new Date(today.getFullYear(), month - 1, day);
       if (date < today) date = new Date(today.getFullYear() + 1, month - 1, day);
-      return { member, date };
+      return { ...person, date };
     })
     .sort((a, b) => a.date.getTime() - b.date.getTime());
 }

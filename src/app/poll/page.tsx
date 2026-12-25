@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { BiasPoll } from "./bias-poll";
+import { groups } from "@/lib/data";
+import { FavoritePoll } from "./favorite-poll";
 
 export const metadata: Metadata = { title: "Favorite poll" };
 
 export default function Page() {
-  return <main><BiasPoll /></main>;
+  return <main><FavoritePoll group={groups[0]} /></main>;
 }

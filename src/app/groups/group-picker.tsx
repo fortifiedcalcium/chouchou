@@ -4,7 +4,7 @@ import { useState } from "react";
 import { Mascot } from "@/components/art";
 import { Frame, Photo } from "@/components/photo";
 import { Button, ButtonLink, SearchBox, StarButton } from "@/components/ui";
-import { groups, groupSlot, isFull } from "@/lib/data";
+import { groups, groupSlot } from "@/lib/data";
 import { matches } from "@/lib/match";
 import { toggle, useSaved } from "@/lib/saved";
 
@@ -14,7 +14,6 @@ export function GroupPicker() {
   const { follows } = useSaved();
   const [query, setQuery] = useState("");
   const [onlyMine, setOnlyMine] = useState(false);
-  const [note, setNote] = useState("");
   const following = groups.filter((g) => follows.includes(g.slug)).length;
   const shown = groups.filter((g) => matches(g.name, query) && (!onlyMine || follows.includes(g.slug)));
 
@@ -22,12 +21,12 @@ export function GroupPicker() {
     <>
       <div className="groups-head">
         <h1 className="title">Pick a group</h1>
-        <SearchBox id="group-search" label="Search groups" placeholder="Search a group" value={query} onChange={(v) => { setQuery(v); setNote(""); }} />
+        <SearchBox id="group-search" label="Search groups" placeholder="Search a group" value={query} onChange={setQuery} />
       </div>
       <div className="groups-filter">
         <Button look={onlyMine ? "surface" : "pink"} aria-pressed={!onlyMine} onClick={() => setOnlyMine(false)}>All groups</Button>
         <Button look={onlyMine ? "pink" : "surface"} aria-pressed={onlyMine} onClick={() => setOnlyMine(true)}>Following ({following})</Button>
-        <p aria-live="polite" className="muted">{note || "Follow a group to find it faster next time."}</p>
+        <p className="muted">Follow a group to find it faster next time.</p>
       </div>
       <div className="groups-grid">
         {shown.map((g) => (
@@ -37,11 +36,7 @@ export function GroupPicker() {
             </Frame>
             <h2 className={g.name.length > 10 ? "is-long" : undefined}>{g.name}</h2>
             <div className="group-actions">
-              {isFull(g) ? (
-                <ButtonLink look="pink" href={`/groups/${g.slug}`}>See members</ButtonLink>
-              ) : (
-                <Button look="pink" onClick={() => setNote(`${g.name} is not filled in yet. BLACKPINK is the sample group.`)}>See members</Button>
-              )}
+              <ButtonLink look="pink" href={`/groups/${g.slug}`}>See members</ButtonLink>
               <StarButton on={follows.includes(g.slug)} yes="Following" no="Follow" name={g.name} onLook="quiet" offLook="quiet" onClick={() => toggle("follows", g.slug)} />
             </div>
           </div>

@@ -22,7 +22,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             <StarCutout />
             <Header />
             {children}
-            <footer className="site-footer"><img src="/anthracite.svg" alt="Anthracite" width={920} height={118} /></footer>
+            <footer className="site-footer"><span role="img" aria-label="Anthracite" /></footer>
             <Problem />
             <BottomMenu />
           </div>
