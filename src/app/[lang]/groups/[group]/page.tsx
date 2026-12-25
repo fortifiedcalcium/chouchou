@@ -17,7 +17,8 @@ export const generateStaticParams = () => groups.map((g) => ({ group: g.slug }))
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { lang, group } = await params;
-  return pageMetadata(lang as Lang, `/groups/${group}`, findGroupIn(lang as Lang, group)?.name);
+  const found = findGroupIn(lang as Lang, group);
+  return pageMetadata(lang as Lang, `/groups/${group}`, found?.name, found?.about);
 }
 
 export default async function GroupPage({ params }: Props) {

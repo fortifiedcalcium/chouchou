@@ -14,6 +14,7 @@ const jaDay = (d: Day) => `${d.month}月${d.day}日`;
 
 const en = {
   tagline: "Meet every member and collect your favorites.",
+  previewBirthdays: "See whose birthday is next, and never miss the day.", previewStickers: "Collect every member and finish the sheet.",
   home: "Home", groups: "Groups", birthdays: "Birthdays", stickers: "Stickers", poll: "Poll", search: "Search",
   mainMenu: "Main", homeLink: "Chouchou home", language: "Language",
   light: "Light", dark: "Dark", toLight: "Switch to light mode", toDark: "Switch to dark mode",
@@ -124,6 +125,7 @@ export type Words = typeof en;
 
 const ko: Words = {
   tagline: "모든 멤버를 만나고 최애를 모아 보세요.",
+  previewBirthdays: "다음 생일이 누구인지 보고, 그날을 놓치지 마세요.", previewStickers: "모든 멤버를 모아 스티커판을 완성해 보세요.",
   home: "홈", groups: "그룹", birthdays: "생일", stickers: "스티커", poll: "투표", search: "검색",
   mainMenu: "주 메뉴", homeLink: "Chouchou 홈", language: "언어",
   light: "라이트", dark: "다크", toLight: "라이트 모드로 바꾸기", toDark: "다크 모드로 바꾸기",
@@ -233,6 +235,7 @@ const ko: Words = {
 
 const ja: Words = {
   tagline: "メンバー全員に出会って、推しを集めよう。",
+  previewBirthdays: "次の誕生日をチェックして、その日を忘れないようにしよう。", previewStickers: "メンバー全員を集めて、シール帳を完成させよう。",
   home: "ホーム", groups: "グループ", birthdays: "誕生日", stickers: "シール", poll: "投票", search: "検索",
   mainMenu: "メインメニュー", homeLink: "Chouchou ホーム", language: "言語",
   light: "ライト", dark: "ダーク", toLight: "ライトモードに切り替える", toDark: "ダークモードに切り替える",

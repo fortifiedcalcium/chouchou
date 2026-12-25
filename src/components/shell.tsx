@@ -11,6 +11,7 @@ import { ScallopCutout } from "./photo";
 import { BottomMenu, Header, Problem, Sky } from "./site";
 import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
+import { PREVIEW, previewImage } from "@/lib/preview-image";
 
 export const siteViewport: Viewport = { viewportFit: "cover" };
 
@@ -20,9 +21,15 @@ export const siteMetadata = (lang: Lang): Metadata => ({
   description: words[lang].tagline,
 });
 
-/** A page's title, and where to find the same page in the other languages. */
-export const pageMetadata = (lang: Lang, path: string, title?: string): Metadata => ({
+const LOCALES: Record<Lang, string> = { en: "en_US", ko: "ko_KR", ja: "ja_JP" };
+
+/** A page's title, what a shared link shows, and where to find the same page in the other languages. */
+export const pageMetadata = (lang: Lang, path: string, title?: string, description?: string): Metadata => ({
   ...(title && { title }),
+  ...(description && { description }),
+  // The preview takes over the title and description.
+  openGraph: { type: "website", siteName: "Chouchou", locale: LOCALES[lang], url: inLang(lang, path), images: [{ url: previewImage(lang, path), ...PREVIEW, alt: "" }] },
+  twitter: { card: "summary_large_image" },
   alternates: { canonical: inLang(lang, path), languages: { ...Object.fromEntries(LANGS.map((l) => [l, inLang(l, path)])), "x-default": path } },
 });
 

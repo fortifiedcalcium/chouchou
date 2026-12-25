@@ -17,6 +17,7 @@ Good to know:
 - All interface words are in `src/lib/i18n/words.ts`, names in `names.ts`, facts in `facts.ko.ts` and `facts.ja.ts`. Change every language together, then run `npm run fonts`, which rebuilds the small Korean and Japanese font files (Noto Sans KR, Black Han Sans, M PLUS Rounded 1c, Dela Gothic One). Use spellings published in Korea or Japan, never guessed ones.
 - Pages must look the same for 4 members as for 9. Members and groups to choose from sit on one line (`src/components/swipe-row.tsx`), never two. The sticker sheet and the poll show everyone, with the last line centered.
 - Home features a "Group of the week" (`src/lib/week.ts`): the groups take turns in the order of `data.ts`, Monday to Sunday in UTC, the same for everyone. It needs no upkeep. The group photo shows beside the name once it is uploaded.
+- Shared links show a preview picture (`public/previews`, chosen in `src/lib/preview-image.ts`). They are made ahead of time by `npm run previews`; run it after adding a group or changing a name, a group's line or the menu words. Member pages use their group's picture. The pictures use no photos, and a fan card link never shows the fan's name.
 - "Remind me" puts a birthday on a list (saved choices). The site sends nothing itself: under "My reminders" on Birthdays, fans add the list to their own calendar as a file made in the browser (`src/lib/calendar-file.ts`), or one by one through Google Calendar links.
 - The site is for girl groups and boy groups from anywhere. Do not write K-pop only words ("bias", "idol") in the interface, even where `design/` shows them.
 - The site is lively on purpose. The star is `src/components/mascot.tsx`, celebrations are `src/lib/feel.ts`, and everything that moves by itself is under "Living things" in `globals.css`. Nothing may move for people whose device asks for reduced motion. The logo keeps its shape: `public/logo-moving.svg` and `logo-small-moving.svg` are made from the still logos by `npm run logo`, which only splits them into letters and adds motion, and at rest they match the originals.
@@ -36,7 +37,7 @@ The owner said on 2026-12-25: always publish finished work, without asking each 
 
 Cloudflare builds and publishes every change to `main` by itself (Workers Builds, linked on 2026-12-25), so merging into `main` is publishing.
 1. If `migrations/` has a new file, run `npm run db:remote` before merging. Cloudflare does not do this step.
-2. Merge into `main`, then check that the build succeeded through GitHub: the check run "Workers Builds: chouchou" on the commit (`gh api repos/fortifiedcalcium/chouchou/commits/<sha>/check-runs`). Do not use the Cloudflare connector for this, because it can make the owner approve a prompt each time.
+2. Merge into `main`, then check that the build succeeded through GitHub: the check run "Workers Builds: chouchou" on the commit (`gh api repos/fortifiedcalcium/chouchou/commits/<sha>/check-runs`). Look at the one for `main`: a "preview" build of another branch can share that name. Preview builds were switched off on 2026-12-25, because they can print settings in their log. Keep them off. Do not use the Cloudflare connector for this check, because it can make the owner approve a prompt each time.
 
 `npm run deploy` still works from a computer signed in to Cloudflare.
 

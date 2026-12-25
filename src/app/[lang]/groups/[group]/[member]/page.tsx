@@ -32,7 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const found = await find(params);
   if (!found) return {};
   const { lang, group, at } = found;
-  return pageMetadata(lang, memberHref(group, group.members[at]), group.members[at].name);
+  const member = group.members[at];
+  return pageMetadata(lang, memberHref(group, member), `${member.name} (${group.name})`, `${words[lang].birthday}: ${words[lang].date(member.born)}. ${words[lang].tagline}`);
 }
 
 export default async function MemberPage({ params }: Props) {
