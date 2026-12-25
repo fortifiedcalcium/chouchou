@@ -36,7 +36,7 @@ The owner said on 2026-12-25: always publish finished work, without asking each 
 
 Cloudflare builds and publishes every change to `main` by itself (Workers Builds, linked on 2026-12-25), so merging into `main` is publishing.
 1. If `migrations/` has a new file, run `npm run db:remote` before merging. Cloudflare does not do this step.
-2. Merge into `main`, then check in Cloudflare that the build succeeded.
+2. Merge into `main`, then check that the build succeeded through GitHub: the check run "Workers Builds: chouchou" on the commit (`gh api repos/fortifiedcalcium/chouchou/commits/<sha>/check-runs`). Do not use the Cloudflare connector for this, because it can make the owner approve a prompt each time.
 
 `npm run deploy` still works from a computer signed in to Cloudflare.
 
