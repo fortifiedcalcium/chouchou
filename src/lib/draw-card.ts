@@ -73,13 +73,16 @@ export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, gr
 
   x.drawImage(logo, (W - 620) / 2, 92, 620, 620 * (191.8 / 607.2));
 
-  shape(SCALLOP_200, 400, 200, W / 2, 560, C.pink, 34, -3);
-  shape(SCALLOP_200, 400, 200, W / 2, 560, C.white, 9, -3);
-  shape(SCALLOP_200, 400, 200, W / 2, 560, C.yellow, 0, -3);
-  x.drawImage(face, W / 2 - 170, 560 - 170, 340, 340);
+  // Without group labels, the animal and the name move down into their place.
+  const drop = groups.length ? 0 : 44;
+  const animalAt = 560 + drop;
+  shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.pink, 34, -3);
+  shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.white, 9, -3);
+  shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.yellow, 0, -3);
+  x.drawImage(face, W / 2 - 170, animalAt - 170, 340, 340);
 
-  write(nickname, W / 2, 872, 104, W - 200, 400, display);
-  write(`${words.fan} · ${words.stickers}`, W / 2, 968, 40, W - 200, 700, body);
+  write(nickname, W / 2, 872 + drop, 104, W - 200, 400, display);
+  write(`${words.fan} · ${words.stickers}`, W / 2, 968 + drop, 40, W - 200, 700, body);
 
   // Favorite groups in one or two rows of labels.
   const shown = groups.slice(0, groups.length > 4 ? 3 : 4);
@@ -102,19 +105,29 @@ export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, gr
     }
   });
 
-  // The code sits on plain white with a wide margin, so cameras find it.
-  box(100, 1210, W - 200, 370, 56, C.white);
+  // The code sits on plain white with a wide margin, so cameras find it. The words fill the space beside it.
+  const panel = { left: 100, top: 1210, w: W - 200, h: 370 };
+  box(panel.left, panel.top, panel.w, panel.h, 56, C.white);
   const { data, size } = encode(link, { ecc: "M", border: 0 });
-  const dot = Math.floor(290 / size);
-  const left = 140;
-  const top = 1210 + (370 - dot * size) / 2;
+  const dot = Math.floor(panel.h / (size + 8)); // Four empty dots on each side is the least a code needs.
+  const edge = (panel.h - dot * size) / 2;
   x.fillStyle = C.ink;
-  data.forEach((line, r) => line.forEach((on, c) => { if (on) x.fillRect(left + c * dot, top + r * dot, dot, dot); }));
-  const middle = (left + dot * size + W - 100) / 2;
-  const room = W - 100 - left - dot * size - 70;
-  shape(STAR_24, 84, 24, middle, 1292, C.yellow, 1.6);
-  wrap(x, words.scan, `700 46px ${body}`, room).forEach((line, i, all) => write(line, middle, 1420 + (i - (all.length - 1) / 2) * 58, 46, room, 700, body));
-  write(new URL(link).host, middle, 1530, 32, room, 700, body, C.green);
+  data.forEach((line, r) => line.forEach((on, c) => { if (on) x.fillRect(panel.left + edge + c * dot, panel.top + edge + r * dot, dot, dot); }));
+  const start = panel.left + edge * 2 + dot * size;
+  const room = panel.left + panel.w - 40 - start;
+  const middle = start + room / 2;
+  // The largest letters that fit on two lines.
+  let letters = 78;
+  let lines = wrap(x, words.scan, `700 ${letters}px ${body}`, room);
+  while (letters > 46 && (lines.length > 2 || lines.some((line) => x.measureText(line).width > room))) {
+    letters -= 2;
+    lines = wrap(x, words.scan, `700 ${letters}px ${body}`, room);
+  }
+  const step = letters * 1.1;
+  const top = panel.top + (panel.h - (60 + 16 + lines.length * step + 16 + 40)) / 2;
+  shape(STAR_24, 60, 24, middle, top + 30, C.yellow, 1.6);
+  lines.forEach((line, i) => write(line, middle, top + 76 + (i + 0.5) * step, letters, room, 700, body));
+  write(new URL(link).host, middle, top + 76 + lines.length * step + 36, 40, room, 700, body, C.green);
 }
 
 /** Breaks between words, or anywhere in Japanese, which has no spaces. */

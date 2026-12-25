@@ -304,7 +304,7 @@ const ja: Words = {
   saveImage: "画像を保存", shareCard: "共有", copyLink: "リンクをコピー", linkCopied: "コピーしました!", cardPicture: (name) => `QRコード付きの${name}さんのファンカード`,
   newQr: "新しいQRコードにする", newQrSure: "前のQRコード、リンク、保存した画像は使えなくなります。友だちはそのままです。", newQrYes: "はい、新しくします", stopSharing: "共有をやめる",
   deleteCard: "カードを削除", deleteCardSure: "カード、友だち、申請はすべて消え、元に戻せません。シールは残ります。",
-  cardFan: "Chouchouファン", cardStickers: (n) => `シール${n}枚`, cardScan: "読み取って友だちになろう!", more: (n) => `ほか${n}組`,
+  cardFan: "Chouchouファン", cardStickers: (n) => `シール${n}枚`, cardScan: "読み取って 友だちになろう!", more: (n) => `ほか${n}組`,
   friends: "友だち", friendRequests: "友だち申請", friendsWaiting: "返事待ち", blockedFans: "ブロックしたファン", noFriends: "まだ友だちがいません。カードを共有するか、ほかのファンのカードを読み取ってみよう。",
   accept: "承認", decline: "今はしない", takeBack: "取り消す", block: "ブロック", unblock: "ブロック解除", unfriend: "友だちから削除", aFan: "あるファン", optionsFor: (name) => `${name}のメニュー`,
   blockNote: "ブロックした人は、ログイン中はあなたを見つけたり、もう一度申請したりできません。",
