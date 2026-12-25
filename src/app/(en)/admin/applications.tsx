@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
-import type { Applicant, Helper } from "@/lib/apply-rules";
+import { ROLES, type Applicant, type Helper } from "@/lib/apply-rules";
 import { LANG_NAMES } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
 import type { Role } from "@/lib/team-rules";
@@ -41,12 +41,11 @@ export function Applications({ adminKey }: { adminKey: string }) {
 
   const shown = data.applications.filter((r) => r.mark === view);
   const count = (v: Mark | "team") => (v === "team" ? data.team.length : data.applications.filter((r) => r.mark === v).length);
-  const other = (role: Role): Role => (role === "moderator" ? "contributor" : "moderator");
   return (
     <>
       <p className="admin-intro">
         {view === "team"
-          ? "These people can open the team page, where moderators hide nicknames and contributors send you things to check. Nobody here can see this admin page."
+          ? "These people can open the team page, where moderators hide nicknames and contributors send you things to check. Pink is the role someone has now. Nobody here can see this admin page."
           : "People who want to help run Chouchou, newest first. They cannot see how you sort them. Someone gets access only when you add them to the team, and the site sends no email, so write to them too."}
       </p>
       <p role="alert" className="is-problem">{problem}</p>
@@ -57,11 +56,13 @@ export function Applications({ adminKey }: { adminKey: string }) {
       <ul className="applicants">
         {view === "team" && data.team.map((h) => (
           <li key={h.id} className="admin-group">
-            <h2>{t.roles[h.role][0]}</h2>
-            <p><a href={`mailto:${h.email}`}>{h.email}</a>{h.nickname && ` · ${h.nickname}`}</p>
+            <h2>{h.nickname ?? "No nickname yet"}</h2>
+            <p><a href={`mailto:${h.email}`}>{h.email}</a></p>
             <p className="muted">On the team since {day(h.since)}</p>
             <div className="fan-actions">
-              <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, role: other(h.role) })}>Make {t.roles[other(h.role)][0].toLowerCase()}<span className="vh">: {h.email}</span></Button>
+              <div role="group" aria-label={`Role of ${h.email}`} className="view-switch role-switch">
+                {ROLES.map((role) => <button key={role} type="button" disabled={busy} aria-pressed={h.role === role} onClick={() => h.role !== role && change({ id: h.id, role })}>{t.roles[role][0]}</button>)}
+              </div>
               <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, role: null })}>Take off the team<span className="vh">: {h.email}</span></Button>
             </div>
           </li>

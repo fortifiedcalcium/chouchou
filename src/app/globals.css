@@ -575,6 +575,7 @@ button { font-family: inherit; cursor: pointer; }
 .card-form textarea { width: 100%; padding: 16px 20px; border: 3px solid var(--input-edge); border-radius: 27px; background: var(--field); color: var(--photo-ink); font: 500 17px/1.4 var(--body); resize: vertical; }
 .card-form textarea:focus-visible { outline: none; border-color: var(--focus); }
 .card-form > label[for="why"] { margin-top: 12px; }
+.role-switch { background: var(--quiet); }
 .team { max-width: 720px; margin: 0 auto; }
 .team-role { width: fit-content; margin-bottom: 8px; padding: 4px 16px; border-radius: 20px; background: var(--pink); color: var(--on-pink); font-size: 15px; font-weight: 700; }
 .team > .title + p, .team > .subtitle + p { margin-top: 12px; }
