@@ -8,6 +8,8 @@ async function screen(name, path) {
   const page = await open(path, mine);
   await page.waitForSelector(".photo-img");
   await page.waitForTimeout(3000);
+  // "4 days to go" is wrong a day later, and a poster stays up for longer.
+  await page.evaluate(() => { const when = document.querySelector(".birthday-when"); if (when) when.textContent = when.firstChild.textContent; });
   await page.screenshot({ path: `${temp}/${name}.png` });
   return page.evaluate(() => ({
     star: document.querySelector("svg.mascot").outerHTML,
