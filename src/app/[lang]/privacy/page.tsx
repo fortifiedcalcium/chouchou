@@ -51,7 +51,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>We do not sell your information or share it for advertising. Google handles the sign-in. Cloudflare runs the site and stores its data for us. Like any web host, it handles technical details of each visit, such as your IP address, and we can see short-lived technical logs to fix problems.</p>
 
       <h2 className="subtitle">Deleting your data</h2>
-      <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card, friends, application, team role what you sent or drafted as a contributor and your team chat messages are removed from the site right away. Photos and facts we already accepted stay on the site. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
+      <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card, friends, application, team role, what you sent or drafted as a contributor, and your team chat messages are removed from the site right away. Photos and facts we already accepted stay on the site. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
 
       <h2 className="subtitle">Changes</h2>
       <p>If what we keep changes, we will update this page and its date.</p>

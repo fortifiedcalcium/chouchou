@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { FanNames } from "@/components/fan-names";
 import { useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
@@ -11,8 +11,10 @@ import type { Team } from "@/lib/team-rules";
 import { during, patience, useWait } from "@/lib/waiting";
 import { PageEditor, type Desk } from "@/components/page-editor";
 import { TeamChat } from "@/components/team-chat";
+import { Workspace, type Tool } from "@/components/workspace";
 import { Contribute } from "./contribute";
 
+const PageFacts = lazy(() => import("./page-facts"));
 const DESK: Desk = { by: "contributor", where: "/api/team/pages" };
 type View = "pages" | "send" | "names" | "chat";
 
@@ -45,19 +47,17 @@ export function TeamPage() {
   useWait(!email || team !== undefined ? "done" : failed ? "failed" : "loading", () => { setFailed(false); setTurn((n) => n + 1); });
 
   if (email && team) {
-    const views: Record<string, string> = team.role === "moderator" ? { names: t.namesTitle, chat: t.chatTitle } : { pages: t.pageTitle, send: t.sendTitle, chat: t.chatTitle };
-    const view = chosen ?? (Object.keys(views)[0] as View);
+    const tools: Tool<View>[] = team.role === "moderator"
+      ? [{ id: "names", label: t.namesTitle, icon: "shield" }, { id: "chat", label: t.chatTitle, icon: "chat" }]
+      : [{ id: "pages", label: t.pageTitle, icon: "pencil" }, { id: "send", label: t.sendTitle, icon: "flag" }, { id: "chat", label: t.chatTitle, icon: "chat" }];
+    const view = chosen ?? tools[0].id;
     return (
-      <div className="team">
-        <p className="team-role">{t.roles[team.role][0]}</p>
-        <h1 className="title">{views[view]}</h1>
-        <div role="group" aria-label={t.team} className="view-switch admin-tabs">
-          {Object.entries(views).map(([v, label]) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v as View)}>{label}</button>)}
-        </div>
-        {view === "chat" ? <TeamChat where="/api/team/chat" /> : view === "pages" ? <PageEditor desk={DESK} /> : team.role === "moderator"
-          ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
-          : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} onPhoto={async () => setTeam(await ask())} />}
-      </div>
+      <Workspace role={t.roles[team.role][0]} tools={tools} open={view} onOpen={setView}>
+        {view === "chat" ? <TeamChat where="/api/team/chat" />
+          : team.role === "moderator" ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
+          : view === "pages" ? <PageEditor desk={DESK} extra={(about) => <Suspense><PageFacts about={about} sent={team.sent} onSent={async () => setTeam(await ask())} /></Suspense>} />
+          : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} />}
+      </Workspace>
     );
   }
   const waiting = !me || (Boolean(email) && team === undefined);

@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { memberId } from "@/lib/data";
 import { LANG_NAMES, LANGS, type Lang } from "@/lib/i18n/lang";
 import { groupsIn } from "@/lib/i18n/names";
-import { ALBUM_KINDS, albumSlot, EMPTY, isAbout, LIMITS, mainSlot, newAlbum, newPhotos, pageProblem, type Album, type DraftRow, type PageContent, type PageWork } from "@/lib/page-rules";
+import { ALBUM_KINDS, albumSlot, EMPTY, isAbout, LIMITS, mainSlot, newAlbum, newPhotos, pageProblem, releaseSlot, type Album, type DraftRow, type PageContent, type PageWork } from "@/lib/page-rules";
 import type { Size } from "@/lib/photo-rules";
 import { during, patience } from "@/lib/waiting";
 import { useLang, useWords } from "./lang";
@@ -31,8 +31,8 @@ async function ask<T>(desk: Desk, query: string, body?: object | FormData): Prom
 const askedFor = () => { const page = new URLSearchParams(window.location.search).get("page"); return isAbout(page) ? page : ""; };
 const slugOf = (about: string) => about.split("/")[0];
 
-/** Write a text, choose photos and list albums for a group or a member. A draft first, on the site only when it is ready. */
-export function PageEditor({ desk }: { desk: Desk }) {
+/** Write a text, choose photos and list albums for a group or a member. `extra` comes under it. A draft first, on the site only when it is ready. */
+export function PageEditor({ desk, extra }: { desk: Desk; extra?: (about: string) => ReactNode }) {
   const lang = useLang();
   const t = useWords();
   const groups = groupsIn(lang);
@@ -89,6 +89,7 @@ export function PageEditor({ desk }: { desk: Desk }) {
         )}
       </div>
       {about && <Work key={about} desk={desk} about={about} name={nameOf(about)} onDirty={(x) => { dirty.current = x; }} onSaved={() => setTurn((n) => n + 1)} />}
+      {about && extra?.(about)}
     </>
   );
 }
@@ -134,6 +135,7 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
   const choose = (slot: string) => (photo: PickedPhoto) => { setPicked((p) => ({ ...p, [slot]: photo })); change({}); };
 
   if (!work) return <p role="alert" className="account-problem">{problem}</p>;
+  const cover = releaseSlot(about);
   const hasNew = Object.keys(picked).length > 0;
   const state = work.draft?.state ?? (work.live ? (work.live.shown ? "live" : "hidden") : "none");
 
@@ -143,7 +145,7 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
       // The server checks the same things again.
       const long = LANGS.some((l) => (content.text[l]?.length ?? 0) > LIMITS.text || content.albums.some((a) => (a.text[l]?.length ?? 0) > LIMITS.albumText));
       if (long) return setProblem(owner ? "One text is too long. Please make it shorter." : t.didNotWork);
-      const full = { ...content, ...(picked[mainSlot(about)] && { photo: "new" }), albums: content.albums.map((a) => (picked[albumSlot(about, a.id)] ? { ...a, photo: "new" } : a)) };
+      const full = { ...content, ...(picked[mainSlot(about)] && { photo: "new" }), ...(cover && picked[cover] && { cover: "new" }), albums: content.albums.map((a) => (picked[albumSlot(about, a.id)] ? { ...a, photo: "new" } : a)) };
       const missing = what === "save" ? null : pageProblem(full, desk.by, note);
       if (missing) return setProblem(t.pageNeed[missing]);
       if (content.source && !/^https:\/\/\S+$/.test(content.source.trim())) return setProblem(t.sendNeed.link);
@@ -160,13 +162,13 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
         form.set("allowed", "yes");
         for (const [size, blob] of Object.entries(picked[slot]) as [string, Blob][]) form.set(size, blob, `${size}.webp`);
         const { id } = await ask<{ id: string }>(desk, "/photo", form);
-        next = slot === mainSlot(about) ? { ...next, photo: id } : { ...next, albums: next.albums.map((a) => (albumSlot(about, a.id) === slot ? { ...a, photo: id } : a)) };
+        next = slot === mainSlot(about) ? { ...next, photo: id } : slot === cover ? { ...next, cover: id } : { ...next, albums: next.albums.map((a) => (albumSlot(about, a.id) === slot ? { ...a, photo: id } : a)) };
         // Kept as it goes, so trying again after a problem does not send the same photo twice.
         setContent(next);
         setPicked(({ [slot]: _, ...rest }) => rest);
       };
       const saved = await during((async () => {
-        if (saves) for (const slot of Object.keys(picked)) if (slot === mainSlot(about) || content.albums.some((a) => albumSlot(about, a.id) === slot)) await send(slot);
+        if (saves) for (const slot of Object.keys(picked)) if (slot === mainSlot(about) || slot === cover || content.albums.some((a) => albumSlot(about, a.id) === slot)) await send(slot);
         return ask<PageWork>(desk, "", saves ? { about, do: what, content: next, note } : { about, do: what });
       })());
       if (what === "post") await refreshPhotos();
@@ -187,10 +189,14 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
     <div className="page-work" aria-busy={busy}>
       <div className="page-work-head"><h2 className="subtitle">{name}</h2><span className="page-state">{t.pageStates[state]}</span></div>
 
-      <section className="admin-group page-part">
-        <h3>{t.pagePhoto}</h3>
-        <div className="page-photo">{photoOf(mainSlot(about), content.photo, name, "groups")}</div>
-        <PhotoPick change onPhoto={choose(mainSlot(about))} onProblem={setProblem} />
+      <section className="admin-group page-photos">
+        {[{ title: t.pagePhoto, slot: mainSlot(about), id: content.photo, icon: "groups" as const }, ...(cover ? [{ title: `${t.latestRelease}: ${t.cover}`, slot: cover, id: content.cover, icon: "music" as const }] : [])].map((p) => (
+          <div key={p.slot} className="page-part">
+            <h3>{p.title}</h3>
+            <div className="page-photo">{photoOf(p.slot, p.id, p.title, p.icon)}</div>
+            <PhotoPick onPhoto={choose(p.slot)} onProblem={setProblem} />
+          </div>
+        ))}
       </section>
 
       <section className="admin-group page-part">
@@ -208,7 +214,7 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
             <legend className="vh">{a.title || `${t.albums} ${i + 1}`}</legend>
             <div className="album-edit-cover">
               <div className="album-cover">{photoOf(albumSlot(about, a.id), a.photo, a.title)}</div>
-              <PhotoPick change onPhoto={choose(albumSlot(about, a.id))} onProblem={setProblem} />
+              <PhotoPick onPhoto={choose(albumSlot(about, a.id))} onProblem={setProblem} />
             </div>
             <div className="album-edit-words">
               <label>{t.albumName}<input type="text" autoComplete="off" maxLength={LIMITS.title} value={a.title} onChange={(e) => changeAlbum(a.id, { title: e.target.value })} /></label>

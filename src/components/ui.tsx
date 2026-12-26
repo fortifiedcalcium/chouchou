@@ -24,6 +24,10 @@ const paths = {
   balloon: <path d="M12 16c-4 0-6-4-6-7.500a6 6 0 0 1 12 0c0 3.500-2 7.500-6 7.500zM12 16v5M10 21h4" />,
   pencil: <path d="M4 20l1-5L16 4l4 4L9 19zM13.5 6.500l4 4" />,
   shield: <path d="M12 3l8 3v6c0 5-4 8-8 9.500C8 20 4 17 4 12V6zM8.500 12l2.500 2.500 4.500-5" />,
+  camera: <><path d="M3 8h4l2-3h6l2 3h4v11H3z" /><circle cx="12" cy="13" r="3.5" /></>,
+  inbox: <path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5" />,
+  chat: <path d="M4 5h16v11H11l-5 4v-4H4zM8 10.500h.01M12 10.500h.01M16 10.500h.01" />,
+  flag: <path d="M6 21V4M6 5c4-3 7 3 12 0v9c-5 3-8-3-12 0" />,
   bell: <path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />,
 };
 export type IconName = keyof typeof paths;

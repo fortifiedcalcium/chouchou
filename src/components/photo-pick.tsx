@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useState } from "react";
 import { convertPhoto } from "@/lib/convert-photo";
 import type { Size } from "@/lib/photo-rules";
 import { during } from "@/lib/waiting";
@@ -8,12 +8,10 @@ import { useWords } from "./lang";
 
 export type PickedPhoto = Record<Size, Blob>;
 
-/** Choose one photo and see it. It is made small in the browser. With `change`, the page shows the photo itself. */
-export function PhotoPick({ photo, change, onPhoto, onProblem }: { photo?: PickedPhoto; change?: boolean; onPhoto: (photo: PickedPhoto) => void; onProblem: (problem: string) => void }) {
+/** A button to choose one photo, made small in the browser. The page around it shows the photo. */
+export function PhotoPick({ onPhoto, onProblem }: { onPhoto: (photo: PickedPhoto) => void; onProblem: (problem: string) => void }) {
   const t = useWords();
   const [busy, setBusy] = useState(false);
-  const preview = useMemo(() => photo && URL.createObjectURL(photo[480]), [photo]);
-  useEffect(() => () => { if (preview) URL.revokeObjectURL(preview); }, [preview]);
 
   async function choose(file: File | undefined) {
     if (!file) return;
@@ -23,12 +21,9 @@ export function PhotoPick({ photo, change, onPhoto, onProblem }: { photo?: Picke
     setBusy(false);
   }
   return (
-    <div className={change ? undefined : "photo-drop"}>
-      {preview && <img src={preview} alt="" className="team-photo" />}
-      <label className={`btn btn-quiet${busy ? " is-off" : ""}`}>
-        {photo ? t.sendOtherPhoto : t.sendChoosePhoto}
-        <input type="file" accept="image/*" className="vh" disabled={busy} onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ""; }} />
-      </label>
-    </div>
+    <label className={`btn btn-quiet${busy ? " is-off" : ""}`}>
+      {t.sendChoosePhoto}
+      <input type="file" accept="image/*" className="vh" disabled={busy} onChange={(e) => { choose(e.target.files?.[0]); e.target.value = ""; }} />
+    </label>
   );
 }

@@ -56,24 +56,7 @@ export async function storePhoto(env: CloudflareEnv, slot: string, files: PhotoF
   return { slot, version, bytes, place, zoom: START.zoom };
 }
 
-/** Keeps a contributor's photo out of sight until the owner looks at it. False when they have too many waiting or storage is full. */
-export async function storeWaiting(env: CloudflareEnv, userId: string, slot: string, text: string, files: PhotoFile[], most: number) {
-  const id = crypto.randomUUID();
-  try {
-    await put(env, files, (size) => waitingKey(id, size));
-    const saved = await env.DB.prepare(
-      `INSERT INTO suggestions (id, user_id, kind, about, text, bytes)
-       SELECT ?1, ?2, 'photo', ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM suggestions WHERE user_id = ?2 AND state = 'waiting') < ?6
-         AND ${USED} + ?5 <= ?7`,
-    ).bind(id, userId, slot, text, bytesOf(files), most, MAX_TOTAL).run();
-    if (saved.meta.changes === 0) await deleteWaiting(env, [id]);
-    return saved.meta.changes > 0;
-  } catch (error) {
-    await deleteWaiting(env, [id]);
-    throw error;
-  }
-}
-
+/** A photo that waits for the owner. */
 export async function readWaiting(env: CloudflareEnv, id: string): Promise<PhotoFile[] | null> {
   const files = await Promise.all(SIZES.map(async (size) => ({ size, file: await env.PHOTOS.get(waitingKey(id, size)) })));
   return files.every((f) => f.file) ? Promise.all(files.map(async ({ size, file }) => ({ size, data: new Uint8Array(await new Response(file!.body as ReadableStream).arrayBuffer()) }))) : null;

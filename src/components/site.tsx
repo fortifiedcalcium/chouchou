@@ -38,7 +38,7 @@ function Menu({ className }: { className: string }) {
 }
 
 // Both versions are in the page and CSS shows the right one, so there is no flash while loading.
-function ThemeSwitch() {
+export function ThemeSwitch() {
   const { resolvedTheme, setTheme } = useTheme();
   const t = useWords();
   return (

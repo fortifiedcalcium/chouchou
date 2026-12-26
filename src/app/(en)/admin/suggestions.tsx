@@ -8,7 +8,7 @@ import { Button } from "@/components/ui";
 import { everyone, groups, memberId, photoSlotsOf } from "@/lib/data";
 import { en as t } from "@/lib/i18n/words/en";
 import { LANG_NAMES, LANGS } from "@/lib/i18n/lang";
-import { EMPTY, mainSlot, type PageContent, type SentPage } from "@/lib/page-rules";
+import { EMPTY, type PageContent, type SentPage } from "@/lib/page-rules";
 import { plainText } from "@/lib/rich-text";
 import type { Suggestion } from "@/lib/team-rules";
 import { during, patience } from "@/lib/waiting";
@@ -65,7 +65,7 @@ function SentPageCard({ adminKey, page, busy, onAnswer }: { adminKey: string; pa
       <h2>{name}</h2>
       <p className="muted">Whole page · {page.email}</p>
       {changes.map((k) => <div key={k}><p className="muted">{k.replace(/ [0-9a-f]{8}\b/, (id) => (k.startsWith(t.albumName) ? "" : `: ${titleOf(id.trim()) ?? ""}`))}</p><p className="apply-text"><Changed old={before.get(k) ?? ""} now={now.get(k) ?? ""} t={t} /></p></div>)}
-      {page.content.photo && <><p className="muted">New {t.pagePhoto.toLowerCase()}, in place of the one on the site</p><div className="page-photo">{photo(page.content.photo, name)}</div></>}
+      {([["main photo", page.content.photo], ["cover of the latest release", page.content.cover]] as const).map(([what, id]) => id && <div key={what}><p className="muted">New {what}, in place of the one on the site</p><div className="page-photo">{photo(id, `${name}, ${what}`)}</div></div>)}
       {page.note && <><p className="muted">{t.sendTexts.photo}</p><p className="apply-text">{page.note}</p></>}
       <details className="sent-look"><summary>{t.pagePreview}</summary><PageView about={page.about} name={nameOf(page.about).split(", ").at(-1)!} content={page.content} lang="en" t={t} coverOf={(a) => a.photo && photo(a.photo, a.title)} /></details>
       <div className="fan-actions">

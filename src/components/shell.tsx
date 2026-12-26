@@ -10,6 +10,7 @@ import { Loading } from "./loading";
 import { Notice } from "./notice";
 import { ScallopCutout } from "./photo";
 import { BottomMenu, Header, Problem, Sky } from "./site";
+import { OnSite, WorkBar } from "./workspace";
 import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
 import { recoverScript } from "@/lib/recover";
@@ -41,15 +42,16 @@ export function Shell({ lang, children }: { lang: Lang | "guess"; children: Reac
   const site = (
     <ThemeProvider attribute="data-theme">
       <div className="page">
-        <Sky />
+        <OnSite><Sky /></OnSite>
         <ScallopCutout />
-        <Header />
+        <OnSite><Header /></OnSite>
+        <WorkBar />
         {children}
-        <Footer />
+        <OnSite><Footer /></OnSite>
         <Problem />
         <Notice />
         <Loading />
-        <BottomMenu />
+        <OnSite><BottomMenu /></OnSite>
       </div>
     </ThemeProvider>
   );

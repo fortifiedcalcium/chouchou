@@ -1,11 +1,13 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { PageEditor, type Desk } from "@/components/page-editor";
 import { Mascot } from "@/components/mascot";
 import { TeamChat } from "@/components/team-chat";
+import { Workspace, type Tool } from "@/components/workspace";
 import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
+import { en as t } from "@/lib/i18n/words/en";
 import { MAX_TOTAL, readable, spotOf, spotStyle, type PhotoRow, type Spot } from "@/lib/photo-rules";
 import { rememberOwner } from "@/lib/owner";
 import { during } from "@/lib/waiting";
@@ -23,8 +25,11 @@ async function send<T>(key: string, method: string, query = "", body?: FormData 
 }
 const message = (error: unknown) => (error instanceof Error ? error.message : "Something went wrong. Please try again.");
 
-const VIEWS = ["Photos", "Pages", "Suggestions", "Fan names", "Applications", "Team chat"] as const;
-type View = (typeof VIEWS)[number];
+const TOOLS = [
+  { id: "Pages", label: "Pages", icon: "pencil" }, { id: "Photos", label: "All photos", icon: "camera" }, { id: "Suggestions", label: "To check", icon: "inbox" },
+  { id: "Fan names", label: "Fan names", icon: "shield" }, { id: "Applications", label: "Applications", icon: "groups" }, { id: "Team chat", label: "Team chat", icon: "chat" },
+] satisfies Tool<string>[];
+type View = (typeof TOOLS)[number]["id"];
 
 export function PhotoManager() {
   const [key, setKey] = useState("");
@@ -33,7 +38,7 @@ export function PhotoManager() {
   const [adding, setAdding] = useState<{ group: Group; first?: string }>();
   const [adjusting, setAdjusting] = useState<{ group: Group; label: string; photo: PhotoRow }>();
   const [problem, setProblem] = useState("");
-  const [view, setView] = useState<View>("Photos");
+  const [view, setView] = useState<View>("Pages");
 
   const headers = useMemo(() => ({ "x-admin-key": key }), [key]);
   const desk = useMemo((): Desk => ({ by: "owner", where: "/api/admin/pages", headers }), [headers]);
@@ -49,8 +54,6 @@ export function PhotoManager() {
     try {
       await load();
       rememberOwner();
-      // From the button on a group or member page.
-      if (new URLSearchParams(window.location.search).has("page")) setView("Pages");
     } catch (error) {
       setProblem(message(error));
     }
@@ -102,17 +105,15 @@ export function PhotoManager() {
   }
 
   const used = Object.values(photos).reduce((sum, p) => sum + p.bytes, 0);
-  const tabs = (
-    <div role="group" aria-label="Choose a view" className="view-switch admin-tabs">
-      {VIEWS.map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
-    </div>
-  );
-  if (view !== "Photos") return <><h1 className="title">{view}</h1>{tabs}{view === "Pages" ? <PageEditor desk={desk} /> : view === "Team chat" ? <TeamChat where="/api/admin/chat" headers={headers} /> : view === "Fan names" ? <AdminNames adminKey={key} /> : view === "Suggestions" ? <Suggestions adminKey={key} onPhoto={load} /> : <Applications adminKey={key} />}</>;
-  return (
+  const work = (tool: ReactNode) => <Workspace role={t.chatOwner} tools={TOOLS} open={view} onOpen={setView}>{tool}</Workspace>;
+  if (view === "Pages") return work(<PageEditor desk={desk} />);
+  if (view === "Team chat") return work(<TeamChat where="/api/admin/chat" headers={headers} />);
+  if (view === "Fan names") return work(<AdminNames adminKey={key} />);
+  if (view === "Suggestions") return work(<Suggestions adminKey={key} onPhoto={load} />);
+  if (view === "Applications") return work(<Applications adminKey={key} />);
+  return work(
     <>
-      <h1 className="title">Photos</h1>
-      {tabs}
-      <p className="admin-intro">Only upload photos you are allowed to use. To move or zoom a photo, tap Adjust under it. Changes show on the site within about a minute.</p>
+      <p className="admin-intro">Every photo space on the site, to add many at once or see what is missing. Only upload photos you are allowed to use. To move or zoom a photo, tap Adjust under it. Changes show on the site within about a minute.</p>
       <Bar percent={(used / MAX_TOTAL) * 100} />
       <p className="muted admin-used">{readable(used)} of {readable(MAX_TOTAL)} used</p>
       <p role="alert" className="is-problem">{problem}</p>
@@ -150,6 +151,6 @@ export function PhotoManager() {
           getPicture={getPicture} onSave={save} onClose={() => setAdding(undefined)}
         />
       )}
-    </>
+    </>,
   );
 }

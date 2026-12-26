@@ -42,7 +42,7 @@ test("every page exists in English and in the other languages", () => {
 test("every team address looks up the role after the sign-in", () => {
   for (const file of find("src/app/api/team", "route.ts").map((f) => `src/app/api/team/${f}route.ts`)) {
     for (const part of read(file).split("export async function ").slice(1)) {
-      const [signIn, role, data] = [part.search(/await get(User|Writer)\(request/), part.search(/await roleOf\(env, user\.id\)/), part.search(/env\.(DB|PHOTOS)|storeWaiting|load\(env|(Work|PagePhoto|Chat)\(env/)];
+      const [signIn, role, data] = [part.search(/await get(User|Writer)\(request/), part.search(/await roleOf\(env, user\.id\)/), part.search(/env\.(DB|PHOTOS)|load\(env|(Work|PagePhoto|Chat)\(env/)];
       assert.ok(signIn > 0 && role > signIn && (data === -1 || data > role), `${file}: ${part.slice(0, 40)}`);
     }
   }

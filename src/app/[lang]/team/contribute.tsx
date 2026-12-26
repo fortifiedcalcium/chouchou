@@ -3,67 +3,44 @@
 import { useState } from "react";
 import { SentText } from "@/components/changed";
 import { useLang, useWords } from "@/components/lang";
-import { PhotoPick, type PickedPhoto } from "@/components/photo-pick";
 import { Button } from "@/components/ui";
-import { coverSlot, groupSlot, memberId, memberSlot, type Group } from "@/lib/data";
+import { coverSlot, groupSlot, memberId, memberSlot } from "@/lib/data";
 import { groupsIn } from "@/lib/i18n/names";
-import type { Words } from "@/lib/i18n/words";
-import { sendPhoto } from "@/lib/send";
-import { cleanIdea, cleanLink, cleanText, KINDS, TEXT, type Kind, type Suggestion } from "@/lib/team-rules";
+import { cleanIdea, cleanLink, cleanText, TEXT, type Suggestion } from "@/lib/team-rules";
 import { during } from "@/lib/waiting";
 
-const ORDER: Kind[] = ["photo", ...KINDS];
+const FIXES = ["mistake", "translation"] as const;
 type Idea = Pick<Suggestion, "kind" | "about" | "text" | "source">;
 
-/** What a suggestion can be about inside one group, as [value, label]. */
-const placesOf = (g: Group, kind: Kind, t: Words): [string, string][] =>
-  kind === "photo"
-    ? [[groupSlot(g), t.sendGroup], ...g.members.map((m): [string, string] => [memberSlot(g, m), m.name]), [coverSlot(g), t.cover]]
-    : [[g.slug, t.sendGroup], ...g.members.map((m): [string, string] => [memberId(g, m), m.name])];
-
-/** Contributors send photos, facts, mistakes and translations here. The owner looks at each one before it shows. */
-export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onIdea: (idea: Idea) => Promise<void>; onPhoto: () => Promise<void> }) {
+/** Mistakes and translations outside the group and member pages, and everything this person sent. The owner looks at each one before it shows. */
+export function Contribute({ sent, onIdea }: { sent: Suggestion[]; onIdea: (idea: Idea) => Promise<void> }) {
   const lang = useLang();
   const t = useWords();
-  const groups = groupsIn(lang);
-  const [kind, setKind] = useState<Kind>("photo");
-  const [group, setGroup] = useState("");
-  const [place, setPlace] = useState("");
+  const [kind, setKind] = useState<(typeof FIXES)[number]>("mistake");
   const [text, setText] = useState("");
   const [link, setLink] = useState("");
-  const [allowed, setAllowed] = useState(false);
-  const [photo, setPhoto] = useState<PickedPhoto>();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [thanks, setThanks] = useState(false);
 
-  const g = groups.find((x) => x.slug === group);
-  const places = g ? placesOf(g, kind, t) : [];
   const nameOf = (about: string) => {
-    if (about === "site") return t.sendSite;
-    for (const x of groups) for (const k of ["photo", "fact"] as const) {
-      const found = placesOf(x, k, t).find(([value]) => value === about);
-      if (found) return `${x.name}, ${found[1]}`;
+    for (const g of groupsIn(lang)) {
+      if ([g.slug, groupSlot(g), coverSlot(g)].includes(about)) return g.name;
+      const m = g.members.find((x) => about === memberId(g, x) || about === memberSlot(g, x));
+      if (m) return `${g.name}, ${m.name}`;
     }
-    return about;
+    return t.sendSite;
   };
 
   async function send(e: React.FormEvent) {
     e.preventDefault();
-    const about = group === "site" ? "site" : place;
     if (!cleanText(text)) return setProblem(t.sendNeed.text);
-    if (kind === "photo" && !photo) return setProblem(t.sendNeed.photo);
-    if (kind !== "photo" && (cleanLink(link) === null || (kind === "fact" && !link.trim()))) return setProblem(t.sendNeed.link);
+    if (cleanLink(link) === null) return setProblem(t.sendNeed.link);
     setBusy(true);
     setProblem("");
     try {
-      if (kind === "photo") {
-        await sendPhoto(about, text, photo!);
-        await onPhoto();
-      } else {
-        await during(onIdea(cleanIdea({ kind, about, text, source: link })!));
-      }
-      setText(""); setLink(""); setPlace(""); setPhoto(undefined); setAllowed(false); setThanks(true);
+      await during(onIdea(cleanIdea({ kind, about: "site", text, source: link })!));
+      setText(""); setLink(""); setThanks(true);
     } catch (error) {
       setProblem(error instanceof Error && error.message === "429" ? t.sendFull : t.didNotWork);
     }
@@ -76,34 +53,12 @@ export function Contribute({ sent, onIdea, onPhoto }: { sent: Suggestion[]; onId
       <form className="card-form apply-form" onSubmit={send} onChange={() => { setProblem(""); setThanks(false); }}>
         <fieldset className="apply-wide">
           <legend>{t.sendKind}</legend>
-          {ORDER.map((k) => (
-            <label key={k} className="animal-pick"><input type="radio" name="kind" value={k} checked={kind === k} onChange={() => { setKind(k); setPlace(""); if (group === "site") setGroup(""); }} />{t.sendKinds[k]}</label>
-          ))}
+          {FIXES.map((k) => <label key={k} className="animal-pick"><input type="radio" name="kind" value={k} checked={kind === k} onChange={() => setKind(k)} />{t.sendKinds[k]}</label>)}
         </fieldset>
-        <label htmlFor="send-group">{t.sendAbout}</label>
-        <select id="send-group" required value={group} onChange={(e) => { setGroup(e.target.value); setPlace(""); }}>
-          <option value="">{t.pickGroup}</option>
-          {groups.map((x) => <option key={x.slug} value={x.slug}>{x.name}</option>)}
-          {kind !== "photo" && <option value="site">{t.sendSite}</option>}
-        </select>
-        {g && (
-          <select aria-label={t.sendWho} required value={place} onChange={(e) => setPlace(e.target.value)}>
-            <option value="">{t.sendWho}</option>
-            {places.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select>
-        )}
-        {kind === "photo" && (
-          <PhotoPick photo={photo} onPhoto={setPhoto} onProblem={setProblem} />
-        )}
         <label htmlFor="send-text">{t.sendTexts[kind]}</label>
         <textarea id="send-text" required rows={4} maxLength={TEXT.max} value={text} onChange={(e) => setText(e.target.value)} />
-        {kind !== "photo" && (
-          <>
-            <label htmlFor="send-link">{kind === "fact" ? t.sendLink : t.sendLinkMaybe}</label>
-            <input id="send-link" type="url" autoComplete="off" required={kind === "fact"} maxLength={500} placeholder="https://" value={link} onChange={(e) => setLink(e.target.value)} />
-          </>
-        )}
-        {kind === "photo" ? <label className="apply-adult"><input type="checkbox" required checked={allowed} onChange={(e) => setAllowed(e.target.checked)} />{t.sendAllowed}</label> : <p className="muted">{t.sendRules}</p>}
+        <label htmlFor="send-link">{t.sendLinkMaybe}</label>
+        <input id="send-link" type="url" autoComplete="off" maxLength={500} placeholder="https://" value={link} onChange={(e) => setLink(e.target.value)} />
         <p role="alert" className="account-problem">{problem}</p>
         <Button type="submit" look="pink" disabled={busy}>{t.sendIt}</Button>
         <p role="status">{thanks ? t.sendThanks : ""}</p>
