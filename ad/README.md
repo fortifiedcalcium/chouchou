@@ -17,3 +17,5 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 `node ad/fan-poster.mjs` makes `ad/chouchou-fan-poster.png`, the same size, about fan cards. The site draws the cards itself, for three made-up fans, and they use no photos. Everything both posters share (logo, headline, icons, bottom strip) is in `ad/poster-parts.mjs`, so change the look there and make both again.
 
 `node ad/contributor-poster.mjs` makes `ad/chouchou-contributor-poster.png`, which asks for contributors. It shows the real application form and a real page being edited, with a stand-in account, so nothing is sent. Do not post it when `APPLICATIONS_OPEN` is off.
+
+`node ad/birthday-poster.mjs twice/sana` makes `ad/birthday-twice-sana.png`, a birthday greeting for one member, in their group's color and with their animal. It uses no photos of members. The name, day and group come from the live site.

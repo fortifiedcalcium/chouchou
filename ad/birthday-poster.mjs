@@ -1,0 +1,50 @@
+// Makes a birthday greeting for one member, in the style of the posters: `node ad/birthday-poster.mjs twice/sana`.
+// Name, date, color and animal come from the live site. No photos of members, only the site's own star and animals.
+import { readFile } from "node:fs/promises";
+import { open, root, save } from "./poster-parts.mjs";
+
+const who = process.argv[2] ?? "twice/sana";
+const [slug] = who.split("/");
+const page = await open(`/groups/${who}`);
+await page.waitForSelector(".member-tabs [aria-current] svg");
+const { name, date, animal } = await page.evaluate(() => ({
+  name: document.querySelector("main h1").textContent.trim(),
+  date: [...document.querySelectorAll("dt")].find((x) => x.textContent === "Birthday").nextElementSibling.textContent.trim().replace(/, \d{4}$/, ""),
+  animal: document.querySelector(".member-tabs [aria-current] svg").outerHTML,
+}));
+await page.goto(new URL("/groups", page.url()).href);
+await page.waitForSelector(".frame");
+const { group, ring } = await page.evaluate((slug) => {
+  const card = [...document.querySelectorAll("main a")].find((a) => a.getAttribute("href") === `/groups/${slug}`).closest("div:has(.frame), li, article");
+  const css = getComputedStyle(document.documentElement);
+  const color = /var\((--(?:ring-[a-z]+|pink))\)/.exec(card.outerHTML)[1];
+  return { group: card.querySelector("h2, h3, b, .group-name")?.textContent.trim() ?? slug, ring: css.getPropertyValue(color) };
+}, slug);
+await page.goto(new URL("/birthdays", page.url()).href);
+await page.waitForSelector(".birthday-stage svg.mascot");
+const star = await page.evaluate(() => document.querySelector(".birthday-stage svg.mascot").outerHTML);
+
+const art = await readFile(`${root}src/components/art.tsx`, "utf8");
+const [SCALLOP_200, STAR_24] = ["SCALLOP_200", "STAR_24"].map((k) => new RegExp(`${k} =\\s*"([^"]+)"`).exec(art)[1]);
+const accent = /ff9acb/i.test(ring) ? "#ffddea" : "#ff9acb"; // Pink stars would not show on pink.
+const bits = [[84, 520, 62, 12, "#fff200"], [952, 500, 54, -10, "#ffffff"], [196, 700, 38, 20, "#ffffff"], [890, 668, 44, 8, accent], [70, 860, 44, -14, accent], [1000, 815, 34, 14, "#fff200"], [244, 580, 32, -8, accent], [812, 566, 32, 16, "#fff200"]]
+  .map(([x, y, size, turn, color]) => `<svg class="bit" viewBox="0 0 24 24" style="left:${x}px;top:${y}px;width:${size}px;transform:rotate(${turn}deg)"><path d="${STAR_24}" fill="${color}"/></svg>`).join("");
+const cake = `<svg class="cake" viewBox="0 0 220 230"><g stroke="#fff" stroke-width="16" stroke-linejoin="round"><path d="M100 40h20v50h-20zM24 90h172v100H24zM10 190h200v22H10z"/></g>
+<path d="M110 6c14 16 12 30 0 30s-14-14 0-30z" fill="#fff200" stroke="#fff" stroke-width="6" paint-order="stroke"/><rect x="101" y="40" width="18" height="52" rx="5" fill="#8cc8ff"/><path d="M101 58l18-10M101 78l18-10" stroke="#fff" stroke-width="5"/>
+<path d="M24 108a18 18 0 0 1 18-18h136a18 18 0 0 1 18 18v82H24z" fill="#ffddea"/><path d="M24 108a18 18 0 0 1 18-18h136a18 18 0 0 1 18 18v14c0 22-29 22-29 0 0 26-29 26-29 0 0 20-28 20-28 0 0 26-29 26-29 0 0 20-28 20-28 0 0 22-29 22-29 0z" fill="#ff9acb"/>
+<path d="M24 164h172" stroke="#d6246e" stroke-width="9" stroke-linecap="butt"/><rect x="8" y="188" width="204" height="24" rx="12" fill="#00a14b"/></svg>`;
+
+await save(`birthday-${who.replace("/", "-")}`, {
+  background: ring,
+  headline: [`<small>HAPPY BIRTHDAY,</small>`, `${name.toUpperCase()}!`],
+  about: [`${date} · ${group}`, "Send a cheer on Chouchou today."],
+  style: `
+.logo { width: 270px; margin-top: 44px; } h1 { font-size: ${name.length > 9 ? 110 : name.length > 6 ? 136 : 168}px; line-height: 165px; } h1 { margin-top: 0; } h1 small { display: inline-block; line-height: 1; margin-bottom: 6px; font-size: 76px; letter-spacing: -0.02em; }
+.about { font-size: 38px; font-weight: 700; margin-top: 18px; } .more { position: absolute; left: 0; right: 0; bottom: 168px; font-size: 34px; font-weight: 700; }
+.foot { height: 132px; padding-top: 0; } .features { display: none; } .end { margin-top: 32px; }
+.bit, .cake, .seal, .who, .hat { position: absolute; overflow: visible; }
+.seal { left: 290px; top: 552px; width: 500px; } .who { left: 400px; top: 648px; width: 280px; } .who svg, .hat svg { display: block; width: 100%; height: auto; overflow: visible; } .eyes-open, .eyes-asleep { display: none; }
+.hat { left: 706px; top: 800px; width: 270px; transform: rotate(6deg); } .cake { left: 128px; top: 838px; width: 220px; }`,
+  picture: `${bits}<svg class="seal" viewBox="-12 -12 224 224"><path d="${SCALLOP_200}" fill="#fff200" stroke="#ffffff" stroke-width="10"/></svg><div class="who">${animal}</div>${cake}<div class="hat">${star}</div>`,
+  features: [],
+});
