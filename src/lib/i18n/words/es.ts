@@ -106,8 +106,7 @@ export const es: Words = {
 
   loading: "Cargando…", loadingSlow: "Está tardando más de lo normal. Deja esta página abierta, por favor.", loadFailed: "No se pudo cargar", loadFailedHint: "Revisa tu conexión e inténtalo de nuevo.", tryAgain: "Intentar de nuevo", close: "Cerrar",
 
-  noticeTitle: "¡Las fotos vienen en camino!", noticePhotos: "Aún faltan muchas fotos de integrantes y grupos. Las seguimos subiendo.",
-  noticeCommunity: "Chouchou es un proyecto de la comunidad. Puedes postularte para moderar o colaborar.", notNow: "Ahora no",
+  notNow: "Ahora no",
   updateTitle: "¡Chouchou habla más idiomas!", version: (n) => `Versión ${n}`, updateText: "Ahora también puedes leerlo en filipino, indonesio, español y francés. Toca el globo de arriba para cambiar de idioma.",
   updateNote: "Las traducciones son nuevas. Si algo suena mal, quienes colaboran pueden avisarnos.", gotIt: "Entendido",
 

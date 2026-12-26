@@ -103,8 +103,7 @@ export const fil: Words = {
 
   loading: "Naglo-load…", loadingSlow: "Mas matagal ito kaysa karaniwan. Huwag munang isara ang page na ito.", loadFailed: "Hindi ito nag-load", loadFailedHint: "Tingnan ang koneksyon mo at subukan ulit.", tryAgain: "Subukan ulit", close: "Isara",
 
-  noticeTitle: "Parating na ang mga larawan!", noticePhotos: "Wala pa rito ang maraming larawan ng mga member at grupo. Ina-upload pa namin ang mga ito.",
-  noticeCommunity: "Proyekto ng komunidad ang Chouchou. Puwede kang mag-apply bilang moderator o contributor.", notNow: "Hindi muna",
+  notNow: "Hindi muna",
   updateTitle: "Mas marami nang wika ang Chouchou!", version: (n) => `Bersyon ${n}`, updateText: "Mababasa mo na rin ito sa Filipino, Indonesian, Spanish at French. I-tap ang globo sa itaas para palitan ang wika mo.",
   updateNote: "Bago pa ang mga salin. Kung may salitang mali ang dating, puwede itong ipaalam sa amin ng mga contributor.", gotIt: "Sige",
 

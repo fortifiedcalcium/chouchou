@@ -107,8 +107,7 @@ export const en = {
 
   loading: "Loading…", loadingSlow: "This is taking longer than usual. Please keep this page open.", loadFailed: "That did not load", loadFailedHint: "Check your connection and try again.", tryAgain: "Try again", close: "Close",
 
-  noticeTitle: "Photos are on the way!", noticePhotos: "Many member and group photos are not here yet. We are still uploading them.",
-  noticeCommunity: "Chouchou is a community project. You can apply to be a moderator or a contributor.", notNow: "Not now",
+  notNow: "Not now",
   updateTitle: "Chouchou speaks more languages!", version: (n: string) => `Version ${n}`, updateText: "You can now read it in Filipino, Indonesian, Spanish and French too. Tap the globe at the top to change your language.",
   updateNote: "The translations are new. If a word sounds wrong, contributors can tell us.", gotIt: "Got it",
 

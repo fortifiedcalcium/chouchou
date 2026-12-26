@@ -102,8 +102,7 @@ export const ja: Words = {
 
   loading: "読み込み中…", loadingSlow: "いつもより時間がかかっています。このページを開いたままお待ちください。", loadFailed: "読み込めませんでした", loadFailedHint: "接続を確認して、もう一度お試しください。", tryAgain: "もう一度", close: "閉じる",
 
-  noticeTitle: "写真を準備中です!", noticePhotos: "メンバーとグループの写真をアップロードしているため、まだ表示されない写真が多くあります。",
-  noticeCommunity: "Chouchouは、みんなで作るコミュニティサイトです。モデレーターや協力スタッフに応募できます。", notNow: "あとで",
+  notNow: "あとで",
   updateTitle: "Chouchouの言語が増えました！", version: (n) => `バージョン${n}`, updateText: "フィリピン語、インドネシア語、スペイン語、フランス語でも読めるようになりました。上の地球のボタンで言語を変えられます。",
   updateNote: "翻訳は新しいものです。おかしな言葉があれば、協力スタッフが知らせることができます。", gotIt: "わかりました",
 

@@ -104,8 +104,7 @@ export const id: Words = {
 
   loading: "Memuat…", loadingSlow: "Ini lebih lama dari biasanya. Tetap buka halaman ini, ya.", loadFailed: "Gagal dimuat", loadFailedHint: "Periksa koneksimu dan coba lagi.", tryAgain: "Coba lagi", close: "Tutup",
 
-  noticeTitle: "Foto-fotonya segera datang!", noticePhotos: "Banyak foto member dan grup belum ada di sini. Kami masih mengunggahnya.",
-  noticeCommunity: "Chouchou adalah proyek komunitas. Kamu bisa melamar jadi moderator atau kontributor.", notNow: "Nanti saja",
+  notNow: "Nanti saja",
   updateTitle: "Chouchou kini punya lebih banyak bahasa!", version: (n) => `Versi ${n}`, updateText: "Sekarang kamu juga bisa membacanya dalam bahasa Filipino, Indonesia, Spanyol dan Prancis. Ketuk bola dunia di atas untuk mengganti bahasa.",
   updateNote: "Terjemahannya masih baru. Kalau ada kata yang terasa salah, kontributor bisa memberi tahu kami.", gotIt: "Mengerti",
 

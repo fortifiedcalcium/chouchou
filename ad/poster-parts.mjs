@@ -19,7 +19,7 @@ export async function open(path, saved, setUp) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, reducedMotion: "reduce", colorScheme: "light" });
   await context.addInitScript((choices) => {
     if (choices) localStorage.setItem("chouchou", choices);
-    localStorage.setItem("chouchou-notice", "apply-2026-12,version-1.1");
+    localStorage.setItem("chouchou-notice", "version-1.1");
   }, saved && JSON.stringify(saved));
   const page = await context.newPage();
   await page.route(/cloudflareinsights/, (r) => r.abort());

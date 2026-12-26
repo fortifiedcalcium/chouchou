@@ -102,8 +102,7 @@ export const ko: Words = {
 
   loading: "불러오는 중…", loadingSlow: "평소보다 오래 걸리고 있어요. 이 페이지를 닫지 말아 주세요.", loadFailed: "불러오지 못했어요", loadFailedHint: "인터넷 연결을 확인하고 다시 시도해 주세요.", tryAgain: "다시 시도", close: "닫기",
 
-  noticeTitle: "사진을 준비하고 있어요!", noticePhotos: "멤버와 그룹 사진을 올리는 중이라 아직 보이지 않는 사진이 많아요.",
-  noticeCommunity: "Chouchou는 팬들이 함께 만드는 커뮤니티 사이트예요. 운영진이나 기여자로 지원할 수 있어요.", notNow: "나중에",
+  notNow: "나중에",
   updateTitle: "Chouchou가 더 많은 언어를 해요!", version: (n) => `버전 ${n}`, updateText: "이제 필리핀어, 인도네시아어, 스페인어, 프랑스어로도 볼 수 있어요. 위쪽의 지구본을 누르면 언어를 바꿀 수 있어요.",
   updateNote: "번역이 새로 나왔어요. 어색한 말이 있으면 기여자가 알려 줄 수 있어요.", gotIt: "알겠어요",
 

@@ -16,7 +16,7 @@ const browser = await chromium.launch();
 
 async function open(path, { today = TODAY, ...options } = {}) {
   const context = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, reducedMotion: "reduce", colorScheme: "light", ...options });
-  await context.addInitScript(() => localStorage.setItem("chouchou-notice", "apply-2026-12")); // The notice in src/components/notice.tsx counts as read.
+  await context.addInitScript(() => localStorage.setItem("chouchou-notice", "version-1.1")); // The notice in src/components/notice.tsx counts as read.
   const page = await context.newPage();
   // The same day every time, so the ad can be made again.
   await page.clock.setFixedTime(new Date(today));
