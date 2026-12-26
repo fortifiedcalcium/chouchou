@@ -23,3 +23,9 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 `node ad/new-group-poster.mjs enhypen` makes `ad/new-group-enhypen.png`, which says a group is new on Chouchou. It works for any group on the live site, so publish the group first. `--photo` works the same way as for birthdays.
 
 `node ad/facebook-cover.mjs` makes `ad/facebook-cover.png`, the cover photo of the Facebook Page.
+
+## Automatic birthday posts
+
+Every morning at about 8:11 in the Philippines, GitHub runs `ad/post-birthdays.mjs` (`.github/workflows/birthdays.yml`). For everyone whose birthday is today, it makes the poster with their photo from the live site and posts it to the Chouchou Page on Facebook and to Instagram. It looks again at 11:41 for anything that failed, and never posts the same greeting twice. The captions are in `ad/birthday-words.mjs`; `node ad/post-birthdays.mjs --try 2026-12-29` shows them, with the pictures, and posts nothing.
+
+It needs the secret `META_PAGE_TOKEN` in the settings of the GitHub repo (Secrets and variables, Actions). Without it, nothing is posted. To stop the posts: Actions, Birthday posts, the three dots, Disable workflow. GitHub also stops it by itself, with an email, when the repo has had no changes for 60 days.

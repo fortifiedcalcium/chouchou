@@ -1,0 +1,28 @@
+# Posts birthday greetings to the Chouchou Page on Facebook and to Instagram. See ad/README.md.
+name: Birthday posts
+on:
+  schedule:
+    - cron: "11 0 * * *" # 8:11 in the morning in the Philippines, 9:11 in Korea and Japan
+    - cron: "41 3 * * *" # Again later, only for what did not work the first time
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options: ["Check the connection", "Post today's birthdays"]
+permissions:
+  contents: read
+concurrency: birthday-posts
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm install --no-save --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node ad/post-birthdays.mjs ${{ github.event.inputs.what == 'Check the connection' && '--check' || '' }}
+        env:
+          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
