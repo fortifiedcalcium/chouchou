@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-brand">
-          <Link href="/" aria-label={t.homeLink}><img src="/logo-small.svg" alt="" width={174} height={55} /></Link>
+          <Link href="/" aria-label={t.homeLink}><img loading="lazy" src="/logo-small.svg" alt="" width={174} height={55} /></Link>
           <p>{t.tagline}</p>
         </div>
         <nav aria-label={t.footerLinks("Chouchou")} className="footer-links">

@@ -1,5 +1,3 @@
-import { useSyncExternalStore } from "react";
-
 // Groups take turns in the order of data.ts, a week each, from Monday to Sunday.
 // The week changes at midnight UTC, so everyone in the world sees the same group.
 const FIRST_MONDAY = Date.UTC(2026, 11, 21);
@@ -12,7 +10,12 @@ export function turnAt(time: number, groupCount: number) {
   return ((weeks % groupCount) + groupCount) % groupCount;
 }
 
-const never = () => () => {};
-
-/** Null while the page is pre-built, because the build week is not this week. */
-export const useTurn = (groupCount: number) => useSyncExternalStore<number | null>(never, () => turnAt(Date.now(), groupCount), () => null);
+/**
+ * Pages are built ahead of time, with the group whose turn it was that day. This runs before the site's code: if it is
+ * still that group's turn, Home shows it right away. If not, its place stays empty until the right group is there.
+ */
+export const turnScript = `(function(){
+var w=document.querySelector("[data-turn]");if(!w)return;
+var t=w.getAttribute("data-turn").split("/"),n=+t[1];
+if((Math.floor((Date.now()-${FIRST_MONDAY})/${WEEK})+${FIRST_GROUP})%n===+t[0])document.documentElement.setAttribute("data-turn-right","")
+})();`;

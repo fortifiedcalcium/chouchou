@@ -14,7 +14,9 @@ import { OnSite, WorkBar } from "./workspace";
 import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
 import { recoverScript } from "@/lib/recover";
+import { turnScript } from "@/lib/week";
 import { visitCounterScript } from "@/lib/visit-counter";
+import { earlyPhotosScript } from "@/lib/early-photos";
 import { PREVIEW, previewImage } from "@/lib/preview-image";
 
 export const siteViewport: Viewport = { viewportFit: "cover" };
@@ -62,7 +64,10 @@ export function Shell({ lang, children }: { lang: Lang | "guess"; children: Reac
         <script dangerouslySetInnerHTML={{ __html: recoverScript }} />
         <script dangerouslySetInnerHTML={{ __html: visitCounterScript }} />
       </head>
-      <body>{lang === "guess" ? <GuessLang>{site}</GuessLang> : <LangProvider lang={lang}>{site}</LangProvider>}</body>
+      <body>
+        {lang === "guess" ? <GuessLang>{site}</GuessLang> : <LangProvider lang={lang}>{site}</LangProvider>}
+        <script dangerouslySetInnerHTML={{ __html: turnScript + earlyPhotosScript }} />
+      </body>
     </html>
   );
 }

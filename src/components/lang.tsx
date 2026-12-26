@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { createContext, startTransition, use, useContext, useEffect, useId, useRef, useState } from "react";
 import { inLang, isLang, LANG_KEY, LANG_NAMES, LANGS, splitLang, type Lang } from "@/lib/i18n/lang";
 import { en, type Words } from "@/lib/i18n/words/en";
+import { usePagesAhead } from "@/lib/pages-ahead";
 import { useWait } from "@/lib/waiting";
 import { Icon } from "./ui";
 
@@ -61,7 +62,7 @@ function Opening() {
 
 /** A link that stays in the visitor's language. */
 export function Link({ href, children, ...rest }: Omit<React.ComponentProps<typeof NextLink>, "href"> & { href: string }) {
-  return <NextLink {...rest} href={inLang(useLang(), href)}>{children}<Opening /></NextLink>;
+  return <NextLink prefetch={usePagesAhead() ? undefined : false} {...rest} href={inLang(useLang(), href)}>{children}<Opening /></NextLink>;
 }
 
 /** The address of this page without its language. */
@@ -77,7 +78,7 @@ function LangLinks({ onPick }: { onPick?: () => void }) {
   };
   // Plain links: the whole page changes, with its fonts.
   return LANGS.map((lang) => (
-    <a key={lang} href={inLang(lang, path)} lang={lang} hrefLang={lang} aria-current={lang === current ? "true" : undefined} onClick={(e) => remember(e.currentTarget, lang)}><img src={`/flags/${lang}.svg`} alt="" width={28} height={21} className="flag" />{LANG_NAMES[lang]}</a>
+    <a key={lang} href={inLang(lang, path)} lang={lang} hrefLang={lang} aria-current={lang === current ? "true" : undefined} onClick={(e) => remember(e.currentTarget, lang)}><img loading="lazy" src={`/flags/${lang}.svg`} alt="" width={28} height={21} className="flag" />{LANG_NAMES[lang]}</a>
   ));
 }
 

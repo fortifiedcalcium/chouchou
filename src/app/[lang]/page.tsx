@@ -3,8 +3,10 @@ import { SiteSearch } from "@/components/site-search";
 import { BigLogo } from "@/components/logo";
 import { pageMetadata } from "@/components/shell";
 import { ButtonLink, Icon } from "@/components/ui";
+import { groups } from "@/lib/data";
 import type { Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
+import { turnAt } from "@/lib/week";
 
 type Props = { params: Promise<{ lang: string }> };
 
@@ -24,7 +26,7 @@ export default async function Home({ params }: Props) {
         </div>
       </div>
       <SiteSearch />
-      <GroupOfTheWeek />
+      <GroupOfTheWeek built={turnAt(Date.now(), groups.length)} />
     </main>
   );
 }

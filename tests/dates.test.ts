@@ -7,7 +7,7 @@ import { daysBetween, firstOf, nextBirthdays } from "@/lib/dates";
 import { LANGS } from "@/lib/i18n/lang";
 import { everyoneIn } from "@/lib/i18n/names";
 import { closeness } from "@/lib/match";
-import { turnAt } from "@/lib/week";
+import { turnAt, turnScript } from "@/lib/week";
 
 const said = { title: ({ member }: { member: { name: string } }) => `${member.name}; a, b`, link: (path: string) => `https://example.com${path}` };
 
@@ -57,4 +57,17 @@ test("search ignores accents and capitals", () => {
   assert.equal(closeness([findGroup("blackpink")!.members[2].name], " rose"), 3);
   assert.equal(closeness(["Lisa", undefined], "rose"), 0);
   assert.deepEqual(["Jimin", "Jimin Kim", "Park Jimin", "Lisa"].map((n) => closeness([n, undefined], "jimin")), [3, 2, 1, 0]);
+});
+
+test("the page itself finds the same group of the week as the site's code", () => {
+  for (let week = 0; week < 30; week++) {
+    const now = Date.UTC(2026, 11, 26) + week * 7 * 86_400_000;
+    const right = turnAt(now, 12);
+    for (const built of [right, (right + 1) % 12]) {
+      let shown = false;
+      const document = { querySelector: () => ({ getAttribute: () => `${built}/12` }), documentElement: { setAttribute: () => { shown = true; } } };
+      new Function("document", "Date", turnScript)(document, { now: () => now });
+      assert.equal(shown, built === right);
+    }
+  }
 });

@@ -89,7 +89,7 @@ export function Header() {
   return (
     <header className={home ? "site-header on-home" : "site-header"}>
       <Link href="/" aria-label={t.homeLink} className="site-logo">
-        <img src="/logo.svg" alt="" className="logo-desktop" />
+        <img loading="lazy" src="/logo.svg" alt="" className="logo-desktop" />
         <PhoneLogo />
       </Link>
       <div className="site-tools">

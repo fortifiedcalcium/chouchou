@@ -25,8 +25,31 @@ const css = `
 @media (prefers-reduced-motion:reduce){*{animation:none!important}}
 `.trim().replace(/\n/g, "");
 
+/** The same points, written shorter: each one counted from the point before it, to a tenth of a unit (the logo is 607 units wide). */
+function shorter(d) {
+  const write = (numbers) => numbers.map((n, i) => { const t = String(n / 10).replace(/^(-?)0\./, "$1."); return i && !t.startsWith("-") ? ` ${t}` : t; }).join("");
+  let x = 0, y = 0, out = "", last = "";
+  for (const [, letter, rest] of d.matchAll(/([MCLZ])([^MCLZ]*)/g)) {
+    const n = (rest.match(/-?\d*\.?\d+/g) ?? []).map((v) => Math.round(v * 10));
+    if (letter === "Z") { out += "Z"; last = "Z"; continue; }
+    if (letter === "M") { [x, y] = n; out += `M${write(n)}`; last = "M"; continue; }
+    const step = letter === "C" ? 6 : 2;
+    for (let i = 0; i < n.length; i += step) {
+      const part = write(n.slice(i, i + step).map((v, k) => v - (k % 2 ? y : x)));
+      const same = last === letter;
+      out += (same ? (part.startsWith("-") ? "" : " ") : letter.toLowerCase()) + part;
+      last = letter;
+      [x, y] = n.slice(i + step - 2, i + step);
+    }
+  }
+  return out;
+}
+
 for (const name of ["logo", "logo-small"]) {
-  const still = await readFile(new URL(`../public/${name}.svg`, import.meta.url), "utf8");
+  const file = new URL(`../public/${name}.svg`, import.meta.url);
+  // A file already written the short way has small letters in its paths, and stays as it is.
+  const still = (await readFile(file, "utf8")).replace(/ d="([^"]*)"/g, (all, d) => (/[a-z]/.test(d) ? all : ` d="${shorter(d)}"`));
+  await writeFile(file, still);
   const [open] = still.match(/^<svg[^>]*>/);
   const paths = [...still.matchAll(/<path d="([^"]*)" fill="([^"]*)"([^>]*)\/>/g)];
   const pieces = (color) => paths.find((p) => p[2] === color)[1].split(/(?=M)/);
