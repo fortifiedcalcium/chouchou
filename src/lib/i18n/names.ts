@@ -102,7 +102,7 @@ const values: Record<string, Pair> = {
   taurus: ["황소자리", "おうし座"], gemini: ["쌍둥이자리", "ふたご座"], cancer: ["게자리", "かに座"], leo: ["사자자리", "しし座"],
   virgo: ["처녀자리", "おとめ座"], libra: ["천칭자리", "てんびん座"], scorpio: ["전갈자리", "さそり座"], sagittarius: ["사수자리", "いて座"],
 
-  "south korea": ["대한민국", "韓国"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
+  "south korea": ["대한민국", "韓国"], philippines: ["필리핀", "フィリピン"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
   "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"], australia: ["호주", "オーストラリア"],
   "south korean": ["대한민국", "韓国"], filipino: ["필리핀", "フィリピン"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
   "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"], "korean australian": ["한국계 호주인", "韓国系オーストラリア人"],

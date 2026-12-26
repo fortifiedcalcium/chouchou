@@ -35,6 +35,7 @@ export const values: Record<string, Four> = {
   scorpio: ["Scorpio", "Scorpio", "Escorpio", "Scorpion"],
   sagittarius: ["Sagittarius", "Sagitarius", "Sagitario", "Sagittaire"],
   "south korea": ["South Korea", "Korea Selatan", "Corea del Sur", "Corée du Sud"],
+  philippines: ["Pilipinas", "Filipina", "Filipinas", "Philippines"],
   japan: ["Japan", "Jepang", "Japón", "Japon"],
   thailand: ["Thailand", "Thailand", "Tailandia", "Thaïlande"],
   china: ["China", "Tiongkok", "China", "Chine"],

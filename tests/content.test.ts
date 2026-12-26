@@ -1,12 +1,13 @@
 // Groups, members, facts and words: nothing missing, nothing that contradicts itself, the same in every language.
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { signOf } from "@/lib/birth-rules";
 import { everyone, groups, memberId, photoSlots } from "@/lib/data";
 import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
 import { socials } from "@/lib/social";
 import { LANGS, OTHERS } from "@/lib/i18n/lang";
-import { everyoneIn, groupsIn, hangulNames } from "@/lib/i18n/names";
+import { everyoneIn, groupsIn, hangulNames, valueIn } from "@/lib/i18n/names";
 import { words } from "@/lib/i18n/words";
 
 const twice = (list: string[]) => list.filter((x, i) => list.indexOf(x) !== i);
@@ -109,4 +110,13 @@ test("social accounts belong to members on the site, one account for one member"
   }
   const names = Object.values(socials).flatMap((s) => s.instagram ?? []);
   assert.equal(new Set(names).size, names.length);
+});
+
+test("a group's country has a flag and a name in every language", () => {
+  const code = readFileSync("src/components/group-from.tsx", "utf8");
+  for (const country of new Set(groups.map((g) => g.country))) {
+    const flag = new RegExp(`"?${country}"?: "(\\w+)"`).exec(code)?.[1];
+    assert.ok(flag && existsSync(`public/flags/${flag}.svg`), country);
+    for (const lang of ["ko", "ja", "id", "es"] as const) assert.notEqual(valueIn(lang, country as string), country, `${country} in ${lang}`);
+  }
 });

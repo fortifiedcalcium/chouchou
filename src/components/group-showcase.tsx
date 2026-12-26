@@ -9,6 +9,7 @@ import { toggle, useSaved } from "@/lib/saved";
 import { useEdits } from "@/lib/use-edits";
 import { useToday } from "@/lib/use-today";
 import { STAR_24 } from "./art";
+import { GroupFrom } from "./group-from";
 import { useLang, useWords } from "./lang";
 import { Mascot } from "./mascot";
 import { BirthdayPhoto, Frame, Photo, WeekPhoto } from "./photo";
@@ -64,6 +65,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
             <div>
               {weekly && <p className="week-label">{t.groupOfTheWeek}</p>}
               <Heading className="group-title">{group.name}</Heading>
+              <GroupFrom country={group.country} />
               <p className="desktop-only">{line}</p>
             </div>
           </div>

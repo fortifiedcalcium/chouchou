@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { GroupFrom } from "@/components/group-from";
 import { useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Frame, groupShape, Photo } from "@/components/photo";
@@ -34,7 +35,10 @@ export function GroupPicker() {
             <Frame className="frame-card" shape={groupShape(g)} tint={g.tint} ring={g.ring}>
               <Photo slot={groupSlot(g)} label={t.photo} alt={g.name} />
             </Frame>
-            <h2 className={g.name.length > 10 ? "is-long" : undefined}>{g.name}</h2>
+            <div>
+              <h2 className={g.name.length > 10 ? "is-long" : undefined}>{g.name}</h2>
+              <GroupFrom country={g.country} />
+            </div>
             <div className="group-actions">
               <ButtonLink look="pink" href={`/groups/${g.slug}`}>{t.seeMembers}</ButtonLink>
               <StarButton on={follows.includes(g.slug)} yes={t.following} no={t.follow} name={t.withName(follows.includes(g.slug) ? t.following : t.follow, g.name)} onLook="quiet" offLook="quiet" onClick={() => toggle("follows", g.slug)} />

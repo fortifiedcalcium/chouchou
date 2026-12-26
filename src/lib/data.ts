@@ -27,6 +27,9 @@ export type Member = {
   solo?: string;
 };
 
+/** The countries groups are from. A new one needs a flag in group-from.tsx and its name in names.ts and values.ts. */
+export type GroupCountry = "South Korea" | "Philippines";
+
 export type Group = {
   slug: string;
   name: string;
@@ -34,6 +37,8 @@ export type Group = {
   tint: string;
   about: string;
   agency: string;
+  /** Where the group works from. Its members can come from anywhere: their own nationality is on their page. */
+  country: GroupCountry;
   release: { title: string; detail: string };
   members: Member[];
   /** The page the facts came from. The site it is on asks for a link. */
@@ -63,7 +68,7 @@ const listed: Group[] = [
   {
     slug: "blackpink", name: "BLACKPINK", ring: "var(--pink)", tint: "var(--tint-pink)",
     about: "Four members, debuted on August 8, 2016. Their fans are called BLINK.",
-    agency: "YG Entertainment", release: { title: "Deadline", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/black-pink-members-profile/",
+    agency: "YG Entertainment", country: korea, release: { title: "Deadline", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/black-pink-members-profile/",
     members: crew({
       Jisoo: { birthName: "Kim Ji-soo", positions: ["Lead vocalist", "visual"], born: "1995-1-3", zodiac: "Capricorn", country: korea, label: "BLISSOO", solo: "Amortage" },
       Jennie: { birthName: "Kim Jennie", positions: ["Main rapper"], born: "1996-1-16", zodiac: "Capricorn", country: korea, label: "ODD ATELIER", solo: "Ruby" },
@@ -74,7 +79,7 @@ const listed: Group[] = [
   {
     slug: "izna", name: "IZNA", ring: "var(--ring-blue)", tint: "var(--tint-blue)",
     about: "Six members, debuted on November 25, 2024. Their fans are called naya.",
-    agency: "WAKEONE Entertainment", release: { title: "IWALY (Remain in Love)", detail: "Digital single, 2026" }, source: "https://kprofiles.com/izna-members-profile/",
+    agency: "WAKEONE Entertainment", country: korea, release: { title: "IWALY (Remain in Love)", detail: "Digital single, 2026" }, source: "https://kprofiles.com/izna-members-profile/",
     members: crew({
       Mai: { birthName: "Tomioka Mai", positions: ["Visual"], born: "2004-10-28", zodiac: "Scorpio", country: "Japan" },
       Jeemin: { birthName: "Bang Jee-min", positions: ["Visual", "center"], born: "2005-5-8", zodiac: "Taurus", country: korea },
@@ -87,7 +92,7 @@ const listed: Group[] = [
   {
     slug: "twice", name: "TWICE", ring: "var(--ring-orange)", tint: "var(--tint-orange)",
     about: "Nine members, debuted on October 20, 2015. Their fans are called ONCE.",
-    agency: "JYP Entertainment", release: { title: "#BEST 2015-2025", detail: "Best album, 2026" }, source: "https://kprofiles.com/twice-members-profile/",
+    agency: "JYP Entertainment", country: korea, release: { title: "#BEST 2015-2025", detail: "Best album, 2026" }, source: "https://kprofiles.com/twice-members-profile/",
     members: crew({
       Jihyo: { birthName: "Park Ji-soo", positions: ["Leader", "main vocalist"], born: "1997-2-1", zodiac: "Aquarius", country: korea, solo: "ZONE" },
       Nayeon: { birthName: "Im Na-yeon", positions: ["Lead vocalist", "lead dancer", "center"], born: "1995-9-22", zodiac: "Virgo", country: korea, solo: "Kimagure Romantic" },
@@ -103,7 +108,7 @@ const listed: Group[] = [
   {
     slug: "aespa", name: "aespa", ring: "var(--ring-purple)", tint: "var(--tint-purple)",
     about: "Four members, debuted on November 17, 2020. Their fans are called MY.",
-    agency: "SM Entertainment", release: { title: "KISS N TELL", detail: "Japanese mini-album, 2026" }, source: "https://kprofiles.com/aespa-profile/",
+    agency: "SM Entertainment", country: korea, release: { title: "KISS N TELL", detail: "Japanese mini-album, 2026" }, source: "https://kprofiles.com/aespa-profile/",
     members: crew({
       Karina: { birthName: "Yu Ji-min", positions: ["Leader", "main dancer", "lead rapper", "sub-vocalist", "visual", "center"], born: "2000-4-11", zodiac: "Aries", country: korea, solo: "16 Bit" },
       Giselle: { birthName: "Uchinaga Aeri", positions: ["Main rapper", "sub-vocalist"], born: "2000-10-30", zodiac: "Scorpio", country: korea, solo: "BYEB4HELLO" },
@@ -114,7 +119,7 @@ const listed: Group[] = [
   {
     slug: "ive", name: "IVE", ring: "var(--ring-yellow)", tint: "var(--tint-yellow)",
     about: "Six members, debuted on December 1, 2021. Their fans are called DIVE.",
-    agency: "Starship Entertainment", release: { title: "Looks Can Kill", detail: "EP, 2026" }, source: "https://kprofiles.com/ive-members-profile/",
+    agency: "Starship Entertainment", country: korea, release: { title: "Looks Can Kill", detail: "EP, 2026" }, source: "https://kprofiles.com/ive-members-profile/",
     members: crew({
       Yujin: { birthName: "An Yu-jin", positions: ["Leader", "main vocalist", "main dancer"], born: "2003-9-1", zodiac: "Virgo", country: korea },
       Gaeul: { birthName: "Kim Ga-eul", positions: ["Main dancer", "lead rapper", "sub-vocalist"], born: "2002-9-24", zodiac: "Libra", country: korea },
@@ -127,7 +132,7 @@ const listed: Group[] = [
   {
     slug: "babymonster", name: "BABYMONSTER", ring: "var(--ring-red)", tint: "var(--tint-red)",
     about: "Seven members, debuted on November 27, 2023. Their fans are called MONSTIEZ.",
-    agency: "YG Entertainment", release: { title: "DESERVE", detail: "Digital single, 2026" }, source: "https://kprofiles.com/babymonster-members-profile/",
+    agency: "YG Entertainment", country: korea, release: { title: "DESERVE", detail: "Digital single, 2026" }, source: "https://kprofiles.com/babymonster-members-profile/",
     members: crew({
       Ruka: { birthName: "Kawai Ruka", positions: ["Main dancer", "main rapper"], born: "2002-3-20", zodiac: "Pisces", country: "Japan" },
       Pharita: { birthName: "Pharita Boonpakdeethaveeyod", positions: ["Vocalist"], born: "2005-8-26", zodiac: "Virgo", country: "Thailand" },
@@ -141,7 +146,7 @@ const listed: Group[] = [
   {
     slug: "illit", name: "ILLIT", ring: "var(--ring-mint)", tint: "var(--tint-mint)",
     about: "Five members, debuted on March 25, 2024. Their fans are called GLLIT.",
-    agency: "BELIFT LAB", release: { title: "BREAK EVEN", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/illit-members-profile/",
+    agency: "BELIFT LAB", country: korea, release: { title: "BREAK EVEN", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/illit-members-profile/",
     members: crew({
       Yunah: { birthName: "Roh Yun-ah", positions: [], born: "2004-1-15", zodiac: "Capricorn", country: korea },
       Minju: { birthName: "Park Min-ju", positions: [], born: "2004-5-11", zodiac: "Taurus", country: korea },
@@ -153,7 +158,7 @@ const listed: Group[] = [
   {
     slug: "le-sserafim", name: "LE SSERAFIM", ring: "var(--ring-silver)", tint: "var(--tint-silver)",
     about: "Five members, debuted on May 2, 2022. Their fans are called FEARNOT.",
-    agency: "Source Music", release: { title: "Made My Night", detail: "Single album, 2026" }, source: "https://kprofiles.com/le-sserafim-members-profile/",
+    agency: "Source Music", country: korea, release: { title: "Made My Night", detail: "Single album, 2026" }, source: "https://kprofiles.com/le-sserafim-members-profile/",
     members: crew({
       Chaewon: { birthName: "Kim Chae-won", positions: ["Leader", "vocalist", "dancer"], born: "2000-8-1", zodiac: "Leo", country: korea },
       Sakura: { birthName: "Miyawaki Sakura", positions: ["Vocalist", "rapper", "dancer"], born: "1998-3-19", zodiac: "Pisces", country: "Japan" },
@@ -166,7 +171,7 @@ const listed: Group[] = [
     // Kprofiles and 1Z Entertainment's page have no birthdays or birthplaces (2026-12-26). The birthdays are the owner's, from posts on X; they fit the star signs fans list, and Lei's fits the group's own greeting. The fans' name is from GMA News and Billboard Philippines.
     slug: "xonara", name: "XONARA", ring: "var(--ring-clay)", tint: "var(--tint-clay)",
     about: "Seven members, debuted on May 15, 2026. Their fans are called XORA.",
-    agency: "1Z Entertainment", release: { title: "IMPERFECT", detail: "Digital single, 2026" }, source: "https://kprofiles.com/xonara-members-profile/",
+    agency: "1Z Entertainment", country: "Philippines", release: { title: "IMPERFECT", detail: "Digital single, 2026" }, source: "https://kprofiles.com/xonara-members-profile/",
     members: crew({
       Eurekah: { birthName: "Eurekah Jasmine Lope", positions: ["Leader", "main rapper", "lead dancer"], born: "2004-12-4", zodiac: "Sagittarius" },
       Namie: { birthName: "Raniella Baconawa", positions: ["Main vocalist"], born: "2006-2-20", zodiac: "Pisces" },
@@ -180,7 +185,7 @@ const listed: Group[] = [
   {
     slug: "bts", name: "BTS", ring: "var(--ring-violet)", tint: "var(--tint-violet)",
     about: "Seven members, debuted on June 13, 2013. Their fans are called ARMY.",
-    agency: "BIGHIT MUSIC", release: { title: "NORMAL", detail: "Single album, 2026" }, source: "https://kprofiles.com/bts-bangtan-boys-members-profile/",
+    agency: "BIGHIT MUSIC", country: korea, release: { title: "NORMAL", detail: "Single album, 2026" }, source: "https://kprofiles.com/bts-bangtan-boys-members-profile/",
     members: crew({
       RM: { birthName: "Kim Nam-joon", positions: ["Leader", "main rapper"], born: "1994-9-12", zodiac: "Virgo", country: korea, solo: "Indigo" },
       Jin: { birthName: "Kim Seok-jin", positions: ["Sub-vocalist", "visual"], born: "1992-12-4", zodiac: "Sagittarius", country: korea, solo: "The Astronaut" },
@@ -194,7 +199,7 @@ const listed: Group[] = [
   {
     slug: "stray-kids", name: "Stray Kids", ring: "var(--ring-lime)", tint: "var(--tint-lime)",
     about: "Eight members, debuted on March 25, 2018. Their fans are called STAY.",
-    agency: "JYP Entertainment", release: { title: "SUIATSU", detail: "Japanese mini-album, 2026" }, source: "https://kprofiles.com/stray-kids-members-profile/",
+    agency: "JYP Entertainment", country: korea, release: { title: "SUIATSU", detail: "Japanese mini-album, 2026" }, source: "https://kprofiles.com/stray-kids-members-profile/",
     members: crew({
       "Bang Chan": { slug: "bang-chan", birthName: "Christopher Chahn Bahng", positions: ["Leader", "producer", "vocalist", "dancer", "rapper"], born: "1997-10-3", zodiac: "Libra", country: korea },
       "Lee Know": { slug: "lee-know", birthName: "Lee Min-ho", positions: ["Dancer", "vocalist", "rapper"], born: "1998-10-25", zodiac: "Scorpio", country: korea },
@@ -209,7 +214,7 @@ const listed: Group[] = [
   {
     slug: "txt", name: "TXT", ring: "var(--ring-teal)", tint: "var(--tint-teal)",
     about: "Five members, debuted on March 4, 2019. Their fans are called MOA.",
-    agency: "BIGHIT MUSIC", release: { title: "Sweet Dreams", detail: "Single, 2026" }, source: "https://kprofiles.com/txt-members-profile/",
+    agency: "BIGHIT MUSIC", country: korea, release: { title: "Sweet Dreams", detail: "Single, 2026" }, source: "https://kprofiles.com/txt-members-profile/",
     members: crew({
       Soobin: { birthName: "Choi Soo-bin", positions: ["Leader"], born: "2000-12-5", zodiac: "Sagittarius", country: korea },
       Yeonjun: { birthName: "Choi Yeon-jun", positions: [], born: "1999-9-13", zodiac: "Virgo", country: korea, solo: "GGUM" },
@@ -221,7 +226,7 @@ const listed: Group[] = [
   {
     slug: "enhypen", name: "ENHYPEN", ring: "var(--ring-sand)", tint: "var(--tint-sand)",
     about: "Six members, debuted on November 30, 2020. Their fans are called ENGENE.",
-    agency: "BELIFT LAB", release: { title: "THE SIN : PARALLEL WORLD", detail: "Single album, 2026" }, source: "https://kprofiles.com/enhypen-members-profile/",
+    agency: "BELIFT LAB", country: korea, release: { title: "THE SIN : PARALLEL WORLD", detail: "Single album, 2026" }, source: "https://kprofiles.com/enhypen-members-profile/",
     members: crew({
       Jungwon: { birthName: "Yang Jung-won", positions: ["Leader"], born: "2004-2-9", zodiac: "Aquarius", country: korea },
       Jay: { birthName: "Jay Park", positions: [], born: "2002-4-20", zodiac: "Taurus", country: "United States" },
