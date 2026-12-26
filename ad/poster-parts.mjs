@@ -66,3 +66,39 @@ ${call ? `<p class="call"><b>${call[0]}</b>${call[1]}</p>` : ""}
   await page.screenshot({ path: `${root}ad/${name}.png` });
   await browser.close();
 }
+
+// For the birthday and new group posters, which have no white strip.
+const art = await readFile(`${root}src/components/art.tsx`, "utf8");
+export const [SCALLOP_200, STAR_24] = ["SCALLOP_200", "STAR_24"].map((k) => new RegExp(`${k} =\\s*"([^"]+)"`).exec(art)[1]);
+
+/** The group's name and color, as on the Groups page. */
+export async function groupLook(page, slug) {
+  await page.goto(new URL("/groups", page.url()).href);
+  await page.waitForSelector(".frame");
+  const look = await page.evaluate((slug) => {
+    const card = [...document.querySelectorAll("main a")].find((a) => a.getAttribute("href") === `/groups/${slug}`).closest("div:has(.frame), li, article");
+    const color = /var\((--(?:ring-[a-z]+|pink))\)/.exec(card.outerHTML)[1];
+    return { group: card.querySelector("h2, h3, b, .group-name")?.textContent.trim() ?? slug, ring: getComputedStyle(document.documentElement).getPropertyValue(color) };
+  }, slug);
+  return { ...look, accent: /ff9acb/i.test(look.ring) ? "#ffddea" : "#ff9acb" }; // Pink stars would not show on pink.
+}
+
+/** The main photo of the open member page, placed as on the site, in the scalloped frame. */
+export async function memberPhoto(page, size) {
+  const shown = () => { const i = document.querySelector("main .frame img"); return i?.complete && i.naturalWidth > 0; };
+  await page.waitForFunction(shown, null, { timeout: 15000 });
+  const { src, fit } = await page.evaluate(() => { const i = document.querySelector("main .frame img"); return { src: i.currentSrc, fit: i.getAttribute("style") ?? "" }; });
+  const picture = await page.request.get(src.replace(/(480|1200)(?=\D*$)/, size));
+  if (!picture.ok()) throw new Error(`The photo on ${page.url()} did not load.`);
+  return `<div class="face"><img style="${fit}" src="data:image/webp;base64,${(await picture.body()).toString("base64")}"></div>`;
+}
+
+/** Small stars around the picture: [x, y, size, turn, color] each. */
+export const sparkles = (list) => list.map(([x, y, size, turn, color]) => `<svg class="bit" viewBox="0 0 24 24" style="left:${x}px;top:${y}px;width:${size}px;transform:rotate(${turn}deg)"><path d="${STAR_24}" fill="${color}"/></svg>`).join("");
+
+/** No white strip: a big name, the address, and the fan-made line small on the color. */
+export const plain = `.logo { width: 270px; margin-top: 44px; } h1 { margin-top: 0; line-height: 165px; } h1 small { display: inline-block; line-height: 1; margin-bottom: 6px; font-size: 76px; letter-spacing: -0.02em; }
+.about { font-size: 38px; font-weight: 700; margin-top: 18px; } .more { position: absolute; left: 0; right: 0; bottom: 92px; font-size: 38px; font-weight: 700; }
+.foot { height: auto; bottom: 44px; padding: 0; background: none; } .features, .url, .anthracite, .end br { display: none; } .end { display: block; margin: 0; color: inherit; font-size: 23px; text-align: center; }
+.bit { position: absolute; overflow: visible; }
+.face { position: absolute; overflow: hidden; mask: url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="${SCALLOP_200}"/></svg>`)}') center / 100% 100%; } .face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }`;
