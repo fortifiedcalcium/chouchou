@@ -25,4 +25,4 @@ jobs:
       - run: npm install --no-save --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
       - run: node ad/post-birthdays.mjs ${{ github.event.inputs.what == 'Check the connection' && '--check' || '' }}
         env:
-          META_PAGE_TOKEN: ${{ secrets.META_PAGE_TOKEN }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}

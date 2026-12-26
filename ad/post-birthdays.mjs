@@ -3,7 +3,7 @@
 //   node ad/post-birthdays.mjs --try 2026-12-29   makes the pictures and shows the captions, posts nothing
 //   node ad/post-birthdays.mjs --check            looks whether the key works, posts nothing
 //   node ad/post-birthdays.mjs                    posts for today. Safe to run again: it skips what is already up.
-// The key is the secret META_PAGE_TOKEN. It is sent only to Meta and never printed.
+// The key is the secret META_TOKEN. It is sent only to Meta and never printed.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, rm } from "node:fs/promises";
@@ -13,7 +13,7 @@ import { alreadyUp, birthdaysOn, captions } from "./birthday-words.mjs";
 
 const PAGE = "Chouchou", INSTAGRAM = "mychouchou.fans"; // It posts to these two and nowhere else.
 const GRAPH = process.env.GRAPH ?? "https://graph.facebook.com/v26.0";
-const token = process.env.META_PAGE_TOKEN;
+let token = process.env.META_TOKEN;
 const mode = process.argv[2] ?? "post";
 const root = new URL("..", import.meta.url);
 
@@ -30,7 +30,7 @@ async function poster({ id }) {
   for (const extra of [["--photo"], []]) {
     const file = new URL(`ad/birthday-${id.replace("/", "-")}${extra.length ? "-photo" : ""}.png`, root);
     await rm(file, { force: true });
-    spawnSync(process.execPath, ["ad/birthday-poster.mjs", id, ...extra], { cwd: root, stdio: "inherit", timeout: 120_000, env: { ...process.env, META_PAGE_TOKEN: "" } });
+    spawnSync(process.execPath, ["ad/birthday-poster.mjs", id, ...extra], { cwd: root, stdio: "inherit", timeout: 120_000, env: { ...process.env, META_TOKEN: "" } });
     if (!existsSync(file)) continue;
     const { chromium } = createRequire(import.meta.url)("playwright");
     const browser = await chromium.launch();
@@ -70,9 +70,12 @@ if (mode === "--try") {
     console.log(`\n--- Facebook\n${words.facebook}\n\n--- Instagram\n${words.instagram}\n\nPicture: ${Math.round((await poster(person)).size / 1024)} KB`);
   }
 } else if (!token) {
-  console.log("META_PAGE_TOKEN is not set yet, so nothing is posted.");
+  console.log("META_TOKEN is not set yet, so nothing is posted.");
   if (mode === "--check") process.exitCode = 1;
 } else if (people.length || mode === "--check") {
+  // A key made for the whole business opens each Page with a key of its own. A key of the Page itself has no list of Pages.
+  const pages = await meta("me/accounts?fields=name,access_token&limit=100").catch((e) => { if (/\((190|102)\)/.test(e.message)) throw e; return { data: [] }; });
+  token = pages.data.find((p) => p.name === PAGE)?.access_token ?? token;
   const { id, name, instagram_business_account: linked } = await meta("me?fields=id,name,instagram_business_account{id,username}");
   // The logs on GitHub are public, so they never name another account.
   if (name !== PAGE || linked?.username !== INSTAGRAM) throw new Error(`The key is ${name === PAGE ? "for the right Page, but" : "not for the Chouchou Page, or"} ${linked ? "another Instagram account is" : "no Instagram account is"} connected to it. Nothing was posted.`);
