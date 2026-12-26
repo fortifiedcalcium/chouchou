@@ -22,6 +22,8 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 
 `node ad/new-group-poster.mjs enhypen` makes `ad/new-group-enhypen.png`, which says a group is new on Chouchou. It works for any group on the live site, so publish the group first. `--photo` works the same way as for birthdays.
 
+`node ad/follow-poster.mjs` makes `ad/follow-us.png`, the poster that says Chouchou is on Facebook and Instagram.
+
 `node ad/facebook-cover.mjs` makes `ad/facebook-cover.png`, the cover photo of the Facebook Page.
 
 ## Automatic birthday posts
