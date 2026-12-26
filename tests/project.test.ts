@@ -53,6 +53,7 @@ test("nobody can write without permission", () => {
     for (const part of read(`src/app/api/${folder}route.ts`).split(/export async function /).slice(1)) {
       const method = /^\w+/.exec(part)![0];
       if (folder.startsWith("admin/")) assert.match(part, /const refusal = await refuse\(request, env\);\s*if \(refusal\) return refusal;/, `${method} /api/${folder} does not check the key`);
+      else if (folder === "posts/") assert.match(part, /const refusal = await refuseOthers\(request, env\);\s*if \(refusal\) return refusal;/, `${method} /api/posts does not check that our own job asks`);
       else if (method !== "GET") assert.match(part, /await getWriter\(request, env\);\s*if \(user instanceof Response\) return user;/, `${method} /api/${folder} does not check who is asking`);
     }
   }
@@ -96,6 +97,7 @@ test("the database: one vote each, cheers add up, and deleting an account leaves
   db.exec("INSERT INTO page_drafts (id, about, user_id, content, version) VALUES ('1', 'bts', 'a', '{}', '1'), ('2', 'bts', NULL, '{}', '1'); INSERT INTO page_photos (id, about, user_id, bytes) VALUES ('1', 'bts', 'a', 5); INSERT INTO team_messages (user_id, role, text) VALUES ('a', 'moderator', 'x')");
   assert.throws(() => db.exec("INSERT INTO page_drafts (id, about, user_id, content, version) VALUES ('3', 'bts', NULL, '{}', '1')"), "one draft for each person and page");
   db.exec("DELETE FROM page_drafts WHERE user_id IS NULL");
+  assert.throws(() => db.exec("INSERT INTO posts (id, caption, facebook, instagram, due_at, bytes) VALUES ('1', 'x', 'off', 'off', 0, 1)"), "a planned post goes somewhere");
   db.exec(`DELETE FROM "user" WHERE id = 'a'`);
   for (const table of ["votes", "choices", "friends", "blocks", "applications", "helpers", "keepers", "suggestions", "page_drafts", "page_photos", "page_credits", "team_messages"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
   assert.deepEqual([total("love"), total("rest")], [1, 0]);

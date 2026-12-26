@@ -1,0 +1,28 @@
+# Posts the pubmats planned on /admin, Posts, to Facebook and Instagram. See ad/README.md.
+name: Planned posts
+on:
+  schedule:
+    - cron: "4,19,34,49 * * * *" # GitHub often starts a little later than this
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write # The signed note that lets this job, and nothing else, ask the site what to post
+concurrency: planned-posts
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      META_TOKEN: ${{ secrets.META_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: look
+        run: node ad/post-pubmats.mjs --due
+      - if: steps.look.outputs.due == 'true'
+        run: npm ci --ignore-scripts
+        env: { META_TOKEN: "" }
+      - if: steps.look.outputs.due == 'true'
+        run: node ad/post-pubmats.mjs

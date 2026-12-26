@@ -28,4 +28,12 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 
 Every morning at about 8:11 in the Philippines, GitHub runs `ad/post-birthdays.mjs` (`.github/workflows/birthdays.yml`). For everyone whose birthday is today, it makes the poster with their photo from the live site and posts it to the Chouchou Page on Facebook and to Instagram. It looks again at 11:41 for anything that failed, and never posts the same greeting twice. The captions are in `ad/birthday-words.mjs`; `node ad/post-birthdays.mjs --try 2026-12-29` shows them, with the pictures, and posts nothing.
 
-It needs the secret `META_TOKEN` in the settings of the GitHub repo (Secrets and variables, Actions). Without it, nothing is posted. To stop the posts: Actions, Birthday posts, the three dots, Disable workflow. GitHub also stops it by itself, with an email, when the repo has had no changes for 60 days.
+## Planned posts
+
+The owner plans other pubmats on `/admin`, Posts: a picture, a caption, where and when. GitHub runs `ad/post-pubmats.mjs` about every 15 minutes (`.github/workflows/posts.yml`), and it posts what is due. It often starts late, so a post can go out up to half an hour after its time. A post that fails is tried three times, and the reason shows on `/admin`. The site lets in only this job, by a note that GitHub signs for it (`src/lib/github-job.ts`), so there is no password for it. If the workflow file or the repo is renamed, change the names there too.
+
+Both jobs talk to Meta through `ad/meta.mjs`, and only to the Chouchou Page and @mychouchou.fans.
+
+## The key for both
+
+It needs the secret `META_TOKEN` in the settings of the GitHub repo (Secrets and variables, Actions). Without it, nothing is posted. To stop the posts: Actions, Birthday posts or Planned posts, the three dots, Disable workflow. GitHub also stops it by itself, with an email, when the repo has had no changes for 60 days.

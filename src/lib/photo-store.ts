@@ -12,8 +12,8 @@ export const deleteFiles = (env: CloudflareEnv, slot: string, version: string) =
 export const findPhoto = (env: CloudflareEnv, slot: string) => env.DB.prepare("SELECT slot, version, bytes, place, zoom FROM photos WHERE slot = ?").bind(slot).first<PhotoRow>();
 export const put = (env: CloudflareEnv, files: PhotoFile[], key: (size: Size) => string) => Promise.all(files.map((f) => env.PHOTOS.put(key(f.size), f.data, { httpMetadata: { contentType: "image/webp" } })));
 
-/** Bytes in use, for SQL: photos on the site, waiting suggestions and photos in drafts. */
-export const USED = ["photos", "suggestions", "page_photos"].map((t) => `(SELECT COALESCE(SUM(bytes), 0) FROM ${t})`).join(" + ");
+/** Bytes in use, for SQL: photos on the site, waiting suggestions, photos in drafts and planned posts. */
+export const USED = ["photos", "suggestions", "page_photos", "posts"].map((t) => `(SELECT COALESCE(SUM(bytes), 0) FROM ${t})`).join(" + ");
 
 /** Both sizes from a form, checked by their own bytes. */
 export async function readPhoto(form: FormData | null): Promise<PhotoFile[] | Refusal> {

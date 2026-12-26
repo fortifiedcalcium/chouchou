@@ -623,6 +623,14 @@ button { font-family: inherit; cursor: pointer; }
 .work-open .apply-form { margin: 24px 0 48px; }
 .team-photo { display: block; max-width: 100%; max-height: 320px; border-radius: 24px; }
 .applicants h3 { font: 700 18px var(--body); }
+/* Posts on /admin */
+.post-form { max-width: 560px; } .post-form :is([role="status"], [role="alert"]) { text-align: center; } .post-form [role="status"]:empty { display: none; } .post-form .team-photo { margin: 0 auto; } .post-form label.btn { align-self: center; justify-self: center; width: auto; }
+.post-form input[type="datetime-local"] { width: 100%; height: 54px; padding: 0 20px; border: 3px solid var(--input-edge); border-radius: 27px; background: var(--field); color: var(--photo-ink); color-scheme: light; font: 500 17px var(--body); }
+.applicants .post-row { grid-template-columns: 96px minmax(0, 1fr); gap: 16px; align-items: start; } .post-row > div:last-child { display: grid; gap: 8px; }
+.post-picture { width: 96px; min-height: 48px; max-height: 144px; border-radius: 20px; overflow: hidden; background: var(--quiet); } .post-picture img { display: block; width: 100%; height: auto; }
+.post-caption { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+.post-birthdays { margin-top: 32px; } .post-birthdays h2 { margin-bottom: 8px; font-size: 20px; } .post-birthdays ul { display: grid; gap: 8px; margin-top: 16px; }
+.post-birthdays li { display: flex; gap: 8px; } .post-birthdays li > :last-child { margin-left: auto; font-weight: 600; }
 .apply-adult { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .apply-adult input { flex: none; width: 24px; height: 24px; accent-color: var(--pink); }
 .group-picks, .card-form .group-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 860px; margin: 16px 0 0; padding: 0; border: 0; }
@@ -682,6 +690,7 @@ button { font-family: inherit; cursor: pointer; }
 .work-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 1240px; margin: 0 auto; padding: 16px 20px; } .work-bar > img { height: 40px; }
 .work-tools ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin: 12px 0 0; padding: 4px; border-radius: 28px; background: var(--surface); list-style: none; }
 .work-tools ul:has(> :nth-child(2):last-child), .work-tools ul:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.work-tools li:nth-child(7):last-child { grid-column: 1 / -1; }
 .work-tools button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 100%; min-height: 64px; padding: 8px 4px; border: 0; border-radius: 24px; background: transparent; color: var(--text); font: 700 14px/1.2 var(--body); text-align: center; cursor: pointer; }
 .work-tools [aria-current] { background: var(--pink); color: var(--on-pink); }
 .work-open { min-width: 0; margin-top: 24px; } .work-open > .title + p { margin-top: 12px; }

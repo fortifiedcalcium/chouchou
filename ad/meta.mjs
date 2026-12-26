@@ -1,0 +1,43 @@
+// Talks to Meta for the automatic posts (post-birthdays.mjs and post-pubmats.mjs). The key is sent only to Meta and never printed.
+const PAGE = "Chouchou", INSTAGRAM = "mychouchou.fans"; // It posts to these two and nowhere else.
+const GRAPH = process.env.GRAPH ?? "https://graph.facebook.com/v26.0";
+let token = process.env.META_TOKEN;
+export const hasKey = Boolean(token);
+export async function meta(path, body) {
+  const response = await fetch(`${GRAPH}/${path}`, { method: body ? "POST" : "GET", body, headers: { Authorization: `Bearer ${token}` }, signal: AbortSignal.timeout(60_000) });
+  const answer = await response.json().catch(() => ({}));
+  if (!response.ok || answer.error) throw new Error(`Meta said no (${answer.error?.code ?? response.status}): ${answer.error?.message ?? "no reason given"}`);
+  return answer;
+}
+export const form = (fields) => { const f = new FormData(); for (const [k, v] of Object.entries(fields)) f.append(k, v, ...(v instanceof Blob ? ["picture.jpg"] : [])); return f; };
+
+export const toFacebook = (page, picture, message, alt) => meta(`${page.id}/photos`, form({ source: picture, message, ...(alt && { alt_text_custom: alt }) }));
+
+export async function toInstagram(page, picture, caption, alt) {
+  // Instagram fetches the picture from an address. A hidden copy on the Page gives one, and Facebook clears it away after a day.
+  const { id } = await meta(`${page.id}/photos`, form({ source: picture, published: "false", temporary: "true" }));
+  const { images } = await meta(`${id}?fields=images`);
+  const { source } = images.filter((i) => i.width <= 1440).sort((a, b) => b.width - a.width)[0];
+  const post = await meta(`${page.instagram}/media`, form({ image_url: source, caption, ...(alt && { alt_text: alt }) }));
+  for (let i = 0; ; i++) {
+    const { status_code: status } = await meta(`${post.id}?fields=status_code`);
+    if (status === "FINISHED") break;
+    if (status === "ERROR" || status === "EXPIRED" || i > 20) throw new Error(`Instagram could not read the picture (${status}).`);
+    await new Promise((ok) => setTimeout(ok, 3000));
+  }
+  await meta(`${page.instagram}/media_publish`, form({ creation_id: post.id }));
+}
+
+/** Opens the Page and its Instagram account, with their latest posts. Stops if the key is for any other. */
+export async function connect() {
+  // A key made for the whole business opens each Page with a key of its own. A key of the Page itself has no list of Pages.
+  const pages = await meta("me/accounts?fields=name,access_token&limit=100").catch((e) => { if (/\((190|102)\)/.test(e.message)) throw e; return { data: [] }; });
+  token = pages.data.find((p) => p.name === PAGE)?.access_token ?? token;
+  const { id, name, instagram_business_account: linked } = await meta("me?fields=id,name,instagram_business_account{id,username}");
+  // The logs on GitHub are public, so they never name another account.
+  if (name !== PAGE || linked?.username !== INSTAGRAM) throw new Error(`The key is ${name === PAGE ? "for the right Page, but" : "not for the Chouchou Page, or"} ${linked ? "another Instagram account is" : "no Instagram account is"} connected to it. Nothing was posted.`);
+  const page = { id, instagram: linked.id };
+  const [facebook, instagram] = await Promise.all([meta(`${id}/published_posts?fields=message,created_time&limit=25`), meta(`${linked.id}/media?fields=caption,timestamp&limit=25`)]);
+  console.log(`Connected to the ${name} Page and @${linked.username}.`);
+  return { page, facebook: facebook.data, instagram: instagram.data };
+}

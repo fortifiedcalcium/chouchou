@@ -15,6 +15,7 @@ import { Applications } from "./applications";
 import { AdjustPhoto } from "./adjust-photo";
 import { AdminNames } from "./admin-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
+import { Posts } from "./posts";
 import { Suggestions } from "./suggestions";
 
 async function send<T>(key: string, method: string, query = "", body?: FormData | string): Promise<T> {
@@ -27,7 +28,7 @@ const message = (error: unknown) => (error instanceof Error ? error.message : "S
 
 const TOOLS = [
   { id: "Pages", label: "Pages", icon: "pencil" }, { id: "Photos", label: "All photos", icon: "camera" }, { id: "Suggestions", label: "To check", icon: "inbox" },
-  { id: "Fan names", label: "Fan names", icon: "shield" }, { id: "Applications", label: "Applications", icon: "groups" }, { id: "Team chat", label: "Team chat", icon: "chat" },
+  { id: "Posts", label: "Posts", icon: "flag" }, { id: "Fan names", label: "Fan names", icon: "shield" }, { id: "Applications", label: "Applications", icon: "groups" }, { id: "Team chat", label: "Team chat", icon: "chat" },
 ] satisfies Tool<string>[];
 type View = (typeof TOOLS)[number]["id"];
 
@@ -108,6 +109,7 @@ export function PhotoManager() {
   const work = (tool: ReactNode) => <Workspace role={t.chatOwner} tools={TOOLS} open={view} onOpen={setView}>{tool}</Workspace>;
   if (view === "Pages") return work(<PageEditor desk={desk} facts={{ by: "owner", headers }} />);
   if (view === "Team chat") return work(<TeamChat where="/api/admin/chat" headers={headers} />);
+  if (view === "Posts") return work(<Posts adminKey={key} />);
   if (view === "Fan names") return work(<AdminNames adminKey={key} />);
   if (view === "Suggestions") return work(<Suggestions adminKey={key} onPhoto={load} />);
   if (view === "Applications") return work(<Applications adminKey={key} />);
