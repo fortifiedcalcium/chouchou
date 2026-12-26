@@ -36,7 +36,7 @@ await save(`new-group-${slug}${withPhoto ? "-photo" : ""}`, {
   headline: ["<small>SAY HELLO TO</small>", `<span id="name">${group.toUpperCase()}!</span>`],
   about: [`${members.length} members · Debuted ${debut}`, "Meet them on mychouchou.pages.dev"],
   style: `${plain} h1 { margin-top: 74px; } h1 br { display: none; } h1 small { display: block; margin: 0; } #name { display: block; width: max-content; height: 172px; margin: 0 auto; font-size: 168px; line-height: 172px; white-space: nowrap; }
-.new { position: absolute; left: 74px; top: 34px; width: 156px; transform: rotate(-12deg); } .new svg { display: block; width: 100%; overflow: visible; } .new b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 41px/1 Dela; letter-spacing: -0.02em; }
+.new { position: absolute; left: 74px; top: 34px; width: 156px; transform: rotate(-12deg); } .new svg { display: block; width: 100%; overflow: visible; } .new b { position: absolute; inset: 0; display: grid; place-items: center; font: 400 34px/1 Dela; letter-spacing: -0.02em; }
 .hello { right: 74px; top: 34px; width: 152px; transform: rotate(6deg); } .hello svg { overflow: visible; } .eyes-open, .eyes-asleep { display: none; }
 .crew { position: absolute; left: 0; right: 0; top: 556px; height: 610px; display: flex; flex-direction: column; justify-content: center; gap: 24px; } .row { display: flex; justify-content: center; gap: ${top > 4 ? 16 : 24}px; }
 .one { width: ${size}px; } .one b { display: block; margin-top: 4px; font: 400 ${top > 4 ? 26 : 30}px/1.2 Dela; letter-spacing: -0.02em; white-space: nowrap; }
