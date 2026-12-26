@@ -10,7 +10,7 @@ export const fil: Words = {
   mainMenu: "Pangunahing menu", homeLink: "Home ng Chouchou", language: "Wika",
   light: "Maliwanag", dark: "Madilim", toLight: "Lumipat sa maliwanag na kulay", toDark: "Lumipat sa madilim na kulay",
   account: "Aking account", signIn: "Mag-sign in", notSaved: "Hindi ito na-save. Pakitingnan ang koneksyon mo at subukan ulit.",
-  explore: "Tuklasin", about: "Tungkol sa amin", privacy: "Privacy", terms: "Mga tuntunin", footerLinks: (title) => `Mga link ng ${title}`,
+  about: "Tungkol sa amin", privacy: "Privacy", terms: "Mga tuntunin", footerLinks: (title) => `Mga link ng ${title}`,
   fanMade: "Gawa ng fan. Walang kaugnayan sa sinumang artist o ahensya.",
   fanMadeSample: (group, agency) => `Gawa ng fan. Walang kaugnayan sa ${group} o sa ${agency}.`,
 
@@ -154,7 +154,7 @@ export const fil: Words = {
   care: "Ang mahalaga sa amin",
   promises: [
     ["Tapat na boto.", "Nagsisimula sa zero ang bawat bilang, at may isang boto ang bawat tao sa bawat grupo."],
-    ["Paggalang sa mga member.", "Nagbabahagi kami ng impormasyon at sinasabi kung saan ito galing. Walang tsismis at walang pribadong buhay."],
+    ["Paggalang sa mga member.", "Totoong impormasyon lang ang ibinabahagi namin. Walang tsismis at walang pribadong buhay."],
     ["May lugar para sa lahat.", "Puwede kang tumingin at mangolekta nang walang account, at walang mga ad."],
   ],
   partOf: "Bahagi ng Anthracite Systems ang Chouchou.",

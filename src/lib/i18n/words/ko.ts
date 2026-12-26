@@ -9,7 +9,7 @@ export const ko: Words = {
   mainMenu: "주 메뉴", homeLink: "Chouchou 홈", language: "언어",
   light: "라이트", dark: "다크", toLight: "라이트 모드로 바꾸기", toDark: "다크 모드로 바꾸기",
   account: "내 계정", signIn: "로그인", notSaved: "저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
-  explore: "둘러보기", about: "소개", privacy: "개인정보", terms: "이용약관", footerLinks: (title) => `${title} 링크`,
+  about: "소개", privacy: "개인정보", terms: "이용약관", footerLinks: (title) => `${title} 링크`,
   fanMade: "팬이 만든 사이트예요. 아티스트나 소속사와는 관련이 없어요.",
   fanMadeSample: (group, agency) => `팬이 만든 샘플이에요. ${group} 및 ${agency}와(과) 관련이 없어요.`,
 
@@ -153,7 +153,7 @@ export const ko: Words = {
   care: "우리가 소중히 여기는 것",
   promises: [
     ["정직한 투표.", "모든 집계는 0에서 시작하고, 한 사람이 그룹마다 한 표만 가져요."],
-    ["멤버에 대한 존중.", "사실만 전하고 출처를 밝혀요. 소문이나 사생활은 다루지 않아요."],
+    ["멤버에 대한 존중.", "사실만 전해요. 소문이나 사생활은 다루지 않아요."],
     ["모두를 위한 자리.", "계정 없이도 둘러보고 모을 수 있고, 광고도 없어요."],
   ],
   partOf: "Chouchou는 Anthracite Systems의 서비스예요.",

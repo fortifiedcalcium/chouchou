@@ -13,7 +13,7 @@ export const es: Words = {
   mainMenu: "Menú principal", homeLink: "Inicio de Chouchou", language: "Idioma",
   light: "Claro", dark: "Oscuro", toLight: "Cambiar al modo claro", toDark: "Cambiar al modo oscuro",
   account: "Mi cuenta", signIn: "Iniciar sesión", notSaved: "No se guardó. Revisa tu conexión e inténtalo de nuevo.",
-  explore: "Explorar", about: "Acerca de", privacy: "Privacidad", terms: "Condiciones", footerLinks: (title) => `Enlaces de ${title}`,
+  about: "Acerca de", privacy: "Privacidad", terms: "Condiciones", footerLinks: (title) => `Enlaces de ${title}`,
   fanMade: "Hecho por fans. Sin relación con ningún artista ni agencia.",
   fanMadeSample: (group, agency) => `Hecho por fans. Sin relación con ${group} ni con ${agency}.`,
 
@@ -157,7 +157,7 @@ export const es: Words = {
   care: "Lo que nos importa",
   promises: [
     ["Votos honestos.", "Cada cuenta empieza en cero y cada persona tiene un voto por grupo."],
-    ["Respeto a los integrantes.", "Compartimos datos y decimos de dónde vienen. Sin rumores y sin vidas privadas."],
+    ["Respeto a los integrantes.", "Solo compartimos datos. Sin rumores y sin vidas privadas."],
     ["Lugar para todos.", "Puedes mirar y coleccionar sin una cuenta, y no hay anuncios."],
   ],
   partOf: "Chouchou forma parte de Anthracite Systems.",

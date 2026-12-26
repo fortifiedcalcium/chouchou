@@ -93,7 +93,3 @@ export function LangSwitch() {
     </div>
   );
 }
-
-export function LangRow() {
-  return <nav aria-label={useWords().language} className="lang-row"><LangLinks /></nav>;
-}

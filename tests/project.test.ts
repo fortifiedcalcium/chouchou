@@ -4,7 +4,6 @@ import { createHash } from "node:crypto";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync } from "node:sqlite";
 import { test } from "node:test";
-import { groups } from "@/lib/data";
 import { LANGS } from "@/lib/i18n/lang";
 import { VERSION } from "@/lib/version";
 import { cards } from "../scripts/preview-cards";
@@ -64,11 +63,11 @@ test("colors come from globals.css", () => {
   for (const file of readdirSync("src/components", { encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && !["art.tsx", "mascot.tsx"].includes(f))) assert.doesNotMatch(read(`src/components/${file}`), /["'\s:]#[0-9a-f]{6}\b/i, file);
 });
 
-test("the footer keeps its 12 groups", () => {
-  const list = /FOOTER_GROUPS = (\[[^\]]+\])/.exec(read("src/components/footer.tsx"))![1];
-  const slugs = JSON.parse(list) as string[];
-  assert.equal(slugs.length, 12, "The owner asked for no more groups here");
-  for (const slug of slugs) assert.ok(groups.some((g) => g.slug === slug), `${slug} is not a group`);
+test("the footer stays short", () => {
+  const footer = read("src/components/footer.tsx");
+  const links = [...footer.matchAll(/, "(\/[a-z]+)"\]/g)].map((m) => m[1]);
+  assert.deepEqual(links, ["/about", "/fan", "/team", "/apply", "/privacy", "/terms"], "The owner asked for a short footer");
+  assert.match(footer, /t\.fanMade/, "The note that the site is fan-made stays");
 });
 
 test("the database: one vote each, cheers add up, and deleting an account leaves nothing", () => {

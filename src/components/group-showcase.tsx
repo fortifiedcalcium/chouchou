@@ -35,7 +35,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
   const { members } = group;
   const lang = useLang();
   const edits = useEdits(group.slug);
-  const line = edited(edits, group.slug, "About", lang, group.about);
+  const line = edited(edits, group.slug, "About", lang, group.about)?.replace(/ (?=\d)/g, "\u00a0"); // Keeps a date on one line.
   const release = { title: edited(edits, group.slug, "Latest release", lang, group.release.title), detail: edited(edits, group.slug, "Kind of release", lang, group.release.detail) };
   const saved = useSaved();
   const today = useToday();

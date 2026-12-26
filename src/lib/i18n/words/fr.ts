@@ -14,7 +14,7 @@ export const fr: Words = {
   mainMenu: "Menu principal", homeLink: "Accueil de Chouchou", language: "Langue",
   light: "Clair", dark: "Sombre", toLight: "Passer en mode clair", toDark: "Passer en mode sombre",
   account: "Mon compte", signIn: "Se connecter", notSaved: "Ça n’a pas été enregistré. Vérifie ta connexion et réessaie.",
-  explore: "Explorer", about: "À propos", privacy: "Confidentialité", terms: "Conditions", footerLinks: (title) => `Liens ${title}`,
+  about: "À propos", privacy: "Confidentialité", terms: "Conditions", footerLinks: (title) => `Liens ${title}`,
   fanMade: "Fait par des fans. Aucun lien avec un artiste ou une agence.",
   fanMadeSample: (group, agency) => `Fait par des fans. Aucun lien avec ${group} ni avec ${agency}.`,
 
@@ -158,7 +158,7 @@ export const fr: Words = {
   care: "Ce qui compte pour nous",
   promises: [
     ["Des votes honnêtes.", "Chaque compteur part de zéro, et chaque personne a un vote par groupe."],
-    ["Du respect pour les membres.", "Nous partageons des infos et disons d’où elles viennent. Pas de rumeurs ni de vie privée."],
+    ["Du respect pour les membres.", "Nous ne partageons que des faits. Pas de rumeurs ni de vie privée."],
     ["De la place pour tous.", "Tu peux regarder et collectionner sans compte, et il n’y a pas de publicité."],
   ],
   partOf: "Chouchou fait partie d’Anthracite Systems.",

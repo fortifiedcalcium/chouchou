@@ -11,7 +11,7 @@ export const id: Words = {
   mainMenu: "Menu utama", homeLink: "Beranda Chouchou", language: "Bahasa",
   light: "Terang", dark: "Gelap", toLight: "Ganti ke mode terang", toDark: "Ganti ke mode gelap",
   account: "Akun saya", signIn: "Masuk", notSaved: "Belum tersimpan. Periksa koneksimu dan coba lagi.",
-  explore: "Jelajahi", about: "Tentang", privacy: "Privasi", terms: "Ketentuan", footerLinks: (title) => `Tautan ${title}`,
+  about: "Tentang", privacy: "Privasi", terms: "Ketentuan", footerLinks: (title) => `Tautan ${title}`,
   fanMade: "Buatan penggemar. Tidak terkait dengan artis atau agensi mana pun.",
   fanMadeSample: (group, agency) => `Buatan penggemar. Tidak terkait dengan ${group} atau ${agency}.`,
 
@@ -155,7 +155,7 @@ export const id: Words = {
   care: "Yang penting bagi kami",
   promises: [
     ["Vote yang jujur.", "Setiap hitungan mulai dari nol, dan setiap orang punya satu vote per grup."],
-    ["Menghormati para member.", "Kami membagikan fakta dan menyebutkan sumbernya. Tanpa rumor dan tanpa urusan pribadi."],
+    ["Menghormati para member.", "Kami hanya membagikan fakta. Tanpa rumor dan tanpa urusan pribadi."],
     ["Tempat untuk semua.", "Kamu bisa melihat-lihat dan mengoleksi tanpa akun, dan tidak ada iklan."],
   ],
   partOf: "Chouchou adalah bagian dari Anthracite Systems.",

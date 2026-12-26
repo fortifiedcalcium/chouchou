@@ -9,7 +9,7 @@ export const ja: Words = {
   mainMenu: "メインメニュー", homeLink: "Chouchou ホーム", language: "言語",
   light: "ライト", dark: "ダーク", toLight: "ライトモードに切り替える", toDark: "ダークモードに切り替える",
   account: "マイアカウント", signIn: "ログイン", notSaved: "保存できませんでした。接続を確認して、もう一度お試しください。",
-  explore: "見てみる", about: "このサイトについて", privacy: "プライバシー", terms: "利用規約", footerLinks: (title) => `${title}のリンク`,
+  about: "このサイトについて", privacy: "プライバシー", terms: "利用規約", footerLinks: (title) => `${title}のリンク`,
   fanMade: "ファンが作ったサイトです。アーティストや事務所とは関係ありません。",
   fanMadeSample: (group, agency) => `ファンが作ったサンプルです。${group}および${agency}とは関係ありません。`,
 
@@ -153,7 +153,7 @@ export const ja: Words = {
   care: "大切にしていること",
   promises: [
     ["正直な投票。", "集計は必ずゼロから始まり、1人1グループにつき1票です。"],
-    ["メンバーへの敬意。", "事実だけを、出典とともに伝えます。うわさや私生活は扱いません。"],
+    ["メンバーへの敬意。", "事実だけを伝えます。うわさや私生活は扱いません。"],
     ["みんなの居場所。", "アカウントがなくても見たり集めたりできて、広告もありません。"],
   ],
   partOf: "ChouchouはAnthracite Systemsのサービスです。",

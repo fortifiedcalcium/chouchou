@@ -14,7 +14,7 @@ export const en = {
   mainMenu: "Main", homeLink: "Chouchou home", language: "Language",
   light: "Light", dark: "Dark", toLight: "Switch to light mode", toDark: "Switch to dark mode",
   account: "My account", signIn: "Sign in", notSaved: "That was not saved. Please check your connection and try again.",
-  explore: "Explore", about: "About", privacy: "Privacy", terms: "Terms", footerLinks: (title: string) => `${title} links`,
+  about: "About", privacy: "Privacy", terms: "Terms", footerLinks: (title: string) => `${title} links`,
   fanMade: "Fan-made. Not affiliated with any artist or agency.",
   fanMadeSample: (group: string, agency: string) => `Fan-made sample. Not affiliated with ${group} or ${agency}.`,
 
@@ -158,7 +158,7 @@ export const en = {
   care: "What we care about",
   promises: [
     ["Honest votes.", "Every count starts at zero, and each person gets one vote per group."],
-    ["Respect for the members.", "We share facts and say where they came from. No rumors and no private lives."],
+    ["Respect for the members.", "We stick to the facts. No rumors and no private lives."],
     ["Room for everyone.", "You can look around and collect without an account, and there are no ads."],
   ],
   partOf: "Chouchou is part of Anthracite Systems.",

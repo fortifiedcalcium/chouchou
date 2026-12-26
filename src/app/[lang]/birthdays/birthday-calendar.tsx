@@ -38,7 +38,7 @@ function Month({ today, shown, onMove }: { today: Date; shown: Date; onMove: (to
       </div>
       <div className="calendar-grid">
         {[...t.weekdays].map((d, i) => <span key={i} aria-hidden="true" className="weekday">{d}</span>)}
-        {Array.from({ length: 42 }, (_, i) => {
+        {Array.from({ length: Math.ceil((blanks + days) / 7) * 7 }, (_, i) => {
           const day = i - blanks + 1;
           if (day < 1 || day > days) return <span key={i} className="day" />;
           const who = everyone.filter(({ member: m }) => m.born.month === month + 1 && m.born.day === day);
