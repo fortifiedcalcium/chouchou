@@ -7,8 +7,12 @@ export type FactEdit = { about: string; en: string; lang: Lang; old: string; now
 export const FACT = "Fact";
 export const LONGEST_FACT = 400;
 export const MOST_EDITS = 400;
-/** The birthday also runs the countdown, the calendar and the cheers, and a YouTube name does not tell its address. These change only in the files. */
-export const LOCKED = ["Birthday", "Zodiac sign", "YouTube"];
+/** The birthday also runs the countdown, the calendar, the cheers and the greetings, so it goes into the files, by itself (birth-store.ts). */
+export const BIRTHDAY = "Birthday";
+/** Follows the birthday, so nobody writes it. */
+export const ZODIAC = "Zodiac sign";
+/** A YouTube name does not tell its address. These change only in the files. */
+export const LOCKED = [ZODIAC, "YouTube"];
 
 /** From the name of a language, as a suggestion has it. */
 export const langOf = (name: string) => LANGS.find((l) => LANG_NAMES[l] === name);

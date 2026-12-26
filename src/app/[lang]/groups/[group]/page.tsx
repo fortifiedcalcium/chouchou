@@ -6,6 +6,7 @@ import { GroupShowcase } from "@/components/group-showcase";
 import { Keeper } from "@/components/keeper";
 import { PageExtra } from "@/components/page-extra";
 import { pageMetadata } from "@/components/shell";
+import { Thanks } from "@/components/thanks";
 import { ButtonLink, Icon } from "@/components/ui";
 import { groups } from "@/lib/data";
 import { factsAboutGroup } from "@/lib/facts";
@@ -38,6 +39,7 @@ export default async function GroupPage({ params }: Props) {
         <FactList title={t.aboutName(group.name)} facts={factsAboutGroup(lang, group)} about={group.slug} />
         <PageExtra about={group.slug} name={group.name} />
         <Keeper group={group.slug} name={group.name} />
+        <Thanks about={group.slug} />
       </GroupShowcase>
     </main>
   );

@@ -4,6 +4,8 @@ import { readChange } from "@/lib/changes";
 import { saveEdit } from "@/lib/fact-store";
 import { langOf, LOCKED } from "@/lib/fact-edits";
 import { deleteWaiting, readWaiting, storePhoto } from "@/lib/photo-store";
+import { aboutOfSlot } from "@/lib/page-rules";
+import { helped } from "@/lib/thanks";
 import { isSlot } from "@/lib/team-rules";
 
 export const dynamic = "force-dynamic";
@@ -29,7 +31,7 @@ export async function POST(request: Request) {
   if (refusal) return refusal;
   const body = (await request.json().catch(() => null)) as { id?: unknown; use?: unknown } | null;
   if (typeof body?.id !== "string" || typeof body.use !== "boolean") return fail(400, "That could not be saved.");
-  const found = await env.DB.prepare("SELECT id, kind, about, text FROM suggestions WHERE id = ? AND state = 'waiting'").bind(body.id).first<{ id: string; kind: string; about: string; text: string }>();
+  const found = await env.DB.prepare("SELECT id, kind, about, text, user_id FROM suggestions WHERE id = ? AND state = 'waiting'").bind(body.id).first<{ id: string; kind: string; about: string; text: string; user_id: string }>();
   if (!found) return fail(404, "That one was already answered.");
   if (found.kind === "photo" && body.use) {
     const files = await readWaiting(env, found.id);
@@ -42,7 +44,11 @@ export async function POST(request: Request) {
     const problem = await saveEdit(env, { ...change, about: found.about, lang: langOf(change.page) });
     if (problem) return problem;
   }
-  await env.DB.prepare("UPDATE suggestions SET state = ?, bytes = 0 WHERE id = ?").bind(body.use ? "used" : "no", found.id).run();
+  const page = found.kind === "photo" ? aboutOfSlot(found.about) : found.about;
+  await env.DB.batch([
+    env.DB.prepare("UPDATE suggestions SET state = ?, bytes = 0 WHERE id = ?").bind(body.use ? "used" : "no", found.id),
+    ...(body.use && page ? [helped(env, found.user_id, page)] : []),
+  ]);
   if (found.kind === "photo") await deleteWaiting(env, [found.id]);
   return Response.json({ id: found.id }, NOT_STORED);
 }

@@ -11,12 +11,13 @@ const NOT_YOURS = { error: "This is not part of your role." };
 
 async function load(env: CloudflareEnv, userId: string, role: Team["role"]): Promise<Team> {
   if (role === "moderator") return { role, names: await loadNames(env) };
-  const [{ results: sent }, adoption, { results: credits }] = await Promise.all([
+  const [{ results: sent }, adoption, { results: credits }, helper] = await Promise.all([
     env.DB.prepare("SELECT id, kind, about, text, source, state, sent_at AS sentAt FROM suggestions WHERE user_id = ? ORDER BY sent_at DESC LIMIT 200").bind(userId).all<Suggestion>(),
     adoptionOf(env, userId),
     env.DB.prepare("SELECT about, kind, item FROM page_credits WHERE user_id = ?").bind(userId).all<Credit>(),
+    env.DB.prepare("SELECT credit FROM helpers WHERE user_id = ?").bind(userId).first<{ credit: number }>(),
   ]);
-  return { role, sent, adoption, credits };
+  return { role, sent, adoption, credits, named: helper?.credit === 1 };
 }
 
 /** What your role needs: nicknames for a moderator, your own suggestions and milestones for a contributor. */
@@ -28,14 +29,14 @@ export async function GET(request: Request) {
   return role ? reply(await load(env, user.id, role)) : reply(NOT_YOURS, 403);
 }
 
-/** Moderators send { id, hidden }. Contributors send { kind, about, text, source }. */
+/** Moderators send { id, hidden }. Contributors send { kind, about, text, source }, or { named } to say whether pages may thank them by nickname. */
 export async function POST(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getWriter(request, env);
   if (user instanceof Response) return user;
   const role = await roleOf(env, user.id);
   if (!role) return reply(NOT_YOURS, 403);
-  const body = (await request.json().catch(() => null)) as { id?: unknown; hidden?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { id?: unknown; hidden?: unknown; named?: unknown } | null;
 
   if (role === "moderator") {
     if (typeof body?.id !== "string" || typeof body.hidden !== "boolean") return reply(NOT_YOURS, 403);
@@ -43,6 +44,8 @@ export async function POST(request: Request) {
       ? env.DB.prepare("INSERT INTO hidden_fans (user_id, by_user) SELECT user_id, ?2 FROM fans WHERE user_id = ?1 ON CONFLICT DO NOTHING").bind(body.id, user.id)
       : env.DB.prepare("DELETE FROM hidden_fans WHERE user_id = ? AND by_user IS NOT NULL").bind(body.id)
     ).run();
+  } else if (typeof body?.named === "boolean") {
+    await env.DB.prepare("UPDATE helpers SET credit = ? WHERE user_id = ?").bind(body.named ? 1 : 0, user.id).run();
   } else {
     const idea = cleanIdea(body);
     if (!idea) return reply({ error: "That could not be saved." }, 400);

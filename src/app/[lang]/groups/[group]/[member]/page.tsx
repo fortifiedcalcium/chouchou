@@ -10,6 +10,7 @@ import { PageExtra } from "@/components/page-extra";
 import { Frame, Photo } from "@/components/photo";
 import { pageMetadata } from "@/components/shell";
 import { SwipeRow } from "@/components/swipe-row";
+import { Thanks } from "@/components/thanks";
 import { ButtonLink, Icon } from "@/components/ui";
 import { everyone, memberHref, memberId, memberSlot } from "@/lib/data";
 import { factsAboutMember } from "@/lib/facts";
@@ -87,6 +88,7 @@ export default async function MemberPage({ params }: Props) {
       <CheerBox id={about} name={m.name} born={m.born} />
       <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} about={about} />
       <PageExtra about={about} name={m.name} />
+      <Thanks about={about} />
     </main>
   );
 }

@@ -1,5 +1,6 @@
 import { reply } from "./auth";
-import { cleanAccount, FACT, LOCKED, LONGEST_FACT, MOST_EDITS, oneLine, withEdit, type FactEdit } from "./fact-edits";
+import { saveBirth } from "./birth-store";
+import { BIRTHDAY, cleanAccount, FACT, LOCKED, LONGEST_FACT, MOST_EDITS, oneLine, withEdit, type FactEdit } from "./fact-edits";
 import { isLang, type Lang } from "./i18n/lang";
 import { words } from "./i18n/words";
 import { pageItems } from "./page-details";
@@ -17,6 +18,7 @@ export async function saveEdit(env: CloudflareEnv, x: unknown): Promise<Response
   const o = (typeof x === "object" && x !== null ? x : {}) as Record<string, unknown>;
   const { about, lang, en } = o;
   if (!isAbout(about) || typeof lang !== "string" || !isLang(lang) || typeof en !== "string" || typeof o.old !== "string" || typeof o.now !== "string") return reply({ error: "That could not be saved." }, 400);
+  if (en === BIRTHDAY) return saveBirth(env, about, o.now);
   if (LOCKED.includes(en)) return reply({ error: "This one is used in more places, so it cannot be changed here. Ask Claude to change it." }, 400);
   const old = oneLine(o.old);
   let now = oneLine(o.now);

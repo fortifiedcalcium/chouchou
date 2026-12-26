@@ -28,6 +28,8 @@ export const newAlbum = (): Album => ({ id: crypto.randomUUID().slice(0, 8), tit
 const mainSlots = new Map([...groups.map((g): [string, string] => [g.slug, groupSlot(g)]), ...everyone.map(({ group, member }): [string, string] => [memberId(group, member), memberSlot(group, member)])]);
 export const isAbout = (x: unknown): x is string => typeof x === "string" && mainSlots.has(x);
 /** The page's own photo space, the same one the page has always had. */
+/** The page a photo space belongs to. */
+export const aboutOfSlot = (slot: string) => [...mainSlots, ...covers].find(([, s]) => s === slot)?.[0];
 export const mainSlot = (about: string) => mainSlots.get(about)!;
 const covers = new Map(groups.map((g) => [g.slug, coverSlot(g)]));
 /** The space for the cover of a group's latest release. Members have none. */

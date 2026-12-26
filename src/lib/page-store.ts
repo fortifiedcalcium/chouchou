@@ -1,6 +1,7 @@
 import { reply } from "./auth";
 import { deleteFiles, deleteWaiting, put, readPhoto, TOO_LARGE, USED, waitingKey } from "./photo-store";
 import { albumSlot, cleanPage, isAbout, isPhotoId, LIMITS, newPhotos, pageProblem, withoutPhotos, type DraftRow, type PageContent, type PageWork, type SentPage } from "./page-rules";
+import { helped } from "./thanks";
 import { creditsFor } from "./milestone-rules";
 import { MAX_TOTAL, photoKey, SIZES, START } from "./photo-rules";
 
@@ -110,6 +111,7 @@ async function postDraft(env: CloudflareEnv, draft: Row) {
       env.DB.prepare(
         "INSERT OR IGNORE INTO page_credits (user_id, about, kind, item) SELECT ?1, json_extract(value, '$.about'), json_extract(value, '$.kind'), json_extract(value, '$.item') FROM json_each(?2) WHERE ?1 IS NOT NULL",
       ).bind(draft.user_id, JSON.stringify(credits)),
+      helped(env, draft.user_id, about),
     ]);
   } catch (error) {
     await undo();

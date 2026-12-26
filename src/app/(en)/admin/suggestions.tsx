@@ -121,7 +121,7 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
 
   return (
     <>
-      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. A whole page goes on the site when you press Post to the site; Not yet sends it back to its writer, who keeps the draft. Changes to facts on a page go on the site too, in their own language. Everything else, such as a birthday or a mistake elsewhere on the site, you accept here and then ask Claude to make.</p>
+      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. A whole page goes on the site when you press Post to the site; Not yet sends it back to its writer, who keeps the draft. Changes to facts on a page go on the site too, in their own language. A birthday goes on by itself too, everywhere on the site, within about an hour. Anything else, such as a mistake elsewhere on the site, you accept here and then ask Claude to make.</p>
       <p role="alert" className="is-problem">{problem}</p>
       <div role="status">{byHand > 0 && <p className="admin-intro"><b>Accepted, but not on the site yet. Ask Claude: “Put the accepted changes on the site”.</b></p>}</div>
       {rows?.length === 0 && pages?.length === 0 && <p className="admin-intro">Nothing is waiting.</p>}

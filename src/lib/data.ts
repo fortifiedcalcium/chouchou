@@ -1,4 +1,7 @@
 import type { Animal } from "@/components/art";
+// With .ts, because the scripts for GitHub read this file without the site around it.
+import { signOf } from "./birth-rules.ts";
+import { births } from "./births.ts";
 
 // Groups and members. To add a group, copy one below: its page, stickers, poll, birthdays and photo spaces follow.
 // Leave out anything that is not known. Never guess a fact.
@@ -56,7 +59,7 @@ const crew = (facts: Record<string, Facts>): Member[] =>
 
 const korea = "South Korea";
 
-export const groups: Group[] = [
+const listed: Group[] = [
   {
     slug: "blackpink", name: "BLACKPINK", ring: "var(--pink)", tint: "var(--tint-pink)",
     about: "Four members, debuted on August 8, 2016. Their fans are called BLINK.",
@@ -229,6 +232,13 @@ export const groups: Group[] = [
     }),
   },
 ];
+
+/** With the birthdays the owner accepted on the site. The zodiac sign follows the date. */
+const withBirth = (id: string, m: Member): Member => {
+  const [year, month, day] = births[id]?.split("-").map(Number) ?? [];
+  return year ? { ...m, born: { year, month, day }, zodiac: signOf(births[id]) } : m;
+};
+export const groups: Group[] = listed.map((g) => ({ ...g, members: g.members.map((m) => withBirth(`${g.slug}/${m.slug}`, m)) }));
 
 export const everyone = groups.flatMap((group) => group.members.map((member) => ({ group, member })));
 

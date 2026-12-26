@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
 import { memberId } from "@/lib/data";
 import { LANG_NAMES, LANGS, type Lang } from "@/lib/i18n/lang";
 import { groupsIn } from "@/lib/i18n/names";
@@ -39,7 +39,7 @@ const slugOf = (about: string) => about.split("/")[0];
 const showBox = (box: HTMLElement | null) => box?.scrollIntoView({ block: "start" });
 
 /** Write a text, choose photos and list albums for a group or a member. `facts` is where changes to what is on the page already go. A draft first, on the site only when it is ready. */
-export function PageEditor({ desk, facts }: { desk: Desk; facts: FactsDesk }) {
+export function PageEditor({ desk, facts, children }: { desk: Desk; facts: FactsDesk; children?: ReactNode }) {
   const lang = useLang();
   const t = useWords();
   const groups = groupsIn(lang);
@@ -75,6 +75,7 @@ export function PageEditor({ desk, facts }: { desk: Desk; facts: FactsDesk }) {
   return (
     <>
       <p className={desk.by === "owner" ? "admin-intro" : undefined}>{desk.by === "owner" ? "Write a text and add photos and albums for a group or a member. Save a draft as often as you like: visitors see nothing until you press Post to the site." : t.pageIntro}</p>
+      {children}
       {drafts.length > 0 && (
         <section className="page-drafts" aria-label={t.pageDrafts}>
           <h2 className="subtitle">{t.pageDrafts}</h2>

@@ -25,6 +25,20 @@ async function ask(body?: object): Promise<Team | null> {
   return response.json();
 }
 
+/** Whether the pages someone helps with may thank them by nickname. */
+function Named({ on, onChange }: { on: boolean; onChange: (on: boolean) => Promise<void> }) {
+  const t = useWords();
+  const [busy, setBusy] = useState(false);
+  const [problem, setProblem] = useState("");
+  return (
+    <div className="credit on-team">
+      <label className="apply-adult"><input type="checkbox" disabled={busy} aria-describedby="named-hint" checked={on} onChange={(e) => { setBusy(true); setProblem(""); onChange(e.target.checked).catch(() => setProblem(t.didNotWork)).finally(() => setBusy(false)); }} />{t.creditMe}</label>
+      <p id="named-hint" className="muted">{t.creditMeHint}</p>
+      <p role="alert" className="account-problem">{problem}</p>
+    </div>
+  );
+}
+
 /** The workplace of moderators and contributors. Each sees only what their role needs. */
 export function TeamPage() {
   const lang = useLang();
@@ -55,7 +69,7 @@ export function TeamPage() {
       <Workspace role={t.roles[team.role][0]} tools={tools} open={view} onOpen={setView}>
         {view === "chat" ? <TeamChat where="/api/team/chat" />
           : team.role === "moderator" ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
-          : view === "pages" ? <PageEditor desk={DESK} facts={{ by: "contributor", sent: team.sent, onSent: async () => setTeam(await ask()) }} />
+          : view === "pages" ? <PageEditor desk={DESK} facts={{ by: "contributor", sent: team.sent, onSent: async () => setTeam(await ask()) }}><Named on={team.named} onChange={async (named) => setTeam(await during(ask({ named })))} /></PageEditor>
           : view === "miles" ? <Milestones adoption={team.adoption} credits={team.credits} />
           : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} />}
       </Workspace>

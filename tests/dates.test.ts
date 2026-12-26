@@ -2,6 +2,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { calendarFile, googleLink } from "@/lib/calendar-file";
+import { readBirth, signOf } from "@/lib/birth-rules";
+import { births } from "@/lib/births";
 import { everyone, findGroup, memberId } from "@/lib/data";
 import { daysBetween, firstOf, nextBirthdays } from "@/lib/dates";
 import { LANGS } from "@/lib/i18n/lang";
@@ -71,5 +73,15 @@ test("the page itself finds the same group of the week as the site's code", () =
       new Function("document", "Date", turnScript)(document, { now: () => now });
       assert.equal(shown, built === right);
     }
+  }
+});
+
+test("a birthday from the site is a real, full date, and its sign follows", () => {
+  for (const x of ["December 4, 2004", "2004-12-04", " december 4 2004 "]) assert.equal(readBirth(x), "2004-12-04", x);
+  for (const x of ["December 4", "February 30, 2004", "2004-13-01", "Smarch 1, 2004", "May 1, 1890", "January 1, 2999", "", null, "2004-12-04; x"]) assert.equal(readBirth(x), null, String(x));
+  assert.deepEqual(["2000-01-19", "2000-01-20", "2000-12-21", "2000-12-22", "2000-12-31"].map(signOf), ["Capricorn", "Aquarius", "Sagittarius", "Capricorn", "Capricorn"]);
+  for (const [id, born] of Object.entries(births)) {
+    const found = everyone.find(({ group, member }) => memberId(group, member) === id);
+    assert.ok(found && readBirth(born) === born, id);
   }
 });

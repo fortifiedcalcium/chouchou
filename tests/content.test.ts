@@ -1,6 +1,7 @@
 // Groups, members, facts and words: nothing missing, nothing that contradicts itself, the same in every language.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { signOf } from "@/lib/birth-rules";
 import { everyone, groups, memberId, photoSlots } from "@/lib/data";
 import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
 import { socials } from "@/lib/social";
@@ -29,12 +30,7 @@ test("birthdays are real days", () => {
 });
 
 test("zodiac signs fit the birthdays", () => {
-  // The last day of each sign. The change can fall a day earlier or later, depending on the year.
-  const signs: [string, number, number][] = [["Capricorn", 1, 19], ["Aquarius", 2, 18], ["Pisces", 3, 20], ["Aries", 4, 19], ["Taurus", 5, 20], ["Gemini", 6, 20], ["Cancer", 7, 22], ["Leo", 8, 22], ["Virgo", 9, 22], ["Libra", 10, 22], ["Scorpio", 11, 21], ["Sagittarius", 12, 21], ["Capricorn", 12, 31]];
-  const signOn = (time: number) => {
-    const d = new Date(time);
-    return signs.find(([, m, last]) => d.getUTCMonth() + 1 < m || (d.getUTCMonth() + 1 === m && d.getUTCDate() <= last))![0];
-  };
+  const signOn = (time: number) => signOf(new Date(time).toISOString().slice(0, 10));
   for (const { group, member } of everyone) {
     assert.equal(!member.zodiac, !member.born, `${memberId(group, member)}: a sign needs its birthday`);
     if (!member.born || !member.zodiac) continue;

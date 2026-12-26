@@ -1,0 +1,29 @@
+# Puts birthdays the owner accepted on /admin in the site's files. Cloudflare then publishes them. See scripts/take-births.mjs.
+name: Accepted birthdays
+on:
+  schedule:
+    - cron: "9,39 * * * *" # GitHub often starts a little later than this
+  workflow_dispatch:
+permissions:
+  contents: write # To save the one file
+concurrency: births
+jobs:
+  take:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/take-births.mjs
+      - id: look
+        run: git diff --quiet -- src/lib/births.ts || echo "new=true" >> "$GITHUB_OUTPUT"
+      - if: steps.look.outputs.new == 'true'
+        run: npm ci --ignore-scripts && npm test
+      - if: steps.look.outputs.new == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Birthdays accepted on the site" -- src/lib/births.ts
+          git push origin HEAD:main
