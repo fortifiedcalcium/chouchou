@@ -19,4 +19,10 @@ interface CloudflareEnv {
   BETTER_AUTH_SECRET?: string;
   GOOGLE_CLIENT_ID?: string;
   GOOGLE_CLIENT_SECRET?: string;
+  /** The Gmail account that sends welcome emails, and its app password. */
+  GMAIL_ADDRESS?: string;
+  GMAIL_APP_PASSWORD?: string;
+}
+declare module "cloudflare:sockets" {
+  export function connect(address: { hostname: string; port: number }, options: { secureTransport: "on"; allowHalfOpen: boolean }): { readable: ReadableStream<Uint8Array>; writable: WritableStream<Uint8Array>; close(): Promise<void> };
 }

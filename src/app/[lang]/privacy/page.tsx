@@ -48,7 +48,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Cloudflare Web Analytics counts visits, with or without an account, so we know which pages people like. It notes the page, how fast it loaded, the country, the kind of device and browser, and the site that led you here. It uses no cookies and does not try to recognize you. Cloudflare discards your IP address after receiving the count. We see only totals, and we do not connect them to your account.</p>
 
       <h2 className="subtitle">Who else is involved</h2>
-      <p>We do not sell your information or share it for advertising. Google handles the sign-in. Cloudflare runs the site and stores its data for us. Like any web host, it handles technical details of each visit, such as your IP address, and we can see short-lived technical logs to fix problems.</p>
+      <p>We do not sell your information or share it for advertising. Google handles the sign-in, and Gmail delivers our welcome email if you join the team. Cloudflare runs the site and stores its data for us. Like any web host, it handles technical details of each visit, such as your IP address, and we can see short-lived technical logs to fix problems.</p>
 
       <h2 className="subtitle">Deleting your data</h2>
       <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card, friends, application, team role, what you sent or drafted as a contributor, and your team chat messages are removed from the site right away. Photos and facts we already accepted stay on the site. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
@@ -93,7 +93,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>어떤 페이지가 인기 있는지 알기 위해, 계정이 있든 없든 Cloudflare Web Analytics로 방문 수를 세요. 방문한 페이지, 열리는 속도, 국가, 기기와 브라우저 종류, 어느 사이트에서 왔는지를 기록해요. 쿠키를 쓰지 않고, 누구인지 알아내려고 하지 않아요. Cloudflare는 기록을 받은 뒤 IP 주소를 버려요. 저희는 합계만 볼 수 있고, 계정과 연결하지 않아요.</p>
 
       <h2 className="subtitle">함께하는 회사</h2>
-      <p>저희는 정보를 팔거나 광고 목적으로 공유하지 않아요. 로그인은 Google이 처리해요. 사이트 운영과 데이터 보관은 Cloudflare가 맡아요. 다른 웹 호스팅 회사처럼 Cloudflare도 IP 주소 등 방문에 관한 기술 정보를 처리하고, 저희는 문제를 고치기 위해 짧은 기간만 남는 기술 기록을 볼 수 있어요.</p>
+      <p>저희는 정보를 팔거나 광고 목적으로 공유하지 않아요. 로그인은 Google이 처리하고, 팀에 합류하면 보내 드리는 환영 이메일은 Gmail로 보내요. 사이트 운영과 데이터 보관은 Cloudflare가 맡아요. 다른 웹 호스팅 회사처럼 Cloudflare도 IP 주소 등 방문에 관한 기술 정보를 처리하고, 저희는 문제를 고치기 위해 짧은 기간만 남는 기술 기록을 볼 수 있어요.</p>
 
       <h2 className="subtitle">데이터 삭제</h2>
       <p><Link href="/account">내 계정</Link>에서 ‘내 계정 삭제’를 누르세요. 이름, 이메일, 선택한 내용, 투표, 응원, 팬 카드, 친구, 지원서, 팀 역할, 기여자로서 보내거나 임시 저장한 자료, 팀 채팅 메시지가 사이트에서 바로 삭제돼요. 이미 채택된 사진과 정보는 사이트에 남아요. 자동 백업에는 최대 30일 동안 사본이 남을 수 있어요. Google 계정의 연결된 앱 목록에서 Chouchou를 삭제할 수도 있어요.</p>
@@ -138,7 +138,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>どのページが人気かを知るために、アカウントの有無にかかわらず、Cloudflare Web Analyticsで訪問数を数えます。見たページ、表示の速さ、国、端末とブラウザの種類、どのサイトから来たかを記録します。Cookieは使わず、あなたが誰かを特定しようとすることもありません。Cloudflareは、記録を受け取ったあとIPアドレスを破棄します。私たちに見えるのは合計だけで、アカウントとは結び付けません。</p>
 
       <h2 className="subtitle">関係する会社</h2>
-      <p>情報を販売したり、広告のために共有したりすることはありません。ログインはGoogleが処理します。サイトの運用とデータの保管はCloudflareが行います。ほかのウェブホスティングと同じように、CloudflareはIPアドレスなど訪問に関する技術的な情報を処理します。私たちは問題を直すために、短期間だけ残る技術的な記録を見ることがあります。</p>
+      <p>情報を販売したり、広告のために共有したりすることはありません。ログインはGoogleが処理し、チームに加わった方への歓迎メールはGmailで送ります。サイトの運用とデータの保管はCloudflareが行います。ほかのウェブホスティングと同じように、CloudflareはIPアドレスなど訪問に関する技術的な情報を処理します。私たちは問題を直すために、短期間だけ残る技術的な記録を見ることがあります。</p>
 
       <h2 className="subtitle">データの削除</h2>
       <p><Link href="/account">マイアカウント</Link>を開き、「アカウントを削除」を選んでください。名前、メールアドレス、選んだ内容、投票、応援、ファンカード、友だち、応募内容、チームでの役割、協力スタッフとして送ったものや下書き、チームチャットのメッセージがサイトからすぐに削除されます。すでに採用した写真と情報はサイトに残ります。自動バックアップには、最長30日間コピーが残ることがあります。Googleアカウントの接続済みアプリからChouchouを削除することもできます。</p>
@@ -183,7 +183,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Binibilang ng Cloudflare Web Analytics ang mga pagbisita, may account man o wala, para malaman namin kung aling mga page ang gusto ng mga tao. Itinatala nito ang page, kung gaano ito kabilis nag-load, ang bansa, ang uri ng device at browser, at ang site na nagdala sa iyo rito. Hindi ito gumagamit ng cookies at hindi ka nito sinusubukang kilalanin. Itinatapon ng Cloudflare ang IP address mo pagkatapos matanggap ang bilang. Kabuuan lang ang nakikita namin, at hindi namin ito iniuugnay sa account mo.</p>
 
       <h2 className="subtitle">Sino pa ang kasangkot</h2>
-      <p>Hindi namin ibinebenta ang impormasyon mo o ibinabahagi para sa advertising. Google ang humahawak sa pag-sign in. Cloudflare ang nagpapatakbo ng site at nag-iimbak ng data nito para sa amin. Gaya ng anumang web host, humahawak ito ng mga teknikal na detalye ng bawat pagbisita, gaya ng IP address mo, at nakakakita kami ng mga teknikal na log na panandalian lang para ayusin ang mga problema.</p>
+      <p>Hindi namin ibinebenta ang impormasyon mo o ibinabahagi para sa advertising. Google ang humahawak sa pag-sign in, at Gmail ang naghahatid ng welcome email namin kung sasali ka sa team. Cloudflare ang nagpapatakbo ng site at nag-iimbak ng data nito para sa amin. Gaya ng anumang web host, humahawak ito ng mga teknikal na detalye ng bawat pagbisita, gaya ng IP address mo, at nakakakita kami ng mga teknikal na log na panandalian lang para ayusin ang mga problema.</p>
 
       <h2 className="subtitle">Pagbura ng data mo</h2>
       <p>Buksan ang <Link href="/account">account mo</Link> at piliin ang Burahin ang account ko. Agad na aalisin sa site ang pangalan mo, email, mga pinili, boto, cheer, fan card, kaibigan, application, papel sa team, ang mga ipinadala o nasa draft mo bilang contributor at ang mga mensahe mo sa chat ng team. Mananatili sa site ang mga larawan at impormasyong tinanggap na namin. Puwedeng manatili ang mga kopya sa automatic backup nang hanggang 30 araw. Puwede mo ring alisin ang Chouchou sa mga konektadong app sa Google account mo.</p>
@@ -228,7 +228,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Cloudflare Web Analytics menghitung kunjungan, dengan atau tanpa akun, supaya kami tahu halaman mana yang disukai. Yang dicatat adalah halamannya, seberapa cepat dimuat, negara, jenis perangkat dan browser, dan situs yang membawamu ke sini. Layanan ini tidak memakai cookie dan tidak mencoba mengenalimu. Cloudflare membuang alamat IP-mu setelah menerima hitungan itu. Kami hanya melihat jumlah total, dan tidak menghubungkannya dengan akunmu.</p>
 
       <h2 className="subtitle">Siapa lagi yang terlibat</h2>
-      <p>Kami tidak menjual informasimu atau membagikannya untuk iklan. Google menangani proses masuk. Cloudflare menjalankan situs dan menyimpan datanya untuk kami. Seperti layanan hosting lain, Cloudflare menangani detail teknis setiap kunjungan, seperti alamat IP-mu, dan kami bisa melihat catatan teknis berumur pendek untuk memperbaiki masalah.</p>
+      <p>Kami tidak menjual informasimu atau membagikannya untuk iklan. Google menangani proses masuk, dan Gmail mengirimkan email sambutan kami kalau kamu bergabung dengan tim. Cloudflare menjalankan situs dan menyimpan datanya untuk kami. Seperti layanan hosting lain, Cloudflare menangani detail teknis setiap kunjungan, seperti alamat IP-mu, dan kami bisa melihat catatan teknis berumur pendek untuk memperbaiki masalah.</p>
 
       <h2 className="subtitle">Menghapus datamu</h2>
       <p>Buka <Link href="/account">akunmu</Link> dan pilih Hapus akun saya. Nama, email, pilihan, vote, dukungan, kartu fan, teman, lamaran, peran di tim, apa yang kamu kirim atau simpan sebagai draf sebagai kontributor, dan pesanmu di chat tim langsung dihapus dari situs. Foto dan fakta yang sudah kami terima tetap ada di situs. Salinan di cadangan otomatis bisa bertahan sampai 30 hari. Kamu juga bisa menghapus Chouchou dari aplikasi yang terhubung di akun Google-mu.</p>
@@ -273,7 +273,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Cloudflare Web Analytics cuenta las visitas, con o sin cuenta, para que sepamos qué páginas gustan. Anota la página, lo rápido que cargó, el país, el tipo de dispositivo y navegador, y el sitio que te trajo aquí. No usa cookies y no intenta reconocerte. Cloudflare descarta tu dirección IP después de recibir el dato. Solo vemos totales y no los relacionamos con tu cuenta.</p>
 
       <h2 className="subtitle">Quién más participa</h2>
-      <p>No vendemos tu información ni la compartimos para publicidad. Google se encarga del inicio de sesión. Cloudflare hace funcionar el sitio y guarda sus datos por nosotros. Como cualquier servicio de alojamiento, maneja detalles técnicos de cada visita, como tu dirección IP, y nosotros podemos ver registros técnicos de corta duración para arreglar problemas.</p>
+      <p>No vendemos tu información ni la compartimos para publicidad. Google se encarga del inicio de sesión, y Gmail entrega nuestro correo de bienvenida si te unes al equipo. Cloudflare hace funcionar el sitio y guarda sus datos por nosotros. Como cualquier servicio de alojamiento, maneja detalles técnicos de cada visita, como tu dirección IP, y nosotros podemos ver registros técnicos de corta duración para arreglar problemas.</p>
 
       <h2 className="subtitle">Eliminar tus datos</h2>
       <p>Abre <Link href="/account">tu cuenta</Link> y elige Eliminar mi cuenta. Tu nombre, correo, elecciones, votos, ánimos, tarjeta de fan, amistades, solicitud, papel en el equipo, lo que enviaste o guardaste al colaborar y tus mensajes en el chat del equipo se quitan del sitio de inmediato. Las fotos y los datos que ya aceptamos se quedan en el sitio. Puede haber copias en las copias de seguridad automáticas hasta 30 días. También puedes quitar Chouchou de las aplicaciones conectadas en tu cuenta de Google.</p>
@@ -318,7 +318,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Cloudflare Web Analytics compte les visites, avec ou sans compte, pour que nous sachions quelles pages plaisent. Il note la page, sa vitesse de chargement, le pays, le type d’appareil et de navigateur, et le site qui t’a amené ici. Il n’utilise pas de cookies et n’essaie pas de te reconnaître. Cloudflare efface ton adresse IP après avoir reçu le compte. Nous voyons seulement des totaux, et nous ne les relions pas à ton compte.</p>
 
       <h2 className="subtitle">Qui d’autre participe</h2>
-      <p>Nous ne vendons pas tes informations et ne les partageons pas pour la publicité. Google s’occupe de la connexion. Cloudflare fait fonctionner le site et stocke ses données pour nous. Comme tout hébergeur, il traite les détails techniques de chaque visite, comme ton adresse IP, et nous pouvons voir des journaux techniques de courte durée pour régler des problèmes.</p>
+      <p>Nous ne vendons pas tes informations et ne les partageons pas pour la publicité. Google s’occupe de la connexion, et Gmail transmet notre e-mail de bienvenue si tu rejoins l’équipe. Cloudflare fait fonctionner le site et stocke ses données pour nous. Comme tout hébergeur, il traite les détails techniques de chaque visite, comme ton adresse IP, et nous pouvons voir des journaux techniques de courte durée pour régler des problèmes.</p>
 
       <h2 className="subtitle">Supprimer tes données</h2>
       <p>Ouvre <Link href="/account">ton compte</Link> et choisis Supprimer mon compte. Ton nom, ton e-mail, tes choix, votes, encouragements, carte de fan, amis, candidature, rôle dans l’équipe, tes envois et brouillons, et tes messages dans le chat de l’équipe sont retirés du site tout de suite. Les photos et les infos déjà acceptées restent sur le site. Des copies peuvent rester dans les sauvegardes automatiques jusqu’à 30 jours. Tu peux aussi retirer Chouchou des applis connectées dans ton compte Google.</p>

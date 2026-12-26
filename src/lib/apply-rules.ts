@@ -27,3 +27,6 @@ export function cleanApplication(x: unknown): Application | null {
   if (!role || !languages.length || (role === "contributor" && !helps.length) || why.length < WHY.min || why.length > WHY.max) return null;
   return { role, helps, languages, why };
 }
+
+/** What happened to the welcome email that was just sent. */
+export type Mailed = { to: string; sent: boolean };

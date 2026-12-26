@@ -1,4 +1,6 @@
 // The rules that protect fans, votes and the owner's uploads.
+import { sendMail, type Socket } from "@/lib/mail";
+import { welcomeEmail } from "@/lib/welcome";
 import { cleanMessage } from "@/lib/chat-rules";
 import { albumSlot, cleanPage, isAlbumSlot, newPhotos, pageProblem, withoutPhotos } from "@/lib/page-rules";
 import { plainText, readBlocks, writeBlocks } from "@/lib/rich-text";
@@ -165,4 +167,39 @@ test("text from the editor reads back the same, and stays text", () => {
 test("team messages are short and never empty", () => {
   assert.equal(cleanMessage("  Hi\r\n\n\n\nall "), "Hi\n\nall");
   for (const bad of ["", "  ", 5, null, "a".repeat(501)]) assert.equal(cleanMessage(bad), null);
+});
+
+test("the welcome email reaches Gmail in the right order, and a refusal is noticed", async () => {
+  const env = { GMAIL_ADDRESS: "site@gmail.com", GMAIL_APP_PASSWORD: "abcd efgh ijkl mnop" } as CloudflareEnv;
+  const mail = { to: "new@example.com", ...welcomeEmail("new@example.com", "contributor", "https://example.com") };
+  const fake = (signIn: string, said: string[]) => async (): Promise<Socket> => {
+    let out!: ReadableStreamDefaultController<Uint8Array>;
+    const answer = (text: string) => { for (const part of text.match(/[^]{1,7}/g)!) out.enqueue(new TextEncoder().encode(part)); };
+    return {
+      readable: new ReadableStream({ start(c) { out = c; answer("220 hello\r\n"); } }),
+      writable: new WritableStream({ write(bytes) {
+        const line = new TextDecoder().decode(bytes);
+        said.push(line);
+        const word = line.split(/[ \r]/)[0];
+        answer(word === "EHLO" ? "250-hi\r\n250-SIZE 100\r\n250 ok\r\n" : word === "AUTH" ? signIn : word === "DATA" ? "354 go\r\n" : word === "QUIT" ? "221 bye\r\n" : "250 ok\r\n");
+      } }),
+      close: async () => {},
+    };
+  };
+  const said: string[] = [];
+  assert.equal(await sendMail(env, mail, fake("235 ok\r\n", said)), true);
+  assert.deepEqual(said.map((l) => l.split(/[ \r]/)[0]), ["EHLO", "AUTH", "MAIL", "RCPT", "DATA", "From:", "QUIT"]);
+  assert.equal(atob(said[1].split(" ")[2]), "\0site@gmail.com\0abcdefghijklmnop");
+  const [head, body] = said[5].split("\r\n\r\n");
+  assert.match(head, /^To: <new@example.com>$/m);
+  assert.equal(atob(body.replace(/\r\n\.\r\n$/, "").replace(/\s/g, "")).replace(/\r/g, ""), mail.text);
+  const quiet = console.error;
+  console.error = () => {};
+  const refused: string[] = [];
+  assert.equal(await sendMail(env, mail, fake("535 no\r\n", refused)), false);
+  assert.equal(refused.length, 2);
+  console.error = quiet;
+  // Nothing is sent without the settings, or to an address that could add lines of its own.
+  assert.equal(await sendMail({} as CloudflareEnv, mail, fake("235 ok\r\n", [])), false);
+  assert.equal(await sendMail(env, { ...mail, to: "a@b.c>\r\nBcc: <d@e.f" }, fake("235 ok\r\n", [])), false);
 });

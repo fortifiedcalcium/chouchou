@@ -8,3 +8,6 @@ SITE_URL=http://localhost:3000
 BETTER_AUTH_SECRET=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
+# Welcome emails to new people on the team. Leave these empty to keep them off. The password is a Google app password, never the normal one.
+GMAIL_ADDRESS=
+GMAIL_APP_PASSWORD=
