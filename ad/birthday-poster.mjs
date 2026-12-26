@@ -37,14 +37,16 @@ const cake = `<svg class="cake" viewBox="0 0 220 230"><g stroke="#fff" stroke-wi
 await save(`birthday-${who.replace("/", "-")}`, {
   background: ring,
   headline: [`<small>HAPPY BIRTHDAY,</small>`, `${name.toUpperCase()}!`],
-  about: [`${date} · ${group}`, "Send a cheer on Chouchou today."],
+  about: [`${date} · ${group}`, "Send a cheer on mychouchou.pages.dev"],
   style: `
 .logo { width: 270px; margin-top: 44px; } h1 { font-size: ${name.length > 9 ? 110 : name.length > 6 ? 136 : 168}px; line-height: 165px; } h1 { margin-top: 0; } h1 small { display: inline-block; line-height: 1; margin-bottom: 6px; font-size: 76px; letter-spacing: -0.02em; }
-.about { font-size: 38px; font-weight: 700; margin-top: 18px; } .more { position: absolute; left: 0; right: 0; bottom: 168px; font-size: 34px; font-weight: 700; }
-.foot { height: 132px; padding-top: 0; } .features { display: none; } .end { margin-top: 32px; }
+.about { font-size: 38px; font-weight: 700; margin-top: 18px; } .more { position: absolute; left: 0; right: 0; bottom: 92px; font-size: 38px; font-weight: 700; }
+/* No white strip here: only the fan-made line stays, small, on the color. */
+.foot { height: auto; bottom: 44px; padding: 0; background: none; } .features, .url, .anthracite, .end br { display: none; } .end { display: block; margin: 0; color: inherit; font-size: 23px; text-align: center; }
+.art { position: absolute; inset: 0; transform: translateY(18px) scale(1.13); transform-origin: 540px 560px; }
 .bit, .cake, .seal, .who, .hat { position: absolute; overflow: visible; }
 .seal { left: 290px; top: 552px; width: 500px; } .who { left: 400px; top: 648px; width: 280px; } .who svg, .hat svg { display: block; width: 100%; height: auto; overflow: visible; } .eyes-open, .eyes-asleep { display: none; }
 .hat { left: 706px; top: 800px; width: 270px; transform: rotate(6deg); } .cake { left: 128px; top: 838px; width: 220px; }`,
-  picture: `${bits}<svg class="seal" viewBox="-12 -12 224 224"><path d="${SCALLOP_200}" fill="#fff200" stroke="#ffffff" stroke-width="10"/></svg><div class="who">${animal}</div>${cake}<div class="hat">${star}</div>`,
+  picture: `${bits}<div class="art"><svg class="seal" viewBox="-12 -12 224 224"><path d="${SCALLOP_200}" fill="#fff200" stroke="#ffffff" stroke-width="10"/></svg><div class="who">${animal}</div>${cake}<div class="hat">${star}</div></div>`,
   features: [],
 });

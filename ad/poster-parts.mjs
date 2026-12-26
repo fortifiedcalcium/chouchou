@@ -58,7 +58,7 @@ body { background: ${background}; }${style}</style>
 <h1>${headline.join("<br>")}</h1><p class="about">${about[0]}</p><p class="more">${about[1]}</p>${picture}
 ${call ? `<p class="call"><b>${call[0]}</b>${call[1]}</p>` : ""}
 <div class="foot"><div class="features">${features.map(([art, a, b]) => `<div>${art}<b>${a}</b><span>${b}</span></div>`).join("")}</div>
-<div class="end"><p>Fan-made. Not affiliated<br>with any artist or agency.</p><div class="url">${address}</div><div class="anthracite"></div></div></div></html>`);
+<div class="end"><p>Fan-made. Not affiliated <br>with any artist or agency.</p><div class="url">${address}</div><div class="anthracite"></div></div></div></html>`);
   const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
   await page.goto(pathToFileURL(`${temp}/${name}.html`).href);
   await page.evaluate(() => document.fonts.ready);
