@@ -53,6 +53,13 @@ export const groupFacts: Record<string, string[]> = {
     "Couleur officielle : Fearless Blue.",
     "Elles étaient six au départ et sont cinq depuis juillet 2022.",
   ],
+  xonara: [
+    "Premier groupe féminin de 1Z Entertainment, la société fondée par SB19.",
+    "Le nom sonne comme le mot sonar. Il rend hommage à l’héroïne philippine Melchora Aquino et au narra, l’arbre national des Philippines.",
+    "Débuts avec le single « TABI ».",
+    "Mélange pop, hip-hop, R&B et rock.",
+    "Dans la liste P-pop Class of 2026 de Billboard Philippines.",
+  ],
   bts: [
     "BTS est l’abréviation de Bangtan Sonyeondan. Depuis 2017, cela veut aussi dire « Beyond the Scene ».",
     "Débuts avec l’album « 2 Cool 4 Skool » et son single principal « No More Dream ».",
@@ -444,6 +451,36 @@ export const memberFacts: Record<string, string[]> = {
     "Aime regarder des prestations sur scène et des émissions culinaires.",
     "Ses chansons préférées d’IZ*ONE sont « Fiesta » et « Violeta ».",
     "A choisi le chat noir comme animal. Un de ses surnoms est Manchae.",
+  ],
+  "xonara/eurekah": [
+    "Était fan de SB19 avant de se former dans la même société.",
+    "Écrit des paroles en plus de rapper.",
+    "A le sens du détail, selon 1Z Entertainment.",
+  ],
+  "xonara/namie": [
+    "Repérée lors d’une recherche nationale de talents lancée en 2024.",
+    "Apporte au groupe une énergie joueuse et une voix puissante.",
+  ],
+  "xonara/megumi": [
+    "S’est fait remarquer en ligne avec une battle de danse à la fête de lancement de J2X.",
+    "Apporte au groupe un style inspiré du Y2K.",
+  ],
+  "xonara/ella": [
+    "A participé à la direction créative de « TABI », le premier single du groupe.",
+    "Est le pilier émotionnel du groupe, selon 1Z Entertainment.",
+  ],
+  "xonara/dominique": [
+    "Vient de la province de Surigao del Norte.",
+    "Apporte au groupe une voix R&B et un style décontracté.",
+  ],
+  "xonara/tin": [
+    "Coécrit les couplets de rap.",
+    "Est comme la grande sœur du groupe, selon 1Z Entertainment.",
+  ],
+  "xonara/lei": [
+    "Vient de la ville de Carcar, à Cebu.",
+    "S’est formée deux ans.",
+    "Apporte au groupe une voix R&B pleine d’âme.",
   ],
   "bts/rm": [
     "S’est appelé Rap Monster jusqu’en novembre 2017.",

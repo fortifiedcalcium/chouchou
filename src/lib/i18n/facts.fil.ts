@@ -53,6 +53,13 @@ export const groupFacts: Record<string, string[]> = {
     "Opisyal na kulay: Fearless Blue.",
     "Nagsimula sa anim na member, at lima na mula noong Hulyo 2022.",
   ],
+  xonara: [
+    "Unang girl group ng 1Z Entertainment, ang kompanyang itinatag ng SB19.",
+    "Kasintunog ng salitang sonar ang pangalan. Pagpupugay ito sa bayaning si Melchora Aquino at sa narra, ang pambansang puno ng Pilipinas.",
+    "Nag-debut sa single na “TABI”.",
+    "Pinaghahalo ang pop, hip-hop, R&B at rock.",
+    "Kasama sa listahang P-pop Class of 2026 ng Billboard Philippines.",
+  ],
   bts: [
     "Pinaikling Bangtan Sonyeondan ang BTS. Mula 2017, ibig sabihin din nito ang “Beyond the Scene”.",
     "Nag-debut sa album na “2 Cool 4 Skool” at sa lead single nitong “No More Dream”.",
@@ -444,6 +451,36 @@ export const memberFacts: Record<string, string[]> = {
     "Mahilig manood ng mga stage performance at eating show.",
     "“Fiesta” at “Violeta” ang mga paborito niyang kanta ng IZ*ONE.",
     "Itim na pusa ang pinili niyang hayop. Manchae ang isa niyang palayaw.",
+  ],
+  "xonara/eurekah": [
+    "Fan na ng SB19 bago pa mag-train sa parehong kompanya.",
+    "Nagsusulat ng lyrics bukod sa pagra-rap.",
+    "Matalas ang mata sa detalye, ayon sa 1Z Entertainment.",
+  ],
+  "xonara/namie": [
+    "Nadiskubre sa paghahanap ng talento sa buong bansa na nagsimula noong 2024.",
+    "Nagdadala ng masayang enerhiya at malakas na boses sa grupo.",
+  ],
+  "xonara/megumi": [
+    "Napansin online dahil sa dance battle sa launch party ng J2X.",
+    "Nagdadala ng istilong hango sa Y2K.",
+  ],
+  "xonara/ella": [
+    "Tumulong sa creative direction ng “TABI”, ang unang single ng grupo.",
+    "Emosyonal na sandigan ng grupo, ayon sa 1Z Entertainment.",
+  ],
+  "xonara/dominique": [
+    "Taga-probinsya ng Surigao del Norte.",
+    "Nagdadala ng R&B na boses at relaks na istilo sa grupo.",
+  ],
+  "xonara/tin": [
+    "Kasamang sumusulat ng mga rap verse.",
+    "Parang ate ng grupo, ayon sa 1Z Entertainment.",
+  ],
+  "xonara/lei": [
+    "Taga-Carcar City, Cebu.",
+    "Nag-train nang dalawang taon.",
+    "Nagdadala ng madamdaming R&B na boses sa grupo.",
   ],
   "bts/rm": [
     "Rap Monster ang gamit na pangalan hanggang Nobyembre 2017.",

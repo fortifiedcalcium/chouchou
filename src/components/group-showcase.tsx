@@ -96,7 +96,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
         <Bubble className="comment-bubble">
           <div aria-live="polite" className="comment-text">
             {about ? (
-              <><div className="comment-say">{say}</div><div className="comment-name">{about.name}</div><div>{positions && positions + t.stop}{t.born(about.born)}</div></>
+              <><div className="comment-say">{say}</div><div className="comment-name">{about.name}</div><div>{positions && positions + t.stop}{about.born && t.born(about.born)}</div></>
             ) : (
               <><div className="comment-name">{t.sheetEmpty}</div><div>{t.sheetEmptyHint}</div></>
             )}
@@ -121,7 +121,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
           <div className="cover"><Photo slot={coverSlot(group)} label={t.cover} alt={t.coverOf(release.title)} /></div>
           <div>
             <div className="muted">{t.latestRelease}</div>
-            <div className="release-title">{release.title}</div>
+            <div className={/\S{9}/.test(release.title ?? "") ? "release-title is-long" : "release-title"}>{release.title}</div>
             <div>{release.detail}</div>
           </div>
         </div>
@@ -131,13 +131,13 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
             <dl>{solos.map((m) => <div key={m.slug}><dt>{m.name}</dt><dd>{m.solo}</dd></div>)}</dl>
           </div>
         )}
-        <div className="card next-birthday">
+        {members.some((m) => m.born) && <div className="card next-birthday">
           <div className="next-photos">{birthdays.map(({ member }) => <BirthdayPhoto key={member.slug} group={group} member={member} />)}</div>
           <div>{t.nextBirthday}</div>
           <div className="next-name">{birthdays.length ? t.listed(birthdays.map((b) => b.member.name)) : "\u00a0"}</div>
-          <div className="next-date">{birthdays.length ? t.day(birthdays[0].member.born) : "\u00a0"}</div>
+          <div className="next-date">{birthdays.length ? t.day(birthdays[0].born) : "\u00a0"}</div>
           <ButtonLink look="track" href="/birthdays">{t.seeCalendar}<Icon name="right" /></ButtonLink>
-        </div>
+        </div>}
       </section>
       {children}
       <p className="fine-print">{t.fanMadeSample(group.name, group.agency)}</p>

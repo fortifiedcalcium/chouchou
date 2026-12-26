@@ -53,6 +53,13 @@ export const groupFacts: Record<string, string[]> = {
     "Color oficial: Fearless Blue.",
     "Empezaron siendo seis y son cinco desde julio de 2022.",
   ],
+  xonara: [
+    "Primer grupo femenino de 1Z Entertainment, la empresa que fundó SB19.",
+    "El nombre suena como la palabra sonar. Rinde homenaje a la heroína filipina Melchora Aquino y a la narra, el árbol nacional de Filipinas.",
+    "Debutaron con el sencillo “TABI”.",
+    "Mezclan pop, hip-hop, R&B y rock.",
+    "Entraron en la lista P-pop Class of 2026 de Billboard Philippines.",
+  ],
   bts: [
     "BTS es la abreviatura de Bangtan Sonyeondan. Desde 2017 también significa “Beyond the Scene”.",
     "Debutaron con el álbum “2 Cool 4 Skool” y su sencillo principal “No More Dream”.",
@@ -444,6 +451,36 @@ export const memberFacts: Record<string, string[]> = {
     "Le gusta ver actuaciones y programas de comida.",
     "Sus canciones favoritas de IZ*ONE son “Fiesta” y “Violeta”.",
     "Eligió el gato negro como su animal. Uno de sus apodos es Manchae.",
+  ],
+  "xonara/eurekah": [
+    "Era fan de SB19 antes de prepararse en la misma empresa.",
+    "Además de rapear, escribe letras.",
+    "Cuida mucho los detalles, según 1Z Entertainment.",
+  ],
+  "xonara/namie": [
+    "La descubrieron en una búsqueda nacional de talentos que empezó en 2024.",
+    "Aporta al grupo una energía divertida y una voz potente.",
+  ],
+  "xonara/megumi": [
+    "Llamó la atención en internet con una batalla de baile en la fiesta de lanzamiento de J2X.",
+    "Aporta al grupo un estilo inspirado en el Y2K.",
+  ],
+  "xonara/ella": [
+    "Participó en la dirección creativa de “TABI”, el primer sencillo del grupo.",
+    "Es el apoyo emocional del grupo, según 1Z Entertainment.",
+  ],
+  "xonara/dominique": [
+    "Viene de la provincia de Surigao del Norte.",
+    "Aporta al grupo una voz R&B y un estilo relajado.",
+  ],
+  "xonara/tin": [
+    "Coescribe los versos de rap.",
+    "Es como la hermana mayor del grupo, según 1Z Entertainment.",
+  ],
+  "xonara/lei": [
+    "Viene de la ciudad de Carcar, en Cebú.",
+    "Se preparó dos años.",
+    "Aporta al grupo una voz R&B llena de alma.",
   ],
   "bts/rm": [
     "Usó el nombre Rap Monster hasta noviembre de 2017.",

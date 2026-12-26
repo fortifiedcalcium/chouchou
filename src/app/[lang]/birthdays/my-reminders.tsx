@@ -47,7 +47,7 @@ export function MyReminders({ people }: { people: Birthday[] }) {
           <SwipeRow className="google-row">
             {people.map((b) => (
               <a key={memberId(b.group, b.member)} href={googleLink(b, words)} target="_blank" rel="noopener noreferrer" className="btn btn-quiet">
-                <AnimalFace animal={b.member.animal} size={28} />{b.member.name} <span className="google-day">{t.shortDay(b.member.born)}</span><span className="vh"> {t.opensGoogle}</span>
+                <AnimalFace animal={b.member.animal} size={28} />{b.member.name} <span className="google-day">{t.shortDay(b.born)}</span><span className="vh"> {t.opensGoogle}</span>
               </a>
             ))}
           </SwipeRow>

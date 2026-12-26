@@ -53,6 +53,13 @@ export const groupFacts: Record<string, string[]> = {
     "Warna resmi: Fearless Blue.",
     "Awalnya enam member, dan menjadi lima sejak Juli 2022.",
   ],
+  xonara: [
+    "Girl group pertama dari 1Z Entertainment, perusahaan yang didirikan SB19.",
+    "Namanya terdengar seperti kata sonar. Nama ini menghormati pahlawan Filipina Melchora Aquino dan narra, pohon nasional Filipina.",
+    "Debut dengan single “TABI”.",
+    "Memadukan pop, hip-hop, R&B dan rock.",
+    "Masuk daftar P-pop Class of 2026 dari Billboard Philippines.",
+  ],
   bts: [
     "BTS adalah singkatan dari Bangtan Sonyeondan. Sejak 2017 juga berarti “Beyond the Scene”.",
     "Debut dengan album “2 Cool 4 Skool” dan single utamanya “No More Dream”.",
@@ -444,6 +451,36 @@ export const memberFacts: Record<string, string[]> = {
     "Suka menonton penampilan panggung dan acara makan.",
     "Lagu IZ*ONE favoritnya “Fiesta” dan “Violeta”.",
     "Memilih kucing hitam sebagai hewannya. Salah satu julukannya Manchae.",
+  ],
+  "xonara/eurekah": [
+    "Sudah menjadi fan SB19 sebelum berlatih di perusahaan yang sama.",
+    "Menulis lirik selain nge-rap.",
+    "Sangat teliti pada detail, menurut 1Z Entertainment.",
+  ],
+  "xonara/namie": [
+    "Ditemukan lewat pencarian bakat nasional yang dimulai pada 2024.",
+    "Membawa energi ceria dan vokal yang kuat ke grup.",
+  ],
+  "xonara/megumi": [
+    "Menarik perhatian di internet lewat dance battle di pesta peluncuran J2X.",
+    "Membawa gaya yang terinspirasi Y2K ke grup.",
+  ],
+  "xonara/ella": [
+    "Ikut membentuk arahan kreatif “TABI”, single pertama grup.",
+    "Menjadi penopang emosional grup, menurut 1Z Entertainment.",
+  ],
+  "xonara/dominique": [
+    "Berasal dari Provinsi Surigao del Norte.",
+    "Membawa vokal R&B dan gaya santai ke grup.",
+  ],
+  "xonara/tin": [
+    "Ikut menulis bagian rap.",
+    "Seperti kakak bagi grup, menurut 1Z Entertainment.",
+  ],
+  "xonara/lei": [
+    "Berasal dari Kota Carcar, Cebu.",
+    "Berlatih selama dua tahun.",
+    "Membawa vokal R&B yang penuh perasaan ke grup.",
   ],
   "bts/rm": [
     "Memakai nama Rap Monster sampai November 2017.",

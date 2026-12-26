@@ -8,7 +8,7 @@ A fan-made web app for girl groups and boy groups from anywhere. *Chouchou* (say
 
 ## About
 
-- **Meet** every member of 12 groups, with facts and where they come from
+- **Meet** every member of 13 groups, with facts and where they come from
 - **Collect** your favorites as stickers and finish each group's sheet
 - **Vote** for your favorite: every count starts at zero, one vote per person in each group
 - **Remember** birthdays and add them to your own calendar

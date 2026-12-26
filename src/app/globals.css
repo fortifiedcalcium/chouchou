@@ -14,7 +14,7 @@
   --ring-red: #ff8a8a; --tint-red: #ffdfdf; --ring-mint: #a9e8d2; --tint-mint: #dff7ee;
   --ring-silver: #c9d2dc; --tint-silver: #eef1f4;
   --ring-violet: #dba6f2; --tint-violet: #f5e6fc; --ring-lime: #c6e36f; --tint-lime: #f1f9d9;
-  --ring-teal: #84d8e0; --tint-teal: #dcf5f7; --ring-sand: #dcc39a; --tint-sand: #f6eddd;
+  --ring-teal: #84d8e0; --tint-teal: #dcf5f7; --ring-sand: #dcc39a; --tint-sand: #f6eddd; --ring-clay: #e39a86; --tint-clay: #fbe8e2;
   --google-red: #ea4335; --google-blue: #4285f4; --google-yellow: #fbbc05; --google-green: #34a853;
   color-scheme: light;
 }
@@ -279,6 +279,8 @@ button { font-family: inherit; cursor: pointer; }
 .release > :last-child { flex: 1 1 130px; min-width: 0; overflow-wrap: anywhere; }
 .cover { flex: none; width: 124px; height: 124px; border-radius: 24px; overflow: hidden; background: var(--tint-rose); color: var(--photo-ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
 .release-title { margin: 4px 0; font-size: 20px; line-height: 1.25; }
+@media (min-width: 900px) { .release:only-child { justify-content: center; } .release:only-child > :last-child { flex: 0 1 auto; } }
+@media (max-width: 899px) { .release-title.is-long { font-size: 17px; } }
 .solos h3 { margin-bottom: 6px; font-size: 17px; font-weight: 400; color: var(--muted); }
 .solos dl div { display: flex; justify-content: space-between; gap: 16px; padding: 4px 0; }
 .solos dd { font-weight: 700; text-align: right; }
@@ -311,9 +313,13 @@ button { font-family: inherit; cursor: pointer; }
 .search-clear { width: 48px; height: 48px; flex: none; border: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: transparent; color: inherit; }
 .groups-head { display: flex; flex-direction: column; gap: 20px; }
 .groups-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 12px; margin: 20px 0 24px; }
-.groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 160px), 1fr)); gap: 16px 12px; }
-.more-groups { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; padding: 20px 24px; border-radius: 30px; background: var(--bubble); color: var(--bubble-ink); }
-.more-groups > svg { flex: none; } .more-groups h2 { font-size: 20px; line-height: 1.2; } .more-groups p { margin-top: 8px; }
+/* A row of cards. The banner at the end fills what is left of the last row, or takes one of its own. */
+.groups-grid { --columns: 2; --gap-x: 12px; display: flex; flex-wrap: wrap; gap: 16px var(--gap-x); }
+.group-card { flex: 0 0 calc((100% - (var(--columns) - 1) * var(--gap-x)) / var(--columns) - 0.05px); min-width: 0; }
+@media (min-width: 544px) { .groups-grid { --columns: 3; } }
+@media (min-width: 716px) { .groups-grid { --columns: 4; } }
+.more-groups { flex: 1 1 calc((100% - (var(--columns) - 1) * var(--gap-x)) / var(--columns) - 0.05px); min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; border-radius: 30px; background: var(--bubble); color: var(--bubble-ink); text-align: center; }
+.more-groups > svg { flex: none; } .more-groups h2 { font-size: 19px; line-height: 1.2; } .more-groups p { margin-top: 8px; }
 .group-card { background: var(--surface); border-radius: 30px; padding: 24px 12px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .group-card h2 { margin-top: 8px; font-size: 19px; line-height: 1.2; white-space: nowrap; }
 @media (max-width: 899px) { .group-card h2.is-long { font-size: 16px; } }
@@ -855,8 +861,8 @@ button { font-family: inherit; cursor: pointer; }
   .groups-head .site-search { max-width: 440px; }
   .search input { font-size: 18px; }
   .groups-filter { gap: 16px 20px; margin-bottom: 32px; }
-  .groups-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
-  .more-groups { gap: 24px; margin-top: 32px; padding: 24px 32px; border-radius: 38px; } .more-groups h2 { font-size: 26px; }
+  .groups-grid { --columns: 3; --gap-x: 24px; gap: 24px; }
+  .more-groups { gap: 20px; padding: 32px 24px; border-radius: 38px; } .more-groups h2 { font-size: 26px; }
   .group-card { border-radius: 38px; padding: 32px 20px 24px; gap: 20px; }
   .group-card h2 { margin-top: 12px; font-size: 22px; }
 
@@ -941,3 +947,4 @@ button { font-family: inherit; cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   .btn, .pop, .bar div { transition: none; }
 }
+@media (min-width: 1184px) { .groups-grid { --columns: 4; } }

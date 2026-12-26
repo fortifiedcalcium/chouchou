@@ -53,6 +53,13 @@ export const groupFacts: Record<string, string[]> = {
     "公式カラーはフィアレスブルー。",
     "6人で始まり、2022年7月から5人で活動しています。",
   ],
+  xonara: [
+    "SB19が設立した会社、1Z Entertainmentの最初のガールズグループです。",
+    "名前はソナー(sonar)という言葉に似た響きです。フィリピンの英雄Melchora Aquinoと、フィリピンの国の木ナラ(narra)への敬意が込められています。",
+    "シングル「TABI」でデビュー。",
+    "ポップ、ヒップホップ、R&B、ロックを合わせた音楽です。",
+    "Billboard PhilippinesのP-pop Class of 2026に選ばれました。",
+  ],
   bts: [
     "BTSは「防弾少年団(バンタンソニョンダン)」の略。2017年からは「Beyond the Scene」という意味もあります。",
     "アルバム「2 Cool 4 Skool」とリード曲「No More Dream」でデビュー。",
@@ -444,6 +451,36 @@ export const memberFacts: Record<string, string[]> = {
     "ステージ映像と食べる番組を見るのが好きです。",
     "好きなIZ*ONEの曲は「FIESTA」と「Violeta」です。",
     "自分の動物に黒猫を選びました。ニックネームの一つはマンチェです。",
+  ],
+  "xonara/eurekah": [
+    "同じ会社で練習を始める前からSB19のファンでした。",
+    "ラップだけでなく歌詞も書きます。",
+    "1Z Entertainmentは、細かいところまでよく気がつくと紹介しています。",
+  ],
+  "xonara/namie": [
+    "2024年に始まった全国オーディションで見いだされました。",
+    "遊び心のある元気さと力強い歌声が持ち味です。",
+  ],
+  "xonara/megumi": [
+    "J2Xのローンチパーティーでのダンスバトルがネットで話題になりました。",
+    "グループにY2Kのスタイルを加えています。",
+  ],
+  "xonara/ella": [
+    "グループ最初のシングル「TABI」の制作の方向づけに参加しました。",
+    "1Z Entertainmentは、グループの心の支えだと紹介しています。",
+  ],
+  "xonara/dominique": [
+    "Surigao del Norte州の出身です。",
+    "R&Bの歌声と、肩の力が抜けたスタイルが持ち味です。",
+  ],
+  "xonara/tin": [
+    "ラップの歌詞を一緒に書いています。",
+    "1Z Entertainmentは、グループのお姉さんのような存在だと紹介しています。",
+  ],
+  "xonara/lei": [
+    "セブ州Carcar市の出身です。",
+    "2年間練習しました。",
+    "ソウルフルなR&Bの歌声が持ち味です。",
   ],
   "bts/rm": [
     "2017年11月まではRap Monsterという名前で活動していました。",

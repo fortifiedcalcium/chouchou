@@ -13,7 +13,7 @@ import type { Lang } from "./i18n/lang";
 // Leave out rumors, dating, family, health and body details. Leave out anything two pages disagree on.
 
 export type MemberFacts = {
-  /** The stage name in Hangul or in the member's own script. */
+  /** The stage name in Hangul or in the member's own script. Empty when that is the English one. */
   script: string;
   nationality: string;
   city?: string;
@@ -79,6 +79,13 @@ const groupFacts: Record<string, string[]> = {
     "Debuted with the mini-album “FEARLESS”.",
     "Official color: Fearless Blue.",
     "Began with six members, and has been five since July 2022.",
+  ],
+  xonara: [
+    "The first girl group of 1Z Entertainment, the company started by SB19.",
+    "The name sounds like the word sonar. It honors the Filipino hero Melchora Aquino and the narra, the national tree of the Philippines.",
+    "Debuted with the single “TABI”.",
+    "Mixes pop, hip-hop, R&B and rock.",
+    "Made the P-pop Class of 2026 list by Billboard Philippines.",
   ],
   bts: [
     "BTS is short for Bangtan Sonyeondan. Since 2017 it also stands for “Beyond the Scene”.",
@@ -478,6 +485,36 @@ const memberFacts: Record<string, MemberFacts> = {
     "Likes watching stage performances and eating shows.",
     "Her favorite IZ*ONE songs are “Fiesta” and “Violeta”.",
     "Picked the black cat as her animal. One nickname is Manchae.",
+  ] },
+  "xonara/eurekah": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Was a fan of SB19 before training at the same company.",
+    "Writes lyrics as well as raps.",
+    "Has a sharp eye for detail, says 1Z Entertainment.",
+  ] },
+  "xonara/namie": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Was found in a nationwide talent search that started in 2024.",
+    "Brings playful energy and powerful vocals to the group.",
+  ] },
+  "xonara/megumi": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Drew attention online with a dance battle at the J2X launch party.",
+    "Adds a Y2K-inspired style to the group.",
+  ] },
+  "xonara/ella": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Helped with the creative direction of “TABI”, the group’s first single.",
+    "Is the emotional anchor of the group, says 1Z Entertainment.",
+  ] },
+  "xonara/dominique": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Comes from the province of Surigao del Norte.",
+    "Brings R&B vocals and an easygoing style to the group.",
+  ] },
+  "xonara/tin": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Co-writes the rap verses.",
+    "Is like a big sister to the group, says 1Z Entertainment.",
+  ] },
+  "xonara/lei": { script: "", nationality: "Filipino", source: kp("xonara-members-profile"), facts: [
+    "Comes from Carcar City, Cebu.",
+    "Trained for two years.",
+    "Adds soulful R&B vocals to the group.",
   ] },
   "bts/rm": { script: "아르엠", nationality: korean, city: "Ilsan", mbti: "ENTP", source: kp("rap-monster-facts"), facts: [
     "Went by Rap Monster until November 2017.",

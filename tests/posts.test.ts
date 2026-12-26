@@ -13,7 +13,7 @@ test("every member is greeted once a year, on their own day", () => {
   for (const year of [2027, 2028]) {
     const seen: string[] = [];
     for (let t = Date.UTC(year, 0, 1); t < Date.UTC(year + 1, 0, 1); t += 86_400_000) seen.push(...birthdaysOn(groups, new Date(t).toISOString().slice(0, 10)).map((p: Person) => p.id));
-    assert.deepEqual(seen.sort(), groups.flatMap((g) => g.members.map((m) => `${g.slug}/${m.slug}`)).sort());
+    assert.deepEqual(seen.sort(), groups.flatMap((g) => g.members.filter((m) => m.born).map((m) => `${g.slug}/${m.slug}`)).sort());
   }
   assert.deepEqual(birthdaysOn(groups, "2026-12-29").map((p: Person) => p.id), ["twice/sana"]);
 });

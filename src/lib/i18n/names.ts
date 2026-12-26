@@ -4,6 +4,7 @@ import { aboutLine, dates, latinValue, type Latin } from "./values";
 
 // The Korean and Japanese side of data.ts. Names use the spellings published in Korea and Japan, checked on 2026-12-25.
 // Where Japanese sources disagree on the kanji of a birth name (Koko, Rei), it is written in kana. Never guess a spelling.
+// XONARA has no published spelling yet, so those names stay in Latin letters too.
 // Group names stay in Latin letters in every language, as the groups write them. After a change, run `npm run fonts`.
 
 type Pair = [ko: string, ja: string];
@@ -103,7 +104,7 @@ const values: Record<string, Pair> = {
 
   "south korea": ["대한민국", "韓国"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
   "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"], australia: ["호주", "オーストラリア"],
-  "south korean": ["대한민국", "韓国"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
+  "south korean": ["대한민국", "韓国"], filipino: ["필리핀", "フィリピン"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
   "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"], "korean australian": ["한국계 호주인", "韓国系オーストラリア人"],
 
   gunpo: ["군포", "軍浦"], seongnam: ["성남", "城南"], auckland: ["오클랜드", "オークランド"], "buriram province": ["부리람주", "ブリーラム県"],
@@ -128,6 +129,7 @@ const abouts: Record<string, Pair> = {
   babymonster: ["멤버는 7명, 2023년 11월 27일에 데뷔했어요. 팬덤 이름은 MONSTIEZ예요.", "メンバーは7人、2023年11月27日にデビュー。ファンの名前はMONSTIEZです。"],
   illit: ["멤버는 5명, 2024년 3월 25일에 데뷔했어요. 팬덤 이름은 글릿(GLLIT)이에요.", "メンバーは5人、2024年3月25日にデビュー。ファンの名前はGLLITです。"],
   "le-sserafim": ["멤버는 5명, 2022년 5월 2일에 데뷔했어요. 팬덤 이름은 피어나(FEARNOT)예요.", "メンバーは5人、2022年5月2日にデビュー。ファンの名前はFEARNOTです。"],
+  xonara: ["멤버는 7명, 2026년 5월 15일에 데뷔했어요. 팬덤 이름은 XORA예요.", "メンバーは7人、2026年5月15日にデビュー。ファンの名前はXORAです。"],
   bts: ["멤버는 7명, 2013년 6월 13일에 데뷔했어요. 팬덤 이름은 아미(ARMY)예요.", "メンバーは7人、2013年6月13日にデビュー。ファンの名前はARMYです。"],
   "stray-kids": ["멤버는 8명, 2018년 3월 25일에 데뷔했어요. 팬덤 이름은 스테이(STAY)예요.", "メンバーは8人、2018年3月25日にデビュー。ファンの名前はSTAYです。"],
   txt: ["멤버는 5명, 2019년 3월 4일에 데뷔했어요. 팬덤 이름은 모아(MOA)예요.", "メンバーは5人、2019年3月4日にデビュー。ファンの名前はMOAです。"],

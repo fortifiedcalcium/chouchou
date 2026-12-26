@@ -21,6 +21,7 @@ test("addresses are simple and never used twice", () => {
 
 test("birthdays are real days", () => {
   for (const { group, member } of everyone) {
+    if (!member.born) continue;
     const { year, month, day } = member.born;
     const date = new Date(Date.UTC(year, month - 1, day));
     assert.ok(date.getUTCMonth() === month - 1 && date.getUTCDate() === day && year > 1980 && year < 2020, `${memberId(group, member)}: ${year}-${month}-${day}`);
@@ -35,6 +36,8 @@ test("zodiac signs fit the birthdays", () => {
     return signs.find(([, m, last]) => d.getUTCMonth() + 1 < m || (d.getUTCMonth() + 1 === m && d.getUTCDate() <= last))![0];
   };
   for (const { group, member } of everyone) {
+    assert.equal(!member.zodiac, !member.born, `${memberId(group, member)}: a sign needs its birthday`);
+    if (!member.born || !member.zodiac) continue;
     const day = Date.UTC(member.born.year, member.born.month - 1, member.born.day);
     const possible = [-1, 0, 1].map((by) => signOn(day + by * 86_400_000));
     assert.ok(possible.includes(member.zodiac), `${memberId(group, member)} says ${member.zodiac}, expected ${possible[1]}`);
@@ -74,6 +77,8 @@ test("facts are there line for line in every language", () => {
   for (const { group, member } of everyone) compare(memberId(group, member), (lang) => factsAboutMember(lang, group, member)?.facts ?? []);
 });
 
+// Nobody has published these names in Korean or Japanese yet, and spellings are never guessed.
+const NO_SPELLING = new Set(["xonara"]);
 test("names and details are translated", () => {
   const ko = everyoneIn("ko");
   const ja = everyoneIn("ja");
@@ -81,7 +86,7 @@ test("names and details are translated", () => {
     const id = memberId(group, member);
     assert.ok(hangulNames[id] || HANGUL.test(ko[i].member.name) || /^[\x20-\x7e]+$/.test(ko[i].member.name), id);
     for (const [there, letters] of [[ko[i].member, HANGUL], [ja[i].member, KANA_OR_KANJI]] as const) {
-      for (const text of [there.birthName, there.zodiac, there.country, ...there.positions]) assert.match(text, letters, `${id}: "${text}" is not translated`);
+      for (const text of [NO_SPELLING.has(group.slug) ? undefined : there.birthName, there.zodiac, there.country, ...there.positions]) if (text) assert.match(text, letters, `${id}: "${text}" is not translated`);
     }
   });
 });

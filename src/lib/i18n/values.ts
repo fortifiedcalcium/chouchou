@@ -43,6 +43,7 @@ export const values: Record<string, Four> = {
   "united states": ["United States", "Amerika Serikat", "Estados Unidos", "États-Unis"],
   australia: ["Australia", "Australia", "Australia", "Australie"],
   "south korean": ["South Korean", "Korea Selatan", "Corea del Sur", "Corée du Sud"],
+  filipino: ["Filipino", "Filipina", "Filipinas", "Philippines"],
   japanese: ["Japanese", "Jepang", "Japón", "Japon"],
   thai: ["Thai", "Thailand", "Tailandia", "Thaïlande"],
   chinese: ["Chinese", "Tiongkok", "China", "Chine"],

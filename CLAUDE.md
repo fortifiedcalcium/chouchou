@@ -8,7 +8,8 @@ Live since 2026-12-25. The address is https://mychouchou.pages.dev: a tiny Pages
 Photo uploads need the `ADMIN_KEY` secret. Login needs `BETTER_AUTH_SECRET`, `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them the site works and says sign-in is not ready yet.
 Good to know:
 - Group and member content is in `src/lib/data.ts`. Adding a group there also makes its page, stickers, poll, birthdays and photo spaces.
-- There are 12 groups: 8 girl groups, then BTS, Stray Kids, TXT and ENHYPEN.
+- There are 13 groups: 9 girl groups, then BTS, Stray Kids, TXT and ENHYPEN.
+- XONARA (2026-12-26, asked for by the owner) has no birthdays, birthplaces or Korean and Japanese spellings, because neither Kprofiles nor 1Z Entertainment's page (https://www.1zentertainment.ph/xonara) gives them and fan pages disagree. `born`, `zodiac` and `country` may be left out, and the site then leaves out that line and the member from Birthdays. Add them once an official account or two good sources say them.
 - Longer facts for the group and member pages are in `src/lib/facts.ts`.
 - Members' own social accounts are in `src/lib/social.ts`, shown with their icons under the photo on member pages. Add only accounts confirmed by two sources, never fan pages or guesses.
 - Facts come from kprofiles.com, checked on 2026-12-25 (BLACKPINK's basic ones came from the design). The owner had the visible "Facts from Kprofiles" lines removed from the pages (2026-12-26). That site asks for a link when its facts are used, so the README still has one, and every `source` stays in the files for checking. Use facts only, in our own words, never its text or photos. Leave out rumors, dating, family, health and body details.

@@ -14,7 +14,8 @@ const said = { title: ({ member }: { member: { name: string } }) => `${member.na
 test("the next birthday comes first, and today counts", () => {
   const today = new Date(2026, 11, 30);
   const people = nextBirthdays(everyone, today);
-  assert.equal(people.length, everyone.length);
+  assert.equal(people.length, everyone.filter(({ member }) => member.born).length);
+  assert.ok(!people.some((p) => p.group.slug === "xonara"), "no birthday known, so not on the calendar");
   assert.equal(memberId(people[0].group, people[0].member), "bts/v");
   assert.equal(daysBetween(today, people[0].date), 0);
   assert.ok(people.every((p, i) => i === 0 || p.date >= people[i - 1].date));
@@ -38,7 +39,7 @@ test("the calendar file is correct in every language", () => {
 
 test("a birthday on December 31 ends in the next year", () => {
   const [{ group, member }] = everyone;
-  const b = { group, member, date: new Date(2026, 11, 31) };
+  const b = { group, member, born: member.born!, date: new Date(2026, 11, 31) };
   assert.ok(calendarFile([b], said).includes("DTEND;VALUE=DATE:20270101"));
   assert.equal(new URL(googleLink(b, said)).searchParams.get("dates"), "20261231/20270101");
 });

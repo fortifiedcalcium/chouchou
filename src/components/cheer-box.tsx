@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cheersFor, isBirthdaySomewhere, type Cheer, type Cheers } from "@/lib/cheer-rules";
-import type { Member } from "@/lib/data";
+import type { Born } from "@/lib/data";
 import { isAnimal } from "@/lib/fan-rules";
 import { celebrate, feel } from "@/lib/feel";
 import { useAccount } from "@/lib/saved";
@@ -15,7 +15,7 @@ import { ButtonLink, Icon, Star, type IconName } from "./ui";
 const icons: Record<Cheer, IconName | "star"> = { birthday: "birthdays", wish: "balloon", shine: "star", love: "poll", proud: "crown", music: "music", smile: "sun", rest: "moon" };
 
 /** Ready-made cheers for one member, with totals. Nobody can write their own words. */
-export function CheerBox({ id, name, born }: { id: string; name: string; born: Member["born"] }) {
+export function CheerBox({ id, name, born }: { id: string; name: string; born?: Born }) {
   const t = useWords();
   const { me } = useAccount();
   const today = useToday();
@@ -59,7 +59,7 @@ export function CheerBox({ id, name, born }: { id: string; name: string; born: M
       </div>
       <p>{birthday ? t.cheerDay : t.cheerOnce}</p>
       <ul className="cheer-list">
-        {(today ? cheersFor(born, now) : cheersFor({ year: 0, month: 0, day: 0 }, 0)).map((c) => {
+        {(today ? cheersFor(born, now) : cheersFor(undefined, 0)).map((c) => {
           const on = cheers?.mine === c;
           const icon = icons[c];
           return (

@@ -1,9 +1,9 @@
-import { memberHref, memberId, type Group, type Member } from "./data";
+import { memberHref, memberId, type Born, type Group, type Member } from "./data";
 
 // Birthdays for the fan's own calendar: an all-day event that comes back every year.
 // Everything here runs in the browser, so nothing about the choice is sent to us.
 
-export type Birthday = { group: Group; member: Member; /** The next one. */ date: Date };
+export type Birthday = { group: Group; member: Member; born: Born; /** The next one. */ date: Date };
 type Words = { title: (b: Birthday) => string; /** Turns "/groups/..." into the full address. */ link: (path: string) => string };
 
 const YEARLY = "RRULE:FREQ=YEARLY";

@@ -5,7 +5,7 @@ export function birthdaysOn(groups, day) {
   const [year, month, date] = day.split("-").map(Number);
   const leap = new Date(Date.UTC(year, 1, 29)).getUTCMonth() === 1;
   return groups.flatMap((group) => group.members
-    .filter(({ born }) => (born.month === month && born.day === date) || (!leap && month === 3 && date === 1 && born.month === 2 && born.day === 29))
+    .filter(({ born }) => born && ((born.month === month && born.day === date) || (!leap && month === 3 && date === 1 && born.month === 2 && born.day === 29)))
     .map((member) => ({ group: group.name, name: member.name, id: `${group.slug}/${member.slug}` })));
 }
 

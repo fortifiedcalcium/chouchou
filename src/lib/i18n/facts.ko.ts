@@ -53,6 +53,13 @@ export const groupFacts: Record<string, string[]> = {
     "공식 색은 피어리스 블루예요.",
     "6인조로 시작해 2022년 7월부터 5인조로 활동해요.",
   ],
+  xonara: [
+    "SB19가 세운 회사 1Z Entertainment의 첫 걸그룹이에요.",
+    "이름은 소나(sonar)라는 단어와 비슷하게 들려요. 필리핀의 영웅 Melchora Aquino와 필리핀의 나라 나무인 나라(narra)를 기리는 이름이에요.",
+    "싱글 “TABI”로 데뷔했어요.",
+    "팝, 힙합, R&B, 록을 섞은 음악을 해요.",
+    "Billboard Philippines의 P-pop Class of 2026 명단에 올랐어요.",
+  ],
   bts: [
     "BTS는 방탄소년단의 줄임말이에요. 2017년부터는 “Beyond the Scene”이라는 뜻도 있어요.",
     "앨범 “2 Cool 4 Skool”과 타이틀곡 “No More Dream”으로 데뷔했어요.",
@@ -444,6 +451,36 @@ export const memberFacts: Record<string, string[]> = {
     "무대 영상과 먹방 보기를 좋아해요.",
     "좋아하는 IZ*ONE 노래는 “FIESTA”와 “비올레타”예요.",
     "자신의 동물로 검은 고양이를 골랐어요. 별명 중 하나는 만채예요.",
+  ],
+  "xonara/eurekah": [
+    "같은 회사에서 연습하기 전부터 SB19의 팬이었어요.",
+    "랩뿐만 아니라 가사도 써요.",
+    "1Z Entertainment는 세세한 부분까지 잘 살핀다고 소개해요.",
+  ],
+  "xonara/namie": [
+    "2024년에 시작된 전국 오디션에서 발탁됐어요.",
+    "팀에 장난기 넘치는 에너지와 힘 있는 보컬을 더해요.",
+  ],
+  "xonara/megumi": [
+    "J2X 론칭 파티의 댄스 배틀로 온라인에서 화제가 됐어요.",
+    "팀에 Y2K 감성을 더해요.",
+  ],
+  "xonara/ella": [
+    "팀의 첫 싱글 “TABI”의 크리에이티브 방향을 함께 만들었어요.",
+    "1Z Entertainment는 팀의 마음을 잡아 주는 멤버라고 소개해요.",
+  ],
+  "xonara/dominique": [
+    "Surigao del Norte주 출신이에요.",
+    "팀에 R&B 보컬과 여유로운 스타일을 더해요.",
+  ],
+  "xonara/tin": [
+    "랩 가사를 함께 써요.",
+    "1Z Entertainment는 팀의 큰언니 같은 멤버라고 소개해요.",
+  ],
+  "xonara/lei": [
+    "세부 Carcar시 출신이에요.",
+    "2년 동안 연습했어요.",
+    "팀에 소울풀한 R&B 보컬을 더해요.",
   ],
   "bts/rm": [
     "2017년 11월까지는 랩몬스터라는 이름으로 활동했어요.",

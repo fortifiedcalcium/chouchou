@@ -5,6 +5,8 @@ import type { Animal } from "@/components/art";
 
 export type Shape = "circle" | "square" | "scallop" | "pill";
 
+export type Born = { year: number; month: number; day: number };
+
 export type Member = {
   slug: string;
   name: string;
@@ -13,9 +15,11 @@ export type Member = {
   tint: string;
   birthName: string;
   positions: string[];
-  born: { year: number; month: number; day: number };
-  zodiac: string;
-  country: string;
+  /** Left out while nobody official has said it. The birthday pages then leave the member out. */
+  born?: Born;
+  zodiac?: string;
+  /** Where the member was born, if that is known. */
+  country?: string;
   label?: string;
   solo?: string;
 };
@@ -41,13 +45,13 @@ const looks: Pick<Member, "animal" | "shape" | "tint">[] = [
   { animal: "chick", shape: "pill", tint: "var(--tint-cream)" },
 ];
 
-type Facts = Pick<Member, "birthName" | "positions" | "zodiac" | "country" | "label" | "solo"> & { slug?: string; born: string };
+type Facts = Pick<Member, "birthName" | "positions" | "zodiac" | "country" | "label" | "solo"> & { slug?: string; born?: string };
 
-/** Members by name. `born` is year-month-day. */
+/** Members by name. `born` is year-month-day, or left out if it is not known. */
 const crew = (facts: Record<string, Facts>): Member[] =>
   Object.entries(facts).map(([name, { slug = name.toLowerCase(), born, ...rest }], i) => {
-    const [year, month, day] = born.split("-").map(Number);
-    return { slug, name, ...looks[i % looks.length], ...rest, born: { year, month, day } };
+    const [year, month, day] = born?.split("-").map(Number) ?? [];
+    return { slug, name, ...looks[i % looks.length], ...rest, ...(born && { born: { year, month, day } }) };
   });
 
 const korea = "South Korea";
@@ -153,6 +157,21 @@ export const groups: Group[] = [
       Yunjin: { birthName: "Huh Yun-jin", positions: ["Vocalist", "rapper"], born: "2001-10-8", zodiac: "Libra", country: korea },
       Kazuha: { birthName: "Nakamura Kazuha", positions: ["Sub-vocalist", "rapper", "dancer"], born: "2003-8-9", zodiac: "Leo", country: "Japan" },
       Eunchae: { birthName: "Hong Eun-chae", positions: ["Vocalist", "lead dancer", "youngest member"], born: "2006-11-10", zodiac: "Scorpio", country: korea },
+    }),
+  },
+  {
+    // Birthdays and birthplaces are not on Kprofiles or 1Z Entertainment's page (2026-12-26), and fan pages disagree. The fans' name is from GMA News and Billboard Philippines.
+    slug: "xonara", name: "XONARA", ring: "var(--ring-clay)", tint: "var(--tint-clay)",
+    about: "Seven members, debuted on May 15, 2026. Their fans are called XORA.",
+    agency: "1Z Entertainment", release: { title: "IMPERFECT", detail: "Digital single, 2026" }, source: "https://kprofiles.com/xonara-members-profile/",
+    members: crew({
+      Eurekah: { birthName: "Eurekah Jasmine Lope", positions: ["Leader", "main rapper", "lead dancer"] },
+      Namie: { birthName: "Raniella Baconawa", positions: ["Main vocalist"] },
+      Megumi: { birthName: "Megumi Kate Ishii", positions: ["Main dancer", "sub-vocalist", "sub-rapper"] },
+      Ella: { birthName: "Jania Mikaella Jao", positions: ["Visual", "lead vocalist"] },
+      Dominique: { birthName: "Fionnah Dominique Pepino", positions: ["Lead vocalist"] },
+      Tin: { birthName: "Christine Rose Aragoncillo", positions: ["Lead rapper", "lead dancer"] },
+      Lei: { birthName: "Aleisha Therese Leopoldo", positions: ["Lead dancer", "lead rapper"] },
     }),
   },
   {
