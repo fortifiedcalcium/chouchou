@@ -5,6 +5,7 @@ import { CheerBox } from "@/components/cheer-box";
 import { EditPage, Editable, MissingLink, MissingRow } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
+import { PageExtra } from "@/components/page-extra";
 import { Frame, Photo } from "@/components/photo";
 import { pageMetadata } from "@/components/shell";
 import { SwipeRow } from "@/components/swipe-row";
@@ -100,6 +101,7 @@ export default async function MemberPage({ params }: Props) {
       </div>
       <CheerBox id={memberId(group, m)} name={m.name} born={m.born} />
       <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} source={more?.source} />
+      <PageExtra about={memberId(group, m)} name={m.name} />
       </EditPage>
     </main>
   );

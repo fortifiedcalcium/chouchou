@@ -1,10 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { SentText } from "@/components/changed";
+import { useEffect, useMemo, useState } from "react";
+import { Changed, SentText } from "@/components/changed";
+import { PageView } from "@/components/page-view";
+import { DraftPhoto } from "@/components/photo";
 import { Button } from "@/components/ui";
 import { everyone, groups, memberId, photoSlotsOf } from "@/lib/data";
 import { en as t } from "@/lib/i18n/words/en";
+import { LANG_NAMES, LANGS } from "@/lib/i18n/lang";
+import { EMPTY, mainSlot, type PageContent, type SentPage } from "@/lib/page-rules";
+import { plainText } from "@/lib/rich-text";
 import type { Suggestion } from "@/lib/team-rules";
 import { during, patience } from "@/lib/waiting";
 import { askAdmin, PROBLEM } from "./ask";
@@ -36,15 +41,65 @@ function WaitingPhoto({ adminKey, id, name }: { adminKey: string; id: string; na
   return src ? <img src={src} alt={`Sent for ${name}`} className="team-photo" /> : <p className="muted">{gone ? "This photo could not be shown." : "Getting the photo…"}</p>;
 }
 
+/** Every part of a page as [what it is, its words], to compare two versions. */
+const partsOf = (c: PageContent) => new Map([
+  ...LANGS.map((l): [string, string] => [`${t.pageText} (${LANG_NAMES[l]})`, plainText(c.text[l] ?? "")]),
+  ...c.albums.flatMap((a) => [
+    [`${t.albumName} ${a.id}`, [a.title, t.albumKinds[a.kind], a.year].filter(Boolean).join(", ")] as [string, string],
+    ...LANGS.map((l): [string, string] => [`${t.albumText} ${a.id} (${LANG_NAMES[l]})`, plainText(a.text[l] ?? "")]),
+  ]),
+  [t.pageSource, c.source] as [string, string],
+]);
+
+/** A finished page: what changes on the site, its new photos, and how it will look. */
+function SentPageCard({ adminKey, page, busy, onAnswer }: { adminKey: string; page: SentPage; busy: boolean; onAnswer: (use: boolean) => void }) {
+  const name = nameOf(page.about);
+  const headers = useMemo(() => ({ "x-admin-key": adminKey }), [adminKey]);
+  const now = partsOf(page.content);
+  const before = partsOf(page.live ?? EMPTY);
+  const changes = [...new Set([...before.keys(), ...now.keys()])].filter((k) => (before.get(k) ?? "") !== (now.get(k) ?? ""));
+  const titleOf = (id: string) => [...page.content.albums, ...(page.live?.albums ?? [])].find((a) => a.id === id)?.title;
+  const photo = (id: string, alt: string) => <DraftPhoto from={`/api/admin/pages/photo?id=${id}`} headers={headers} alt={alt} />;
+  return (
+    <li className="admin-group">
+      <h2>{name}</h2>
+      <p className="muted">Whole page · {page.email}</p>
+      {changes.map((k) => <div key={k}><p className="muted">{k.replace(/ [0-9a-f]{8}\b/, (id) => (k.startsWith(t.albumName) ? "" : `: ${titleOf(id.trim()) ?? ""}`))}</p><p className="apply-text"><Changed old={before.get(k) ?? ""} now={now.get(k) ?? ""} t={t} /></p></div>)}
+      {page.content.photo && <><p className="muted">New {t.pagePhoto.toLowerCase()}, in place of the one on the site</p><div className="page-photo">{photo(page.content.photo, name)}</div></>}
+      {page.note && <><p className="muted">{t.sendTexts.photo}</p><p className="apply-text">{page.note}</p></>}
+      <details className="sent-look"><summary>{t.pagePreview}</summary><PageView about={page.about} name={nameOf(page.about).split(", ").at(-1)!} content={page.content} lang="en" t={t} coverOf={(a) => a.photo && photo(a.photo, a.title)} /></details>
+      <div className="fan-actions">
+        <Button look="pink" disabled={busy} onClick={() => onAnswer(true)}>Post to the site<span className="vh">: {name}</span></Button>
+        <Button look="quiet" disabled={busy} onClick={() => onAnswer(false)}>Not yet<span className="vh">: {name}</span></Button>
+      </div>
+    </li>
+  );
+}
+
 /** What contributors sent. Nothing shows on the site until the owner uses it. */
 export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: () => Promise<void> }) {
   const [rows, setRows] = useState<Row[]>();
+  const [pages, setPages] = useState<SentPage[]>();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
   useEffect(() => {
-    during(askAdmin<{ suggestions: Row[] }>(adminKey, "suggestions")).then((d) => setRows(d.suggestions), () => setProblem(PROBLEM));
+    during(Promise.all([askAdmin<{ suggestions: Row[] }>(adminKey, "suggestions"), askAdmin<{ pages: SentPage[] }>(adminKey, "pages/sent")]))
+      .then(([s, p]) => { setRows(s.suggestions); setPages(p.pages); }, () => setProblem(PROBLEM));
   }, [adminKey]);
+
+  async function answerPage(page: SentPage, use: boolean) {
+    setBusy(true);
+    setProblem("");
+    try {
+      await during(askAdmin(adminKey, "pages/sent", { id: page.id, version: page.version, use }));
+      setPages((all) => all?.filter((p) => p.id !== page.id));
+      if (use) await onPhoto();
+    } catch (error) {
+      setProblem(error instanceof Error ? error.message : PROBLEM);
+    }
+    setBusy(false);
+  }
 
   async function answer(row: Row, use: boolean) {
     setBusy(true);
@@ -61,10 +116,11 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
 
   return (
     <>
-      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. Facts, mistakes and translations do not change the site by themselves: accept the good ones, and have them added.</p>
+      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. A whole page goes on the site when you press Post to the site; Not yet sends it back to its writer, who keeps the draft. Facts, mistakes and translations do not change the site by themselves: accept the good ones, and have them added.</p>
       <p role="alert" className="is-problem">{problem}</p>
-      {rows?.length === 0 && <p className="admin-intro">Nothing is waiting.</p>}
+      {rows?.length === 0 && pages?.length === 0 && <p className="admin-intro">Nothing is waiting.</p>}
       <ul className="applicants">
+        {pages?.map((p) => <SentPageCard key={p.id} adminKey={adminKey} page={p} busy={busy} onAnswer={(use) => answerPage(p, use)} />)}
         {rows?.map((r) => {
           const name = nameOf(r.about);
           return (

@@ -62,12 +62,12 @@ export async function POST(request: Request) {
   return reply(await load(env, user.id));
 }
 
-/** Deletes the account. Its sessions, choices, votes, cheers, fan card, friends, application and suggestions go with it. */
+/** Deletes the account. Its sessions, choices, votes, cheers, fan card, friends, application, suggestions and page drafts go with it. */
 export async function DELETE(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getWriter(request, env);
   if (user instanceof Response) return user;
-  const { results } = await env.DB.prepare("SELECT id FROM suggestions WHERE user_id = ? AND kind = 'photo' AND state = 'waiting'").bind(user.id).all<{ id: string }>();
+  const { results } = await env.DB.prepare("SELECT id FROM suggestions WHERE user_id = ?1 AND kind = 'photo' AND state = 'waiting' UNION ALL SELECT id FROM page_photos WHERE user_id = ?1").bind(user.id).all<{ id: string }>();
   await deleteWaiting(env, results.map((r) => r.id));
   await env.DB.prepare(`DELETE FROM "user" WHERE id = ?`).bind(user.id).run();
   return reply({ deleted: true });

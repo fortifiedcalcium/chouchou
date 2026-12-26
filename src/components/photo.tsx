@@ -12,6 +12,12 @@ const loadPhotos = (): Promise<Record<string, string>> =>
     .then((r) => (r.ok ? r.json() : {}))
     .catch(() => ({})));
 
+/** After posting, so new photos show without opening the page again. */
+export async function refreshPhotos() {
+  request = fetch("/api/photos", { cache: "reload" }).then((r) => (r.ok ? r.json() : {})).catch(() => ({}));
+  await request;
+}
+
 function usePhoto(slot: string) {
   const [version, setVersion] = useState<string>();
   useEffect(() => {
@@ -29,6 +35,20 @@ export function Photo({ slot, label, alt, large }: { slot: string; label: React.
   const [version, x, y, zoom] = saved.split(" ");
   const spot = spotOf({ place: `${x} ${y}`, zoom: Number(zoom) });
   return <img src={`/photos/${slot}/${version}-${sizeFor(spot, large)}.webp`} alt={alt} className="photo-img" style={spotStyle(spot)} onError={() => setSaved(undefined)} />;
+}
+
+/** A photo that is not on the site: just chosen, or in a draft that only its writer and the owner can open. */
+export function DraftPhoto({ photo, from, headers, alt }: { photo?: Blob; from: string; headers?: Record<string, string>; alt: string }) {
+  const [src, setSrc] = useState<string>();
+  useEffect(() => {
+    let url = "";
+    let live = true;
+    const use = (blob: Blob) => { if (live) setSrc((url = URL.createObjectURL(blob))); };
+    if (photo) use(photo);
+    else fetch(from, { headers, signal: AbortSignal.timeout(20_000) }).then(async (r) => { if (r.ok) use(await r.blob()); }).catch(() => {});
+    return () => { live = false; if (url) URL.revokeObjectURL(url); };
+  }, [photo, from, headers]);
+  return src ? <img src={src} alt={alt} className="photo-img" /> : null;
 }
 
 /** The shape of a group's photo on the Groups page. */

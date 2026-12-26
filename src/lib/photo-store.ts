@@ -10,7 +10,10 @@ export const waitingKey = (id: string, size: Size) => `waiting/${id}-${size}.web
 export const deleteWaiting = (env: CloudflareEnv, ids: string[]) => (ids.length ? env.PHOTOS.delete(ids.flatMap((id) => SIZES.map((s) => waitingKey(id, s)))) : undefined);
 export const deleteFiles = (env: CloudflareEnv, slot: string, version: string) => env.PHOTOS.delete(SIZES.map((s) => photoKey(slot, version, s)));
 export const findPhoto = (env: CloudflareEnv, slot: string) => env.DB.prepare("SELECT slot, version, bytes, place, zoom FROM photos WHERE slot = ?").bind(slot).first<PhotoRow>();
-const put = (env: CloudflareEnv, files: PhotoFile[], key: (size: Size) => string) => Promise.all(files.map((f) => env.PHOTOS.put(key(f.size), f.data, { httpMetadata: { contentType: "image/webp" } })));
+export const put = (env: CloudflareEnv, files: PhotoFile[], key: (size: Size) => string) => Promise.all(files.map((f) => env.PHOTOS.put(key(f.size), f.data, { httpMetadata: { contentType: "image/webp" } })));
+
+/** Bytes in use, for SQL: photos on the site, waiting suggestions and photos in drafts. */
+export const USED = ["photos", "suggestions", "page_photos"].map((t) => `(SELECT COALESCE(SUM(bytes), 0) FROM ${t})`).join(" + ");
 
 /** Both sizes from a form, checked by their own bytes. */
 export async function readPhoto(form: FormData | null): Promise<PhotoFile[] | Refusal> {
@@ -38,7 +41,7 @@ export async function storePhoto(env: CloudflareEnv, slot: string, files: PhotoF
     // The storage limit is checked inside the write itself, so two uploads at once cannot both slip under it.
     const saved = await env.DB.prepare(
       `INSERT INTO photos (slot, version, bytes, place, zoom)
-       SELECT ?1, ?2, ?3, ?5, ?6 WHERE (SELECT COALESCE(SUM(bytes), 0) FROM photos WHERE slot <> ?1) + (SELECT COALESCE(SUM(bytes), 0) FROM suggestions) + ?3 <= ?4
+       SELECT ?1, ?2, ?3, ?5, ?6 WHERE ${USED} - (SELECT COALESCE(SUM(bytes), 0) FROM photos WHERE slot = ?1) + ?3 <= ?4
        ON CONFLICT (slot) DO UPDATE SET version = excluded.version, bytes = excluded.bytes, place = excluded.place, zoom = excluded.zoom, updated_at = CURRENT_TIMESTAMP`,
     ).bind(slot, version, bytes, MAX_TOTAL, place, START.zoom).run();
     if (saved.meta.changes === 0) {
@@ -61,7 +64,7 @@ export async function storeWaiting(env: CloudflareEnv, userId: string, slot: str
     const saved = await env.DB.prepare(
       `INSERT INTO suggestions (id, user_id, kind, about, text, bytes)
        SELECT ?1, ?2, 'photo', ?3, ?4, ?5 WHERE (SELECT COUNT(*) FROM suggestions WHERE user_id = ?2 AND state = 'waiting') < ?6
-         AND (SELECT COALESCE(SUM(bytes), 0) FROM photos) + (SELECT COALESCE(SUM(bytes), 0) FROM suggestions) + ?5 <= ?7`,
+         AND ${USED} + ?5 <= ?7`,
     ).bind(id, userId, slot, text, bytesOf(files), most, MAX_TOTAL).run();
     if (saved.meta.changes === 0) await deleteWaiting(env, [id]);
     return saved.meta.changes > 0;

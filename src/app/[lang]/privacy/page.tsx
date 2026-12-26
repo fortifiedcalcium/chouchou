@@ -15,7 +15,7 @@ const text: Record<Lang, React.ReactNode> = {
   en: (
     <>
       <h1 className="title">Privacy</h1>
-      <p className="muted">Last updated December 25, 2026</p>
+      <p className="muted">Last updated December 26, 2026</p>
       <p>Chouchou is a fan-made site for following girl groups and boy groups. You can use it without an account. This page says what it keeps and why.</p>
 
       <h2 className="subtitle">Without an account</h2>
@@ -29,7 +29,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>your stickers, follows, reminders, poll votes and cheers</li>
         <li>if you make a fan card: your nickname, your animal, its color and outfit, the favorite and the line you picked, your friends, friend requests and anyone you block</li>
         <li>if you apply to help: the role, what you can help with, your languages, your message, when you sent it and whether we would like you to join</li>
-        <li>if you join the team: your role, since when, the nicknames you hide as a moderator, and the photos, texts and links you send as a contributor</li>
+        <li>if you join the team: your role, since when, the nicknames you hide as a moderator, the photos, texts and links you send or keep in drafts as a contributor, and your messages in the team chat, which the team sees with your nickname</li>
         <li>when you signed in, and until when you stay signed in</li>
       </ul>
       <p>We do not keep your Google photo, and we never see your Google password. We cannot read your Gmail, contacts or anything else in your Google account.</p>
@@ -51,7 +51,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>We do not sell your information or share it for advertising. Google handles the sign-in. Cloudflare runs the site and stores its data for us. Like any web host, it handles technical details of each visit, such as your IP address, and we can see short-lived technical logs to fix problems.</p>
 
       <h2 className="subtitle">Deleting your data</h2>
-      <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card, friends, application, team role and what you sent as a contributor are removed from the site right away. Photos and facts we already accepted stay on the site. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
+      <p>Open <Link href="/account">your account</Link> and choose Delete my account. Your name, email, choices, votes, cheers, fan card, friends, application, team role what you sent or drafted as a contributor and your team chat messages are removed from the site right away. Photos and facts we already accepted stay on the site. Copies in automatic backups can remain for up to 30 days. You can also remove Chouchou from the connected apps in your Google account.</p>
 
       <h2 className="subtitle">Changes</h2>
       <p>If what we keep changes, we will update this page and its date.</p>
@@ -60,7 +60,7 @@ const text: Record<Lang, React.ReactNode> = {
   ko: (
     <>
       <h1 className="title">개인정보</h1>
-      <p className="muted">최종 수정일 2026년 12월 25일</p>
+      <p className="muted">최종 수정일 2026년 12월 26일</p>
       <p>Chouchou는 걸그룹과 보이그룹을 응원하기 위해 팬이 만든 사이트예요. 계정 없이도 쓸 수 있어요. 이 페이지에서는 무엇을 왜 보관하는지 알려 드려요.</p>
 
       <h2 className="subtitle">계정이 없을 때</h2>
@@ -74,7 +74,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>스티커, 팔로우, 알림, 투표, 응원</li>
         <li>팬 카드를 만들었다면 닉네임, 동물, 색과 소품, 골라 둔 최애와 한마디, 친구, 친구 신청, 차단한 사람</li>
         <li>팀에 지원했다면 역할, 도울 수 있는 일, 언어, 쓴 글, 보낸 때, 함께할지에 대한 운영자의 표시</li>
-        <li>팀원이 되었다면 역할, 시작한 때, 운영진으로서 가린 닉네임, 기여자로서 보낸 사진, 글, 링크</li>
+        <li>팀원이 되었다면 역할, 시작한 때, 운영진으로서 가린 닉네임, 기여자로서 보내거나 임시 저장한 사진, 글, 링크, 팀 채팅에 쓴 메시지(팀원에게 닉네임과 함께 보여요)</li>
         <li>로그인한 시각과 로그인이 유지되는 기한</li>
       </ul>
       <p>Google 프로필 사진은 보관하지 않고, Google 비밀번호는 볼 수 없어요. Gmail, 연락처 등 Google 계정의 다른 내용도 읽을 수 없어요.</p>
@@ -96,7 +96,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>저희는 정보를 팔거나 광고 목적으로 공유하지 않아요. 로그인은 Google이 처리해요. 사이트 운영과 데이터 보관은 Cloudflare가 맡아요. 다른 웹 호스팅 회사처럼 Cloudflare도 IP 주소 등 방문에 관한 기술 정보를 처리하고, 저희는 문제를 고치기 위해 짧은 기간만 남는 기술 기록을 볼 수 있어요.</p>
 
       <h2 className="subtitle">데이터 삭제</h2>
-      <p><Link href="/account">내 계정</Link>에서 ‘내 계정 삭제’를 누르세요. 이름, 이메일, 선택한 내용, 투표, 응원, 팬 카드, 친구, 지원서, 팀 역할, 기여자로서 보낸 자료가 사이트에서 바로 삭제돼요. 이미 채택된 사진과 정보는 사이트에 남아요. 자동 백업에는 최대 30일 동안 사본이 남을 수 있어요. Google 계정의 연결된 앱 목록에서 Chouchou를 삭제할 수도 있어요.</p>
+      <p><Link href="/account">내 계정</Link>에서 ‘내 계정 삭제’를 누르세요. 이름, 이메일, 선택한 내용, 투표, 응원, 팬 카드, 친구, 지원서, 팀 역할, 기여자로서 보내거나 임시 저장한 자료, 팀 채팅 메시지가 사이트에서 바로 삭제돼요. 이미 채택된 사진과 정보는 사이트에 남아요. 자동 백업에는 최대 30일 동안 사본이 남을 수 있어요. Google 계정의 연결된 앱 목록에서 Chouchou를 삭제할 수도 있어요.</p>
 
       <h2 className="subtitle">변경</h2>
       <p>보관하는 정보가 바뀌면 이 페이지와 날짜를 고칠게요.</p>
@@ -105,7 +105,7 @@ const text: Record<Lang, React.ReactNode> = {
   ja: (
     <>
       <h1 className="title">プライバシー</h1>
-      <p className="muted">最終更新日 2026年12月25日</p>
+      <p className="muted">最終更新日 2026年12月26日</p>
       <p>Chouchouは、ガールズグループとボーイズグループを応援するためにファンが作ったサイトです。アカウントがなくても使えます。このページでは、何をなぜ保存するのかを説明します。</p>
 
       <h2 className="subtitle">アカウントがない場合</h2>
@@ -119,7 +119,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>シール、フォロー、お知らせ、投票、応援</li>
         <li>ファンカードを作った場合は、ニックネーム、動物、色と小物、選んだ推しとひとこと、友だち、友だち申請、ブロックした人</li>
         <li>チームに応募した場合は、役割、手伝えること、言語、書いた内容、送った日時、お願いするかどうかの運営者のメモ</li>
-        <li>チームに入った場合は、役割、始めた日時、モデレーターとして非表示にしたニックネーム、協力スタッフとして送った写真、文章、リンク</li>
+        <li>チームに入った場合は、役割、始めた日時、モデレーターとして非表示にしたニックネーム、協力スタッフとして送った、または下書きに保存した写真、文章、リンク、チームチャットのメッセージ(チームにニックネームと一緒に表示されます)</li>
         <li>ログインした日時と、ログインが続く期限</li>
       </ul>
       <p>Googleのプロフィール写真は保存しません。Googleのパスワードを見ることもありません。Gmailや連絡先など、Googleアカウントのほかの内容を読むこともできません。</p>
@@ -141,7 +141,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>情報を販売したり、広告のために共有したりすることはありません。ログインはGoogleが処理します。サイトの運用とデータの保管はCloudflareが行います。ほかのウェブホスティングと同じように、CloudflareはIPアドレスなど訪問に関する技術的な情報を処理します。私たちは問題を直すために、短期間だけ残る技術的な記録を見ることがあります。</p>
 
       <h2 className="subtitle">データの削除</h2>
-      <p><Link href="/account">マイアカウント</Link>を開き、「アカウントを削除」を選んでください。名前、メールアドレス、選んだ内容、投票、応援、ファンカード、友だち、応募内容、チームでの役割、協力スタッフとして送ったものがサイトからすぐに削除されます。すでに採用した写真と情報はサイトに残ります。自動バックアップには、最長30日間コピーが残ることがあります。Googleアカウントの接続済みアプリからChouchouを削除することもできます。</p>
+      <p><Link href="/account">マイアカウント</Link>を開き、「アカウントを削除」を選んでください。名前、メールアドレス、選んだ内容、投票、応援、ファンカード、友だち、応募内容、チームでの役割、協力スタッフとして送ったものや下書き、チームチャットのメッセージがサイトからすぐに削除されます。すでに採用した写真と情報はサイトに残ります。自動バックアップには、最長30日間コピーが残ることがあります。Googleアカウントの接続済みアプリからChouchouを削除することもできます。</p>
 
       <h2 className="subtitle">変更</h2>
       <p>保存する内容が変わったときは、このページと日付を更新します。</p>
@@ -150,7 +150,7 @@ const text: Record<Lang, React.ReactNode> = {
   fil: (
     <>
       <h1 className="title">Privacy</h1>
-      <p className="muted">Huling na-update noong Disyembre 25, 2026</p>
+      <p className="muted">Huling na-update noong Disyembre 26, 2026</p>
       <p>Ang Chouchou ay site na gawa ng fan para sumubaybay sa mga girl group at boy group. Magagamit mo ito nang walang account. Sinasabi ng page na ito kung ano ang itinatago nito at bakit.</p>
 
       <h2 className="subtitle">Nang walang account</h2>
@@ -164,7 +164,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>ang iyong mga sticker, follow, paalala, boto at cheer</li>
         <li>kung gagawa ka ng fan card: ang palayaw mo, ang hayop mo, kulay at suot nito, ang paborito at linyang pinili mo, ang mga kaibigan mo, mga friend request at sinumang i-block mo</li>
         <li>kung mag-a-apply ka para tumulong: ang papel, kung saan ka makakatulong, ang mga wika mo, ang mensahe mo, kung kailan mo ito ipinadala at kung gusto naming sumali ka</li>
-        <li>kung sasali ka sa team: ang papel mo, kung mula kailan, ang mga palayaw na itinatago mo bilang moderator, at ang mga larawan, teksto at link na ipinapadala mo bilang contributor</li>
+        <li>kung sasali ka sa team: ang papel mo, kung mula kailan, ang mga palayaw na itinatago mo bilang moderator, ang mga larawan, teksto at link na ipinapadala mo o nasa draft mo bilang contributor, at ang mga mensahe mo sa chat ng team, na nakikita ng team kasama ang palayaw mo</li>
         <li>kung kailan ka nag-sign in, at hanggang kailan ka naka-sign in</li>
       </ul>
       <p>Hindi namin itinatago ang larawan mo sa Google, at hindi namin nakikita ang password mo sa Google. Hindi namin mababasa ang Gmail, contacts o anumang iba pa sa Google account mo.</p>
@@ -186,7 +186,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Hindi namin ibinebenta ang impormasyon mo o ibinabahagi para sa advertising. Google ang humahawak sa pag-sign in. Cloudflare ang nagpapatakbo ng site at nag-iimbak ng data nito para sa amin. Gaya ng anumang web host, humahawak ito ng mga teknikal na detalye ng bawat pagbisita, gaya ng IP address mo, at nakakakita kami ng mga teknikal na log na panandalian lang para ayusin ang mga problema.</p>
 
       <h2 className="subtitle">Pagbura ng data mo</h2>
-      <p>Buksan ang <Link href="/account">account mo</Link> at piliin ang Burahin ang account ko. Agad na aalisin sa site ang pangalan mo, email, mga pinili, boto, cheer, fan card, kaibigan, application, papel sa team at ang mga ipinadala mo bilang contributor. Mananatili sa site ang mga larawan at impormasyong tinanggap na namin. Puwedeng manatili ang mga kopya sa automatic backup nang hanggang 30 araw. Puwede mo ring alisin ang Chouchou sa mga konektadong app sa Google account mo.</p>
+      <p>Buksan ang <Link href="/account">account mo</Link> at piliin ang Burahin ang account ko. Agad na aalisin sa site ang pangalan mo, email, mga pinili, boto, cheer, fan card, kaibigan, application, papel sa team, ang mga ipinadala o nasa draft mo bilang contributor at ang mga mensahe mo sa chat ng team. Mananatili sa site ang mga larawan at impormasyong tinanggap na namin. Puwedeng manatili ang mga kopya sa automatic backup nang hanggang 30 araw. Puwede mo ring alisin ang Chouchou sa mga konektadong app sa Google account mo.</p>
 
       <h2 className="subtitle">Mga pagbabago</h2>
       <p>Kung magbago ang itinatago namin, ia-update namin ang page na ito at ang petsa nito.</p>
@@ -195,7 +195,7 @@ const text: Record<Lang, React.ReactNode> = {
   id: (
     <>
       <h1 className="title">Privasi</h1>
-      <p className="muted">Terakhir diperbarui 25 Desember 2026</p>
+      <p className="muted">Terakhir diperbarui 26 Desember 2026</p>
       <p>Chouchou adalah situs buatan penggemar untuk mengikuti girl group dan boy group. Kamu bisa memakainya tanpa akun. Halaman ini menjelaskan apa yang disimpan dan alasannya.</p>
 
       <h2 className="subtitle">Tanpa akun</h2>
@@ -209,7 +209,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>stiker, grup yang diikuti, pengingat, vote dan dukunganmu</li>
         <li>kalau kamu membuat kartu fan: nama panggilan, hewan, warna dan pakaiannya, favorit dan kalimat yang kamu pilih, teman, permintaan pertemanan dan siapa pun yang kamu blokir</li>
         <li>kalau kamu melamar untuk membantu: perannya, apa yang bisa kamu bantu, bahasamu, pesanmu, kapan kamu mengirimnya dan apakah kami ingin kamu bergabung</li>
-        <li>kalau kamu bergabung dengan tim: peranmu, sejak kapan, nama panggilan yang kamu sembunyikan sebagai moderator, dan foto, teks serta tautan yang kamu kirim sebagai kontributor</li>
+        <li>kalau kamu bergabung dengan tim: peranmu, sejak kapan, nama panggilan yang kamu sembunyikan sebagai moderator, foto, teks serta tautan yang kamu kirim atau simpan sebagai draf sebagai kontributor, dan pesanmu di chat tim, yang dilihat tim bersama nama panggilanmu</li>
         <li>kapan kamu masuk, dan sampai kapan kamu tetap masuk</li>
       </ul>
       <p>Kami tidak menyimpan foto Google-mu, dan tidak pernah melihat kata sandi Google-mu. Kami tidak bisa membaca Gmail, kontak atau apa pun di akun Google-mu.</p>
@@ -231,7 +231,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Kami tidak menjual informasimu atau membagikannya untuk iklan. Google menangani proses masuk. Cloudflare menjalankan situs dan menyimpan datanya untuk kami. Seperti layanan hosting lain, Cloudflare menangani detail teknis setiap kunjungan, seperti alamat IP-mu, dan kami bisa melihat catatan teknis berumur pendek untuk memperbaiki masalah.</p>
 
       <h2 className="subtitle">Menghapus datamu</h2>
-      <p>Buka <Link href="/account">akunmu</Link> dan pilih Hapus akun saya. Nama, email, pilihan, vote, dukungan, kartu fan, teman, lamaran, peran di tim dan apa yang kamu kirim sebagai kontributor langsung dihapus dari situs. Foto dan fakta yang sudah kami terima tetap ada di situs. Salinan di cadangan otomatis bisa bertahan sampai 30 hari. Kamu juga bisa menghapus Chouchou dari aplikasi yang terhubung di akun Google-mu.</p>
+      <p>Buka <Link href="/account">akunmu</Link> dan pilih Hapus akun saya. Nama, email, pilihan, vote, dukungan, kartu fan, teman, lamaran, peran di tim, apa yang kamu kirim atau simpan sebagai draf sebagai kontributor, dan pesanmu di chat tim langsung dihapus dari situs. Foto dan fakta yang sudah kami terima tetap ada di situs. Salinan di cadangan otomatis bisa bertahan sampai 30 hari. Kamu juga bisa menghapus Chouchou dari aplikasi yang terhubung di akun Google-mu.</p>
 
       <h2 className="subtitle">Perubahan</h2>
       <p>Kalau yang kami simpan berubah, kami akan memperbarui halaman ini dan tanggalnya.</p>
@@ -240,7 +240,7 @@ const text: Record<Lang, React.ReactNode> = {
   es: (
     <>
       <h1 className="title">Privacidad</h1>
-      <p className="muted">Última actualización: 25 de diciembre de 2026</p>
+      <p className="muted">Última actualización: 26 de diciembre de 2026</p>
       <p>Chouchou es un sitio hecho por fans para seguir a grupos de chicas y de chicos. Puedes usarlo sin una cuenta. Esta página dice qué guarda y por qué.</p>
 
       <h2 className="subtitle">Sin una cuenta</h2>
@@ -254,7 +254,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>tus stickers, grupos seguidos, recordatorios, votos y ánimos</li>
         <li>si haces una tarjeta de fan: tu apodo, tu animal, su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, tus amistades, las solicitudes de amistad y a quien bloquees</li>
         <li>si envías una solicitud para ayudar: el papel, con qué puedes ayudar, tus idiomas, tu mensaje, cuándo lo enviaste y si nos gustaría que te unieras</li>
-        <li>si te unes al equipo: tu papel, desde cuándo, los apodos que ocultas al moderar y las fotos, textos y enlaces que envías al colaborar</li>
+        <li>si te unes al equipo: tu papel, desde cuándo, los apodos que ocultas al moderar, las fotos, textos y enlaces que envías o guardas en borradores al colaborar y tus mensajes en el chat del equipo, que el equipo ve con tu apodo</li>
         <li>cuándo iniciaste sesión y hasta cuándo seguirá abierta</li>
       </ul>
       <p>No guardamos tu foto de Google y nunca vemos tu contraseña de Google. No podemos leer tu Gmail, tus contactos ni nada más de tu cuenta de Google.</p>
@@ -276,7 +276,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>No vendemos tu información ni la compartimos para publicidad. Google se encarga del inicio de sesión. Cloudflare hace funcionar el sitio y guarda sus datos por nosotros. Como cualquier servicio de alojamiento, maneja detalles técnicos de cada visita, como tu dirección IP, y nosotros podemos ver registros técnicos de corta duración para arreglar problemas.</p>
 
       <h2 className="subtitle">Eliminar tus datos</h2>
-      <p>Abre <Link href="/account">tu cuenta</Link> y elige Eliminar mi cuenta. Tu nombre, correo, elecciones, votos, ánimos, tarjeta de fan, amistades, solicitud, papel en el equipo y lo que enviaste al colaborar se quitan del sitio de inmediato. Las fotos y los datos que ya aceptamos se quedan en el sitio. Puede haber copias en las copias de seguridad automáticas hasta 30 días. También puedes quitar Chouchou de las aplicaciones conectadas en tu cuenta de Google.</p>
+      <p>Abre <Link href="/account">tu cuenta</Link> y elige Eliminar mi cuenta. Tu nombre, correo, elecciones, votos, ánimos, tarjeta de fan, amistades, solicitud, papel en el equipo, lo que enviaste o guardaste al colaborar y tus mensajes en el chat del equipo se quitan del sitio de inmediato. Las fotos y los datos que ya aceptamos se quedan en el sitio. Puede haber copias en las copias de seguridad automáticas hasta 30 días. También puedes quitar Chouchou de las aplicaciones conectadas en tu cuenta de Google.</p>
 
       <h2 className="subtitle">Cambios</h2>
       <p>Si cambia lo que guardamos, actualizaremos esta página y su fecha.</p>
@@ -285,7 +285,7 @@ const text: Record<Lang, React.ReactNode> = {
   fr: (
     <>
       <h1 className="title">Confidentialité</h1>
-      <p className="muted">Dernière mise à jour le 25 décembre 2026</p>
+      <p className="muted">Dernière mise à jour le 26 décembre 2026</p>
       <p>Chouchou est un site fait par des fans pour suivre des girl groups et des boys bands. Tu peux l’utiliser sans compte. Cette page dit ce qu’il garde et pourquoi.</p>
 
       <h2 className="subtitle">Sans compte</h2>
@@ -299,7 +299,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>tes stickers, groupes suivis, rappels, votes et encouragements</li>
         <li>si tu crées une carte de fan : ton pseudo, ton animal, sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, tes amis, les demandes d’ami et les personnes que tu bloques</li>
         <li>si tu postules pour aider : le rôle, ce que tu peux faire, tes langues, ton message, la date d’envoi et si nous aimerions que tu nous rejoignes</li>
-        <li>si tu rejoins l’équipe : ton rôle, depuis quand, les pseudos que tu masques à la modération, et les photos, textes et liens que tu envoies pour contribuer</li>
+        <li>si tu rejoins l’équipe : ton rôle, depuis quand, les pseudos que tu masques à la modération, les photos, textes et liens que tu envoies ou gardes en brouillon pour contribuer, et tes messages dans le chat de l’équipe, que l’équipe voit avec ton pseudo</li>
         <li>quand tu t’es connecté, et jusqu’à quand tu le restes</li>
       </ul>
       <p>Nous ne gardons pas ta photo Google, et nous ne voyons jamais ton mot de passe Google. Nous ne pouvons pas lire ton Gmail, tes contacts ni rien d’autre dans ton compte Google.</p>
@@ -321,7 +321,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Nous ne vendons pas tes informations et ne les partageons pas pour la publicité. Google s’occupe de la connexion. Cloudflare fait fonctionner le site et stocke ses données pour nous. Comme tout hébergeur, il traite les détails techniques de chaque visite, comme ton adresse IP, et nous pouvons voir des journaux techniques de courte durée pour régler des problèmes.</p>
 
       <h2 className="subtitle">Supprimer tes données</h2>
-      <p>Ouvre <Link href="/account">ton compte</Link> et choisis Supprimer mon compte. Ton nom, ton e-mail, tes choix, votes, encouragements, carte de fan, amis, candidature, rôle dans l’équipe et tes envois sont retirés du site tout de suite. Les photos et les infos déjà acceptées restent sur le site. Des copies peuvent rester dans les sauvegardes automatiques jusqu’à 30 jours. Tu peux aussi retirer Chouchou des applis connectées dans ton compte Google.</p>
+      <p>Ouvre <Link href="/account">ton compte</Link> et choisis Supprimer mon compte. Ton nom, ton e-mail, tes choix, votes, encouragements, carte de fan, amis, candidature, rôle dans l’équipe, tes envois et brouillons, et tes messages dans le chat de l’équipe sont retirés du site tout de suite. Les photos et les infos déjà acceptées restent sur le site. Des copies peuvent rester dans les sauvegardes automatiques jusqu’à 30 jours. Tu peux aussi retirer Chouchou des applis connectées dans ton compte Google.</p>
 
       <h2 className="subtitle">Changements</h2>
       <p>Si ce que nous gardons change, nous mettrons à jour cette page et sa date.</p>

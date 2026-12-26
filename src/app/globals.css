@@ -635,6 +635,56 @@ button { font-family: inherit; cursor: pointer; }
 .apply-adult { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .apply-adult input { flex: none; width: 24px; height: 24px; accent-color: var(--pink); }
 
+/* Written pages: the text and albums on the site, and the editor that makes them */
+.rich-text > * + * { margin-top: 12px; }
+.rich-text h3 { font: 700 20px/1.3 var(--body); } .rich-text * + h3 { margin-top: 24px; }
+.rich-text p, .rich-text li { overflow-wrap: anywhere; }
+.fact-list .rich-text ul, .text-box ul { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 12px; font-size: inherit; margin-bottom: 0; padding: 0; list-style: none; }
+.fact-list .rich-text p { font-size: inherit; }
+.text-box li { position: relative; padding-left: 24px; }
+.text-box li::before { content: ""; position: absolute; left: 0; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--pink); }
+.story > div { margin: 16px 0; max-width: 70ch; }
+.fact-list .albums { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 24px; margin-bottom: 0; }
+.fact-list .albums > li { display: flex; flex-direction: column; gap: 12px; padding: 0; } .fact-list .albums > li::before { content: none; }
+.albums h3 { font: 700 20px/1.3 var(--body); overflow-wrap: anywhere; } .albums .rich-text { margin-top: 8px; font-size: 16px; } .albums .rich-text h3 { font-size: 17px; }
+.album-cover, .page-photo { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 1; overflow: hidden; border-radius: 24px; background: var(--quiet); color: var(--text); text-align: center; }
+.page-photo { width: min(100%, 260px); }
+.page-state { display: inline-block; padding: 0 12px; border-radius: 16px; background: var(--quiet); color: var(--text); font: 600 14px/28px var(--body); }
+.page-drafts { margin-top: 24px; } .page-drafts ul { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; padding: 0; list-style: none; }
+.team > .admin-tabs + p, .team > .admin-tabs + .chat { margin-top: 16px; }
+.card-form.page-pick { align-items: flex-start; max-width: none; margin: 24px 0; }
+.page-work-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 16px; } .page-work-head .page-state { background: var(--surface); }
+.page-part { display: grid; justify-items: start; gap: 12px; } .page-part > h3 { font: 700 20px/1.3 var(--body); } .page-part > .text-editor, .page-part > .album-edit { width: 100%; }
+.page-part label { font-weight: 600; }
+.page-part :is(input[type="text"], input[type="url"], select, textarea) { width: 100%; min-height: 50px; padding: 0 16px; border: 3px solid var(--input-edge); border-radius: 24px; background: var(--field); color: var(--photo-ink); font: 500 17px var(--body); }
+.page-part label > :is(input, select) { margin-top: 0; } .page-part textarea[rows] { padding: 12px 16px; resize: vertical; }
+.page-part.page-part select[id], .page-part.page-part label > select { padding-right: 40px; appearance: none; background: linear-gradient(45deg, transparent 50%, var(--photo-ink) 50%) right 26px center / 7px 7px no-repeat, linear-gradient(-45deg, transparent 50%, var(--photo-ink) 50%) right 20px center / 7px 7px no-repeat, var(--field); }
+.page-part > select { width: min(100%, 340px); }
+.page-part :is(input[type="text"], input[type="url"], select, textarea):focus-visible, .text-box:focus-visible { outline: none; border-color: var(--focus); }
+.text-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 8px; } .text-tools > span { margin-left: auto; font-size: 15px; }
+.text-tools button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 22px; background: var(--quiet); color: var(--text); font: 700 16px var(--body); cursor: pointer; } .text-tools [aria-pressed="true"] { background: var(--pink); color: var(--on-pink); }
+.text-box { min-height: 200px; max-height: 60vh; overflow-y: auto; padding: 16px 20px; border: 3px solid var(--input-edge); border-radius: 24px; background: var(--field); color: var(--photo-ink); font-size: 17px; line-height: 1.5; }
+.album-edit { display: grid; gap: 16px; min-width: 0; margin: 0; padding: 0 0 24px; border: 0; border-bottom: 3px solid var(--quiet); } .album-edit .text-box { min-height: 100px; }
+.album-edit-cover { display: grid; gap: 12px; justify-items: start; align-content: start; } .album-edit-cover .album-cover { width: 160px; }
+.album-edit-words { display: grid; gap: 12px; min-width: 0; justify-items: stretch; } .album-edit-words label { display: grid; gap: 4px; } .album-edit-words > .edit-add { justify-self: start; }
+.album-edit-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.page-preview { margin-bottom: 20px; } .page-preview .fact-list { margin-top: 0; margin-bottom: 20px; }
+.page-actions .row { flex-wrap: wrap; margin-top: 12px; }
+.sent-look summary { cursor: pointer; font-weight: 600; } .sent-look .fact-list { margin-top: 12px; padding: 20px; background: var(--quiet); }
+@media (min-width: 640px) { .album-edit { grid-template-columns: 180px minmax(0, 1fr); } .album-edit-cover .album-cover { width: 180px; } }
+
+/* Team chat */
+.chat { max-width: 720px; margin-top: 16px; }
+.chat-list { display: flex; flex-direction: column; gap: 16px; height: min(56vh, 560px); margin: 16px 0; padding: 20px; overflow-y: auto; border-radius: 34px; background: var(--surface); list-style: none; }
+.chat-list > :first-child { margin-top: auto; } .chat-more { margin: 0 auto; }
+.chat-message { display: flex; align-items: flex-end; gap: 8px; } .chat-message.is-mine { flex-direction: row-reverse; }
+.chat-face { display: flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--quiet); }
+.chat-words { min-width: 0; max-width: min(80%, 460px); } .chat-who { display: flex; flex-wrap: wrap; align-items: center; gap: 0 8px; margin: 0 12px 4px; font-size: 14px; } .is-mine .chat-who { justify-content: flex-end; }
+.chat-text { width: fit-content; max-width: 100%; padding: 12px 16px; border-radius: 24px; background: var(--quiet); white-space: pre-line; overflow-wrap: anywhere; } .is-mine .chat-text { margin-left: auto; background: var(--pink); color: var(--on-pink); }
+.chat-remove { display: flex; flex: none; align-items: center; justify-content: center; width: 28px; height: 28px; margin: -4px 0; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--text); cursor: pointer; }
+.chat-form { display: flex; align-items: center; gap: 12px; } .chat-form textarea { flex: 1; min-width: 0; min-height: 54px; field-sizing: content; max-height: 160px; padding: 12px 20px; border: 3px solid var(--input-edge); border-radius: 27px; background: var(--field); color: var(--photo-ink); font: 500 17px/1.4 var(--body); resize: none; }
+.chat-form textarea:focus-visible { outline: none; border-color: var(--focus); }
+
 /* Account */
 .account { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }
 .account p { max-width: 40ch; }
@@ -758,7 +808,7 @@ button { font-family: inherit; cursor: pointer; }
   .about-promises ul { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 32px; margin-top: 24px; }
   .fact-list { margin-top: 48px; padding: 32px 40px; }
   .fact-list h2 { font-size: 28px; }
-  .fact-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px 0; font-size: 18px; }
+  .fact-list ul { grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 20px 0; font-size: 18px; } .fact-list .albums { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
 
   .groups-head { flex-direction: row; align-items: center; justify-content: space-between; gap: 40px; }
   .groups-head .site-search { max-width: 440px; }

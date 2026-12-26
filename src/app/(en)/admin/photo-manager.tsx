@@ -1,7 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { PageEditor, type Desk } from "@/components/page-editor";
 import { Mascot } from "@/components/mascot";
+import { TeamChat } from "@/components/team-chat";
 import { Bar, Button } from "@/components/ui";
 import { groups, photoSlotsOf, type Group } from "@/lib/data";
 import { MAX_TOTAL, readable, spotOf, spotStyle, type PhotoRow, type Spot } from "@/lib/photo-rules";
@@ -21,7 +23,7 @@ async function send<T>(key: string, method: string, query = "", body?: FormData 
 }
 const message = (error: unknown) => (error instanceof Error ? error.message : "Something went wrong. Please try again.");
 
-const VIEWS = ["Photos", "Suggestions", "Fan names", "Applications"] as const;
+const VIEWS = ["Photos", "Pages", "Suggestions", "Fan names", "Applications", "Team chat"] as const;
 type View = (typeof VIEWS)[number];
 
 export function PhotoManager() {
@@ -32,6 +34,9 @@ export function PhotoManager() {
   const [adjusting, setAdjusting] = useState<{ group: Group; label: string; photo: PhotoRow }>();
   const [problem, setProblem] = useState("");
   const [view, setView] = useState<View>("Photos");
+
+  const headers = useMemo(() => ({ "x-admin-key": key }), [key]);
+  const desk = useMemo((): Desk => ({ by: "owner", where: "/api/admin/pages", headers }), [headers]);
 
   async function load() {
     const data = await during(send<{ photos: PhotoRow[] }>(key, "GET"));
@@ -44,6 +49,8 @@ export function PhotoManager() {
     try {
       await load();
       rememberOwner();
+      // From the button on a group or member page.
+      if (new URLSearchParams(window.location.search).has("page")) setView("Pages");
     } catch (error) {
       setProblem(message(error));
     }
@@ -100,7 +107,7 @@ export function PhotoManager() {
       {VIEWS.map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v}</button>)}
     </div>
   );
-  if (view !== "Photos") return <><h1 className="title">{view}</h1>{tabs}{view === "Fan names" ? <AdminNames adminKey={key} /> : view === "Suggestions" ? <Suggestions adminKey={key} onPhoto={load} /> : <Applications adminKey={key} />}</>;
+  if (view !== "Photos") return <><h1 className="title">{view}</h1>{tabs}{view === "Pages" ? <PageEditor desk={desk} /> : view === "Team chat" ? <TeamChat where="/api/admin/chat" headers={headers} /> : view === "Fan names" ? <AdminNames adminKey={key} /> : view === "Suggestions" ? <Suggestions adminKey={key} onPhoto={load} /> : <Applications adminKey={key} />}</>;
   return (
     <>
       <h1 className="title">Photos</h1>

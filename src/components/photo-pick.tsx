@@ -8,8 +8,8 @@ import { useWords } from "./lang";
 
 export type PickedPhoto = Record<Size, Blob>;
 
-/** Choose one photo and see it. It is made small in the browser. */
-export function PhotoPick({ photo, onPhoto, onProblem }: { photo?: PickedPhoto; onPhoto: (photo: PickedPhoto) => void; onProblem: (problem: string) => void }) {
+/** Choose one photo and see it. It is made small in the browser. With `change`, the page shows the photo itself. */
+export function PhotoPick({ photo, change, onPhoto, onProblem }: { photo?: PickedPhoto; change?: boolean; onPhoto: (photo: PickedPhoto) => void; onProblem: (problem: string) => void }) {
   const t = useWords();
   const [busy, setBusy] = useState(false);
   const preview = useMemo(() => photo && URL.createObjectURL(photo[480]), [photo]);
@@ -23,7 +23,7 @@ export function PhotoPick({ photo, onPhoto, onProblem }: { photo?: PickedPhoto; 
     setBusy(false);
   }
   return (
-    <div className="photo-drop">
+    <div className={change ? undefined : "photo-drop"}>
       {preview && <img src={preview} alt="" className="team-photo" />}
       <label className={`btn btn-quiet${busy ? " is-off" : ""}`}>
         {photo ? t.sendOtherPhoto : t.sendChoosePhoto}

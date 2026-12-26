@@ -1,4 +1,7 @@
 // The rules that protect fans, votes and the owner's uploads.
+import { cleanMessage } from "@/lib/chat-rules";
+import { albumSlot, cleanPage, isAlbumSlot, newPhotos, pageProblem, withoutPhotos } from "@/lib/page-rules";
+import { plainText, readBlocks, writeBlocks } from "@/lib/rich-text";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { refuse } from "@/lib/admin";
@@ -133,4 +136,33 @@ test("a change is read back as it was written, and shows only the words that dif
   assert.equal(show("ISTJ", "ENFP"), "-ISTJ|+ENFP");
   assert.equal(show("Gone", ""), "-Gone");
   assert.equal(show("", "New"), "+New");
+});
+
+test("a written page is checked, and only its own photo spaces can change", () => {
+  const id = "0f8fad5b-d9cb-469f-a165-70867728950e";
+  const album = { id: "ab12cd34", title: " Love  Yourself ", kind: "album", year: "2018", text: { ko: "앨범" }, photo: id };
+  const ok = { text: { en: "Hello", ja: "  " }, source: "https://example.com/", albums: [album] };
+  const page = cleanPage({ ...ok, extra: 1 })!;
+  assert.deepEqual(page, { text: { en: "Hello" }, source: "https://example.com/", albums: [{ ...album, title: "Love Yourself" }] });
+  assert.deepEqual(newPhotos("bts/v", page), [{ slot: "album-bts-v-ab12cd34", id }]);
+  assert.equal(JSON.stringify(withoutPhotos(page)).includes(id), false);
+  assert.ok(isAlbumSlot(albumSlot("bts/v", "ab12cd34")) && !isAlbumSlot("waiting") && !isAlbumSlot("album-../x-ab12cd34"));
+  for (const bad of [{ text: null }, { text: { en: "a".repeat(3001) } }, { source: "javascript:alert(1)" }, { photo: "../x" }, { albums: [album, album] }, ...[{ id: "../../x" }, { kind: "x" }, { year: "20" }, { title: 1 }, { photo: "x" }, { text: "x" }].map((x) => ({ albums: [{ ...album, ...x }] })), { albums: [null] }]) assert.equal(cleanPage({ ...ok, ...bad }), null, JSON.stringify(bad));
+  assert.equal(pageProblem(page, "contributor", "I took it myself"), null);
+  assert.equal(pageProblem(page, "contributor"), "note");
+  assert.equal(pageProblem({ ...page, source: "" }, "contributor", "I took it myself"), "link");
+  assert.equal(pageProblem({ ...page, source: "" }, "owner"), null);
+  assert.equal(pageProblem({ text: {}, source: "", albums: [] }, "contributor"), "empty");
+});
+
+test("text from the editor reads back the same, and stays text", () => {
+  const text = "## Debut\nThey **debuted** in 2013.\n- One\n- **Two** and three\n<b>not bold</b>";
+  assert.equal(writeBlocks(readBlocks(text)), text);
+  assert.equal(plainText(text), "Debut They debuted in 2013. One Two and three <b>not bold</b>");
+  assert.equal(writeBlocks([{ kind: "text", runs: [{ text: " a", bold: false }, { text: " b ", bold: true }, { text: "c", bold: false }] }, { kind: "item", runs: [{ text: "  ", bold: false }] }]), "a **b** c");
+});
+
+test("team messages are short and never empty", () => {
+  assert.equal(cleanMessage("  Hi\r\n\n\n\nall "), "Hi\n\nall");
+  for (const bad of ["", "  ", 5, null, "a".repeat(501)]) assert.equal(cleanMessage(bad), null);
 });

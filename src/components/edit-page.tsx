@@ -3,6 +3,7 @@
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from "react";
 import { readChange, writeChange } from "@/lib/changes";
 import { LANG_NAMES } from "@/lib/i18n/lang";
+import { useOwner } from "@/lib/owner";
 import { useAccount } from "@/lib/saved";
 import { sendIdea, sendPhoto } from "@/lib/send";
 import { cleanLink, cleanText, type Suggestion, type Team } from "@/lib/team-rules";
@@ -10,7 +11,7 @@ import { patience } from "@/lib/waiting";
 import { Changed } from "./changed";
 import { useLang, useWords } from "./lang";
 import { PhotoPick, type PickedPhoto } from "./photo-pick";
-import { Button, Icon, type IconName } from "./ui";
+import { Button, ButtonLink, Icon, type IconName } from "./ui";
 
 /** One thing on the page. `label` is what the reader sees, `en` is what the owner reads. Without a value it is something new, with a slot it is a photo. */
 type Sent = Pick<Suggestion, "kind" | "about" | "text">;
@@ -19,10 +20,11 @@ const Editing = createContext<{ open: (item: Item) => void; waiting: Sent[] } | 
 const FACT = "Fact";
 const LONGEST = 400;
 
-/** Lets contributors suggest changes on the page itself. Everyone else sees the page as it always was. Nothing changes until the owner says yes. */
+/** Lets contributors suggest changes on the page itself. The owner gets a way to the page editor. Everyone else sees the page as it always was. Nothing changes until the owner says yes. */
 export function EditPage({ about, children }: { about: string; children: ReactNode }) {
   const t = useWords();
   const contributor = useAccount().me?.team === "contributor";
+  const owner = useOwner();
   const [on, setOn] = useState(false);
   const [item, setItem] = useState<Item>();
   const [waiting, setWaiting] = useState<Sent[]>([]);
@@ -42,9 +44,11 @@ export function EditPage({ about, children }: { about: string; children: ReactNo
       {contributor && (
         <div className={on ? "edit-bar is-on" : "edit-bar"}>
           {on && <p>{t.editHint}</p>}
+          {on && <ButtonLink look="quiet" href={`${owner ? "/admin" : "/team"}?page=${about}`}>{t.pageWrite}</ButtonLink>}
           <Button look={on ? "pink" : "surface"} onClick={() => setOn(!on)}>{on ? t.editDone : <><Icon name="pencil" />{t.editPage}</>}</Button>
         </div>
       )}
+      {owner && !contributor && <div className="edit-bar"><ButtonLink href={`/admin?page=${about}`}><Icon name="pencil" />{t.pageWrite}</ButtonLink></div>}
       {children}
       {editing && item && <EditBox key={item.slot ?? `${item.en}: ${item.value}`} about={about} item={item} onSent={(s) => setWaiting((all) => [...all, s])} onClose={() => setItem(undefined)} />}
     </Editing>

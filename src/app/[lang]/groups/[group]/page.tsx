@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { EditPage } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { GroupShowcase } from "@/components/group-showcase";
+import { PageExtra } from "@/components/page-extra";
 import { pageMetadata } from "@/components/shell";
 import { ButtonLink, Icon } from "@/components/ui";
 import { groups } from "@/lib/data";
@@ -34,6 +35,7 @@ export default async function GroupPage({ params }: Props) {
       <EditPage about={group.slug}>
       <GroupShowcase group={group} heading="h1">
         <FactList title={t.aboutName(group.name)} facts={factsAboutGroup(lang, group)} />
+        <PageExtra about={group.slug} name={group.name} />
       </GroupShowcase>
       </EditPage>
     </main>
