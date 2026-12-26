@@ -246,10 +246,11 @@ test("milestones count only new work, for the right group", () => {
   assert.deepEqual(creditsFor("bts", after, before), [{ about: "bts", kind: "story", item: "en" }, { about: "bts", kind: "album", item: "0000000b" }]);
   assert.equal(creditsFor("bts", after, null).length, 4);
   const story = (about: string, item = "en"): Credit => ({ about, kind: "story", item });
-  assert.deepEqual(reached([story("bts"), story("twice", "ko")], "bts"), ["story"]);
-  assert.deepEqual(reached([story("bts"), story("bts/v", "ko")], "bts"), ["story"], "two languages means the same story");
-  assert.deepEqual(reached([story("bts"), story("bts", "ko")], "bts"), ["story", "languages"]);
-  assert.deepEqual(reached(["a", "b", "c", "d", "e"].map((item): Credit => ({ about: "bts/v", kind: "album", item })), "bts"), ["album", "albums"]);
+  assert.deepEqual(reached([{ about: "bts/v", kind: "help", item: "" }, story("twice")], "bts"), ["help"], "a fact counts too");
+  assert.deepEqual(reached([story("bts"), story("twice", "ko")], "bts"), ["help", "story"]);
+  assert.deepEqual(reached([story("bts"), story("bts/v", "ko")], "bts"), ["help", "story"], "two languages means the same story");
+  assert.deepEqual(reached([story("bts"), story("bts", "ko")], "bts"), ["help", "story", "languages"]);
+  assert.deepEqual(reached(["a", "b", "c", "d", "e"].map((item): Credit => ({ about: "bts/v", kind: "album", item })), "bts"), ["help", "album", "albums"]);
   const bts = groups.find((g) => g.slug === "bts")!;
-  assert.deepEqual(reached(bts.members.map((m) => story(`bts/${m.slug}`)), "bts"), ["story", "everyone"]);
+  assert.deepEqual(reached(bts.members.map((m) => story(`bts/${m.slug}`)), "bts"), ["help", "story", "everyone"]);
 });

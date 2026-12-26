@@ -3,10 +3,10 @@ import { LANGS } from "./i18n/lang";
 import type { PageContent } from "./page-rules";
 
 // Shared by the browser and the server.
-export const MILESTONES = ["story", "album", "albums", "languages", "everyone"] as const;
+export const MILESTONES = ["help", "story", "album", "albums", "languages", "everyone"] as const;
 export type Milestone = (typeof MILESTONES)[number];
-/** One piece of work that went on the site: a story in one language, or an album. */
-export type Credit = { about: string; kind: "story" | "album"; item: string };
+/** One piece of work that went on the site: a story in one language, an album, or any help with a page. */
+export type Credit = { about: string; kind: "story" | "album" | "help"; item: string };
 /** How many albums make an album collector. */
 export const MANY_ALBUMS = 5;
 /** The size of the picture of a milestone, right for a post. */
@@ -28,6 +28,7 @@ export function reached(credits: Credit[], slug: string): Milestone[] {
   const stories = own.filter((c) => c.kind === "story");
   const albums = own.filter((c) => c.kind === "album").length;
   const done: Record<Milestone, boolean> = {
+    help: own.length > 0,
     story: stories.length > 0,
     album: albums > 0,
     albums: albums >= MANY_ALBUMS,

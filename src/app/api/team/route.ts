@@ -14,7 +14,7 @@ async function load(env: CloudflareEnv, userId: string, role: Team["role"]): Pro
   const [{ results: sent }, adoption, { results: credits }, helper] = await Promise.all([
     env.DB.prepare("SELECT id, kind, about, text, source, state, sent_at AS sentAt FROM suggestions WHERE user_id = ? ORDER BY sent_at DESC LIMIT 200").bind(userId).all<Suggestion>(),
     adoptionOf(env, userId),
-    env.DB.prepare("SELECT about, kind, item FROM page_credits WHERE user_id = ?").bind(userId).all<Credit>(),
+    env.DB.prepare("SELECT about, kind, item FROM page_credits WHERE user_id = ?1 UNION ALL SELECT about, 'help', '' FROM page_helps WHERE user_id = ?1").bind(userId).all<Credit>(),
     env.DB.prepare("SELECT credit FROM helpers WHERE user_id = ?").bind(userId).first<{ credit: number }>(),
   ]);
   return { role, sent, adoption, credits, named: helper?.credit === 1 };
