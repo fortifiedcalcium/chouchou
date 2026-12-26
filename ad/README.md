@@ -28,7 +28,7 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 
 ## Automatic birthday posts
 
-Every morning at about 8:11 in the Philippines, GitHub runs `ad/post-birthdays.mjs` (`.github/workflows/birthdays.yml`). For everyone whose birthday is today, it makes the poster with their photo from the live site and posts it to the Chouchou Page on Facebook and to Instagram. It looks again at 11:41 for anything that failed, and never posts the same greeting twice. The captions are in `ad/birthday-words.mjs`; `node ad/post-birthdays.mjs --try 2026-12-29` shows them, with the pictures, and posts nothing.
+Greetings go up at 11 at night in the Philippines, the night before the birthday, which is midnight in Korea (owner's standard, `src/lib/greeting-time.ts`). GitHub starts `ad/post-birthdays.mjs` (`.github/workflows/birthdays.yml`) 43 minutes early, because it is often late, and the script waits for 11. If GitHub is later than that, the post is too. For everyone whose birthday it is, it makes the poster with their photo from the live site and posts it to the Chouchou Page on Facebook and to Instagram. It looks again at 12:41 for anything that failed, and never posts the same greeting twice. The captions are in `ad/birthday-words.mjs`; `node ad/post-birthdays.mjs --try 2026-12-29` shows them, with the pictures, and posts nothing.
 
 ## Planned posts
 

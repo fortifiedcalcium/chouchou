@@ -2,21 +2,22 @@
 name: Birthday posts
 on:
   schedule:
-    - cron: "11 0 * * *" # 8:11 in the morning in the Philippines, 9:11 in Korea and Japan
-    - cron: "41 3 * * *" # Again later, only for what did not work the first time
+    # Posts go up at 11 at night in the Philippines, the night before the birthday (15:00 here).
+    - cron: "17 14 * * *" # Early, because GitHub can be late. The script waits for the right moment.
+    - cron: "41 16 * * *" # Again later, only for what did not work the first time
   workflow_dispatch:
     inputs:
       what:
         description: What to do
         type: choice
-        options: ["Check the connection", "Post today's birthdays"]
+        options: ["Check the connection", "Post the birthdays"]
 permissions:
   contents: read
 concurrency: birthday-posts
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 75
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4

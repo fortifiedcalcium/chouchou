@@ -9,11 +9,11 @@ export function birthdaysOn(groups, day) {
     .map((member) => ({ group: group.name, name: member.name, id: `${group.slug}/${member.slug}` })));
 }
 
-// They take turns, so the posts do not all read the same.
+// They take turns, so the posts do not all read the same. They go up the night before, so none says "today".
 const lines = [
-  "Today is all about them. Leave a birthday cheer on Chouchou!",
-  "Send a birthday cheer on Chouchou and make today extra special.",
-  "Cake, stars and lots of cheers today! Add yours on Chouchou.",
+  "This day is all about them. Leave a birthday cheer on Chouchou!",
+  "Send a birthday cheer on Chouchou and make the day extra special.",
+  "Cake, stars and lots of cheers! Add yours on Chouchou.",
   "Who is celebrating with us? Leave your birthday cheer on Chouchou!",
 ];
 const tag = (words) => `#${words.replace(/[^\p{L}\p{N}]/gu, "")}`;

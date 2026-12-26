@@ -1,14 +1,16 @@
-// Posts a greeting to the Facebook Page and Instagram for everyone whose birthday is today. GitHub runs it every morning
-// (.github/workflows/birthdays.yml). The poster is made from the live site at that moment and is not saved anywhere here.
+// Posts a greeting to the Facebook Page and Instagram for everyone whose birthday is next, at 11 at night in the Philippines,
+// the night before. GitHub runs it every day (.github/workflows/birthdays.yml). The poster is made from the live site at that moment and is not saved anywhere here.
 //   node ad/post-birthdays.mjs --try 2026-12-29   makes the pictures and shows the captions, posts nothing
 //   node ad/post-birthdays.mjs --check            looks whether the key works, posts nothing
-//   node ad/post-birthdays.mjs                    posts for today. Safe to run again: it skips what is already up.
+//   node ad/post-birthdays.mjs                    posts what is due. Safe to run again: it skips what is already up.
 // The key is the secret META_TOKEN. It is sent only to Meta and never printed.
 import { spawnSync } from "node:child_process";
 import { existsSync } from "node:fs";
 import { readFile, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { setTimeout } from "node:timers/promises";
 import { groups } from "../src/lib/data.ts";
+import { greetingAt, greetingDay } from "../src/lib/greeting-time.ts";
 import { alreadyUp, birthdaysOn, captions } from "./birthday-words.mjs";
 import { connect, hasKey, toFacebook, toInstagram } from "./meta.mjs";
 
@@ -34,10 +36,10 @@ async function poster({ id }) {
   throw new Error("The poster could not be made.");
 }
 
-const today = mode === "--try" ? process.argv[3] : new Date().toISOString().slice(0, 10);
-const people = birthdaysOn(groups, today);
-const turn = Math.floor(Date.parse(today) / 86_400_000);
-console.log(`${today}: ${people.length ? people.map((p) => `${p.name} (${p.group})`).join(", ") : "no birthdays"}`);
+const day = mode === "--try" ? process.argv[3] : greetingDay(Date.now());
+const people = birthdaysOn(groups, day);
+const turn = Math.floor(Date.parse(day) / 86_400_000);
+console.log(`${day}: ${people.length ? people.map((p) => `${p.name} (${p.group})`).join(", ") : "no birthdays"}`);
 
 if (mode === "--try") {
   for (const [i, person] of people.entries()) {
@@ -60,6 +62,8 @@ if (mode === "--try") {
     // One place failing never stops the other, or the next person. The run still ends as failed, so GitHub tells the owner.
     try {
       const picture = await poster(person);
+      const early = greetingAt(day) - Date.now();
+      if (early > 0) { console.log(`Waiting ${Math.ceil(early / 60_000)} minutes, until 11 at night in the Philippines.`); await setTimeout(early); }
       for (const [where, , send] of todo) {
         try { await send(picture); console.log(`${person.name}: posted on ${where}.`); } catch (e) { process.exitCode = 1; console.error(`${person.name}: not on ${where}. ${e.message}`); }
       }

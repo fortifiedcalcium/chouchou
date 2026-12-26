@@ -2,6 +2,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { groups } from "@/lib/data";
+import { greetingAt, greetingDay } from "@/lib/greeting-time";
 import { isOurJob } from "@/lib/github-job";
 import { fitsInstagram, planProblem } from "@/lib/post-rules";
 import { alreadyUp, birthdaysOn, captions, firstLine } from "../ad/birthday-words.mjs";
@@ -16,6 +17,13 @@ test("every member is greeted once a year, on their own day", () => {
     assert.deepEqual(seen.sort(), groups.flatMap((g) => g.members.filter((m) => m.born).map((m) => `${g.slug}/${m.slug}`)).sort());
   }
   assert.deepEqual(birthdaysOn(groups, "2026-12-29").map((p: Person) => p.id), ["twice/sana"]);
+});
+
+test("greetings go up at 11 at night in the Philippines, the night before", () => {
+  assert.equal(new Date(greetingAt("2026-12-29")).toLocaleString("en-GB", { timeZone: "Asia/Manila" }), "28/12/2026, 23:00:00");
+  for (const start of ["2026-12-28T14:17Z", "2026-12-28T15:00Z", "2026-12-28T16:41Z", "2026-12-29T03:00Z"]) assert.equal(greetingDay(Date.parse(start)), "2026-12-29", start);
+  assert.ok(greetingAt("2026-12-29") - Date.parse("2026-12-28T14:17Z") < 3_600_000);
+  for (let turn = 0; turn < 8; turn++) assert.doesNotMatch(Object.values(captions({ name: "Sana", group: "TWICE", id: "twice/sana" }, turn)).join(), /today|tomorrow/i);
 });
 
 test("a greeting that is already up is not posted again, and last year's does not count", () => {

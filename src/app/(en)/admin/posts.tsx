@@ -5,6 +5,7 @@ import { Button } from "@/components/ui";
 import { convertPubmat } from "@/lib/convert-photo";
 import { groups } from "@/lib/data";
 import { nextBirthdays } from "@/lib/dates";
+import { greetingAt } from "@/lib/greeting-time";
 import { CAPTION_MAX, fitsInstagram, PLACES, planProblem, stopped, waits, type Place, type Post } from "@/lib/post-rules";
 import { during } from "@/lib/waiting";
 import { askAdmin, PROBLEM } from "./ask";
@@ -86,7 +87,8 @@ export function Posts({ adminKey }: { adminKey: string }) {
   if (!posts) return <p role="alert" className="is-problem">{problem}</p>;
   const today = new Date(); today.setHours(0, 0, 0, 0);
   const birthdays = nextBirthdays(groups.flatMap((group) => group.members.map((member) => ({ group, member }))), today);
-  const sameDay = plan.soon || !plan.at ? [] : birthdays.filter((b) => b.date.toDateString() === new Date(plan.at).toDateString());
+  const greetsAt = (d: Date) => new Date(greetingAt(new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())).toISOString().slice(0, 10)));
+  const sameDay = plan.soon || !plan.at ? [] : birthdays.filter((b) => greetsAt(b.date).toDateString() === new Date(plan.at).toDateString());
   const shown = posts.filter((p) => waits(p) === (view === "wait"));
   return (
     <>
@@ -110,7 +112,7 @@ export function Posts({ adminKey }: { adminKey: string }) {
           <label className="animal-pick"><input type="radio" name="when" checked={!plan.soon} onChange={() => setPlan({ ...plan, soon: false })} />On a date</label>
         </fieldset>
         {!plan.soon && <><label htmlFor="post-at">Date and time</label><input id="post-at" type="datetime-local" min={fieldNow()} value={plan.at} onChange={(e) => setPlan({ ...plan, at: e.target.value })} /></>}
-        {sameDay.length > 0 && <p>A birthday post for {sameDay.map((b) => b.member.name).join(" and ")} also goes out that day.</p>}
+        {sameDay.length > 0 && <p>A birthday post for {sameDay.map((b) => b.member.name).join(" and ")} also goes out that day, at {greetsAt(sameDay[0].date).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" })}.</p>}
         <p className="muted">{plan.soon ? "It usually goes out within half an hour." : "This is the time on your device. A post can go out a little later than planned."}</p>
         <p role="alert" className="account-problem">{problem}</p>
         <p role="status">{note}</p>
