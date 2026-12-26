@@ -1,55 +1,57 @@
 "use client";
 
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from "react";
-import { Changed } from "./changed";
-import { useLang, useWords } from "./lang";
-import { Button, Icon } from "./ui";
 import { readChange, writeChange } from "@/lib/changes";
-import { memberId } from "@/lib/data";
-import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
-import { LANG_NAMES } from "@/lib/i18n/lang";
-import { findGroupIn } from "@/lib/i18n/names";
-import { memberRows } from "@/lib/page-details";
+import { cleanAccount, FACT, LOCKED, LONGEST_FACT, oneLine, type FactEdit } from "@/lib/fact-edits";
+import { LANG_NAMES, type Lang } from "@/lib/i18n/lang";
+import { pageItems, type Item } from "@/lib/page-details";
 import { sendIdea } from "@/lib/send";
-import { socialRows } from "@/lib/social";
 import { cleanLink, cleanText, type Suggestion } from "@/lib/team-rules";
+import { useEdits } from "@/lib/use-edits";
+import { during, patience } from "@/lib/waiting";
+import { Changed } from "./changed";
+import { useLang, useWords, useWordsOf } from "./lang";
+import { Button, Icon } from "./ui";
 
-/** `label` is what the writer sees, `en` is what the owner reads. Without a value it is something new. */
+/** Where changes go: from a contributor to the owner, or from the owner straight to the site with their key. */
+export type FactsDesk = { by: "contributor"; sent: Suggestion[]; onSent: () => void } | { by: "owner"; headers: Record<string, string> };
 type Sent = Pick<Suggestion, "kind" | "about" | "text">;
-type Item = { label: string; en: string; value?: string };
-const Editing = createContext<{ open: (item: Item) => void; can: boolean; waiting: Sent[] }>({ open: () => {}, can: false, waiting: [] });
-const FACT = "Fact";
-const LONGEST = 400;
+/** `label` is what the writer sees, `en` is what the owner reads. Without a value it is something new. */
+const Editing = createContext<{ open: (item: Item) => void; owner: boolean; page: string; waiting: Sent[] }>({ open: () => {}, owner: false, page: "", waiting: [] });
 
-/** How a contributor sends changes. The owner has none, and only reads. */
-export type FactsDesk = { sent: Suggestion[]; onSent: () => void };
-
-/** What is on a page already, so nobody writes it twice. Contributors get a pencil for each, and Add where something is missing. Every change goes to the owner on its own. It is loaded only here, because it brings the facts in every language. */
-export default function PageFacts({ about, desk }: { about: string; desk?: FactsDesk }) {
-  const lang = useLang();
+/** What is on a page already, in the language `lang`, so nobody writes it twice. Each has a pencil, and Add where something is missing. A contributor's change waits for the owner, the owner's shows at once. */
+export default function PageFacts({ about, lang, desk }: { about: string; lang: Lang; desk: FactsDesk }) {
   const t = useWords();
+  const uiLang = useLang();
+  const its = useWordsOf(lang);
+  const owner = desk.by === "owner";
   const [item, setItem] = useState<Item>();
-  const group = findGroupIn(lang, about.split("/")[0]);
-  if (!group) return null;
-  const m = group.members.find((x) => memberId(group, x) === about);
-  const social = m ? socialRows(about) : [];
-  const rows: Item[] = m
-    ? [
-        { label: t.positions, en: "Positions", value: t.listed(m.positions) }, ...memberRows(lang, t, group, m),
-        ...social.map(({ site, shown }) => ({ label: site, en: site, value: shown })), ...(social.length ? [] : [{ label: "Instagram", en: "Instagram" }]),
-      ]
-    : [{ label: t.about, en: "About", value: group.about }, { label: t.latestRelease, en: "Latest release", value: group.release.title }, { label: t.albumKind, en: "Kind of release", value: group.release.detail }];
-  const facts = m ? factsAboutMember(lang, group, m)?.facts ?? [] : factsAboutGroup(lang, group);
+  const [saved, setSaved] = useState<FactEdit[]>();
+  const [done, setDone] = useState("");
+  const live = useEdits(about.split("/")[0]);
+  const { rows, facts } = pageItems(lang, its, about, saved ?? live);
+  const labels = new Map(pageItems(uiLang, t, about, []).rows.map((r) => [r.en, r.label]));
+
+  // What visitors get can be a minute old. The owner works on what is there now.
+  const headers = owner ? desk.headers : undefined;
+  useEffect(() => {
+    if (!headers) return;
+    let here = true;
+    fetch(`/api/admin/facts?group=${about.split("/")[0]}`, { headers, signal: patience() }).then((r) => (r.ok ? r.json() : undefined)).then((e) => here && setSaved(e), () => {});
+    return () => { here = false; };
+  }, [about, headers]);
+
   return (
-    <Editing value={{ open: setItem, can: Boolean(desk), waiting: (desk?.sent ?? []).filter((s) => s.state === "waiting" && s.about === about).reverse() }}>
+    <Editing value={{ open: (x) => { setDone(""); setItem(x); }, owner, page: LANG_NAMES[lang], waiting: owner ? [] : desk.sent.filter((s) => s.state === "waiting" && s.about === about).reverse() }}>
       <details open className="admin-group page-facts">
         <summary><h3>{t.pageFacts}</h3></summary>
-        <p className="muted">{desk ? t.editHint : "Visitors see this already. What you write below is added to it, and replaces nothing here."}</p>
-        <dl>{rows.filter((row) => desk || row.value).map((row) => <div key={row.en}><dt>{row.label}</dt><dd>{row.value ? <Editable {...row} value={row.value}>{row.value}</Editable> : <Adds label={row.label} en={row.en} />}</dd></div>)}</dl>
+        <p className="muted">{owner ? "Tap a pencil to change something, or Add to put in something new. It goes on the site when you save it, in the language picked above. Birthdays and YouTube names are used in more places, so ask Claude to change those." : t.editHint}</p>
+        <dl>{rows.map((row) => <div key={row.en}><dt>{labels.get(row.en) ?? row.label}</dt><dd>{row.value ? <Editable {...row} label={labels.get(row.en) ?? row.label} value={row.value}>{row.value}</Editable> : <Adds label={labels.get(row.en) ?? row.label} en={row.en} />}</dd></div>)}</dl>
         <ul>{facts.map((fact) => <li key={fact}><Editable label={t.sendKinds.fact} en={FACT} value={fact}>{fact}</Editable></li>)}</ul>
-        {desk && <div className="more-facts"><Adds label={t.sendKinds.fact} en={FACT} many /></div>}
+        <div className="more-facts"><Adds label={t.sendKinds.fact} en={FACT} many /></div>
+        {owner && <p role="status">{done}</p>}
       </details>
-      {item && desk && <EditBox key={`${item.en}: ${item.value}`} about={about} item={item} onSent={desk.onSent} onClose={() => setItem(undefined)} />}
+      {item && <EditBox key={`${item.en}: ${item.value}`} about={about} lang={lang} item={item} desk={desk} onSaved={(edits) => { setSaved(edits); setDone("Saved. Visitors see it within about a minute."); }} onClose={() => setItem(undefined)} />}
     </Editing>
   );
 }
@@ -57,14 +59,13 @@ export default function PageFacts({ about, desk }: { about: string; desk?: Facts
 function Editable({ children, ...item }: Item & { children: ReactNode }) {
   const t = useWords();
   const editing = use(Editing);
-  const page = LANG_NAMES[useLang()];
-  const change = editing.waiting.map((s) => readChange(s.text)).findLast((c) => c && c.en === item.en && c.page === page && c.old === item.value);
+  const change = editing.waiting.map((s) => readChange(s.text)).findLast((c) => c && c.en === item.en && c.page === editing.page && c.old === item.value);
   return (
     <>
       {change ? <Changed old={change.old} now={change.now} t={t} /> : children}
       {change
         ? <span className="edit-sent">{t.sentStates.waiting}</span>
-        : editing.can && <button type="button" className="edit-pencil" aria-label={t.editThis(item.label)} onClick={() => editing.open(item)}><Icon name="pencil" size={18} /></button>}
+        : !(editing.owner && LOCKED.includes(item.en)) && <button type="button" className="edit-pencil" aria-label={t.editThis(item.label)} onClick={() => editing.open(item)}><Icon name="pencil" size={18} /></button>}
     </>
   );
 }
@@ -73,8 +74,7 @@ function Editable({ children, ...item }: Item & { children: ReactNode }) {
 function Adds({ label, en, many }: { label: string; en: string; many?: boolean }) {
   const t = useWords();
   const editing = use(Editing);
-  const page = LANG_NAMES[useLang()];
-  const added = editing.waiting.map((s) => readChange(s.text)).filter((c) => c && !c.old && c.en === en && c.page === page);
+  const added = editing.waiting.map((s) => readChange(s.text)).filter((c) => c && !c.old && c.en === en && c.page === editing.page);
   return (
     <>
       {added.map((c, i) => <span key={i}><Changed old="" now={c!.now} t={t} /><span className="edit-sent">{t.sentStates.waiting}</span></span>)}
@@ -83,9 +83,9 @@ function Adds({ label, en, many }: { label: string; en: string; many?: boolean }
   );
 }
 
-function EditBox({ about, item, onSent, onClose }: { about: string; item: Item; onSent: () => void; onClose: () => void }) {
+function EditBox({ about, lang, item, desk, onSaved, onClose }: { about: string; lang: Lang; item: Item; desk: FactsDesk; onSaved: (edits: FactEdit[]) => void; onClose: () => void }) {
   const t = useWords();
-  const lang = useLang();
+  const owner = desk.by === "owner";
   const box = useRef<HTMLDialogElement>(null);
   const isNew = item.value === undefined;
   const [text, setText] = useState(item.value ?? "");
@@ -98,15 +98,23 @@ function EditBox({ about, item, onSent, onClose }: { about: string; item: Item; 
   async function send(e: React.FormEvent) {
     e.preventDefault();
     const wish = text.trim();
-    if (isNew && item.en === FACT && !cleanText(wish)) return setProblem(t.sendNeed.text);
-    if (wish === (item.value ?? "")) return setProblem(t.editSame);
-    if (cleanLink(link) === null || (isNew && !link.trim())) return setProblem(t.sendNeed.link);
+    if (isNew && (item.en === FACT ? !cleanText(wish) : !wish)) return setProblem(t.sendNeed.text);
+    if (oneLine(wish) === oneLine(item.value ?? "")) return setProblem(t.editSame);
+    if (owner && wish && ["Instagram", "TikTok"].includes(item.en) && !cleanAccount(item.en, wish)) return setProblem(`That is not an ${item.en} name. It looks like @name.`);
+    if (cleanLink(link) === null || (!owner && isNew && !link.trim())) return setProblem(t.sendNeed.link);
     setBusy(true);
     setProblem("");
     try {
+      if (desk.by === "owner") {
+        const response = await during(fetch("/api/admin/facts", { method: "POST", signal: patience(), headers: { ...desk.headers, "Content-Type": "application/json" }, body: JSON.stringify({ about, lang, en: item.en, old: item.value ?? "", now: wish }) }));
+        const answer = await response.json().catch(() => ({}));
+        if (!response.ok) { setProblem(answer.error ?? t.didNotWork); return setBusy(false); }
+        onSaved(answer);
+        return box.current?.close();
+      }
       const idea = { kind: isNew ? "fact" : "mistake", about, text: writeChange({ en: item.en, page: LANG_NAMES[lang], old: item.value ?? "", now: wish }) } as const;
       await sendIdea({ ...idea, source: link });
-      onSent();
+      desk.onSent();
       box.current?.close();
     } catch (error) {
       setProblem(error instanceof Error && error.message === "429" ? t.sendFull : t.didNotWork);
@@ -122,18 +130,18 @@ function EditBox({ about, item, onSent, onClose }: { about: string; item: Item; 
       </div>
       <form className="card-form" onSubmit={send} onChange={() => setProblem("")}>
         <label htmlFor="edit-text">{isNew && item.en === FACT ? t.sendTexts.fact : t.editNew}</label>
-        <textarea id="edit-text" required={isNew} rows={3} maxLength={LONGEST} value={text} onChange={(e) => setText(e.target.value)} />
+        <textarea id="edit-text" required={isNew} rows={3} maxLength={LONGEST_FACT} value={text} onChange={(e) => setText(e.target.value)} />
         {item.value !== undefined && (
           <>
             {text.trim() !== item.value && <p className="edit-preview"><Changed old={item.value} now={text} t={t} /></p>}
             {text.trim() && <Button look="quiet" className="edit-add" onClick={() => { setText(""); setProblem(""); }}>{t.editRemove}</Button>}
           </>
         )}
-        <label htmlFor="edit-link">{isNew ? t.sendLink : t.sendLinkMaybe}</label>
-        <input id="edit-link" type="url" autoComplete="off" required={isNew} maxLength={500} placeholder="https://" value={link} onChange={(e) => setLink(e.target.value)} />
+        {!owner && <label htmlFor="edit-link">{isNew ? t.sendLink : t.sendLinkMaybe}</label>}
+        {!owner && <input id="edit-link" type="url" autoComplete="off" required={isNew} maxLength={500} placeholder="https://" value={link} onChange={(e) => setLink(e.target.value)} />}
         <p className="muted">{t.sendRules}</p>
         <p role="alert" className="account-problem">{problem}</p>
-        <Button type="submit" look="pink" disabled={busy}>{t.sendIt}</Button>
+        <Button type="submit" look="pink" disabled={busy}>{owner ? "Save to the site" : t.sendIt}</Button>
       </form>
     </dialog>
   );

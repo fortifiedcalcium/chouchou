@@ -130,7 +130,7 @@ export const es: Words = {
   workBack: "Volver al sitio", pageFacts: "Lo que ya está en la página",
   pageTitle: "Escribir páginas", pageIntro: "Escribe sobre un grupo, sus integrantes y sus álbumes. Guarda cuantas veces quieras: nadie ve tu borrador. Cuando esté listo, la administración lo revisa y lo pone en el sitio.",
   pageDrafts: "Tus borradores", pageOpen: "Abrir", pageStates: { draft: "Borrador", sent: "Esperando a la administración", no: "Necesita cambios", live: "En el sitio", hidden: "Fuera del sitio", none: "Aún no hay nada escrito" },
-  pagePhoto: "Foto principal", pageLang: "Idioma del texto", pageText: "Texto", textTools: { heading: "Título", bold: "Negrita", list: "Lista" },
+  pagePhoto: "Foto principal", pageLang: "Idioma de la página", pageText: "Texto", textTools: { heading: "Título", bold: "Negrita", list: "Lista" },
   albums: "Discografía", albumAdd: "Añadir un álbum", albumRemove: "Quitar este álbum", albumName: "Título del álbum", albumKind: "Tipo", albumYear: "Año", albumText: "Sobre el álbum",
   albumKinds: { album: "Álbum", mini: "Miniálbum", single: "Sencillo", ep: "EP", best: "Álbum recopilatorio", soundtrack: "Banda sonora", other: "Otro" }, pageSource: "Fuente",
   pageSave: "Guardar borrador", pageReady: "Listo para publicar", pagePreview: "Ver cómo queda", pageNothing: "Aún no hay texto ni álbumes. Añádelos arriba y se verán aquí.", pagePreviewHide: "Ocultar la vista previa", pageDrop: "Descartar este borrador", pageDropSure: "¿Descartar este borrador? Lo que está en el sitio no cambia.",

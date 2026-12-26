@@ -54,7 +54,7 @@ export function TeamPage() {
       <Workspace role={t.roles[team.role][0]} tools={tools} open={view} onOpen={setView}>
         {view === "chat" ? <TeamChat where="/api/team/chat" />
           : team.role === "moderator" ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
-          : view === "pages" ? <PageEditor desk={DESK} facts={{ sent: team.sent, onSent: async () => setTeam(await ask()) }} />
+          : view === "pages" ? <PageEditor desk={DESK} facts={{ by: "contributor", sent: team.sent, onSent: async () => setTeam(await ask()) }} />
           : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} />}
       </Workspace>
     );

@@ -1,10 +1,10 @@
+import { oneLine } from "./fact-edits";
+
 // What a contributor wants to change, as text the owner can read anywhere, and as the crossed-out and new words.
 
 /** `old` is empty for something new, `now` is empty for something to remove. `en` says which part, `page` in which language. */
 export type Change = { en: string; page: string; old: string; now: string };
 export type Piece = { kind: "same" | "old" | "new"; text: string };
-
-const oneLine = (text: string) => text.replace(/\s+/g, " ").trim();
 
 export const writeChange = ({ en, page, old, now }: Change) =>
   `${en} (${page} page)\n${old ? `Now: ${oneLine(old)}\nShould be: ${oneLine(now)}` : `New: ${oneLine(now)}`}`.trim();

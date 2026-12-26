@@ -5,6 +5,8 @@ import { Changed, SentText } from "@/components/changed";
 import { PageView } from "@/components/page-view";
 import { DraftPhoto } from "@/components/photo";
 import { Button } from "@/components/ui";
+import { readChange } from "@/lib/changes";
+import { LOCKED } from "@/lib/fact-edits";
 import { everyone, groups, memberId, photoSlotsOf } from "@/lib/data";
 import { en as t } from "@/lib/i18n/words/en";
 import { LANG_NAMES, LANGS } from "@/lib/i18n/lang";
@@ -116,13 +118,15 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
 
   return (
     <>
-      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. A whole page goes on the site when you press Post to the site; Not yet sends it back to its writer, who keeps the draft. Facts, mistakes and translations do not change the site by themselves: accept the good ones, and have them added.</p>
+      <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. A whole page goes on the site when you press Post to the site; Not yet sends it back to its writer, who keeps the draft. Changes to facts on a page go on the site too, in their own language. Everything else, such as a birthday or a mistake elsewhere on the site, you accept here and then ask Claude to make.</p>
       <p role="alert" className="is-problem">{problem}</p>
       {rows?.length === 0 && pages?.length === 0 && <p className="admin-intro">Nothing is waiting.</p>}
       <ul className="applicants">
         {pages?.map((p) => <SentPageCard key={p.id} adminKey={adminKey} page={p} busy={busy} onAnswer={(use) => answerPage(p, use)} />)}
         {rows?.map((r) => {
           const name = nameOf(r.about);
+          const change = readChange(r.text);
+          const yes = r.kind === "photo" ? "Use this photo" : change && !LOCKED.includes(change.en) ? "Put on the site" : "Accept, to be made by hand";
           return (
             <li key={r.id} className="admin-group">
               <h2>{name}</h2>
@@ -131,7 +135,7 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
               <SentText text={r.text} t={t} />
               {r.source && <p><a href={r.source} target="_blank" rel="noopener noreferrer nofollow">{r.source}</a></p>}
               <div className="fan-actions">
-                <Button look="quiet" disabled={busy} onClick={() => answer(r, true)}>{r.kind === "photo" ? "Use this photo" : "Accept"}<span className="vh"> for {name}</span></Button>
+                <Button look="quiet" disabled={busy} onClick={() => answer(r, true)}>{yes}<span className="vh"> for {name}</span></Button>
                 <Button look="quiet" disabled={busy} onClick={() => answer(r, false)}>No<span className="vh"> for {name}</span></Button>
               </div>
             </li>

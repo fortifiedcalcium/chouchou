@@ -34,7 +34,7 @@ export default async function GroupPage({ params }: Props) {
       <ButtonLink href="/groups"><Icon name="left" />{t.groups}</ButtonLink>
       <EditButton about={group.slug} />
       <GroupShowcase group={group} heading="h1">
-        <FactList title={t.aboutName(group.name)} facts={factsAboutGroup(lang, group)} />
+        <FactList title={t.aboutName(group.name)} facts={factsAboutGroup(lang, group)} about={group.slug} />
         <PageExtra about={group.slug} name={group.name} />
       </GroupShowcase>
     </main>

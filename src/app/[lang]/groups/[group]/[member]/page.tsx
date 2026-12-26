@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AnimalFace } from "@/components/art";
 import { CheerBox } from "@/components/cheer-box";
+import { DetailRows, EditedText, Socials } from "@/components/edited";
 import { EditButton } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
 import { Link } from "@/components/lang";
@@ -48,8 +49,8 @@ export default async function MemberPage({ params }: Props) {
   const { members } = group;
   const m = members[at];
   const more = factsAboutMember(lang, group, m);
-  const facts = memberRows(lang, t, group, m).filter(({ value }) => value);
-  const social = socialRows(memberId(group, m));
+  const about = memberId(group, m);
+  const social = socialRows(about);
 
   return (
     <main>
@@ -63,7 +64,7 @@ export default async function MemberPage({ params }: Props) {
           ))}
         </SwipeRow>
       </div>
-      <EditButton about={memberId(group, m)} />
+      <EditButton about={about} />
       <div className="member">
         <div className="member-side">
           <div className="member-photo lively">
@@ -71,25 +72,21 @@ export default async function MemberPage({ params }: Props) {
               <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={m.name} large />
             </Frame>
           </div>
-          <div className="socials">
-            {social.map(({ site, icon, shown, link }) => (
-              <div key={site}><a href={link} className="social-link" aria-label={`${site}: ${shown}`}><Icon name={icon} size={22} stroke={2.4} /><span>{shown}</span></a></div>
-            ))}
-          </div>
+          <Socials about={about} rows={social} />
         </div>
         <div className="member-info">
           <h1 className="title">{m.name}</h1>
-          <p className="member-position">{t.listed(m.positions)}</p>
-          <dl>{facts.map(({ label, value }) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
+          <p className="member-position"><EditedText about={about} en="Positions" value={t.listed(m.positions)} /></p>
+          <DetailRows about={about} rows={memberRows(lang, t, group, m)} />
           <div className="member-actions">
-            <CollectButton id={memberId(group, m)} />
+            <CollectButton id={about} />
             <ButtonLink href={`/poll/${group.slug}`}><Icon name="poll" size={25} stroke={2.5} />{t.voteFor(m.name)}</ButtonLink>
           </div>
         </div>
       </div>
-      <CheerBox id={memberId(group, m)} name={m.name} born={m.born} />
-      <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} source={more?.source} />
-      <PageExtra about={memberId(group, m)} name={m.name} />
+      <CheerBox id={about} name={m.name} born={m.born} />
+      <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} source={more?.source} about={about} />
+      <PageExtra about={about} name={m.name} />
     </main>
   );
 }

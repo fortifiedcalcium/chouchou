@@ -2,12 +2,14 @@
 
 import { useState, type ReactNode } from "react";
 import { coverSlot, memberId, memberSlot, type Group } from "@/lib/data";
+import { edited } from "@/lib/fact-edits";
 import { feel } from "@/lib/feel";
 import { firstOf, nextBirthdays } from "@/lib/dates";
 import { toggle, useSaved } from "@/lib/saved";
+import { useEdits } from "@/lib/use-edits";
 import { useToday } from "@/lib/use-today";
 import { STAR_24 } from "./art";
-import { useWords } from "./lang";
+import { useLang, useWords } from "./lang";
 import { Mascot } from "./mascot";
 import { BirthdayPhoto, Frame, Photo, WeekPhoto } from "./photo";
 import { SwipeRow } from "./swipe-row";
@@ -31,6 +33,10 @@ function SheetStar({ on }: { on: boolean }) {
 export function GroupShowcase({ group, heading: Heading, weekly, children }: { group: Group; heading: "h1" | "h2"; weekly?: boolean; children?: ReactNode }) {
   const t = useWords();
   const { members } = group;
+  const lang = useLang();
+  const edits = useEdits(group.slug);
+  const line = edited(edits, group.slug, "About", lang, group.about);
+  const release = { title: edited(edits, group.slug, "Latest release", lang, group.release.title), detail: edited(edits, group.slug, "Kind of release", lang, group.release.detail) };
   const saved = useSaved();
   const today = useToday();
   const [tapped, setTapped] = useState<string>();
@@ -45,7 +51,8 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
   const about = members.find((m) => memberId(group, m) === aboutId);
   const happy = !aboutId || has(aboutId);
   const say = count === total ? t.foundEveryone : happy ? t.newSticker : t.seeYou;
-  const solos = members.filter((m) => m.solo);
+  const solos = members.map((m) => ({ ...m, solo: edited(edits, memberId(group, m), "Solo release", lang, m.solo) })).filter((m) => m.solo);
+  const positions = about && edited(edits, memberId(group, about), "Positions", lang, t.listed(about.positions));
   const birthdays = today ? firstOf(nextBirthdays(members.map((member) => ({ member })), today)) : [];
 
   return (
@@ -57,7 +64,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
             <div>
               {weekly && <p className="week-label">{t.groupOfTheWeek}</p>}
               <Heading className="group-title">{group.name}</Heading>
-              <p className="desktop-only">{group.about}</p>
+              <p className="desktop-only">{line}</p>
             </div>
           </div>
           <div className="row">
@@ -65,7 +72,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
             <ButtonLink look="pink" href={`/groups/${group.slug}/${members[0].slug}`} className="desktop-only">{t.seeProfiles}<Icon name="right" /></ButtonLink>
           </div>
         </div>
-        <p className="phone-only showcase-about">{group.about}</p>
+        <p className="phone-only showcase-about">{line}</p>
         <SwipeRow className="showcase-members">
           {members.map((m) => {
             const id = memberId(group, m);
@@ -89,7 +96,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
         <Bubble className="comment-bubble">
           <div aria-live="polite" className="comment-text">
             {about ? (
-              <><div className="comment-say">{say}</div><div className="comment-name">{about.name}</div><div>{about.positions.length > 0 && t.listed(about.positions) + t.stop}{t.born(about.born)}</div></>
+              <><div className="comment-say">{say}</div><div className="comment-name">{about.name}</div><div>{positions && positions + t.stop}{t.born(about.born)}</div></>
             ) : (
               <><div className="comment-name">{t.sheetEmpty}</div><div>{t.sheetEmptyHint}</div></>
             )}
@@ -111,11 +118,11 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
 
       <section aria-label={t.releases} className="facts">
         <div className="card release">
-          <div className="cover"><Photo slot={coverSlot(group)} label={t.cover} alt={t.coverOf(group.release.title)} /></div>
+          <div className="cover"><Photo slot={coverSlot(group)} label={t.cover} alt={t.coverOf(release.title)} /></div>
           <div>
             <div className="muted">{t.latestRelease}</div>
-            <div className="release-title">{group.release.title}</div>
-            <div>{group.release.detail}</div>
+            <div className="release-title">{release.title}</div>
+            <div>{release.detail}</div>
           </div>
         </div>
         {solos.length > 0 && (

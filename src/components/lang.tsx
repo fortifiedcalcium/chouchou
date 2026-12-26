@@ -23,6 +23,11 @@ const load = (lang: Exclude<Lang, "en">) => (loaded[lang] ??= files[lang]());
 const Current = createContext<{ lang: Lang; words: Words }>({ lang: "en", words: en });
 export const useLang = () => useContext(Current).lang;
 export const useWords = () => useContext(Current).words;
+/** The words of another language, to show its page in the editor. */
+export function useWordsOf(lang: Lang): Words {
+  const own = useContext(Current);
+  return lang === own.lang ? own.words : lang === "en" ? en : use(load(lang));
+}
 
 export function LangProvider({ lang, children }: { lang: Lang; children: React.ReactNode }) {
   const words = lang === "en" ? en : use(load(lang));

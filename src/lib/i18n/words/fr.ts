@@ -131,7 +131,7 @@ export const fr: Words = {
   workBack: "Retour au site", pageFacts: "Déjà sur la page",
   pageTitle: "Écrire des pages", pageIntro: "Écris sur un groupe, ses membres et leurs albums. Enregistre aussi souvent que tu veux : personne ne voit ton brouillon. Quand il est prêt, l’administration le vérifie et le met sur le site.",
   pageDrafts: "Tes brouillons", pageOpen: "Ouvrir", pageStates: { draft: "Brouillon", sent: "En attente de l’administration", no: "À modifier", live: "Sur le site", hidden: "Pas sur le site", none: "Rien d’écrit pour l’instant" },
-  pagePhoto: "Photo principale", pageLang: "Langue du texte", pageText: "Texte", textTools: { heading: "Titre", bold: "Gras", list: "Liste" },
+  pagePhoto: "Photo principale", pageLang: "Langue de la page", pageText: "Texte", textTools: { heading: "Titre", bold: "Gras", list: "Liste" },
   albums: "Discographie", albumAdd: "Ajouter un album", albumRemove: "Retirer cet album", albumName: "Titre de l’album", albumKind: "Type", albumYear: "Année", albumText: "À propos de l’album",
   albumKinds: { album: "Album", mini: "Mini-album", single: "Single", ep: "EP", best: "Best of", soundtrack: "Bande originale", other: "Autre" }, pageSource: "Source",
   pageSave: "Enregistrer le brouillon", pageReady: "Prêt à publier", pagePreview: "Voir le résultat", pageNothing: "Pas encore de texte ni d’albums. Ajoute-les plus haut et ils s’afficheront ici.", pagePreviewHide: "Masquer l’aperçu", pageDrop: "Jeter ce brouillon", pageDropSure: "Jeter ce brouillon ? Ce qui est sur le site ne change pas.",

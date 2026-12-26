@@ -128,7 +128,7 @@ export const id: Words = {
   workBack: "Kembali ke situs", pageFacts: "Yang ada di halaman sekarang",
   pageTitle: "Tulis halaman", pageIntro: "Tulis tentang grup, member, dan album mereka. Simpan sesering yang kamu mau: tidak ada yang melihat drafmu. Kalau sudah siap, pemilik situs memeriksanya lalu menampilkannya di situs.",
   pageDrafts: "Draf kamu", pageOpen: "Buka", pageStates: { draft: "Draf", sent: "Menunggu pemilik situs", no: "Perlu diubah", live: "Ada di situs", hidden: "Tidak ada di situs", none: "Belum ada tulisan" },
-  pagePhoto: "Foto utama", pageLang: "Bahasa teks", pageText: "Teks", textTools: { heading: "Judul", bold: "Tebal", list: "Daftar" },
+  pagePhoto: "Foto utama", pageLang: "Bahasa halaman", pageText: "Teks", textTools: { heading: "Judul", bold: "Tebal", list: "Daftar" },
   albums: "Diskografi", albumAdd: "Tambah album", albumRemove: "Hapus album ini", albumName: "Judul album", albumKind: "Jenis", albumYear: "Tahun", albumText: "Tentang album ini",
   albumKinds: { album: "Album", mini: "Mini album", single: "Single", ep: "EP", best: "Album terbaik", soundtrack: "Soundtrack", other: "Lainnya" }, pageSource: "Sumber",
   pageSave: "Simpan draf", pageReady: "Siap diposting", pagePreview: "Lihat tampilannya", pageNothing: "Belum ada teks atau album. Tambahkan di atas, nanti muncul di sini.", pagePreviewHide: "Tutup pratinjau", pageDrop: "Buang draf ini", pageDropSure: "Buang draf ini? Yang ada di situs tidak berubah.",

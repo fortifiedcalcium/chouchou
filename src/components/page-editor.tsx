@@ -38,8 +38,8 @@ const slugOf = (about: string) => about.split("/")[0];
 // Outside the editor, so it runs once when the preview opens and not while someone types.
 const showBox = (box: HTMLElement | null) => box?.scrollIntoView({ block: "start" });
 
-/** Write a text, choose photos and list albums for a group or a member. `facts` lets a contributor change what is on the page already. A draft first, on the site only when it is ready. */
-export function PageEditor({ desk, facts }: { desk: Desk; facts?: FactsDesk }) {
+/** Write a text, choose photos and list albums for a group or a member. `facts` is where changes to what is on the page already go. A draft first, on the site only when it is ready. */
+export function PageEditor({ desk, facts }: { desk: Desk; facts: FactsDesk }) {
   const lang = useLang();
   const t = useWords();
   const groups = groupsIn(lang);
@@ -100,7 +100,7 @@ export function PageEditor({ desk, facts }: { desk: Desk; facts?: FactsDesk }) {
   );
 }
 
-function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; facts?: FactsDesk; about: string; name: string; onDirty: (dirty: boolean) => void; onSaved: () => void }) {
+function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; facts: FactsDesk; about: string; name: string; onDirty: (dirty: boolean) => void; onSaved: () => void }) {
   const t = useWords();
   const readerLang = useLang();
   const owner = desk.by === "owner";
@@ -206,11 +206,13 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
         ))}
       </section>
 
-      <Suspense><PageFacts about={about} desk={facts} /></Suspense>
-
-      <section className="admin-group page-part">
+      <div className="card-form page-pick">
         <label htmlFor="page-lang">{t.pageLang}</label>
         <select id="page-lang" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l} value={l}>{LANG_NAMES[l]}{content.text[l] || content.albums.some((a) => a.text[l]) ? " ✓" : ""}</option>)}</select>
+      </div>
+      <Suspense><PageFacts about={about} lang={lang} desk={facts} /></Suspense>
+
+      <section className="admin-group page-part">
         <h3>{t.pageText}</h3>
         <TextEditor key={`${round} ${lang}`} label={`${t.pageText}, ${LANG_NAMES[lang]}`} lang={lang} text={content.text[lang] ?? ""} most={LIMITS.text} onText={(text) => change({ text: { ...content.text, [lang]: text } })} />
         <p className="muted">{t.sendRules}</p>

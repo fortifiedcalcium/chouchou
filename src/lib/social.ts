@@ -29,12 +29,17 @@ export const socials: Record<string, Social> = {
 };
 
 type Row = { site: string; icon: "instagram" | "tiktok" | "youtube"; shown: string; link: string };
+const account = { Instagram: "https://www.instagram.com/", TikTok: "https://www.tiktok.com/@" };
+/** A row with its icon. The address follows from the name, except on YouTube. */
+export function socialRow(site: string, shown: string, link?: string): Row {
+  const at = account[site as keyof typeof account];
+  return { site, icon: site.toLowerCase() as Row["icon"], shown, link: link ?? `${at}${shown.replace(/^@/, "")}${site === "Instagram" ? "/" : ""}` };
+}
 /** The site names are the same in every language. */
 export function socialRows(id: string): Row[] {
   const { instagram, tiktok, youtube } = socials[id] ?? {};
-  const rows: Row[] = [];
-  if (instagram) rows.push({ site: "Instagram", icon: "instagram", shown: `@${instagram}`, link: `https://www.instagram.com/${instagram}/` });
-  if (tiktok) rows.push({ site: "TikTok", icon: "tiktok", shown: `@${tiktok}`, link: `https://www.tiktok.com/@${tiktok}` });
-  if (youtube) rows.push({ site: "YouTube", icon: "youtube", shown: youtube[0], link: `https://www.youtube.com/${youtube[1]}` });
-  return rows;
+  return [
+    ...(instagram ? [socialRow("Instagram", `@${instagram}`)] : []), ...(tiktok ? [socialRow("TikTok", `@${tiktok}`)] : []),
+    ...(youtube ? [socialRow("YouTube", youtube[0], `https://www.youtube.com/${youtube[1]}`)] : []),
+  ];
 }

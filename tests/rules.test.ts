@@ -1,4 +1,7 @@
 // The rules that protect fans, votes and the owner's uploads.
+import { cleanAccount, edited, editedFacts, FACT, LOCKED, withEdit, type FactEdit } from "@/lib/fact-edits";
+import { pageItems } from "@/lib/page-details";
+import { en } from "@/lib/i18n/words/en";
 import { sendMail, type Socket } from "@/lib/mail";
 import { welcomeEmail } from "@/lib/welcome";
 import { cleanMessage } from "@/lib/chat-rules";
@@ -202,4 +205,28 @@ test("the welcome email reaches Gmail in the right order, and a refusal is notic
   // Nothing is sent without the settings, or to an address that could add lines of its own.
   assert.equal(await sendMail({} as CloudflareEnv, mail, fake("235 ok\r\n", [])), false);
   assert.equal(await sendMail(env, { ...mail, to: "a@b.c>\r\nBcc: <d@e.f" }, fake("235 ok\r\n", [])), false);
+});
+
+test("changed facts are laid over the written ones, in the right languages", () => {
+  const e = (lang: FactEdit["lang"], old: string, now: string, en = "Personality type", about = "bts/v"): FactEdit => ({ about, en, lang, old, now });
+  const mbti = (edits: FactEdit[], lang: FactEdit["lang"]) => edited(edits, "bts/v", "Personality type", lang, "INFP");
+  // English counts for the same words elsewhere. Another language only for itself.
+  assert.deepEqual([mbti([e("en", "INFP", "ENFP")], "ko"), mbti([e("ko", "INFP", "ENFP")], "en"), mbti([e("en", "OTHER", "ENFP")], "en")], ["ENFP", "INFP", "INFP"]);
+  assert.equal(edited([e("en", "INFP", "ENFP", "Personality type", "bts/rm")], "bts/v", "Personality type", "en", "INFP"), "INFP");
+  // Changes that go on from each other join, and one that goes back disappears.
+  let list = withEdit([], e("en", "A", "B"));
+  list = withEdit(list, e("en", "B", "C"));
+  assert.deepEqual(list, [e("en", "A", "C")]);
+  assert.deepEqual(withEdit(list, e("en", "C", "A")), []);
+  // Not when another language goes on from it.
+  const chain = withEdit(withEdit(withEdit([], e("en", "INFP", "B")), e("ko", "B", "K")), e("en", "B", "C"));
+  assert.deepEqual([mbti(chain, "en"), mbti(chain, "ko")], ["C", "K"]);
+  const facts = [e("en", "One.", "First.", FACT), e("en", "", "Three.", FACT), e("en", "Two.", "", FACT)];
+  assert.deepEqual(editedFacts(facts, "bts/v", "en", ["One.", "Two."]), ["First.", "Three."]);
+  assert.deepEqual(editedFacts(facts, "bts/v", "ko", ["하나"]), ["하나"]);
+  assert.deepEqual([cleanAccount("Instagram", "https://www.instagram.com/thv/?hl=en"), cleanAccount("TikTok", "@a.b_c"), cleanAccount("Instagram", "https://evil.example/x"), cleanAccount("Instagram", "a b")], ["@thv", "@a.b_c", null, null]);
+  // Every part with a pencil has a name of its own, and the locked ones exist.
+  const names = pageItems("en", en, "blackpink/jisoo", []).rows.map((r) => r.en);
+  assert.equal(new Set(names).size, names.length);
+  assert.ok(LOCKED.every((x) => names.includes(x)));
 });

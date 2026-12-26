@@ -131,7 +131,7 @@ export const en = {
   workBack: "Back to the site", pageFacts: "On the page now",
   pageTitle: "Write pages", pageIntro: "Write about a group, a member and their albums. Save as often as you like: nobody sees your draft. When it is ready, the site owner looks at it and puts it on the site.",
   pageDrafts: "Your drafts", pageOpen: "Open", pageStates: { draft: "Draft", sent: "Waiting for the site owner", no: "Needs changes", live: "On the site", hidden: "Not on the site", none: "Nothing written yet" },
-  pagePhoto: "Main photo", pageLang: "Language of the text", pageText: "Text", textTools: { heading: "Heading", bold: "Bold", list: "List" },
+  pagePhoto: "Main photo", pageLang: "Language of the page", pageText: "Text", textTools: { heading: "Heading", bold: "Bold", list: "List" },
   albums: "Discography", albumAdd: "Add an album", albumRemove: "Remove this album", albumName: "Album title", albumKind: "Kind", albumYear: "Year", albumText: "About the album",
   albumKinds: { album: "Album", mini: "Mini-album", single: "Single", ep: "EP", best: "Best album", soundtrack: "Soundtrack", other: "Other" }, pageSource: "Source",
   pageSave: "Save draft", pageReady: "Ready to post", pagePreview: "See how it looks", pageNothing: "No text or albums yet. Add some above, and they show here.", pagePreviewHide: "Hide the preview", pageDrop: "Throw away this draft", pageDropSure: "Throw away this draft? What is on the site stays as it is.",

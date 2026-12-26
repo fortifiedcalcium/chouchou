@@ -106,7 +106,7 @@ export function PhotoManager() {
 
   const used = Object.values(photos).reduce((sum, p) => sum + p.bytes, 0);
   const work = (tool: ReactNode) => <Workspace role={t.chatOwner} tools={TOOLS} open={view} onOpen={setView}>{tool}</Workspace>;
-  if (view === "Pages") return work(<PageEditor desk={desk} />);
+  if (view === "Pages") return work(<PageEditor desk={desk} facts={{ by: "owner", headers }} />);
   if (view === "Team chat") return work(<TeamChat where="/api/admin/chat" headers={headers} />);
   if (view === "Fan names") return work(<AdminNames adminKey={key} />);
   if (view === "Suggestions") return work(<Suggestions adminKey={key} onPhoto={load} />);
