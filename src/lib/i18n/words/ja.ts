@@ -126,7 +126,7 @@ export const ja: Words = {
   workBack: "サイトに戻る", pageFacts: "今ページにある情報",
   pageTitle: "ページを書く", pageIntro: "グループ、メンバー、アルバムについて書けます。何度でも保存でき、下書きは誰にも見えません。準備ができたら、サイトの運営者が確認してサイトに載せます。",
   pageDrafts: "自分の下書き", pageOpen: "開く", pageStates: { draft: "下書き", sent: "運営者の確認待ち", no: "修正が必要です", live: "サイトに掲載中", hidden: "サイトに未掲載", none: "まだ何も書かれていません" },
-  pagePhoto: "メイン写真", pageLang: "ページの言語", pageText: "文章", textTools: { heading: "見出し", bold: "太字", list: "リスト" },
+  pagePhoto: "メイン写真", pageLang: "ページの言語", pageText: "ストーリー", pageTextHint: "少し長めの紹介文です。ページに独立したカードとして表示されます。", textTools: { heading: "見出し", bold: "太字", list: "リスト" },
   albums: "ディスコグラフィー", albumAdd: "アルバムを追加", albumRemove: "このアルバムを外す", albumName: "アルバムのタイトル", albumKind: "種類", albumYear: "年", albumText: "アルバムの紹介",
   albumKinds: { album: "アルバム", mini: "ミニアルバム", single: "シングル", ep: "EP", best: "ベストアルバム", soundtrack: "サウンドトラック", other: "その他" }, pageSource: "出典",
   pageSave: "下書きを保存", pageReady: "掲載の準備完了", pagePreview: "プレビューを見る", pageNothing: "文章やアルバムはまだありません。上で追加すると、ここに表示されます。", pagePreviewHide: "プレビューを閉じる", pageDrop: "この下書きを捨てる", pageDropSure: "この下書きを捨てますか?サイトの内容はそのまま残ります。",

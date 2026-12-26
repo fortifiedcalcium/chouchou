@@ -214,6 +214,7 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
 
       <section className="admin-group page-part">
         <h3>{t.pageText}</h3>
+        <p>{t.pageTextHint}</p>
         <TextEditor key={`${round} ${lang}`} label={`${t.pageText}, ${LANG_NAMES[lang]}`} lang={lang} text={content.text[lang] ?? ""} most={LIMITS.text} onText={(text) => change({ text: { ...content.text, [lang]: text } })} />
         <p className="muted">{t.sendRules}</p>
       </section>
