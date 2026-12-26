@@ -30,7 +30,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>if you make a fan card: your nickname, your animal, its color and outfit, the favorite and the line you picked, your friends, friend requests and anyone you block</li>
         <li>if you apply to help: the role, what you can help with, your languages, your message, when you sent it and whether we would like you to join</li>
         <li>if you ask to look after a group: the group, when, and whether your nickname may show on its page</li>
-        <li>if you join the team: your role, since when, the nicknames you hide as a moderator, the photos, texts and links you send or keep in drafts as a contributor, and your messages in the team chat, which the team sees with your nickname</li>
+        <li>if you join the team: your role, since when, the nicknames you hide as a moderator, the photos, texts and links you send or keep in drafts as a contributor, which of your stories and albums went on the site, and your messages in the team chat, which the team sees with your nickname</li>
         <li>when you signed in, and until when you stay signed in</li>
       </ul>
       <p>We do not keep your Google photo, and we never see your Google password. We cannot read your Gmail, contacts or anything else in your Google account.</p>
@@ -76,7 +76,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>팬 카드를 만들었다면 닉네임, 동물, 색과 소품, 골라 둔 최애와 한마디, 친구, 친구 신청, 차단한 사람</li>
         <li>팀에 지원했다면 역할, 도울 수 있는 일, 언어, 쓴 글, 보낸 때, 함께할지에 대한 운영자의 표시</li>
         <li>그룹을 맡고 싶다고 신청했다면 그 그룹, 날짜, 그룹 페이지에 닉네임을 보여도 되는지</li>
-        <li>팀원이 되었다면 역할, 시작한 때, 운영진으로서 가린 닉네임, 기여자로서 보내거나 임시 저장한 사진, 글, 링크, 팀 채팅에 쓴 메시지(팀원에게 닉네임과 함께 보여요)</li>
+        <li>팀원이 되었다면 역할, 시작한 때, 운영진으로서 가린 닉네임, 기여자로서 보내거나 임시 저장한 사진, 글, 링크, 사이트에 올라간 내 이야기와 앨범 기록, 팀 채팅에 쓴 메시지(팀원에게 닉네임과 함께 보여요)</li>
         <li>로그인한 시각과 로그인이 유지되는 기한</li>
       </ul>
       <p>Google 프로필 사진은 보관하지 않고, Google 비밀번호는 볼 수 없어요. Gmail, 연락처 등 Google 계정의 다른 내용도 읽을 수 없어요.</p>
@@ -122,7 +122,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>ファンカードを作った場合は、ニックネーム、動物、色と小物、選んだ推しとひとこと、友だち、友だち申請、ブロックした人</li>
         <li>チームに応募した場合は、役割、手伝えること、言語、書いた内容、送った日時、お願いするかどうかの運営者のメモ</li>
         <li>グループの担当に応募した場合は、そのグループ、日時、グループのページにニックネームを表示してよいか</li>
-        <li>チームに入った場合は、役割、始めた日時、モデレーターとして非表示にしたニックネーム、協力スタッフとして送った、または下書きに保存した写真、文章、リンク、チームチャットのメッセージ(チームにニックネームと一緒に表示されます)</li>
+        <li>チームに入った場合は、役割、始めた日時、モデレーターとして非表示にしたニックネーム、協力スタッフとして送った、または下書きに保存した写真、文章、リンク、サイトに載った自分のストーリーとアルバムの記録、チームチャットのメッセージ(チームにニックネームと一緒に表示されます)</li>
         <li>ログインした日時と、ログインが続く期限</li>
       </ul>
       <p>Googleのプロフィール写真は保存しません。Googleのパスワードを見ることもありません。Gmailや連絡先など、Googleアカウントのほかの内容を読むこともできません。</p>
@@ -168,7 +168,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>kung gagawa ka ng fan card: ang palayaw mo, ang hayop mo, kulay at suot nito, ang paborito at linyang pinili mo, ang mga kaibigan mo, mga friend request at sinumang i-block mo</li>
         <li>kung mag-a-apply ka para tumulong: ang papel, kung saan ka makakatulong, ang mga wika mo, ang mensahe mo, kung kailan mo ito ipinadala at kung gusto naming sumali ka</li>
         <li>kung hiniling mong mag-alaga ng grupo: ang grupo, kung kailan, at kung puwedeng ipakita ang palayaw mo sa page nito</li>
-        <li>kung sasali ka sa team: ang papel mo, kung mula kailan, ang mga palayaw na itinatago mo bilang moderator, ang mga larawan, teksto at link na ipinapadala mo o nasa draft mo bilang contributor, at ang mga mensahe mo sa chat ng team, na nakikita ng team kasama ang palayaw mo</li>
+        <li>kung sasali ka sa team: ang papel mo, kung mula kailan, ang mga palayaw na itinatago mo bilang moderator, ang mga larawan, teksto at link na ipinapadala mo o nasa draft mo bilang contributor, kung alin sa mga kuwento at album mo ang nasa site, at ang mga mensahe mo sa chat ng team, na nakikita ng team kasama ang palayaw mo</li>
         <li>kung kailan ka nag-sign in, at hanggang kailan ka naka-sign in</li>
       </ul>
       <p>Hindi namin itinatago ang larawan mo sa Google, at hindi namin nakikita ang password mo sa Google. Hindi namin mababasa ang Gmail, contacts o anumang iba pa sa Google account mo.</p>
@@ -214,7 +214,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>kalau kamu membuat kartu fan: nama panggilan, hewan, warna dan pakaiannya, favorit dan kalimat yang kamu pilih, teman, permintaan pertemanan dan siapa pun yang kamu blokir</li>
         <li>kalau kamu melamar untuk membantu: perannya, apa yang bisa kamu bantu, bahasamu, pesanmu, kapan kamu mengirimnya dan apakah kami ingin kamu bergabung</li>
         <li>kalau kamu meminta untuk merawat grup: grupnya, kapan, dan apakah nama panggilanmu boleh tampil di halamannya</li>
-        <li>kalau kamu bergabung dengan tim: peranmu, sejak kapan, nama panggilan yang kamu sembunyikan sebagai moderator, foto, teks serta tautan yang kamu kirim atau simpan sebagai draf sebagai kontributor, dan pesanmu di chat tim, yang dilihat tim bersama nama panggilanmu</li>
+        <li>kalau kamu bergabung dengan tim: peranmu, sejak kapan, nama panggilan yang kamu sembunyikan sebagai moderator, foto, teks serta tautan yang kamu kirim atau simpan sebagai draf sebagai kontributor, cerita dan albummu yang tampil di situs, dan pesanmu di chat tim, yang dilihat tim bersama nama panggilanmu</li>
         <li>kapan kamu masuk, dan sampai kapan kamu tetap masuk</li>
       </ul>
       <p>Kami tidak menyimpan foto Google-mu, dan tidak pernah melihat kata sandi Google-mu. Kami tidak bisa membaca Gmail, kontak atau apa pun di akun Google-mu.</p>
@@ -260,7 +260,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>si haces una tarjeta de fan: tu apodo, tu animal, su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, tus amistades, las solicitudes de amistad y a quien bloquees</li>
         <li>si envías una solicitud para ayudar: el papel, con qué puedes ayudar, tus idiomas, tu mensaje, cuándo lo enviaste y si nos gustaría que te unieras</li>
         <li>si pides cuidar de un grupo: el grupo, cuándo y si tu apodo puede verse en su página</li>
-        <li>si te unes al equipo: tu papel, desde cuándo, los apodos que ocultas al moderar, las fotos, textos y enlaces que envías o guardas en borradores al colaborar y tus mensajes en el chat del equipo, que el equipo ve con tu apodo</li>
+        <li>si te unes al equipo: tu papel, desde cuándo, los apodos que ocultas al moderar, las fotos, textos y enlaces que envías o guardas en borradores al colaborar, cuáles de tus historias y álbumes salieron en el sitio y tus mensajes en el chat del equipo, que el equipo ve con tu apodo</li>
         <li>cuándo iniciaste sesión y hasta cuándo seguirá abierta</li>
       </ul>
       <p>No guardamos tu foto de Google y nunca vemos tu contraseña de Google. No podemos leer tu Gmail, tus contactos ni nada más de tu cuenta de Google.</p>
@@ -306,7 +306,7 @@ const text: Record<Lang, React.ReactNode> = {
         <li>si tu crées une carte de fan : ton pseudo, ton animal, sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, tes amis, les demandes d’ami et les personnes que tu bloques</li>
         <li>si tu postules pour aider : le rôle, ce que tu peux faire, tes langues, ton message, la date d’envoi et si nous aimerions que tu nous rejoignes</li>
         <li>si tu demandes à t’occuper d’un groupe : le groupe, la date et si ton pseudo peut s’afficher sur sa page</li>
-        <li>si tu rejoins l’équipe : ton rôle, depuis quand, les pseudos que tu masques à la modération, les photos, textes et liens que tu envoies ou gardes en brouillon pour contribuer, et tes messages dans le chat de l’équipe, que l’équipe voit avec ton pseudo</li>
+        <li>si tu rejoins l’équipe : ton rôle, depuis quand, les pseudos que tu masques à la modération, les photos, textes et liens que tu envoies ou gardes en brouillon pour contribuer, lesquels de tes histoires et albums sont sur le site, et tes messages dans le chat de l’équipe, que l’équipe voit avec ton pseudo</li>
         <li>quand tu t’es connecté, et jusqu’à quand tu le restes</li>
       </ul>
       <p>Nous ne gardons pas ta photo Google, et nous ne voyons jamais ton mot de passe Google. Nous ne pouvons pas lire ton Gmail, tes contacts ni rien d’autre dans ton compte Google.</p>

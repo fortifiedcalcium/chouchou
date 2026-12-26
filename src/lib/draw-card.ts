@@ -2,7 +2,7 @@ import { encode } from "uqr";
 import { SCALLOP_200, STAR_24 } from "@/components/art";
 
 export const CARD = { width: 1080, height: 1680 };
-const C = { green: "#00a14b", ink: "#00401e", yellow: "#fff200", white: "#ffffff" };
+export const C = { green: "#00a14b", ink: "#00401e", yellow: "#fff200", white: "#ffffff" };
 
 type Look = {
   nickname: string; animal: SVGSVGElement; groups: { name: string; color: string }[];
@@ -11,37 +11,26 @@ type Look = {
   words: { fan: string; stickers: string; scan: string; more: (n: number) => string }; link: string;
 };
 
-const picture = (src: string) => new Promise<HTMLImageElement>((done, fail) => {
+export const picture = (src: string) => new Promise<HTMLImageElement>((done, fail) => {
   const image = new Image();
   image.onload = () => done(image);
   image.onerror = fail;
   image.src = src;
 });
 
-/** The animal as it is on the page, as a picture of its own: open eyes, and real colors in place of CSS variables. */
-function animalPicture(from: SVGSVGElement) {
+/** A drawing as it is on the page, as a picture of its own: open eyes, and real colors in place of CSS variables, always the light ones. */
+export function svgPicture(from: SVGSVGElement, viewBox: string) {
   const svg = from.cloneNode(true) as SVGSVGElement;
   svg.querySelectorAll(".eyes-open, .eyes-asleep").forEach((e) => e.remove());
   svg.setAttribute("xmlns", "http://www.w3.org/2000/svg");
-  svg.setAttribute("viewBox", "-4 -4 56 56"); // Room for the ears and the white edge.
+  svg.setAttribute("viewBox", viewBox);
   svg.setAttribute("width", "560");
   svg.setAttribute("height", "560");
-  return picture(`data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg).replaceAll("var(--bunny)", "#ffddea"))}`);
+  return picture(`data:image/svg+xml,${encodeURIComponent(new XMLSerializer().serializeToString(svg).replaceAll("var(--bunny)", "#ffddea").replaceAll("var(--mascot-edge)", C.ink))}`);
 }
 
-/** Draws the fan card: the size of a photocard, with a QR code that holds only the link. */
-export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, gold, ring, tint, says, favorite, words, link }: Look) {
-  const css = getComputedStyle(document.documentElement);
-  const display = css.getPropertyValue("--display");
-  const body = css.getPropertyValue("--body");
-  const [logo, face] = await Promise.all([
-    picture("/logo.svg"), animalPicture(animal),
-    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + (gold ? gold.word : "") + says + favorite + groups.map((g) => g.name).join("")),
-  ]);
-
-  const { width: W, height: H } = CARD;
-  canvas.width = W;
-  canvas.height = H;
+/** The tools every picture is drawn with. */
+export function brush(canvas: HTMLCanvasElement) {
   const x = canvas.getContext("2d")!;
   const box = (left: number, top: number, w: number, h: number, r: number, color: string) => { x.fillStyle = color; x.beginPath(); x.roundRect(left, top, w, h, r); x.fill(); };
   const shape = (d: string, size: number, of: number, cx: number, cy: number, color: string, edge = 0, turn = 0) => {
@@ -67,6 +56,23 @@ export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, gr
     if (fit < 1) x.font = `${weight} ${size * fit}px ${family}`;
     x.fillText(text, cx, y);
   };
+  return { x, box, shape, write };
+}
+
+/** Draws the fan card: the size of a photocard, with a QR code that holds only the link. */
+export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, gold, ring, tint, says, favorite, words, link }: Look) {
+  const css = getComputedStyle(document.documentElement);
+  const display = css.getPropertyValue("--display");
+  const body = css.getPropertyValue("--body");
+  const [logo, face] = await Promise.all([
+    picture("/logo.svg"), svgPicture(animal, "-4 -4 56 56"),
+    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + (gold ? gold.word : "") + says + favorite + groups.map((g) => g.name).join("")),
+  ]);
+
+  const { width: W, height: H } = CARD;
+  canvas.width = W;
+  canvas.height = H;
+  const { x, box, shape, write } = brush(canvas);
 
   box(0, 0, W, H, 96, ring);
   box(30, 30, W - 60, H - 60, 72, C.white);

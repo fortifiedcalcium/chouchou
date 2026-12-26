@@ -1,6 +1,7 @@
 import { reply } from "./auth";
 import { deleteFiles, deleteWaiting, put, readPhoto, TOO_LARGE, USED, waitingKey } from "./photo-store";
 import { albumSlot, cleanPage, isAbout, isPhotoId, LIMITS, newPhotos, pageProblem, withoutPhotos, type DraftRow, type PageContent, type PageWork, type SentPage } from "./page-rules";
+import { creditsFor } from "./milestone-rules";
 import { MAX_TOTAL, photoKey, SIZES, START } from "./photo-rules";
 
 // Server side of the page editor. `user` is a contributor, or null for the owner. Whoever calls this has checked which one it is.
@@ -79,7 +80,9 @@ async function postDraft(env: CloudflareEnv, draft: Row) {
   const content = JSON.parse(draft.content) as PageContent;
   const photos = newPhotos(about, content);
   const live = await env.DB.prepare("SELECT content FROM pages WHERE about = ?").bind(about).first<{ content: string }>();
-  const removed = live ? (JSON.parse(live.content) as PageContent).albums.filter((a) => !content.albums.some((b) => b.id === a.id)).map((a) => albumSlot(about, a.id)) : [];
+  const before = live && (JSON.parse(live.content) as PageContent);
+  const removed = before ? before.albums.filter((a) => !content.albums.some((b) => b.id === a.id)).map((a) => albumSlot(about, a.id)) : [];
+  const credits = draft.user_id === null ? [] : creditsFor(about, content, before);
   const { results: old } = await env.DB.prepare("SELECT slot, version FROM photos WHERE slot IN (SELECT value FROM json_each(?))").bind(JSON.stringify([...photos.map((p) => p.slot), ...removed])).all<{ slot: string; version: string }>();
 
   const copied: string[] = [];
@@ -104,6 +107,9 @@ async function postDraft(env: CloudflareEnv, draft: Row) {
       ).bind(JSON.stringify(photos), `${START.x} ${START.y}`, START.zoom),
       env.DB.prepare("DELETE FROM photos WHERE slot IN (SELECT value FROM json_each(?))").bind(JSON.stringify(removed)),
       env.DB.prepare("INSERT INTO pages (about, content) VALUES (?, ?) ON CONFLICT DO UPDATE SET content = excluded.content, shown = 1, posted_at = unixepoch()").bind(about, JSON.stringify(withoutPhotos(content))),
+      env.DB.prepare(
+        "INSERT OR IGNORE INTO page_credits (user_id, about, kind, item) SELECT ?1, json_extract(value, '$.about'), json_extract(value, '$.kind'), json_extract(value, '$.item') FROM json_each(?2) WHERE ?1 IS NOT NULL",
+      ).bind(draft.user_id, JSON.stringify(credits)),
     ]);
   } catch (error) {
     await undo();

@@ -13,9 +13,10 @@ import { PageEditor, type Desk } from "@/components/page-editor";
 import { TeamChat } from "@/components/team-chat";
 import { Workspace, type Tool } from "@/components/workspace";
 import { Contribute } from "./contribute";
+import { Milestones } from "./milestones";
 
 const DESK: Desk = { by: "contributor", where: "/api/team/pages" };
-type View = "pages" | "send" | "names" | "chat";
+type View = "pages" | "send" | "miles" | "names" | "chat";
 
 async function ask(body?: object): Promise<Team | null> {
   const response = await fetch("/api/team", { signal: patience(), ...(body && { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) }) });
@@ -48,13 +49,14 @@ export function TeamPage() {
   if (email && team) {
     const tools: Tool<View>[] = team.role === "moderator"
       ? [{ id: "names", label: t.namesTitle, icon: "shield" }, { id: "chat", label: t.chatTitle, icon: "chat" }]
-      : [{ id: "pages", label: t.pageTitle, icon: "pencil" }, { id: "send", label: t.sendTitle, icon: "flag" }, { id: "chat", label: t.chatTitle, icon: "chat" }];
+      : [{ id: "pages", label: t.pageTitle, icon: "pencil" }, { id: "send", label: t.sendTitle, icon: "flag" }, { id: "miles", label: t.miles, icon: "star" }, { id: "chat", label: t.chatTitle, icon: "chat" }];
     const view = chosen ?? tools[0].id;
     return (
       <Workspace role={t.roles[team.role][0]} tools={tools} open={view} onOpen={setView}>
         {view === "chat" ? <TeamChat where="/api/team/chat" />
           : team.role === "moderator" ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
           : view === "pages" ? <PageEditor desk={DESK} facts={{ by: "contributor", sent: team.sent, onSent: async () => setTeam(await ask()) }} />
+          : view === "miles" ? <Milestones adoption={team.adoption} credits={team.credits} />
           : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} />}
       </Workspace>
     );

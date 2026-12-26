@@ -21,6 +21,8 @@ import { checkNickname } from "@/lib/nickname";
 import { cleanSpot, isWebp, spotOf, START } from "@/lib/photo-rules";
 import { groups, photoSlotsOf } from "@/lib/data";
 import { cleanChange, cleanSaved, NOTHING } from "@/lib/saved-rules";
+import { creditsFor, reached, type Credit } from "@/lib/milestone-rules";
+import type { PageContent } from "@/lib/page-rules";
 
 const problem = (name: unknown) => { const r = checkNickname(name); return "problem" in r ? r.problem : null; };
 
@@ -235,4 +237,19 @@ test("changed facts are laid over the written ones, in the right languages", () 
   const names = pageItems("en", en, "blackpink/jisoo", []).rows.map((r) => r.en);
   assert.equal(new Set(names).size, names.length);
   assert.ok(LOCKED.every((x) => names.includes(x)));
+});
+
+test("milestones count only new work, for the right group", () => {
+  const album = (id: string): PageContent["albums"][number] => ({ id, title: "x", kind: "album", year: "", text: {} });
+  const before = { text: { en: "Old", ko: "Same" }, source: "", albums: [album("0000000a")] };
+  const after = { text: { en: "New", ko: "Same" }, source: "", albums: [album("0000000a"), album("0000000b")] };
+  assert.deepEqual(creditsFor("bts", after, before), [{ about: "bts", kind: "story", item: "en" }, { about: "bts", kind: "album", item: "0000000b" }]);
+  assert.equal(creditsFor("bts", after, null).length, 4);
+  const story = (about: string, item = "en"): Credit => ({ about, kind: "story", item });
+  assert.deepEqual(reached([story("bts"), story("twice", "ko")], "bts"), ["story"]);
+  assert.deepEqual(reached([story("bts"), story("bts/v", "ko")], "bts"), ["story"], "two languages means the same story");
+  assert.deepEqual(reached([story("bts"), story("bts", "ko")], "bts"), ["story", "languages"]);
+  assert.deepEqual(reached(["a", "b", "c", "d", "e"].map((item): Credit => ({ about: "bts/v", kind: "album", item })), "bts"), ["album", "albums"]);
+  const bts = groups.find((g) => g.slug === "bts")!;
+  assert.deepEqual(reached(bts.members.map((m) => story(`bts/${m.slug}`)), "bts"), ["story", "everyone"]);
 });

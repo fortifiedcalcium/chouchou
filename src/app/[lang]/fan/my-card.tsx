@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useCallback, useRef, useState } from "react";
 import { AnimalFace } from "@/components/art";
 import { colorsOf, FanFavorite, FanLook } from "@/components/fan-look";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
+import { SharePicture } from "@/components/share-picture";
 import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
 import type { FanFace, MyFan } from "@/lib/fan-rules";
 import { everyone, memberId } from "@/lib/data";
@@ -15,82 +16,39 @@ import { useAccount, useSaved } from "@/lib/saved";
 import { useMyFan } from "@/lib/use-my-fan";
 import { CardForm } from "./card-form";
 
-const never = () => () => {};
-const canShareFiles = () => typeof navigator.canShare === "function" && navigator.canShare({ files: [new File([""], "a.png", { type: "image/png" })] });
-
 /** The card as a picture, with the ways to give it to someone. */
 function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
   const lang = useLang();
   const t = useWords();
   const { follows, stickers } = useSaved();
   const gold = useAccount().me?.team === "contributor";
-  const canvas = useRef<HTMLCanvasElement>(null);
   const animal = useRef<HTMLSpanElement>(null);
-  const shareable = useSyncExternalStore(never, canShareFiles, () => false);
-  const [note, setNote] = useState("");
-  const [drawn, setDrawn] = useState(false);
-  const link = () => `${window.location.origin}${fanPath(fan.code)}`;
+  const { code, nickname, says } = fan;
+  const { ring, tint } = colorsOf(fan.color);
+  const favorite = everyoneIn(lang)[everyone.findIndex(({ group, member }) => memberId(group, member) === fan.favorite)]?.member.name;
+  const link = useCallback(() => `${window.location.origin}${fanPath(code)}`, [code]);
   const followed = follows.join();
+  // What the animal is and wears is read from the page, so a change of it needs a new picture.
+  const looks = `${fan.animal} ${fan.wears}`;
 
-  useEffect(() => {
-    let live = true;
-    const paper = document.createElement("canvas"); // Drawn aside first, so an older drawing never lands on a newer one.
+  const draw = useCallback(async (paper: HTMLCanvasElement) => {
+    void looks;
     const groups = groupsIn(lang).filter((g) => followed.split(",").includes(g.slug));
     const color = (name: string) => getComputedStyle(document.documentElement).getPropertyValue(name.slice(4, -1));
-    const { ring, tint } = colorsOf(fan.color);
-    const favorite = everyoneIn(lang)[everyone.findIndex(({ group, member }) => memberId(group, member) === fan.favorite)]?.member.name;
-    import("@/lib/draw-card").then(({ drawCard }) => drawCard(paper, {
-      nickname: fan.nickname, animal: animal.current!.querySelector("svg")!, groups: groups.map((g) => ({ name: g.name, color: color(g.ring) })),
+    const { drawCard } = await import("@/lib/draw-card");
+    await drawCard(paper, {
+      nickname, animal: animal.current!.querySelector("svg")!, groups: groups.map((g) => ({ name: g.name, color: color(g.ring) })),
       gold: gold && { word: t.roles.contributor[0], fill: color("var(--gold)"), edge: color("var(--gold-edge)") },
-      ring: color(ring), tint: color(tint), says: fan.says === "none" ? "" : t.sayings[fan.says], favorite: favorite ? `${t.myFavorite}: ${favorite}` : "",
+      ring: color(ring), tint: color(tint), says: says === "none" ? "" : t.sayings[says], favorite: favorite ? `${t.myFavorite}: ${favorite}` : "",
       words: { fan: t.cardFan, stickers: t.cardStickers(stickers.length), scan: t.cardScan, more: t.more }, link: link(),
-    })).then(() => {
-      if (!live || !canvas.current) return;
-      canvas.current.width = paper.width;
-      canvas.current.height = paper.height;
-      canvas.current.getContext("2d")!.drawImage(paper, 0, 0);
-      setDrawn(true);
-    }).catch(() => live && setNote(t.didNotWork));
-    return () => { live = false; };
-  }, [fan.code, fan.nickname, fan.animal, fan.color, fan.wears, fan.says, fan.favorite, gold, followed, stickers.length, lang, t]);
-
-  const file = async () => {
-    const blob = await new Promise<Blob | null>((done) => canvas.current!.toBlob(done, "image/png"));
-    if (!blob) throw new Error("No picture.");
-    return new File([blob], "chouchou-fan-card.png", { type: "image/png" });
-  };
-  const run = (action: (button: Element) => Promise<void>) => async (e: React.MouseEvent) => {
-    const button = e.currentTarget;
-    setNote("");
-    try {
-      await action(button);
-    } catch (error) {
-      if (!(error instanceof DOMException && error.name === "AbortError")) setNote(t.didNotWork); // Closing the share sheet is fine.
-    }
-  };
-  const save = run(async (button) => {
-    const url = URL.createObjectURL(await file());
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "chouchou-fan-card.png";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 60_000);
-    celebrate(button);
-  });
-  const share = run(async () => navigator.share({ files: [await file()], text: link() }));
-  const copy = run(async (button) => { await navigator.clipboard.writeText(link()); setNote(t.linkCopied); celebrate(button); });
+    });
+  }, [nickname, says, ring, tint, favorite, looks, gold, followed, stickers.length, lang, t, link]);
 
   return (
-    <div className="fan-picture">
+    <>
       <span ref={animal} hidden><AnimalFace animal={fan.animal} wears={fan.wears} size={48} /></span>
-      <canvas style={{ "--edge": colorsOf(fan.color).ring } as React.CSSProperties} ref={canvas} width={1080} height={1680} role="img" aria-label={t.cardPicture(fan.nickname)} />
-      <div className="row">
-        {shareable && <Button look="pink" disabled={!drawn} onClick={share}>{t.shareCard}</Button>}
-        <Button look={shareable ? "surface" : "pink"} disabled={!drawn} onClick={save}>{t.saveImage}</Button>
-        <Button onClick={copy}>{t.copyLink}</Button>
-      </div>
-      <p role="status" className="account-problem">{note}</p>
-    </div>
+      <SharePicture draw={draw} width={1080} height={1680} label={t.cardPicture(nickname)} file="chouchou-fan-card.png" link={link} copy edge={ring} />
+    </>
   );
 }
 

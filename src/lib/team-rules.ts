@@ -1,6 +1,8 @@
 import type { Animal } from "@/components/art";
+import type { Adoption } from "./adopt-rules";
 import type { ROLES } from "./apply-rules";
 import { groups, photoSlots } from "./data";
+import type { Credit } from "./milestone-rules";
 import { isItem } from "./saved-rules";
 
 // Shared by the browser and the server.
@@ -14,7 +16,7 @@ export const MOST_WAITING = 50;
 export type Suggestion = { id: string; kind: Kind; about: string; text: string; source: string; state: "waiting" | "used" | "no"; sentAt: number };
 /** What a moderator or the owner sees of a nickname. `locked` means only the owner can show it again. */
 export type NameRow = { id: string; nickname: string; animal: Animal; hidden: boolean; locked: boolean };
-export type Team = { role: "moderator"; names: NameRow[] } | { role: "contributor"; sent: Suggestion[] };
+export type Team = { role: "moderator"; names: NameRow[] } | { role: "contributor"; sent: Suggestion[]; adoption: Adoption | null; credits: Credit[] };
 
 export const cleanText = (x: unknown) => {
   const text = typeof x === "string" ? x.normalize("NFC").replace(/\r\n?/g, "\n").trim() : "";

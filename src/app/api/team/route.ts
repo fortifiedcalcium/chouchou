@@ -1,5 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { adoptionOf } from "@/lib/adopt-store";
 import { getUser, getWriter, reply } from "@/lib/auth";
+import type { Credit } from "@/lib/milestone-rules";
 import { loadNames, roleOf } from "@/lib/team";
 import { cleanIdea, MOST_WAITING, type Suggestion, type Team } from "@/lib/team-rules";
 
@@ -9,11 +11,15 @@ const NOT_YOURS = { error: "This is not part of your role." };
 
 async function load(env: CloudflareEnv, userId: string, role: Team["role"]): Promise<Team> {
   if (role === "moderator") return { role, names: await loadNames(env) };
-  const { results } = await env.DB.prepare("SELECT id, kind, about, text, source, state, sent_at AS sentAt FROM suggestions WHERE user_id = ? ORDER BY sent_at DESC LIMIT 200").bind(userId).all<Suggestion>();
-  return { role, sent: results };
+  const [{ results: sent }, adoption, { results: credits }] = await Promise.all([
+    env.DB.prepare("SELECT id, kind, about, text, source, state, sent_at AS sentAt FROM suggestions WHERE user_id = ? ORDER BY sent_at DESC LIMIT 200").bind(userId).all<Suggestion>(),
+    adoptionOf(env, userId),
+    env.DB.prepare("SELECT about, kind, item FROM page_credits WHERE user_id = ?").bind(userId).all<Credit>(),
+  ]);
+  return { role, sent, adoption, credits };
 }
 
-/** What your role needs: nicknames for a moderator, your own suggestions for a contributor. */
+/** What your role needs: nicknames for a moderator, your own suggestions and milestones for a contributor. */
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getUser(request);

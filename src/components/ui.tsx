@@ -28,6 +28,7 @@ const paths = {
   inbox: <path d="M4 13l3-8h10l3 8v6H4zM4 13h5l1 3h4l1-3h5" />,
   chat: <path d="M4 5h16v11H11l-5 4v-4H4zM8 10.500h.01M12 10.500h.01M16 10.500h.01" />,
   flag: <path d="M6 21V4M6 5c4-3 7 3 12 0v9c-5 3-8-3-12 0" />,
+  star: <path d={STAR_24} transform="translate(1.200 1.200) scale(0.9)" />,
   bell: <path d="M6 17V11a6 6 0 0 1 12 0v6l2 1H4zM10 21h4" />,
 };
 export type IconName = keyof typeof paths;
