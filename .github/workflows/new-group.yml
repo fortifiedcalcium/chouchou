@@ -1,0 +1,26 @@
+# Posts the poster of a new group to Facebook and Instagram. Only when started by hand. See ad/post-new-group.mjs.
+name: New group post
+on:
+  workflow_dispatch:
+    inputs:
+      group:
+        description: The group, as in its address, such as xonara
+        required: true
+permissions:
+  contents: read
+concurrency: new-group-post
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm install --no-save --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node ad/post-new-group.mjs "$GROUP"
+        env:
+          GROUP: ${{ github.event.inputs.group }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
