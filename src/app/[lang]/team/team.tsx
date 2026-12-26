@@ -1,6 +1,6 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { FanNames } from "@/components/fan-names";
 import { useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
@@ -14,7 +14,6 @@ import { TeamChat } from "@/components/team-chat";
 import { Workspace, type Tool } from "@/components/workspace";
 import { Contribute } from "./contribute";
 
-const PageFacts = lazy(() => import("./page-facts"));
 const DESK: Desk = { by: "contributor", where: "/api/team/pages" };
 type View = "pages" | "send" | "names" | "chat";
 
@@ -55,7 +54,7 @@ export function TeamPage() {
       <Workspace role={t.roles[team.role][0]} tools={tools} open={view} onOpen={setView}>
         {view === "chat" ? <TeamChat where="/api/team/chat" />
           : team.role === "moderator" ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
-          : view === "pages" ? <PageEditor desk={DESK} extra={(about) => <Suspense><PageFacts about={about} sent={team.sent} onSent={async () => setTeam(await ask())} /></Suspense>} />
+          : view === "pages" ? <PageEditor desk={DESK} facts={{ sent: team.sent, onSent: async () => setTeam(await ask()) }} />
           : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} />}
       </Workspace>
     );

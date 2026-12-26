@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { memberId } from "@/lib/data";
 import { LANG_NAMES, LANGS, type Lang } from "@/lib/i18n/lang";
 import { groupsIn } from "@/lib/i18n/names";
@@ -8,11 +8,15 @@ import { ALBUM_KINDS, albumSlot, EMPTY, isAbout, LIMITS, mainSlot, newAlbum, new
 import type { Size } from "@/lib/photo-rules";
 import { during, patience } from "@/lib/waiting";
 import { useLang, useWords } from "./lang";
+import type { FactsDesk } from "./page-facts";
 import { PageView } from "./page-view";
 import { DraftPhoto, Photo, refreshPhotos } from "./photo";
 import { PhotoPick, type PickedPhoto } from "./photo-pick";
 import { TextEditor } from "./text-editor";
 import { Button, Icon } from "./ui";
+
+// Loaded only with the editor, because it brings the facts in every language.
+const PageFacts = lazy(() => import("./page-facts"));
 
 /** Where the editor saves: the owner's address with the key, or a contributor's own. */
 export type Desk = { by: "owner" | "contributor"; where: string; headers?: Record<string, string> };
@@ -34,8 +38,8 @@ const slugOf = (about: string) => about.split("/")[0];
 // Outside the editor, so it runs once when the preview opens and not while someone types.
 const showBox = (box: HTMLElement | null) => box?.scrollIntoView({ block: "start" });
 
-/** Write a text, choose photos and list albums for a group or a member. `extra` comes under it. A draft first, on the site only when it is ready. */
-export function PageEditor({ desk, extra }: { desk: Desk; extra?: (about: string) => ReactNode }) {
+/** Write a text, choose photos and list albums for a group or a member. `facts` lets a contributor change what is on the page already. A draft first, on the site only when it is ready. */
+export function PageEditor({ desk, facts }: { desk: Desk; facts?: FactsDesk }) {
   const lang = useLang();
   const t = useWords();
   const groups = groupsIn(lang);
@@ -91,13 +95,12 @@ export function PageEditor({ desk, extra }: { desk: Desk; extra?: (about: string
           </select>
         )}
       </div>
-      {about && <Work key={about} desk={desk} about={about} name={nameOf(about)} onDirty={(x) => { dirty.current = x; }} onSaved={() => setTurn((n) => n + 1)} />}
-      {about && extra?.(about)}
+      {about && <Work key={about} desk={desk} facts={facts} about={about} name={nameOf(about)} onDirty={(x) => { dirty.current = x; }} onSaved={() => setTurn((n) => n + 1)} />}
     </>
   );
 }
 
-function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: string; name: string; onDirty: (dirty: boolean) => void; onSaved: () => void }) {
+function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; facts?: FactsDesk; about: string; name: string; onDirty: (dirty: boolean) => void; onSaved: () => void }) {
   const t = useWords();
   const readerLang = useLang();
   const owner = desk.by === "owner";
@@ -202,6 +205,8 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
           </div>
         ))}
       </section>
+
+      <Suspense><PageFacts about={about} desk={facts} /></Suspense>
 
       <section className="admin-group page-part">
         <label htmlFor="page-lang">{t.pageLang}</label>

@@ -128,7 +128,7 @@ export const fr: Words = {
   editPage: "Modifier cette page", editDone: "Terminé", editHint: "Touche un crayon pour changer quelque chose, ou Ajouter pour proposer du nouveau. L’administration du site le vérifie avant que tout le monde le voie.",
   editAdd: "Ajouter", addThis: (label) => `Ajouter : ${label}`, editRemove: "Retirer ceci", changeOld: "Avant", changeNew: "Nouveau", changeGone: "À retirer",
   editThis: (label) => `Modifier : ${label}`, editNew: "Que faudrait-il écrire ?", editSame: "Change d’abord le texte.", positions: "Positions",
-  workBack: "Retour au site", pageFacts: "Infos et détails",
+  workBack: "Retour au site", pageFacts: "Déjà sur la page",
   pageTitle: "Écrire des pages", pageIntro: "Écris sur un groupe, ses membres et leurs albums. Enregistre aussi souvent que tu veux : personne ne voit ton brouillon. Quand il est prêt, l’administration le vérifie et le met sur le site.",
   pageDrafts: "Tes brouillons", pageOpen: "Ouvrir", pageStates: { draft: "Brouillon", sent: "En attente de l’administration", no: "À modifier", live: "Sur le site", hidden: "Pas sur le site", none: "Rien d’écrit pour l’instant" },
   pagePhoto: "Photo principale", pageLang: "Langue du texte", pageText: "Texte", textTools: { heading: "Titre", bold: "Gras", list: "Liste" },

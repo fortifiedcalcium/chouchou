@@ -125,7 +125,7 @@ export const id: Words = {
   editPage: "Edit halaman ini", editDone: "Selesai", editHint: "Ketuk pensil untuk mengubah, atau Tambah untuk menambahkan hal baru. Pemilik situs memeriksanya sebelum dilihat semua orang.",
   editAdd: "Tambah", addThis: (label) => `Tambah: ${label}`, editRemove: "Hapus ini", changeOld: "Sebelumnya", changeNew: "Baru", changeGone: "Akan dihapus",
   editThis: (label) => `Ubah: ${label}`, editNew: "Seharusnya tertulis apa?", editSame: "Ubah dulu kata-katanya.", positions: "Posisi",
-  workBack: "Kembali ke situs", pageFacts: "Fakta dan detail",
+  workBack: "Kembali ke situs", pageFacts: "Yang ada di halaman sekarang",
   pageTitle: "Tulis halaman", pageIntro: "Tulis tentang grup, member, dan album mereka. Simpan sesering yang kamu mau: tidak ada yang melihat drafmu. Kalau sudah siap, pemilik situs memeriksanya lalu menampilkannya di situs.",
   pageDrafts: "Draf kamu", pageOpen: "Buka", pageStates: { draft: "Draf", sent: "Menunggu pemilik situs", no: "Perlu diubah", live: "Ada di situs", hidden: "Tidak ada di situs", none: "Belum ada tulisan" },
   pagePhoto: "Foto utama", pageLang: "Bahasa teks", pageText: "Teks", textTools: { heading: "Judul", bold: "Tebal", list: "Daftar" },

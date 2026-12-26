@@ -127,7 +127,7 @@ export const es: Words = {
   editPage: "Editar esta página", editDone: "Listo", editHint: "Toca un lápiz para cambiar algo, o Añadir para poner algo nuevo. La administración del sitio lo revisa antes de que todos lo vean.",
   editAdd: "Añadir", addThis: (label) => `Añadir: ${label}`, editRemove: "Quitar esto", changeOld: "Antes", changeNew: "Nuevo", changeGone: "Se quitará",
   editThis: (label) => `Cambiar: ${label}`, editNew: "¿Qué debería decir?", editSame: "Primero cambia el texto.", positions: "Posiciones",
-  workBack: "Volver al sitio", pageFacts: "Datos y detalles",
+  workBack: "Volver al sitio", pageFacts: "Lo que ya está en la página",
   pageTitle: "Escribir páginas", pageIntro: "Escribe sobre un grupo, sus integrantes y sus álbumes. Guarda cuantas veces quieras: nadie ve tu borrador. Cuando esté listo, la administración lo revisa y lo pone en el sitio.",
   pageDrafts: "Tus borradores", pageOpen: "Abrir", pageStates: { draft: "Borrador", sent: "Esperando a la administración", no: "Necesita cambios", live: "En el sitio", hidden: "Fuera del sitio", none: "Aún no hay nada escrito" },
   pagePhoto: "Foto principal", pageLang: "Idioma del texto", pageText: "Texto", textTools: { heading: "Título", bold: "Negrita", list: "Lista" },

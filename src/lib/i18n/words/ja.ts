@@ -123,7 +123,7 @@ export const ja: Words = {
   editPage: "このページを編集", editDone: "完了", editHint: "鉛筆を押すと変更、追加を押すと新しい内容を送れます。サイトの運営者が確認してから、みんなに表示されます。",
   editAdd: "追加", addThis: (label) => `追加: ${label}`, editRemove: "この内容を削除", changeOld: "変更前", changeNew: "変更後", changeGone: "削除する内容",
   editThis: (label) => `変更: ${label}`, editNew: "どう変えますか?", editSame: "先に内容を変えてください。", positions: "ポジション",
-  workBack: "サイトに戻る", pageFacts: "基本情報",
+  workBack: "サイトに戻る", pageFacts: "今ページにある情報",
   pageTitle: "ページを書く", pageIntro: "グループ、メンバー、アルバムについて書けます。何度でも保存でき、下書きは誰にも見えません。準備ができたら、サイトの運営者が確認してサイトに載せます。",
   pageDrafts: "自分の下書き", pageOpen: "開く", pageStates: { draft: "下書き", sent: "運営者の確認待ち", no: "修正が必要です", live: "サイトに掲載中", hidden: "サイトに未掲載", none: "まだ何も書かれていません" },
   pagePhoto: "メイン写真", pageLang: "文章の言語", pageText: "文章", textTools: { heading: "見出し", bold: "太字", list: "リスト" },

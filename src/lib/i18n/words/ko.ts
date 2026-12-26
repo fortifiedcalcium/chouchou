@@ -123,7 +123,7 @@ export const ko: Words = {
   editPage: "이 페이지 수정하기", editDone: "완료", editHint: "연필을 눌러 고치거나, 추가를 눌러 새 내용을 보내 주세요. 사이트 운영자가 확인한 뒤에 모두에게 보여요.",
   editAdd: "추가", addThis: (label) => `추가: ${label}`, editRemove: "이 내용 삭제하기", changeOld: "기존", changeNew: "변경", changeGone: "삭제할 내용",
   editThis: (label) => `수정: ${label}`, editNew: "어떻게 바꾸면 되나요?", editSame: "먼저 내용을 바꿔 주세요.", positions: "포지션",
-  workBack: "사이트로 돌아가기", pageFacts: "정보",
+  workBack: "사이트로 돌아가기", pageFacts: "지금 페이지에 있는 정보",
   pageTitle: "페이지 쓰기", pageIntro: "그룹, 멤버, 앨범 이야기를 써 보세요. 몇 번이든 저장할 수 있고, 임시글은 아무에게도 보이지 않아요. 준비되면 사이트 운영자가 확인하고 사이트에 올려요.",
   pageDrafts: "내 임시글", pageOpen: "열기", pageStates: { draft: "임시글", sent: "운영자 확인을 기다리는 중", no: "수정이 필요해요", live: "사이트에 올라감", hidden: "사이트에 없음", none: "아직 쓴 글이 없어요" },
   pagePhoto: "대표 사진", pageLang: "글의 언어", pageText: "글", textTools: { heading: "제목", bold: "굵게", list: "목록" },

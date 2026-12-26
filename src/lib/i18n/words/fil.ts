@@ -124,7 +124,7 @@ export const fil: Words = {
   editPage: "I-edit ang page na ito", editDone: "Tapos na", editHint: "I-tap ang lapis para magbago, o ang Magdagdag para maglagay ng bago. Titingnan ito ng may-ari ng site bago makita ng lahat.",
   editAdd: "Magdagdag", addThis: (label) => `Idagdag: ${label}`, editRemove: "Alisin ito", changeOld: "Dati", changeNew: "Bago", changeGone: "Aalisin",
   editThis: (label) => `Baguhin: ${label}`, editNew: "Ano ang dapat nakasulat?", editSame: "Baguhin muna ang mga salita.", positions: "Mga posisyon",
-  workBack: "Bumalik sa site", pageFacts: "Mga detalye",
+  workBack: "Bumalik sa site", pageFacts: "Nasa page ngayon",
   pageTitle: "Magsulat ng page", pageIntro: "Magsulat tungkol sa isang grupo, miyembro at mga album nila. Mag-save kahit ilang beses: walang ibang makakakita ng draft mo. Kapag handa na, titingnan ito ng may-ari ng site at ilalagay sa site.",
   pageDrafts: "Mga draft mo", pageOpen: "Buksan", pageStates: { draft: "Draft", sent: "Hinihintay ang may-ari ng site", no: "May kailangang baguhin", live: "Nasa site na", hidden: "Wala sa site", none: "Wala pang nakasulat" },
   pagePhoto: "Pangunahing larawan", pageLang: "Wika ng teksto", pageText: "Teksto", textTools: { heading: "Pamagat", bold: "Makapal", list: "Listahan" },

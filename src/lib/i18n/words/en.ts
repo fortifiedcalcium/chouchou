@@ -128,7 +128,7 @@ export const en = {
   editPage: "Edit this page", editDone: "Done", editHint: "Tap a pencil to change something, or Add to put in something new. The site owner checks it before everyone sees it.",
   editAdd: "Add", addThis: (label: string) => `Add: ${label}`, editRemove: "Remove this", changeOld: "Before", changeNew: "New", changeGone: "To be removed",
   editThis: (label: string) => `Change: ${label}`, editNew: "What should it say?", editSame: "Please change the words first.", positions: "Positions",
-  workBack: "Back to the site", pageFacts: "Facts and details",
+  workBack: "Back to the site", pageFacts: "On the page now",
   pageTitle: "Write pages", pageIntro: "Write about a group, a member and their albums. Save as often as you like: nobody sees your draft. When it is ready, the site owner looks at it and puts it on the site.",
   pageDrafts: "Your drafts", pageOpen: "Open", pageStates: { draft: "Draft", sent: "Waiting for the site owner", no: "Needs changes", live: "On the site", hidden: "Not on the site", none: "Nothing written yet" },
   pagePhoto: "Main photo", pageLang: "Language of the text", pageText: "Text", textTools: { heading: "Heading", bold: "Bold", list: "List" },

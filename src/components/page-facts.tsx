@@ -1,9 +1,9 @@
 "use client";
 
 import { createContext, use, useEffect, useRef, useState, type ReactNode } from "react";
-import { Changed } from "@/components/changed";
-import { useLang, useWords } from "@/components/lang";
-import { Button, Icon } from "@/components/ui";
+import { Changed } from "./changed";
+import { useLang, useWords } from "./lang";
+import { Button, Icon } from "./ui";
 import { readChange, writeChange } from "@/lib/changes";
 import { memberId } from "@/lib/data";
 import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
@@ -17,12 +17,15 @@ import { cleanLink, cleanText, type Suggestion } from "@/lib/team-rules";
 /** `label` is what the writer sees, `en` is what the owner reads. Without a value it is something new. */
 type Sent = Pick<Suggestion, "kind" | "about" | "text">;
 type Item = { label: string; en: string; value?: string };
-const Editing = createContext<{ open: (item: Item) => void; waiting: Sent[] }>({ open: () => {}, waiting: [] });
+const Editing = createContext<{ open: (item: Item) => void; can: boolean; waiting: Sent[] }>({ open: () => {}, can: false, waiting: [] });
 const FACT = "Fact";
 const LONGEST = 400;
 
-/** The facts and details already on a page, each with a pencil, and Add where something is missing. Every change goes to the owner on its own. It is loaded only here, because it brings the facts in every language. */
-export default function PageFacts({ about, sent, onSent }: { about: string; sent: Suggestion[]; onSent: () => void }) {
+/** How a contributor sends changes. The owner has none, and only reads. */
+export type FactsDesk = { sent: Suggestion[]; onSent: () => void };
+
+/** What is on a page already, so nobody writes it twice. Contributors get a pencil for each, and Add where something is missing. Every change goes to the owner on its own. It is loaded only here, because it brings the facts in every language. */
+export default function PageFacts({ about, desk }: { about: string; desk?: FactsDesk }) {
   const lang = useLang();
   const t = useWords();
   const [item, setItem] = useState<Item>();
@@ -38,15 +41,15 @@ export default function PageFacts({ about, sent, onSent }: { about: string; sent
     : [{ label: t.about, en: "About", value: group.about }, { label: t.latestRelease, en: "Latest release", value: group.release.title }, { label: t.albumKind, en: "Kind of release", value: group.release.detail }];
   const facts = m ? factsAboutMember(lang, group, m)?.facts ?? [] : factsAboutGroup(lang, group);
   return (
-    <Editing value={{ open: setItem, waiting: sent.filter((s) => s.state === "waiting" && s.about === about).reverse() }}>
-      <section className="admin-group page-part page-facts">
-        <h3>{t.pageFacts}</h3>
-        <p className="muted">{t.editHint}</p>
-        <dl>{rows.map((row) => <div key={row.en}><dt>{row.label}</dt><dd>{row.value ? <Editable {...row} value={row.value}>{row.value}</Editable> : <Adds label={row.label} en={row.en} />}</dd></div>)}</dl>
+    <Editing value={{ open: setItem, can: Boolean(desk), waiting: (desk?.sent ?? []).filter((s) => s.state === "waiting" && s.about === about).reverse() }}>
+      <details open className="admin-group page-facts">
+        <summary><h3>{t.pageFacts}</h3></summary>
+        <p className="muted">{desk ? t.editHint : "Visitors see this already. What you write below is added to it, and replaces nothing here."}</p>
+        <dl>{rows.filter((row) => desk || row.value).map((row) => <div key={row.en}><dt>{row.label}</dt><dd>{row.value ? <Editable {...row} value={row.value}>{row.value}</Editable> : <Adds label={row.label} en={row.en} />}</dd></div>)}</dl>
         <ul>{facts.map((fact) => <li key={fact}><Editable label={t.sendKinds.fact} en={FACT} value={fact}>{fact}</Editable></li>)}</ul>
-        <div className="more-facts"><Adds label={t.sendKinds.fact} en={FACT} many /></div>
-      </section>
-      {item && <EditBox key={`${item.en}: ${item.value}`} about={about} item={item} onSent={onSent} onClose={() => setItem(undefined)} />}
+        {desk && <div className="more-facts"><Adds label={t.sendKinds.fact} en={FACT} many /></div>}
+      </details>
+      {item && desk && <EditBox key={`${item.en}: ${item.value}`} about={about} item={item} onSent={desk.onSent} onClose={() => setItem(undefined)} />}
     </Editing>
   );
 }
@@ -61,7 +64,7 @@ function Editable({ children, ...item }: Item & { children: ReactNode }) {
       {change ? <Changed old={change.old} now={change.now} t={t} /> : children}
       {change
         ? <span className="edit-sent">{t.sentStates.waiting}</span>
-        : <button type="button" className="edit-pencil" aria-label={t.editThis(item.label)} onClick={() => editing.open(item)}><Icon name="pencil" size={18} /></button>}
+        : editing.can && <button type="button" className="edit-pencil" aria-label={t.editThis(item.label)} onClick={() => editing.open(item)}><Icon name="pencil" size={18} /></button>}
     </>
   );
 }

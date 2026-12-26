@@ -667,7 +667,7 @@ button { font-family: inherit; cursor: pointer; }
 
 .page-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 24px; } .page-photos .page-part { align-content: start; }
 .page-facts dl { display: grid; gap: 12px; width: 100%; margin: 0; } .page-facts dl > div { display: grid; gap: 4px; padding-bottom: 12px; border-bottom: 2px solid var(--quiet); } .page-facts dt { font-weight: 600; } .page-facts dd { margin: 0; overflow-wrap: anywhere; }
-.work-open > .page-facts { margin-top: 32px; }
+.page-facts > summary { cursor: pointer; } .page-facts > summary h3 { display: inline; margin: 0; } .page-facts > :not(summary) { margin-top: 12px; }
 .page-facts > ul { display: grid; gap: 16px; padding: 0; list-style: none; } .page-facts .more-facts { margin: 0; }
 @media (min-width: 640px) { .page-facts dl > div { grid-template-columns: 180px minmax(0, 1fr); } }
 
