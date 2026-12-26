@@ -16,11 +16,11 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 
 `node ad/fan-poster.mjs` makes `ad/chouchou-fan-poster.png`, the same size, about fan cards. The site draws the cards itself, for three made-up fans, and they use no photos. Everything both posters share (logo, headline, icons, bottom strip) is in `ad/poster-parts.mjs`, so change the look there and make both again.
 
-`node ad/contributor-poster.mjs` makes `ad/chouchou-contributor-poster.png`, which asks for contributors. It shows the real application form and a real page being edited, with a stand-in account, so nothing is sent. Do not post it when `APPLICATIONS_OPEN` is off.
+`node ad/contributor-poster.mjs` makes `ad/chouchou-contributor-poster.png`, which asks for contributors and gives the four steps to join. It shows the real application form and a real page being edited, with a stand-in account, so nothing is sent. Do not post it when `APPLICATIONS_OPEN` is off.
 
 `node ad/birthday-poster.mjs twice/sana` makes `ad/birthday-twice-sana.png`, a birthday greeting for one member, in their group's color and with their animal. It uses no photos of members. The name, day and group come from the live site. Add `--photo` to put the member's photo from the site in the middle (saved with `-photo` in its name). Post that one only if the photo may be used that way. None of these pictures are saved in the repo.
 
-`node ad/new-group-poster.mjs enhypen` makes `ad/new-group-enhypen.png`, which says a group is new on Chouchou. It works for any group on the live site, so publish the group first. `--photo` works the same way as for birthdays. `node ad/post-new-group.mjs enhypen --try` shows its captions; the job New group post on GitHub posts it to Facebook and Instagram, only when the owner asks.
+`node ad/new-group-poster.mjs enhypen` makes `ad/new-group-enhypen.png`, which says a group is new on Chouchou. It works for any group on the live site, so publish the group first. `--photo` works the same way as for birthdays. `node ad/post-poster.mjs enhypen --try` shows its captions (`contributors` for the poster below); the job Poster post on GitHub posts it to Facebook and Instagram, only when the owner asks.
 
 `node ad/follow-poster.mjs` makes `ad/follow-us.png`, the poster that says Chouchou is on Facebook and Instagram.
 

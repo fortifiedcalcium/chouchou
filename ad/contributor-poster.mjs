@@ -8,9 +8,11 @@ const standIn = (team) => {
     const path = new URL(r.request().url()).pathname;
     if (path === "/api/me") return r.fulfill({ json: { login: true, user: { name: "Fan", email: "fan@example.com" }, saved: { follows: [], stickers: [], reminders: [], votes: {} }, asks: 0, face: null, team } });
     if (path === "/api/apply") return r.fulfill({ json: { application: null } });
+    if (path === "/api/facts" || path === "/api/thanks") return r.fulfill({ json: [] });
+    if (path === "/api/team/pages") return r.fulfill({ json: r.request().url().includes("about=") ? { draft: null, live: null } : { drafts: [] } });
     if (path === "/api/team") {
       if (r.request().method() === "POST") sent.unshift({ id: String(sent.length), state: "waiting", sentAt: 1, ...r.request().postDataJSON() });
-      return r.fulfill({ json: { role: team, sent } });
+      return r.fulfill({ json: { role: team, sent, adoption: null, credits: [], named: true } });
     }
     return r.fulfill({ status: 500, json: {} });
   });
@@ -23,6 +25,9 @@ async function form() {
   await page.locator('input[value="contributor"]').check();
   for (const help of ["Photos I may share", "Group and member facts", "Translating"]) await page.getByLabel(help, { exact: true }).check();
   await page.waitForTimeout(800);
+  // The top of the form. The list of groups to look after is long, so the poster leaves it out.
+  await page.evaluate(() => { document.activeElement.blur(); const picks = document.querySelector(".group-picks"); for (let x = picks; x && !x.matches("form, .apply-form"); x = x.parentElement) if (x.matches("fieldset") || x.parentElement.matches("form")) { x.style.display = "none"; break; } scrollTo(0, 0); });
+  await page.waitForTimeout(500);
   await page.screenshot({ path: `${temp}/apply.png` });
 }
 async function mascot() {
@@ -35,13 +40,13 @@ async function mascot() {
 
 // Both changes only reword what the page already says, so the poster shows nothing untrue.
 async function editing() {
-  const page = await open("/groups/izna/mai", null, standIn("contributor"));
+  const page = await open("/team?page=izna/mai", null, standIn("contributor"));
   page.setDefaultTimeout(8000);
   await page.waitForTimeout(1500);
   await closeNotices(page);
-  await page.locator(".edit-bar button").click();
+  await page.waitForSelector(".page-facts li .edit-pencil");
   for (const [old, now] of [["Passed the first round", "Made it past the first round"], ["through “I-LAND 2”", "through the show “I-LAND 2”"]]) {
-    const line = page.locator(".fact-list li").filter({ hasText: old });
+    const line = page.locator(".page-facts li").filter({ hasText: old });
     await line.locator(".edit-pencil").click();
     const text = await page.inputValue("#edit-text");
     await page.fill("#edit-text", text.replace(old, now));
@@ -49,7 +54,7 @@ async function editing() {
     await page.waitForFunction(() => !document.querySelector(".edit-box"));
   }
   await page.waitForTimeout(3000);
-  await page.evaluate(() => { document.activeElement.blur(); const card = document.querySelector(".more-facts").closest("section"); card.previousElementSibling.style.visibility = "hidden"; scrollTo(0, card.getBoundingClientRect().top + scrollY - 52); });
+  await page.evaluate(() => { document.activeElement.blur(); const card = document.querySelector(".page-facts"); card.querySelector("dl").style.display = "none"; card.parentElement.style.visibility = "hidden"; card.style.visibility = "visible"; scrollTo(0, card.getBoundingClientRect().top + scrollY - 52); });
   await page.waitForTimeout(500);
   await page.screenshot({ path: `${temp}/editing.png` });
 }
@@ -59,15 +64,11 @@ const icon = (inside) => `<svg viewBox="0 0 24 24">${inside}</svg>`;
 await save("chouchou-contributor-poster", {
   background: "#8cc8ff",
   headline: ["CONTRIBUTORS", "WANTED"],
-  about: ["Know your groups by heart? Help Chouchou grow.", "It is unpaid, and you help when you have time."],
+  about: ["Know your groups by heart? Help Chouchou grow.", "Volunteer whenever you have time."],
   style: `.hello { left: 470px; top: 762px; width: 140px; transform: rotate(-6deg); }`,
   picture: `<div class="phones">${phone("apply")}${phone("editing")}</div><div class="hello">${star}</div>`,
-  features: [
-    [icon('<path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.500"/>'), "Photos", "you may share"],
-    [icon('<path d="M4 20l1-5L16 4l4 4L9 19zM13.500 6.500l4 4"/>'), "Facts", "about members"],
-    [icon('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18"/>'), "Translate", "into your language"],
-    [icon('<circle cx="10" cy="10" r="6.500"/><path d="M15 15l6 6"/>'), "Spot", "mistakes to fix"],
-  ],
-  call: ["Applications are open!", "For fans who are 18 or older"],
+  // How to sign up. What people can help with is in the form above.
+  features: [["Open", "the link below"], ["Sign in", "with Google"], ["Fill in", "the short form"], ["Check", "your email"]].map(([title, line], i) => [icon(`<circle cx="12" cy="12" r="11" fill="#ff9acb" stroke="none"/><text x="12" y="16.600" text-anchor="middle" fill="currentColor" stroke="none" style="font: 400 13px Dela">${i + 1}</text>`), title, line]),
+  call: ["How to join", "For fans who are 18 or older"],
   address: "mychouchou.pages.dev/apply",
 });

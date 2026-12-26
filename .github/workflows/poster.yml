@@ -1,14 +1,14 @@
-# Posts the poster of a new group to Facebook and Instagram. Only when started by hand. See ad/post-new-group.mjs.
-name: New group post
+# Posts one poster to Facebook and Instagram. Only when started by hand. See ad/post-poster.mjs.
+name: Poster post
 on:
   workflow_dispatch:
     inputs:
-      group:
-        description: The group, as in its address, such as xonara
+      what:
+        description: A group, as in its address, such as xonara. Or the word contributors
         required: true
 permissions:
   contents: read
-concurrency: new-group-post
+concurrency: poster-post
 jobs:
   post:
     if: github.ref == 'refs/heads/main'
@@ -20,7 +20,7 @@ jobs:
         with: { node-version: 22, cache: npm }
       - run: npm ci --ignore-scripts
       - run: npm install --no-save --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
-      - run: node ad/post-new-group.mjs "$GROUP"
+      - run: node ad/post-poster.mjs "$WHAT"
         env:
-          GROUP: ${{ github.event.inputs.group }}
+          WHAT: ${{ github.event.inputs.what }}
           META_TOKEN: ${{ secrets.META_TOKEN }}
