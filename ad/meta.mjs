@@ -1,4 +1,5 @@
 // Talks to Meta for the automatic posts (post-birthdays.mjs and post-pubmats.mjs). The key is sent only to Meta and never printed.
+const NEEDS = ["pages_show_list", "pages_read_engagement", "pages_manage_posts", "instagram_basic", "instagram_content_publish", "business_management"];
 const PAGE = "Chouchou", INSTAGRAM = "mychouchou.fans"; // It posts to these two and nowhere else.
 const GRAPH = process.env.GRAPH ?? "https://graph.facebook.com/v26.0";
 let token = process.env.META_TOKEN;
@@ -32,8 +33,18 @@ export async function toInstagram(page, picture, caption, alt) {
 export async function connect() {
   // A key made for the whole business opens each Page with a key of its own. A key of the Page itself has no list of Pages.
   const pages = await meta("me/accounts?fields=name,access_token&limit=100").catch((e) => { if (/\((190|102)\)/.test(e.message)) throw e; return { data: [] }; });
+  // Only the names of permissions are shown, never anything about an account.
+  const given = await meta("me/permissions").then((a) => a.data.filter((x) => x.status === "granted").map((x) => x.permission), () => null);
+  const missing = given ? NEEDS.filter((x) => !given.includes(x)) : [];
+  console.log(given ? `Permissions missing from the key: ${missing.join(", ") || "none"}.` : "The permissions of the key could not be read.");
+  const whole = token;
   token = pages.data.find((p) => p.name === PAGE)?.access_token ?? token;
   const { id, name, instagram_business_account: linked } = await meta("me?fields=id,name,instagram_business_account{id,username}");
+  if (!linked) {
+    // Helps to see which setting is missing: each line says only yes or no.
+    const sees = (field, key) => { const own = token; token = key; return meta(`${id}?fields=${field}{id}`).then((a) => (a[field] ? "yes" : "no"), (e) => `no (${/\((\d+)\)/.exec(e.message)?.[1] ?? "error"})`).finally(() => { token = own; }); };
+    console.log(`Instagram seen with the whole key: ${await sees("instagram_business_account", whole)}. Linked in the Page settings: ${await sees("connected_instagram_account", token)}.`);
+  }
   // The logs on GitHub are public, so they never name another account.
   if (name !== PAGE || linked?.username !== INSTAGRAM) throw new Error(`The key is ${name === PAGE ? "for the right Page, but" : "not for the Chouchou Page, or"} ${linked ? "another Instagram account is" : "no Instagram account is"} connected to it. Nothing was posted.`);
   const page = { id, instagram: linked.id };
