@@ -130,7 +130,7 @@ export const fil: Words = {
   pagePhoto: "Pangunahing larawan", pageLang: "Wika ng teksto", pageText: "Teksto", textTools: { heading: "Pamagat", bold: "Makapal", list: "Listahan" },
   albums: "Mga album at single", albumAdd: "Magdagdag ng album", albumRemove: "Alisin ang album na ito", albumName: "Pamagat ng album", albumKind: "Uri", albumYear: "Taon", albumText: "Tungkol sa album",
   albumKinds: { album: "Album", mini: "Mini-album", single: "Single", ep: "EP", best: "Best album", soundtrack: "Soundtrack", other: "Iba pa" }, pageSource: "Pinagmulan",
-  pageSave: "I-save ang draft", pageReady: "Handa nang i-post", pagePreview: "Tingnan ang itsura", pagePreviewHide: "Itago ang preview", pageDrop: "Itapon ang draft na ito", pageDropSure: "Itapon ang draft na ito? Hindi magbabago ang nasa site.",
+  pageSave: "I-save ang draft", pageReady: "Handa nang i-post", pagePreview: "Tingnan ang itsura", pageNothing: "Wala pang teksto o album. Magdagdag sa itaas, at makikita ito rito.", pagePreviewHide: "Itago ang preview", pageDrop: "Itapon ang draft na ito", pageDropSure: "Itapon ang draft na ito? Hindi magbabago ang nasa site.",
   pageSaved: "Na-save na. Hindi ito nakikita ng mga bisita.", pageSent: "Naipadala na! Titingnan muna ito ng may-ari bago ilagay sa site.", pageUnsaved: "May mga pagbabagong hindi pa naka-save. Iwan na lang?",
   pageNeed: { empty: "Magsulat muna o magdagdag ng album.", album: "Lagyan ng pamagat ang bawat album.", link: "Ilagay ang link kung saan mo ito nabasa. Nagsisimula ito sa https://", note: "Sabihin kung sino ang kumuha ng mga larawan, at bakit namin ito puwedeng gamitin." },
   pageAllowed: "Ako ang kumuha ng mga larawang ito, o pumayag ang kumuha na gamitin ito ng Chouchou.", pageStory: (name) => `Kilalanin si ${name}`,

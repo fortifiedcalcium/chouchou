@@ -31,6 +31,9 @@ async function ask<T>(desk: Desk, query: string, body?: object | FormData): Prom
 const askedFor = () => { const page = new URLSearchParams(window.location.search).get("page"); return isAbout(page) ? page : ""; };
 const slugOf = (about: string) => about.split("/")[0];
 
+// Outside the editor, so it runs once when the preview opens and not while someone types.
+const showBox = (box: HTMLElement | null) => box?.scrollIntoView({ block: "start" });
+
 /** Write a text, choose photos and list albums for a group or a member. `extra` comes under it. A draft first, on the site only when it is ready. */
 export function PageEditor({ desk, extra }: { desk: Desk; extra?: (about: string) => ReactNode }) {
   const lang = useLang();
@@ -183,6 +186,7 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
 
   const photoOf = (slot: string, id: string | undefined, alt: string, icon: "music" | "groups" = "music") =>
     picked[slot] || id ? <DraftPhoto photo={picked[slot]?.[480 as Size]} from={`${desk.where}/photo?id=${id}`} headers={desk.headers} alt={alt} /> : <Photo key={round} slot={slot} label={<Icon name={icon} size={36} />} alt={alt} />;
+  const nothing = content.albums.length === 0 && !LANGS.some((l) => content.text[l]);
   const mine = newPhotos(about, content).length > 0 || hasNew;
 
   return (
@@ -244,7 +248,19 @@ function Work({ desk, about, name, onDirty, onSaved }: { desk: Desk; about: stri
         {owner && <p className="muted">Only use photos you are allowed to use.</p>}
       </section>
 
-      {preview && <div className="page-preview"><PageView about={about} name={name} content={{ ...content, source: /^https:\/\/[^\s/]+/.test(content.source) ? content.source : "" }} lang={lang} t={t} coverOf={(a) => photoOf(albumSlot(about, a.id), a.photo, a.title)} /></div>}
+      {preview && (
+        <div className="page-preview" ref={showBox}>
+          <section className="card page-preview-top">
+            <h2>{name}</h2>
+            <div className="row">
+              <div className="page-photo">{photoOf(mainSlot(about), content.photo, t.pagePhoto, "groups")}</div>
+              {cover && (picked[cover] || content.cover) && <div className="page-photo">{photoOf(cover, content.cover, t.cover)}</div>}
+            </div>
+            {nothing && <p>{t.pageNothing}</p>}
+          </section>
+          <PageView about={about} name={name} content={{ ...content, source: /^https:\/\/[^\s/]+/.test(content.source) ? content.source : "" }} lang={lang} t={t} coverOf={(a) => photoOf(albumSlot(about, a.id), a.photo, a.title)} />
+        </div>
+      )}
 
       <div className="page-actions">
         <p role="alert" className="account-problem">{problem}</p>

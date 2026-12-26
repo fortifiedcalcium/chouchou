@@ -134,7 +134,7 @@ export const fr: Words = {
   pagePhoto: "Photo principale", pageLang: "Langue du texte", pageText: "Texte", textTools: { heading: "Titre", bold: "Gras", list: "Liste" },
   albums: "Discographie", albumAdd: "Ajouter un album", albumRemove: "Retirer cet album", albumName: "Titre de l’album", albumKind: "Type", albumYear: "Année", albumText: "À propos de l’album",
   albumKinds: { album: "Album", mini: "Mini-album", single: "Single", ep: "EP", best: "Best of", soundtrack: "Bande originale", other: "Autre" }, pageSource: "Source",
-  pageSave: "Enregistrer le brouillon", pageReady: "Prêt à publier", pagePreview: "Voir le résultat", pagePreviewHide: "Masquer l’aperçu", pageDrop: "Jeter ce brouillon", pageDropSure: "Jeter ce brouillon ? Ce qui est sur le site ne change pas.",
+  pageSave: "Enregistrer le brouillon", pageReady: "Prêt à publier", pagePreview: "Voir le résultat", pageNothing: "Pas encore de texte ni d’albums. Ajoute-les plus haut et ils s’afficheront ici.", pagePreviewHide: "Masquer l’aperçu", pageDrop: "Jeter ce brouillon", pageDropSure: "Jeter ce brouillon ? Ce qui est sur le site ne change pas.",
   pageSaved: "Enregistré. Les visiteurs ne voient pas ce brouillon.", pageSent: "Envoyé ! L’administration le vérifie avant de le mettre sur le site.", pageUnsaved: "Des changements ne sont pas enregistrés. Les abandonner ?",
   pageNeed: { empty: "Écris d’abord quelque chose ou ajoute un album.", album: "Donne un titre à chaque album.", link: "Ajoute le lien où tu l’as lu. Il commence par https://", note: "Dis qui a pris les photos, et pourquoi nous pouvons les utiliser." },
   pageAllowed: "J’ai pris ces photos, ou la personne qui les a prises a dit que Chouchou peut les utiliser.", pageStory: (name) => `Découvrir ${name}`,

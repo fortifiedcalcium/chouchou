@@ -133,7 +133,7 @@ export const es: Words = {
   pagePhoto: "Foto principal", pageLang: "Idioma del texto", pageText: "Texto", textTools: { heading: "Título", bold: "Negrita", list: "Lista" },
   albums: "Discografía", albumAdd: "Añadir un álbum", albumRemove: "Quitar este álbum", albumName: "Título del álbum", albumKind: "Tipo", albumYear: "Año", albumText: "Sobre el álbum",
   albumKinds: { album: "Álbum", mini: "Miniálbum", single: "Sencillo", ep: "EP", best: "Álbum recopilatorio", soundtrack: "Banda sonora", other: "Otro" }, pageSource: "Fuente",
-  pageSave: "Guardar borrador", pageReady: "Listo para publicar", pagePreview: "Ver cómo queda", pagePreviewHide: "Ocultar la vista previa", pageDrop: "Descartar este borrador", pageDropSure: "¿Descartar este borrador? Lo que está en el sitio no cambia.",
+  pageSave: "Guardar borrador", pageReady: "Listo para publicar", pagePreview: "Ver cómo queda", pageNothing: "Aún no hay texto ni álbumes. Añádelos arriba y se verán aquí.", pagePreviewHide: "Ocultar la vista previa", pageDrop: "Descartar este borrador", pageDropSure: "¿Descartar este borrador? Lo que está en el sitio no cambia.",
   pageSaved: "Guardado. Las visitas no ven este borrador.", pageSent: "¡Enviado! La administración lo revisa antes de ponerlo en el sitio.", pageUnsaved: "Hay cambios sin guardar. ¿Quieres dejarlos?",
   pageNeed: { empty: "Primero escribe algo o añade un álbum.", album: "Pon un título a cada álbum.", link: "Añade el enlace donde lo leíste. Empieza por https://", note: "Di quién hizo las fotos y por qué podemos usarlas." },
   pageAllowed: "Hice estas fotos, o quien las hizo dijo que Chouchou puede usarlas.", pageStory: (name) => `Conoce a ${name}`,

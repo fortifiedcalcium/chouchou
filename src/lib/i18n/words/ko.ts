@@ -129,7 +129,7 @@ export const ko: Words = {
   pagePhoto: "대표 사진", pageLang: "글의 언어", pageText: "글", textTools: { heading: "제목", bold: "굵게", list: "목록" },
   albums: "디스코그래피", albumAdd: "앨범 추가", albumRemove: "이 앨범 빼기", albumName: "앨범 제목", albumKind: "종류", albumYear: "연도", albumText: "앨범 소개",
   albumKinds: { album: "정규 앨범", mini: "미니 앨범", single: "싱글", ep: "EP", best: "베스트 앨범", soundtrack: "OST", other: "기타" }, pageSource: "출처",
-  pageSave: "임시 저장", pageReady: "올릴 준비 완료", pagePreview: "미리 보기", pagePreviewHide: "미리 보기 닫기", pageDrop: "이 임시글 버리기", pageDropSure: "이 임시글을 버릴까요? 사이트에 있는 내용은 그대로예요.",
+  pageSave: "임시 저장", pageReady: "올릴 준비 완료", pagePreview: "미리 보기", pageNothing: "아직 글이나 앨범이 없어요. 위에서 추가하면 여기에 보여요.", pagePreviewHide: "미리 보기 닫기", pageDrop: "이 임시글 버리기", pageDropSure: "이 임시글을 버릴까요? 사이트에 있는 내용은 그대로예요.",
   pageSaved: "저장했어요. 방문자에게는 보이지 않아요.", pageSent: "보냈어요! 사이트 운영자가 확인한 뒤 사이트에 올려요.", pageUnsaved: "저장하지 않은 내용이 있어요. 그냥 나갈까요?",
   pageNeed: { empty: "먼저 글을 쓰거나 앨범을 추가해 주세요.", album: "모든 앨범에 제목을 써 주세요.", link: "어디에서 읽었는지 https://로 시작하는 링크를 넣어 주세요.", note: "누가 찍은 사진인지, 왜 써도 되는지 알려 주세요." },
   pageAllowed: "제가 찍은 사진이거나, 찍은 분이 Chouchou에서 써도 된다고 했어요.", pageStory: (name) => `${name} 알아보기`,

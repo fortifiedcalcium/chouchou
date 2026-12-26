@@ -660,7 +660,7 @@ button { font-family: inherit; cursor: pointer; }
 .album-edit-cover { display: grid; gap: 12px; justify-items: start; align-content: start; } .album-edit-cover .album-cover { width: 160px; }
 .album-edit-words { display: grid; gap: 12px; min-width: 0; justify-items: stretch; } .album-edit-words label { display: grid; gap: 4px; } .album-edit-words > .edit-add { justify-self: start; }
 .album-edit-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-.page-preview { margin-bottom: 20px; } .page-preview .fact-list { margin-top: 0; margin-bottom: 20px; }
+.page-preview { margin-bottom: 20px; scroll-margin-top: 20px; } .page-preview-top { display: grid; gap: 16px; margin-bottom: 20px; } .page-preview-top .page-photo { flex: 0 1 260px; } .page-preview .fact-list { margin-top: 0; margin-bottom: 20px; }
 .page-actions .row { flex-wrap: wrap; margin-top: 12px; }
 .sent-look summary { cursor: pointer; font-weight: 600; } .sent-look .fact-list { margin-top: 12px; padding: 20px; background: var(--quiet); }
 @media (min-width: 640px) { .album-edit { grid-template-columns: 180px minmax(0, 1fr); } .album-edit-cover .album-cover { width: 180px; } }

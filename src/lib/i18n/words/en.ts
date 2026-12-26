@@ -134,7 +134,7 @@ export const en = {
   pagePhoto: "Main photo", pageLang: "Language of the text", pageText: "Text", textTools: { heading: "Heading", bold: "Bold", list: "List" },
   albums: "Discography", albumAdd: "Add an album", albumRemove: "Remove this album", albumName: "Album title", albumKind: "Kind", albumYear: "Year", albumText: "About the album",
   albumKinds: { album: "Album", mini: "Mini-album", single: "Single", ep: "EP", best: "Best album", soundtrack: "Soundtrack", other: "Other" }, pageSource: "Source",
-  pageSave: "Save draft", pageReady: "Ready to post", pagePreview: "See how it looks", pagePreviewHide: "Hide the preview", pageDrop: "Throw away this draft", pageDropSure: "Throw away this draft? What is on the site stays as it is.",
+  pageSave: "Save draft", pageReady: "Ready to post", pagePreview: "See how it looks", pageNothing: "No text or albums yet. Add some above, and they show here.", pagePreviewHide: "Hide the preview", pageDrop: "Throw away this draft", pageDropSure: "Throw away this draft? What is on the site stays as it is.",
   pageSaved: "Saved. Visitors cannot see this draft.", pageSent: "Sent! The site owner looks at it before it goes on the site.", pageUnsaved: "You have changes that are not saved. Leave them?",
   pageNeed: { empty: "Please write something or add an album first.", album: "Please give every album a title.", link: "Please add the link where you read it. It starts with https://", note: "Please say who took the photos, and why we may use them." },
   pageAllowed: "I took these photos, or the people who did said Chouchou may use them.", pageStory: (name: string) => `Get to know ${name}`,

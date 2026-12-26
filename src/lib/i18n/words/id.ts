@@ -131,7 +131,7 @@ export const id: Words = {
   pagePhoto: "Foto utama", pageLang: "Bahasa teks", pageText: "Teks", textTools: { heading: "Judul", bold: "Tebal", list: "Daftar" },
   albums: "Diskografi", albumAdd: "Tambah album", albumRemove: "Hapus album ini", albumName: "Judul album", albumKind: "Jenis", albumYear: "Tahun", albumText: "Tentang album ini",
   albumKinds: { album: "Album", mini: "Mini album", single: "Single", ep: "EP", best: "Album terbaik", soundtrack: "Soundtrack", other: "Lainnya" }, pageSource: "Sumber",
-  pageSave: "Simpan draf", pageReady: "Siap diposting", pagePreview: "Lihat tampilannya", pagePreviewHide: "Tutup pratinjau", pageDrop: "Buang draf ini", pageDropSure: "Buang draf ini? Yang ada di situs tidak berubah.",
+  pageSave: "Simpan draf", pageReady: "Siap diposting", pagePreview: "Lihat tampilannya", pageNothing: "Belum ada teks atau album. Tambahkan di atas, nanti muncul di sini.", pagePreviewHide: "Tutup pratinjau", pageDrop: "Buang draf ini", pageDropSure: "Buang draf ini? Yang ada di situs tidak berubah.",
   pageSaved: "Tersimpan. Pengunjung tidak bisa melihat draf ini.", pageSent: "Terkirim! Pemilik situs memeriksanya sebelum tampil di situs.", pageUnsaved: "Ada perubahan yang belum disimpan. Tinggalkan?",
   pageNeed: { empty: "Tulis sesuatu atau tambah album dulu.", album: "Beri judul untuk setiap album.", link: "Tambahkan tautan tempat kamu membacanya. Awalnya https://", note: "Tulis siapa yang mengambil foto-foto ini, dan mengapa kami boleh memakainya." },
   pageAllowed: "Aku yang mengambil foto-foto ini, atau yang mengambilnya mengizinkan Chouchou memakainya.", pageStory: (name) => `Kenali ${name}`,

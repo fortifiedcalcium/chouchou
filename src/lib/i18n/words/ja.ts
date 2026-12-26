@@ -129,7 +129,7 @@ export const ja: Words = {
   pagePhoto: "メイン写真", pageLang: "文章の言語", pageText: "文章", textTools: { heading: "見出し", bold: "太字", list: "リスト" },
   albums: "ディスコグラフィー", albumAdd: "アルバムを追加", albumRemove: "このアルバムを外す", albumName: "アルバムのタイトル", albumKind: "種類", albumYear: "年", albumText: "アルバムの紹介",
   albumKinds: { album: "アルバム", mini: "ミニアルバム", single: "シングル", ep: "EP", best: "ベストアルバム", soundtrack: "サウンドトラック", other: "その他" }, pageSource: "出典",
-  pageSave: "下書きを保存", pageReady: "掲載の準備完了", pagePreview: "プレビューを見る", pagePreviewHide: "プレビューを閉じる", pageDrop: "この下書きを捨てる", pageDropSure: "この下書きを捨てますか?サイトの内容はそのまま残ります。",
+  pageSave: "下書きを保存", pageReady: "掲載の準備完了", pagePreview: "プレビューを見る", pageNothing: "文章やアルバムはまだありません。上で追加すると、ここに表示されます。", pagePreviewHide: "プレビューを閉じる", pageDrop: "この下書きを捨てる", pageDropSure: "この下書きを捨てますか?サイトの内容はそのまま残ります。",
   pageSaved: "保存しました。この下書きは訪問者には見えません。", pageSent: "送りました! サイトの運営者が確認してからサイトに載せます。", pageUnsaved: "保存していない変更があります。このまま移動しますか?",
   pageNeed: { empty: "先に文章を書くか、アルバムを追加してください。", album: "すべてのアルバムにタイトルを付けてください。", link: "どこで読んだか、https://で始まるリンクを入れてください。", note: "誰が撮った写真か、なぜ使えるのかを書いてください。" },
   pageAllowed: "自分で撮った写真、または撮影者がChouchouでの使用を認めた写真です。", pageStory: (name) => `${name}を知ろう`,
