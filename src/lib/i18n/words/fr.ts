@@ -31,6 +31,7 @@ export const fr: Words = {
   nextBirthday: "Prochain anniversaire", seeCalendar: "Voir le calendrier",
 
   pickGroup: "Choisis un groupe", clearSearch: "Effacer la recherche",
+  moreGroups: "D’autres groupes arrivent !", moreGroupsHint: "On en ajoute petit à petit, alors reviens bientôt.",
   allGroups: "Tous les groupes", followingCount: (n) => `Suivis (${n})`, followHint: "Suis un groupe pour le retrouver plus vite la prochaine fois.",
   seeMembers: "Les membres", noGroup: "Pas encore de groupe ici", showAll: "Afficher tous les groupes", chooseGroup: "Choisis un groupe",
   aboutName: (name) => `À propos ${of_(name)}`, moreAbout: (name) => `En savoir plus sur ${name}`,

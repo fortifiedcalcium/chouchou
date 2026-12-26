@@ -42,6 +42,12 @@ export function GroupPicker() {
           </div>
         ))}
       </div>
+      {!onlyMine && (
+        <div className="more-groups">
+          <Mascot size={96} />
+          <div><h2>{t.moreGroups}</h2><p>{t.moreGroupsHint}</p></div>
+        </div>
+      )}
       {shown.length === 0 && (
         <div className="empty">
           <Mascot size={150} mood="wow" />

@@ -31,6 +31,7 @@ export const en = {
   nextBirthday: "Next birthday", seeCalendar: "See calendar",
 
   pickGroup: "Pick a group", clearSearch: "Clear search",
+  moreGroups: "More groups are on the way!", moreGroupsHint: "We add new ones little by little, so come back soon.",
   allGroups: "All groups", followingCount: (n: number) => `Following (${n})`, followHint: "Follow a group to find it faster next time.",
   seeMembers: "See members", noGroup: "No group here yet", showAll: "Show all groups", chooseGroup: "Choose a group",
   aboutName: (name: string) => `About ${name}`, moreAbout: (name: string) => `More about ${name}`,

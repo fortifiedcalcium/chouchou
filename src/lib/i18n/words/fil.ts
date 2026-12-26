@@ -27,6 +27,7 @@ export const fil: Words = {
   nextBirthday: "Susunod na kaarawan", seeCalendar: "Tingnan ang kalendaryo",
 
   pickGroup: "Pumili ng grupo", clearSearch: "Burahin ang hinahanap",
+  moreGroups: "May mga paparating pang grupo!", moreGroupsHint: "Unti-unti kaming nagdaragdag ng bago, kaya bumalik ka ulit.",
   allGroups: "Lahat ng grupo", followingCount: (n) => `Naka-follow (${n})`, followHint: "Mag-follow ng grupo para mas mabilis itong mahanap sa susunod.",
   seeMembers: "Mga member", noGroup: "Wala pang grupo rito", showAll: "Ipakita ang lahat ng grupo", chooseGroup: "Pumili ng grupo",
   aboutName: (name) => `Tungkol kay ${name}`, moreAbout: (name) => `Higit pa tungkol sa ${name}`,

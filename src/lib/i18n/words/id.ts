@@ -28,6 +28,7 @@ export const id: Words = {
   nextBirthday: "Ulang tahun berikutnya", seeCalendar: "Lihat kalender",
 
   pickGroup: "Pilih grup", clearSearch: "Hapus pencarian",
+  moreGroups: "Grup lainnya segera hadir!", moreGroupsHint: "Kami menambahkan grup baru sedikit demi sedikit, jadi mampir lagi, ya.",
   allGroups: "Semua grup", followingCount: (n) => `Diikuti (${n})`, followHint: "Ikuti sebuah grup supaya lebih cepat ditemukan lain kali.",
   seeMembers: "Lihat member", noGroup: "Belum ada grup di sini", showAll: "Tampilkan semua grup", chooseGroup: "Pilih grup",
   aboutName: (name) => `Tentang ${name}`, moreAbout: (name) => `Lebih banyak tentang ${name}`,

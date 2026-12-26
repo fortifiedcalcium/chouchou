@@ -312,6 +312,8 @@ button { font-family: inherit; cursor: pointer; }
 .groups-head { display: flex; flex-direction: column; gap: 20px; }
 .groups-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 12px; margin: 20px 0 24px; }
 .groups-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(46%, 160px), 1fr)); gap: 16px 12px; }
+.more-groups { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 24px; padding: 20px 24px; border-radius: 30px; background: var(--bubble); color: var(--bubble-ink); }
+.more-groups > svg { flex: none; } .more-groups h2 { font-size: 20px; line-height: 1.2; } .more-groups p { margin-top: 8px; }
 .group-card { background: var(--surface); border-radius: 30px; padding: 24px 12px 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
 .group-card h2 { margin-top: 8px; font-size: 19px; line-height: 1.2; white-space: nowrap; }
 @media (max-width: 899px) { .group-card h2.is-long { font-size: 16px; } }
@@ -854,6 +856,7 @@ button { font-family: inherit; cursor: pointer; }
   .search input { font-size: 18px; }
   .groups-filter { gap: 16px 20px; margin-bottom: 32px; }
   .groups-grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 24px; }
+  .more-groups { gap: 24px; margin-top: 32px; padding: 24px 32px; border-radius: 38px; } .more-groups h2 { font-size: 26px; }
   .group-card { border-radius: 38px; padding: 32px 20px 24px; gap: 20px; }
   .group-card h2 { margin-top: 12px; font-size: 22px; }
 

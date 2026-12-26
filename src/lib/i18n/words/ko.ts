@@ -26,6 +26,7 @@ export const ko: Words = {
   nextBirthday: "다음 생일", seeCalendar: "달력 보기",
 
   pickGroup: "그룹을 골라요", clearSearch: "검색어 지우기",
+  moreGroups: "더 많은 그룹이 찾아와요!", moreGroupsHint: "새로운 그룹을 하나씩 추가하고 있어요. 또 놀러 오세요.",
   allGroups: "전체 그룹", followingCount: (n) => `팔로잉 (${n})`, followHint: "팔로우하면 다음에 더 빨리 찾을 수 있어요.",
   seeMembers: "멤버 보기", noGroup: "아직 그룹이 없어요", showAll: "전체 그룹 보기", chooseGroup: "그룹 선택",
   aboutName: (name) => `${name} 소개`, moreAbout: (name) => `${name} 더 알아보기`,

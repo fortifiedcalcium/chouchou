@@ -26,6 +26,7 @@ export const ja: Words = {
   nextBirthday: "次の誕生日", seeCalendar: "カレンダーを見る",
 
   pickGroup: "グループを選ぼう", clearSearch: "検索をクリア",
+  moreGroups: "グループはまだまだ増えます!", moreGroupsHint: "新しいグループを少しずつ追加中。また見に来てね。",
   allGroups: "すべて", followingCount: (n) => `フォロー中 (${n})`, followHint: "フォローすると、次からすぐに見つかります。",
   seeMembers: "メンバー", noGroup: "まだグループがありません", showAll: "すべてのグループを表示", chooseGroup: "グループを選ぶ",
   aboutName: (name) => `${name}について`, moreAbout: (name) => `${name}をもっと知る`,

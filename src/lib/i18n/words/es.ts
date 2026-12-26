@@ -30,6 +30,7 @@ export const es: Words = {
   nextBirthday: "Próximo cumpleaños", seeCalendar: "Ver calendario",
 
   pickGroup: "Elige un grupo", clearSearch: "Borrar la búsqueda",
+  moreGroups: "¡Pronto habrá más grupos!", moreGroupsHint: "Añadimos nuevos poco a poco, así que vuelve pronto.",
   allGroups: "Todos los grupos", followingCount: (n) => `Siguiendo (${n})`, followHint: "Sigue a un grupo para encontrarlo más rápido la próxima vez.",
   seeMembers: "Integrantes", noGroup: "Aún no hay grupos aquí", showAll: "Mostrar todos los grupos", chooseGroup: "Elige un grupo",
   aboutName: (name) => `Sobre ${name}`, moreAbout: (name) => `Más sobre ${name}`,
