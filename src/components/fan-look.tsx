@@ -2,17 +2,19 @@ import type { FanStyle } from "@/lib/fan-rules";
 import { everyone, memberHref, memberId, memberSlot } from "@/lib/data";
 import { everyoneIn } from "@/lib/i18n/names";
 import { AnimalFace, type Animal } from "./art";
+import { GoldBadge } from "./gold-badge";
 import { Link, useLang, useWords } from "./lang";
 import { Frame, Photo } from "./photo";
 
 export const colorsOf = (color: FanStyle["color"]) => ({ ring: color === "pink" ? "var(--pink)" : `var(--ring-${color})`, tint: `var(--tint-${color})` });
 
 /** A fan's animal, dressed up, in their color, with their line. The same on the profile, the card and while choosing. */
-export function FanLook({ animal, color, wears, says }: { animal: Animal } & Pick<FanStyle, "color" | "wears" | "says">) {
+export function FanLook({ animal, color, wears, says, gold }: { animal: Animal; /** For contributors. */ gold?: boolean } & Pick<FanStyle, "color" | "wears" | "says">) {
   const t = useWords();
   return (
     <div className="fan-look lively">
       <Frame className="frame-fan" shape="scallop" {...colorsOf(color)}><AnimalFace animal={animal} wears={wears} size={118} feeling="happy" /></Frame>
+      {gold && <GoldBadge />}
       {says !== "none" && <p className="fan-says">{t.sayings[says]}</p>}
     </div>
   );

@@ -6,6 +6,7 @@ const C = { green: "#00a14b", ink: "#00401e", yellow: "#fff200", white: "#ffffff
 
 type Look = {
   nickname: string; animal: SVGSVGElement; groups: { name: string; color: string }[];
+  /** The badge of contributors. */ gold: false | { word: string; fill: string; edge: string };
   ring: string; tint: string; /** Empty when not picked. */ says: string; favorite: string;
   words: { fan: string; stickers: string; scan: string; more: (n: number) => string }; link: string;
 };
@@ -29,13 +30,13 @@ function animalPicture(from: SVGSVGElement) {
 }
 
 /** Draws the fan card: the size of a photocard, with a QR code that holds only the link. */
-export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, ring, tint, says, favorite, words, link }: Look) {
+export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, groups, gold, ring, tint, says, favorite, words, link }: Look) {
   const css = getComputedStyle(document.documentElement);
   const display = css.getPropertyValue("--display");
   const body = css.getPropertyValue("--body");
   const [logo, face] = await Promise.all([
     picture("/logo.svg"), animalPicture(animal),
-    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + says + favorite + groups.map((g) => g.name).join("")),
+    document.fonts.load(`400 90px ${display}`, nickname), document.fonts.load(`700 40px ${body}`, Object.values(words).join("") + (gold ? gold.word : "") + says + favorite + groups.map((g) => g.name).join("")),
   ]);
 
   const { width: W, height: H } = CARD;
@@ -83,6 +84,18 @@ export async function drawCard(canvas: HTMLCanvasElement, { nickname, animal, gr
   shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.white, 9, -3);
   shape(SCALLOP_200, 400, 200, W / 2, animalAt, C.yellow, 0, -3);
   x.drawImage(face, W / 2 - 170, animalAt - 170, 340, 340);
+
+  if (gold) {
+    const y = animalAt + 184;
+    x.font = `700 38px ${body}`;
+    const w = x.measureText(gold.word).width + 118;
+    box((W - w) / 2 - 5, y - 37, w + 10, 74, 37, gold.edge);
+    box((W - w) / 2, y - 32, w, 64, 32, gold.fill);
+    shape(SCALLOP_200, 50, 200, (W - w) / 2 + 42, y, gold.edge, 20);
+    shape(SCALLOP_200, 50, 200, (W - w) / 2 + 42, y, gold.fill);
+    shape(STAR_24, 28, 24, (W - w) / 2 + 42, y, C.white);
+    write(gold.word, W / 2 + 26, y + 2, 38, w, 700, body);
+  }
 
   write(nickname, W / 2, (says ? 822 : 872) + drop, says ? 96 : 104, W - 200, 400, display);
   if (says) write(says, W / 2, 916 + drop, 46, W - 200, 700, body);

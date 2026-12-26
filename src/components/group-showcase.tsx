@@ -140,7 +140,7 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
         </div>
       </section>
       {children}
-      <p className="fine-print">{t.fanMadeSample(group.name, group.agency)}{group.source && <> {t.factsFrom} <a href={group.source}>Kprofiles</a>.</>}</p>
+      <p className="fine-print">{t.fanMadeSample(group.name, group.agency)}</p>
     </>
   );
 }

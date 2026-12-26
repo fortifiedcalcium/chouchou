@@ -12,7 +12,6 @@ export const ko: Words = {
   explore: "둘러보기", about: "소개", privacy: "개인정보", terms: "이용약관", footerLinks: (title) => `${title} 링크`,
   fanMade: "팬이 만든 사이트예요. 아티스트나 소속사와는 관련이 없어요.",
   fanMadeSample: (group, agency) => `팬이 만든 샘플이에요. ${group} 및 ${agency}와(과) 관련이 없어요.`,
-  factsFrom: "정보 출처:",
 
   groupOfTheWeek: "이번 주의 그룹",
   browseGroups: "그룹 둘러보기", voteForFavorite: "최애에게 투표하기", seeProfiles: "프로필 보기", voteNow: "투표하기",
@@ -86,7 +85,7 @@ export const ko: Words = {
   wears: { none: "없음", bow: "리본", flower: "꽃", crown: "왕관", glasses: "안경", headphones: "헤드폰" },
   sayings: { cheer: "언제나 응원해요", music: "노래가 좋아요", dance: "방에서 춤추는 중", collect: "스티커 모으는 중", fresh: "새내기 팬이에요", live: "다음 콘서트 기다리는 중", one: "최애는 단 한 명", all: "모두가 최애예요" },
   shareSure: "카드를 공유할까요?", shareShows: "카드, 코드, 링크를 가진 사람은 누구나 볼 수 있어요:",
-  shareList: ["닉네임, 동물, 꾸민 모습", "골라 둔 최애와 한마디", "팔로우한 그룹", "모은 스티커"],
+  shareList: ["닉네임, 동물, 꾸민 모습, 기여자라면 금색 배지", "골라 둔 최애와 한마디", "팔로우한 그룹", "모은 스티커"],
   shareHides: "실명, 이메일, 투표, 알림은 절대 보이지 않아요. 공유는 언제든 멈출 수 있어요.", shareYes: "네, 공유할게요",
   cardOff: "카드가 비공개예요. 다른 사람은 열 수 없어요.", cardHidden: "규칙에 맞지 않아 닉네임이 가려졌어요. 다른 사람은 카드를 열 수 없어요. 새 닉네임을 고르면 확인할게요.",
   saveImage: "이미지 저장", shareCard: "공유하기", copyLink: "링크 복사", linkCopied: "링크를 복사했어요!", cardPicture: (name) => `QR 코드가 있는 ${name}님의 팬 카드`,

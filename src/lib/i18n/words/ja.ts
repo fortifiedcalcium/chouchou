@@ -12,7 +12,6 @@ export const ja: Words = {
   explore: "見てみる", about: "このサイトについて", privacy: "プライバシー", terms: "利用規約", footerLinks: (title) => `${title}のリンク`,
   fanMade: "ファンが作ったサイトです。アーティストや事務所とは関係ありません。",
   fanMadeSample: (group, agency) => `ファンが作ったサンプルです。${group}および${agency}とは関係ありません。`,
-  factsFrom: "情報の出典:",
 
   groupOfTheWeek: "今週のグループ",
   browseGroups: "グループを見る", voteForFavorite: "推しに投票する", seeProfiles: "プロフィール", voteNow: "投票する",
@@ -86,7 +85,7 @@ export const ja: Words = {
   wears: { none: "なし", bow: "リボン", flower: "花", crown: "王冠", glasses: "めがね", headphones: "ヘッドホン" },
   sayings: { cheer: "いつも応援してるよ", music: "音楽が大好き", dance: "部屋でダンス中", collect: "シール集め中", fresh: "ファンになったばかり", live: "次のライブが待ちきれない", one: "推しはひとりだけ", all: "みんなが推し" },
   shareSure: "カードを共有しますか?", shareShows: "カード、コード、リンクを持っている人は、次の内容を見られます。",
-  shareList: ["ニックネーム、動物、飾り", "選んだ推しとひとこと", "フォロー中のグループ", "集めたシール"],
+  shareList: ["ニックネーム、動物、飾り、協力スタッフの場合はゴールドバッジ", "選んだ推しとひとこと", "フォロー中のグループ", "集めたシール"],
   shareHides: "本名、メールアドレス、投票、お知らせは見えません。共有はいつでもやめられます。", shareYes: "はい、共有します",
   cardOff: "カードは非公開です。ほかの人は開けません。", cardHidden: "ルールに合わないため、ニックネームを非表示にしました。ほかの人はカードを開けません。新しい名前を選ぶと、確認します。",
   saveImage: "画像を保存", shareCard: "共有", copyLink: "リンクをコピー", linkCopied: "コピーしました!", cardPicture: (name) => `QRコード付きの${name}さんのファンカード`,

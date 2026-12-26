@@ -18,7 +18,7 @@ export type MemberFacts = {
   nationality: string;
   city?: string;
   mbti?: string;
-  /** The member's page on kprofiles.com, linked under the facts. */
+  /** The member's page on kprofiles.com. Kept for checking, not shown on the site. */
   source: string;
   facts: string[];
 };

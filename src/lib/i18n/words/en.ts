@@ -17,7 +17,6 @@ export const en = {
   explore: "Explore", about: "About", privacy: "Privacy", terms: "Terms", footerLinks: (title: string) => `${title} links`,
   fanMade: "Fan-made. Not affiliated with any artist or agency.",
   fanMadeSample: (group: string, agency: string) => `Fan-made sample. Not affiliated with ${group} or ${agency}.`,
-  factsFrom: "Facts from",
 
   groupOfTheWeek: "Group of the week",
   browseGroups: "Browse groups", voteForFavorite: "Vote for your favorite", seeProfiles: "See profiles", voteNow: "Vote now",
@@ -91,7 +90,7 @@ export const en = {
   wears: { none: "None", bow: "Bow", flower: "Flower", crown: "Crown", glasses: "Glasses", headphones: "Headphones" },
   sayings: { cheer: "Always cheering", music: "Here for the music", dance: "Dancing in my room", collect: "Collecting every sticker", fresh: "New fan here", live: "Waiting for the next concert", one: "One favorite forever", all: "I love them all" },
   shareSure: "Ready to share your card?", shareShows: "Anyone who has your card, code or link can see:",
-  shareList: ["your nickname, your animal and its style", "your favorite and your line, if you picked them", "the groups you follow", "the stickers you collected"],
+  shareList: ["your nickname, your animal and its style, and your gold badge if you are a contributor", "your favorite and your line, if you picked them", "the groups you follow", "the stickers you collected"],
   shareHides: "They never see your real name, email, votes or reminders. You can stop sharing anytime.", shareYes: "Yes, share my card",
   cardOff: "Your card is private. Nobody else can open it.", cardHidden: "Your nickname was hidden because it does not fit the rules. Others cannot open your card. Pick a new one and we will take a look.",
   saveImage: "Save picture", shareCard: "Share", copyLink: "Copy link", linkCopied: "Link copied!", cardPicture: (name: string) => `Fan card of ${name} with a QR code`,

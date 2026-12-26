@@ -23,6 +23,7 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
   const lang = useLang();
   const t = useWords();
   const { follows, stickers } = useSaved();
+  const gold = useAccount().me?.team === "contributor";
   const canvas = useRef<HTMLCanvasElement>(null);
   const animal = useRef<HTMLSpanElement>(null);
   const shareable = useSyncExternalStore(never, canShareFiles, () => false);
@@ -40,6 +41,7 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
     const favorite = everyoneIn(lang)[everyone.findIndex(({ group, member }) => memberId(group, member) === fan.favorite)]?.member.name;
     import("@/lib/draw-card").then(({ drawCard }) => drawCard(paper, {
       nickname: fan.nickname, animal: animal.current!.querySelector("svg")!, groups: groups.map((g) => ({ name: g.name, color: color(g.ring) })),
+      gold: gold && { word: t.roles.contributor[0], fill: color("var(--gold)"), edge: color("var(--gold-edge)") },
       ring: color(ring), tint: color(tint), says: fan.says === "none" ? "" : t.sayings[fan.says], favorite: favorite ? `${t.myFavorite}: ${favorite}` : "",
       words: { fan: t.cardFan, stickers: t.cardStickers(stickers.length), scan: t.cardScan, more: t.more }, link: link(),
     })).then(() => {
@@ -50,7 +52,7 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
       setDrawn(true);
     }).catch(() => live && setNote(t.didNotWork));
     return () => { live = false; };
-  }, [fan.code, fan.nickname, fan.animal, fan.color, fan.wears, fan.says, fan.favorite, followed, stickers.length, lang, t]);
+  }, [fan.code, fan.nickname, fan.animal, fan.color, fan.wears, fan.says, fan.favorite, gold, followed, stickers.length, lang, t]);
 
   const file = async () => {
     const blob = await new Promise<Blob | null>((done) => canvas.current!.toBlob(done, "image/png"));
@@ -179,7 +181,7 @@ export function MyCard() {
         <h1 className="title">{t.myFanCard}</h1>
         {visible ? <CardPicture fan={fan} /> : (
           <>
-            <div className="fan-me"><FanLook {...fan} /><b>{fan.nickname}</b></div>
+            <div className="fan-me"><FanLook {...fan} gold={me?.team === "contributor"} /><b>{fan.nickname}</b></div>
             <FanFavorite id={fan.favorite} />
             <p>{fan.hidden ? t.cardHidden : t.cardOff}</p>
             {!fan.hidden && asking !== "share" && <Button look="pink" onClick={() => setAsking("share")}>{t.shareCard}</Button>}

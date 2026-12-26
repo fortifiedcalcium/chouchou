@@ -5,7 +5,7 @@
   --quiet: #ffe3ef; --quiet-edge: #f6bdd5; --surface-edge: #f6bdd5; --sky: #ffc4dc; --track: #ffe0ec;
   --bubble: #fff9a6; --bubble-ink: #00401e; --accent-text: #be1558; --input-edge: #ee5c9b; --dash: #c86a93;
   --mascot-edge: #00401e; --bunny: #ffddea; --on-pink: #00401e;
-  --pink: #ff9acb; --pink-edge: #c7608f; --yellow: #fff200; --green: #00a14b; --focus: #00612d;
+  --pink: #ff9acb; --pink-edge: #c7608f; --gold: #ffc21a; --gold-edge: #b87800; --yellow: #fff200; --green: #00a14b; --focus: #00612d;
   --ink: #231f20; --say: #00612d; --field: #ffffff; --placeholder: #46604f; --photo-ink: #00401e;
   --dash-soft: #c86a93; --birthday-edge: #ffd400;
   --tint-pink: #ffe3ef; --tint-gray: #efe9ec; --tint-rose: #ffc3dc; --tint-cream: #fff3c4;
@@ -585,6 +585,7 @@ button { font-family: inherit; cursor: pointer; }
 .card-form > input:focus-visible, .card-form select:focus-visible { outline: none; border-color: var(--focus); }
 .card-form > .fan-look { margin-bottom: 12px; }
 .fan-look { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.gold-badge { position: relative; display: inline-flex; align-items: center; gap: 8px; margin: -36px 0 0; padding: 4px 16px 4px 6px; border: 3px solid var(--gold-edge); border-radius: 22px; background: var(--gold); color: var(--photo-ink); font-size: 16px; font-weight: 700; } .gold-seal { flex: none; } .keeper .gold-seal { vertical-align: -5px; }
 .fan-says { max-width: 100%; padding: 10px 20px; border-radius: 24px; background: var(--bubble); color: var(--bubble-ink); font-weight: 700; }
 .fan-favorite { display: inline-flex; align-items: center; gap: 12px; padding: 10px 24px 10px 12px; border-radius: 36px; background: var(--surface); text-align: left; text-decoration: none; }
 .fan-favorite > span:last-child > * { display: block; font-size: 15px; line-height: 1.3; }

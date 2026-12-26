@@ -17,7 +17,6 @@ export const fr: Words = {
   explore: "Explorer", about: "À propos", privacy: "Confidentialité", terms: "Conditions", footerLinks: (title) => `Liens ${title}`,
   fanMade: "Fait par des fans. Aucun lien avec un artiste ou une agence.",
   fanMadeSample: (group, agency) => `Fait par des fans. Aucun lien avec ${group} ni avec ${agency}.`,
-  factsFrom: "Infos tirées de",
 
   groupOfTheWeek: "Groupe de la semaine",
   browseGroups: "Voir les groupes", voteForFavorite: "Vote pour ton chouchou", seeProfiles: "Voir les profils", voteNow: "Voter",
@@ -91,7 +90,7 @@ export const fr: Words = {
   wears: { none: "Rien", bow: "Nœud", flower: "Fleur", crown: "Couronne", glasses: "Lunettes", headphones: "Casque" },
   sayings: { cheer: "Toujours là pour encourager", music: "Là pour la musique", dance: "Je danse dans ma chambre", collect: "Je collectionne tous les stickers", fresh: "Fan depuis peu", live: "J’attends le prochain concert", one: "Un seul chouchou pour toujours", all: "Je les aime tous" },
   shareSure: "Partager ta carte ?", shareShows: "Toute personne qui a ta carte, ton code ou ton lien peut voir :",
-  shareList: ["ton pseudo, ton animal et son style", "ton chouchou et ta phrase, si tu les as choisis", "les groupes que tu suis", "les stickers de ta collection"],
+  shareList: ["ton pseudo, ton animal et son style, et ton badge doré si tu contribues", "ton chouchou et ta phrase, si tu les as choisis", "les groupes que tu suis", "les stickers de ta collection"],
   shareHides: "Personne ne voit ton vrai nom, ton e-mail, tes votes ni tes rappels. Tu peux arrêter de partager quand tu veux.", shareYes: "Oui, partager ma carte",
   cardOff: "Ta carte est privée. Personne d’autre ne peut l’ouvrir.", cardHidden: "Ton pseudo a été masqué car il ne respecte pas les règles. Les autres ne peuvent pas ouvrir ta carte. Choisis-en un autre et nous regarderons.",
   saveImage: "Enregistrer l’image", shareCard: "Partager", copyLink: "Copier le lien", linkCopied: "Lien copié !", cardPicture: (name) => `Carte de fan ${of_(name)} avec un code QR`,

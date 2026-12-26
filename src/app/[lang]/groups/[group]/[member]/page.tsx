@@ -85,7 +85,7 @@ export default async function MemberPage({ params }: Props) {
         </div>
       </div>
       <CheerBox id={about} name={m.name} born={m.born} />
-      <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} source={more?.source} about={about} />
+      <FactList title={t.moreAbout(m.name)} facts={more?.facts ?? []} about={about} />
       <PageExtra about={about} name={m.name} />
     </main>
   );

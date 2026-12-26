@@ -76,7 +76,7 @@ export function Account() {
 
   return (
     <div className="account">
-      {fan ? <FanLook {...fan} /> : <Mascot size={150} />}
+      {fan ? <FanLook {...fan} gold={me.team === "contributor"} /> : <Mascot size={150} />}
       <h1 className="title">{t.hi(fan?.nickname ?? me.user.name)}</h1>
       {fan && <FanFavorite id={fan.favorite} />}
       <p>{t.cardStickers(stickers.length)} · {t.followingCount(follows.length)}</p>

@@ -16,7 +16,6 @@ export const es: Words = {
   explore: "Explorar", about: "Acerca de", privacy: "Privacidad", terms: "Condiciones", footerLinks: (title) => `Enlaces de ${title}`,
   fanMade: "Hecho por fans. Sin relación con ningún artista ni agencia.",
   fanMadeSample: (group, agency) => `Hecho por fans. Sin relación con ${group} ni con ${agency}.`,
-  factsFrom: "Datos de",
 
   groupOfTheWeek: "Grupo de la semana",
   browseGroups: "Ver los grupos", voteForFavorite: "Vota por tu favorito", seeProfiles: "Ver perfiles", voteNow: "Votar ahora",
@@ -90,7 +89,7 @@ export const es: Words = {
   wears: { none: "Nada", bow: "Lazo", flower: "Flor", crown: "Corona", glasses: "Gafas", headphones: "Auriculares" },
   sayings: { cheer: "Siempre animando", music: "Aquí por la música", dance: "Bailando en mi cuarto", collect: "Colecciono todos los stickers", fresh: "Fan reciente", live: "Esperando el próximo concierto", one: "Una estrella favorita para siempre", all: "Los quiero a todos" },
   shareSure: "¿Compartir tu tarjeta?", shareShows: "Quien tenga tu tarjeta, código o enlace podrá ver:",
-  shareList: ["tu apodo, tu animal y su estilo", "tu estrella favorita y tu frase, si las elegiste", "los grupos que sigues", "los stickers que coleccionaste"],
+  shareList: ["tu apodo, tu animal y su estilo, y tu insignia dorada si colaboras", "tu estrella favorita y tu frase, si las elegiste", "los grupos que sigues", "los stickers que coleccionaste"],
   shareHides: "Nunca verán tu nombre real, tu correo, tus votos ni tus recordatorios. Puedes dejar de compartir cuando quieras.", shareYes: "Sí, compartir mi tarjeta",
   cardOff: "Tu tarjeta es privada. Nadie más puede abrirla.", cardHidden: "Ocultamos tu apodo porque no cumple las normas. Los demás no pueden abrir tu tarjeta. Elige otro y lo revisaremos.",
   saveImage: "Guardar imagen", shareCard: "Compartir", copyLink: "Copiar enlace", linkCopied: "¡Enlace copiado!", cardPicture: (name) => `Tarjeta de fan de ${name} con un código QR`,

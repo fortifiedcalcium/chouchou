@@ -13,7 +13,6 @@ export const fil: Words = {
   explore: "Tuklasin", about: "Tungkol sa amin", privacy: "Privacy", terms: "Mga tuntunin", footerLinks: (title) => `Mga link ng ${title}`,
   fanMade: "Gawa ng fan. Walang kaugnayan sa sinumang artist o ahensya.",
   fanMadeSample: (group, agency) => `Gawa ng fan. Walang kaugnayan sa ${group} o sa ${agency}.`,
-  factsFrom: "Galing ang impormasyon sa",
 
   groupOfTheWeek: "Grupo ng linggo",
   browseGroups: "Tingnan ang mga grupo", voteForFavorite: "Iboto ang paborito mo", seeProfiles: "Mga profile", voteNow: "Bumoto na",
@@ -87,7 +86,7 @@ export const fil: Words = {
   wears: { none: "Wala", bow: "Ribbon", flower: "Bulaklak", crown: "Korona", glasses: "Salamin", headphones: "Headphones" },
   sayings: { cheer: "Laging nagchi-cheer", music: "Nandito para sa musika", dance: "Sumasayaw sa kuwarto ko", collect: "Kinokolekta ang bawat sticker", fresh: "Bagong fan dito", live: "Naghihintay ng susunod na concert", one: "Isa lang ang paborito, habambuhay", all: "Mahal ko silang lahat" },
   shareSure: "Handa ka na bang ibahagi ang card mo?", shareShows: "Makikita ng sinumang may card, code o link mo:",
-  shareList: ["ang palayaw mo, ang hayop mo at ang ayos nito", "ang paborito at linya mo, kung pumili ka", "ang mga grupong naka-follow ka", "ang mga sticker na nakolekta mo"],
+  shareList: ["ang palayaw mo, ang hayop mo at ang ayos nito, at ang gintong badge kung contributor ka", "ang paborito at linya mo, kung pumili ka", "ang mga grupong naka-follow ka", "ang mga sticker na nakolekta mo"],
   shareHides: "Hindi nila makikita ang tunay mong pangalan, email, boto o paalala. Puwede kang tumigil sa pagbabahagi kahit kailan.", shareYes: "Oo, ibahagi ang card ko",
   cardOff: "Pribado ang card mo. Walang ibang makakabukas nito.", cardHidden: "Itinago ang palayaw mo dahil hindi ito ayon sa mga patakaran. Hindi mabubuksan ng iba ang card mo. Pumili ng bago at titingnan namin ito.",
   saveImage: "I-save ang larawan", shareCard: "Ibahagi", copyLink: "Kopyahin ang link", linkCopied: "Nakopya ang link!", cardPicture: (name) => `Fan card ni ${name} na may QR code`,

@@ -14,7 +14,6 @@ export const id: Words = {
   explore: "Jelajahi", about: "Tentang", privacy: "Privasi", terms: "Ketentuan", footerLinks: (title) => `Tautan ${title}`,
   fanMade: "Buatan penggemar. Tidak terkait dengan artis atau agensi mana pun.",
   fanMadeSample: (group, agency) => `Buatan penggemar. Tidak terkait dengan ${group} atau ${agency}.`,
-  factsFrom: "Fakta dari",
 
   groupOfTheWeek: "Grup minggu ini",
   browseGroups: "Lihat semua grup", voteForFavorite: "Pilih favoritmu", seeProfiles: "Lihat profil", voteNow: "Vote sekarang",
@@ -88,7 +87,7 @@ export const id: Words = {
   wears: { none: "Tidak ada", bow: "Pita", flower: "Bunga", crown: "Mahkota", glasses: "Kacamata", headphones: "Headphone" },
   sayings: { cheer: "Selalu mendukung", music: "Di sini demi musiknya", dance: "Menari di kamarku", collect: "Mengoleksi semua stiker", fresh: "Fan baru di sini", live: "Menunggu konser berikutnya", one: "Satu favorit selamanya", all: "Aku suka semuanya" },
   shareSure: "Siap membagikan kartumu?", shareShows: "Siapa pun yang punya kartu, kode atau tautanmu bisa melihat:",
-  shareList: ["nama panggilan, hewan dan gayanya", "favorit dan kalimatmu, kalau kamu memilihnya", "grup yang kamu ikuti", "stiker yang kamu koleksi"],
+  shareList: ["nama panggilan, hewan dan gayanya, dan lencana emas kalau kamu kontributor", "favorit dan kalimatmu, kalau kamu memilihnya", "grup yang kamu ikuti", "stiker yang kamu koleksi"],
   shareHides: "Mereka tidak pernah melihat nama asli, email, vote atau pengingatmu. Kamu bisa berhenti berbagi kapan saja.", shareYes: "Ya, bagikan kartu saya",
   cardOff: "Kartumu bersifat pribadi. Orang lain tidak bisa membukanya.", cardHidden: "Nama panggilanmu disembunyikan karena tidak sesuai aturan. Orang lain tidak bisa membuka kartumu. Pilih yang baru dan kami akan memeriksanya.",
   saveImage: "Simpan gambar", shareCard: "Bagikan", copyLink: "Salin tautan", linkCopied: "Tautan disalin!", cardPicture: (name) => `Kartu fan ${name} dengan kode QR`,
