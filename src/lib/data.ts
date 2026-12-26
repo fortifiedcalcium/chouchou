@@ -160,18 +160,18 @@ export const groups: Group[] = [
     }),
   },
   {
-    // Birthdays and birthplaces are not on Kprofiles or 1Z Entertainment's page (2026-12-26), and fan pages disagree. The fans' name is from GMA News and Billboard Philippines.
+    // Kprofiles and 1Z Entertainment's page have no birthdays or birthplaces (2026-12-26). The birthdays are the owner's, from posts on X; they fit the star signs fans list, and Lei's fits the group's own greeting. The fans' name is from GMA News and Billboard Philippines.
     slug: "xonara", name: "XONARA", ring: "var(--ring-clay)", tint: "var(--tint-clay)",
     about: "Seven members, debuted on May 15, 2026. Their fans are called XORA.",
     agency: "1Z Entertainment", release: { title: "IMPERFECT", detail: "Digital single, 2026" }, source: "https://kprofiles.com/xonara-members-profile/",
     members: crew({
-      Eurekah: { birthName: "Eurekah Jasmine Lope", positions: ["Leader", "main rapper", "lead dancer"] },
-      Namie: { birthName: "Raniella Baconawa", positions: ["Main vocalist"] },
-      Megumi: { birthName: "Megumi Kate Ishii", positions: ["Main dancer", "sub-vocalist", "sub-rapper"] },
-      Ella: { birthName: "Jania Mikaella Jao", positions: ["Visual", "lead vocalist"] },
-      Dominique: { birthName: "Fionnah Dominique Pepino", positions: ["Lead vocalist"] },
-      Tin: { birthName: "Christine Rose Aragoncillo", positions: ["Lead rapper", "lead dancer"] },
-      Lei: { birthName: "Aleisha Therese Leopoldo", positions: ["Lead dancer", "lead rapper"] },
+      Eurekah: { birthName: "Eurekah Jasmine Lope", positions: ["Leader", "main rapper", "lead dancer"], born: "2004-12-4", zodiac: "Sagittarius" },
+      Namie: { birthName: "Raniella Baconawa", positions: ["Main vocalist"], born: "2006-2-20", zodiac: "Pisces" },
+      Megumi: { birthName: "Megumi Kate Ishii", positions: ["Main dancer", "sub-vocalist", "sub-rapper"], born: "2006-4-14", zodiac: "Aries" },
+      Ella: { birthName: "Jania Mikaella Jao", positions: ["Visual", "lead vocalist"], born: "2005-10-30", zodiac: "Scorpio" },
+      Dominique: { birthName: "Fionnah Dominique Pepino", positions: ["Lead vocalist"], born: "2005-6-13", zodiac: "Gemini" },
+      Tin: { birthName: "Christine Rose Aragoncillo", positions: ["Lead rapper", "lead dancer"], born: "2003-11-24", zodiac: "Sagittarius" },
+      Lei: { birthName: "Aleisha Therese Leopoldo", positions: ["Lead dancer", "lead rapper"], born: "2007-5-25", zodiac: "Gemini" },
     }),
   },
   {

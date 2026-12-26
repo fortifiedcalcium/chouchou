@@ -15,7 +15,8 @@ test("the next birthday comes first, and today counts", () => {
   const today = new Date(2026, 11, 30);
   const people = nextBirthdays(everyone, today);
   assert.equal(people.length, everyone.filter(({ member }) => member.born).length);
-  assert.ok(!people.some((p) => p.group.slug === "xonara"), "no birthday known, so not on the calendar");
+  const [{ group, member }] = everyone;
+  assert.deepEqual(nextBirthdays([{ group, member: { ...member, born: undefined } }], today), [], "no birthday known, so not on the calendar");
   assert.equal(memberId(people[0].group, people[0].member), "bts/v");
   assert.equal(daysBetween(today, people[0].date), 0);
   assert.ok(people.every((p, i) => i === 0 || p.date >= people[i - 1].date));

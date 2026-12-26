@@ -84,6 +84,7 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
   const [pages, setPages] = useState<SentPage[]>();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
+  const [byHand, setByHand] = useState(0); // Accepted now, but still to be made in the files.
 
   useEffect(() => {
     during(Promise.all([askAdmin<{ suggestions: Row[] }>(adminKey, "suggestions"), askAdmin<{ pages: SentPage[] }>(adminKey, "pages/sent")]))
@@ -109,6 +110,8 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
     try {
       await during(askAdmin(adminKey, "suggestions", { id: row.id, use }));
       setRows((all) => all?.filter((r) => r.id !== row.id));
+      const change = readChange(row.text);
+      if (use && row.kind !== "photo" && (!change || LOCKED.includes(change.en))) setByHand((n) => n + 1);
       if (use && row.kind === "photo") await onPhoto();
     } catch (error) {
       setProblem(error instanceof Error ? error.message : PROBLEM);
@@ -120,13 +123,14 @@ export function Suggestions({ adminKey, onPhoto }: { adminKey: string; onPhoto: 
     <>
       <p className="admin-intro">What contributors sent, oldest first. Crossed-out words should go, highlighted words are new. Using a photo puts it on the site and replaces the one there. A whole page goes on the site when you press Post to the site; Not yet sends it back to its writer, who keeps the draft. Changes to facts on a page go on the site too, in their own language. Everything else, such as a birthday or a mistake elsewhere on the site, you accept here and then ask Claude to make.</p>
       <p role="alert" className="is-problem">{problem}</p>
+      <div role="status">{byHand > 0 && <p className="admin-intro"><b>Accepted, but not on the site yet. Ask Claude: “Put the accepted changes on the site”.</b></p>}</div>
       {rows?.length === 0 && pages?.length === 0 && <p className="admin-intro">Nothing is waiting.</p>}
       <ul className="applicants">
         {pages?.map((p) => <SentPageCard key={p.id} adminKey={adminKey} page={p} busy={busy} onAnswer={(use) => answerPage(p, use)} />)}
         {rows?.map((r) => {
           const name = nameOf(r.about);
           const change = readChange(r.text);
-          const yes = r.kind === "photo" ? "Use this photo" : change && !LOCKED.includes(change.en) ? "Put on the site" : "Accept, to be made by hand";
+          const yes = r.kind === "photo" ? "Use this photo" : change && !LOCKED.includes(change.en) ? "Put on the site" : "Accept, then ask Claude";
           return (
             <li key={r.id} className="admin-group">
               <h2>{name}</h2>
