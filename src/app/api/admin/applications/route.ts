@@ -1,5 +1,6 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { fail, refuse } from "@/lib/admin";
+import { sayYes } from "@/lib/adopt-store";
 import { MARKS, ROLES, type Mailed } from "@/lib/apply-rules";
 import { mailIsOn, sendMail } from "@/lib/mail";
 import type { Role } from "@/lib/team-rules";
@@ -12,12 +13,12 @@ export const dynamic = "force-dynamic";
 async function everything(env: CloudflareEnv, mailed?: Mailed) {
   const [applications, team] = await env.DB.batch<Record<string, string>>([
     env.DB.prepare(
-      `SELECT a.user_id AS id, u.email, f.nickname, a.role, a.helps, a.languages, a.why, a.mark, a.sent_at AS sentAt
-       FROM applications a JOIN "user" u ON u.id = a.user_id LEFT JOIN fans f ON f.user_id = a.user_id ORDER BY a.sent_at DESC LIMIT 500`,
+      `SELECT a.user_id AS id, u.email, f.nickname, a.role, a.helps, a.languages, a.why, a.mark, a.sent_at AS sentAt, k.group_id AS "group", k.yes
+       FROM applications a JOIN "user" u ON u.id = a.user_id LEFT JOIN fans f ON f.user_id = a.user_id LEFT JOIN keepers k ON k.user_id = a.user_id ORDER BY a.sent_at DESC LIMIT 500`,
     ),
     env.DB.prepare(
-      `SELECT h.user_id AS id, u.email, f.nickname, h.role, h.since
-       FROM helpers h JOIN "user" u ON u.id = h.user_id LEFT JOIN fans f ON f.user_id = h.user_id ORDER BY h.since DESC`,
+      `SELECT h.user_id AS id, u.email, f.nickname, h.role, h.since, k.group_id AS "group", k.yes
+       FROM helpers h JOIN "user" u ON u.id = h.user_id LEFT JOIN fans f ON f.user_id = h.user_id LEFT JOIN keepers k ON k.user_id = h.user_id ORDER BY h.since DESC`,
     ),
   ]);
   return Response.json(
@@ -40,17 +41,19 @@ export async function GET(request: Request) {
   return everything(env);
 }
 
-/** { id, mark } sorts an application. { id, role } gives a role, or takes it away with null. Someone new on the team gets the welcome email, and { id, welcome: true } sends it again. */
+/** { id, mark } sorts an application. { id, role } gives a role, or takes it away with null. Someone new on the team gets the welcome email, and { id, welcome: true } sends it again. { id, group: true } says yes to the group someone asked for, and null takes it back. */
 export async function POST(request: Request) {
   const { env } = getCloudflareContext();
   const refusal = await refuse(request, env);
   if (refusal) return refusal;
-  const body = (await request.json().catch(() => null)) as { id?: unknown; mark?: unknown; role?: unknown; welcome?: unknown } | null;
+  const body = (await request.json().catch(() => null)) as { id?: unknown; mark?: unknown; role?: unknown; welcome?: unknown; group?: unknown } | null;
   const mark = MARKS.find((m) => m === body?.mark);
   const role = ROLES.find((r) => r === body?.role);
-  if (typeof body?.id !== "string" || !(mark || role || body.role === null || body.welcome === true)) return fail(400, "That could not be saved.");
+  if (typeof body?.id !== "string" || !(mark || role || body.role === null || body.welcome === true || body.group === true || body.group === null)) return fail(400, "That could not be saved.");
   if (body.welcome === true) return everything(env, await welcome(env, body.id));
-  if (mark) await env.DB.prepare("UPDATE applications SET mark = ? WHERE user_id = ?").bind(mark, body.id).run();
+  if (body.group === true) await sayYes(env, body.id).run();
+  else if (body.group === null) await env.DB.prepare("DELETE FROM keepers WHERE user_id = ?").bind(body.id).run();
+  else if (mark) await env.DB.prepare("UPDATE applications SET mark = ? WHERE user_id = ?").bind(mark, body.id).run();
   else if (role) {
     const isNew = !(await roleOf(env, body.id));
     // Only people who applied, and so said they are 18 or older, or who are on the team already.
@@ -58,7 +61,10 @@ export async function POST(request: Request) {
       `INSERT INTO helpers (user_id, role) SELECT id, ?2 FROM "user" WHERE id = ?1 AND (id IN (SELECT user_id FROM applications) OR id IN (SELECT user_id FROM helpers))
        ON CONFLICT DO UPDATE SET role = excluded.role`,
     ).bind(body.id, role).run();
+    // A new contributor gets the group they asked for, if it is still free. Moderators have no pages to write.
+    if (role === "moderator") await env.DB.prepare("DELETE FROM keepers WHERE user_id = ?").bind(body.id).run();
+    else if (isNew) await sayYes(env, body.id).run();
     if (isNew) return everything(env, await welcome(env, body.id));
-  } else await env.DB.prepare("DELETE FROM helpers WHERE user_id = ?").bind(body.id).run();
+  } else await env.DB.batch(["helpers", "keepers"].map((table) => env.DB.prepare(`DELETE FROM ${table} WHERE user_id = ?`).bind(body.id as string)));
   return everything(env);
 }

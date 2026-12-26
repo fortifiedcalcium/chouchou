@@ -90,11 +90,14 @@ test("the database: one vote each, cheers add up, and deleting an account leaves
   assert.deepEqual([total("love"), total("rest")], [1, 1]);
 
   db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks VALUES ('b', 'a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x'); INSERT INTO helpers (user_id, role) VALUES ('a', 'moderator'); INSERT INTO suggestions (id, user_id, kind, about, text) VALUES ('1', 'a', 'fact', 'bts', 'x'); INSERT INTO hidden_fans (user_id, by_user) VALUES ('b', 'a')");
+  db.exec("INSERT INTO keepers (user_id, group_id, yes) VALUES ('a', 'bts', 1); INSERT INTO keepers (user_id, group_id) VALUES ('b', 'bts')");
+  assert.throws(() => db.exec("UPDATE keepers SET yes = 1 WHERE user_id = 'b'"), "one person for each group");
+  db.exec("DELETE FROM keepers WHERE user_id = 'b'");
   db.exec("INSERT INTO page_drafts (id, about, user_id, content, version) VALUES ('1', 'bts', 'a', '{}', '1'), ('2', 'bts', NULL, '{}', '1'); INSERT INTO page_photos (id, about, user_id, bytes) VALUES ('1', 'bts', 'a', 5); INSERT INTO team_messages (user_id, role, text) VALUES ('a', 'moderator', 'x')");
   assert.throws(() => db.exec("INSERT INTO page_drafts (id, about, user_id, content, version) VALUES ('3', 'bts', NULL, '{}', '1')"), "one draft for each person and page");
   db.exec("DELETE FROM page_drafts WHERE user_id IS NULL");
   db.exec(`DELETE FROM "user" WHERE id = 'a'`);
-  for (const table of ["votes", "choices", "friends", "blocks", "applications", "helpers", "suggestions", "page_drafts", "page_photos", "team_messages"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
+  for (const table of ["votes", "choices", "friends", "blocks", "applications", "helpers", "keepers", "suggestions", "page_drafts", "page_photos", "team_messages"]) assert.equal(db.prepare(`SELECT COUNT(*) AS n FROM ${table}`).get()!.n, 0, table);
   assert.deepEqual([total("love"), total("rest")], [1, 0]);
   assert.equal(db.prepare("SELECT by_user FROM hidden_fans WHERE user_id = 'b'").get()!.by_user, null, "a hidden name stays hidden when the moderator leaves");
 });

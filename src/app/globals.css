@@ -627,6 +627,14 @@ button { font-family: inherit; cursor: pointer; }
 .applicants h3 { font: 700 18px var(--body); }
 .apply-adult { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .apply-adult input { flex: none; width: 24px; height: 24px; accent-color: var(--pink); }
+.group-picks, .card-form .group-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 860px; margin: 16px 0 0; padding: 0; border: 0; }
+.group-picks legend { width: 100%; margin-bottom: 16px; padding: 0; text-align: center; } .group-picks legend b { display: block; font: 700 24px/1.25 var(--body); } .group-picks legend span { display: block; max-width: 44ch; margin: 4px auto 0; font-weight: 400; text-wrap: balance; }
+.group-picks .animal-pick { align-items: flex-start; justify-content: center; gap: 0; min-height: 72px; padding: 12px 16px; text-align: left; } .group-picks .animal-pick b { font-size: 17px; } .group-picks .animal-pick span { max-width: 100%; color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
+.group-picks .animal-pick:has(:disabled) { background: var(--quiet); cursor: default; } .group-picks .animal-pick :disabled { cursor: default; }
+.group-picks .animal-pick.is-any { grid-column: 1 / -1; justify-self: center; align-items: center; min-height: 48px; padding: 8px 24px; font-size: 16px; }
+.credit .apply-adult { justify-content: center; font-weight: 600; } .credit .muted { margin-inline: auto; font-size: 15px; font-weight: 400; text-align: center; }
+.keeper { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; } .keeper > svg { flex: none; } .keeper > div { flex: 1 1 200px; min-width: 0; } .keeper h2 { font-size: 22px; line-height: 1.25; overflow-wrap: anywhere; } .keeper .btn { flex: 1 0 auto; }
+@media (min-width: 900px) { .keeper { gap: 20px; padding: 20px 40px; } .keeper .btn { flex: none; } .account > .group-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Written pages: the text and albums on the site, and the editor that makes them */
 .rich-text > * + * { margin-top: 12px; }
@@ -704,7 +712,7 @@ button { font-family: inherit; cursor: pointer; }
 
 /* Account */
 .account { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }
-.account p { max-width: 40ch; }
+.account p { max-width: 40ch; text-wrap: balance; }
 .account .row { justify-content: center; margin-top: 12px; }
 .account-problem { color: var(--accent-text); font-weight: 600; }
 .account-problem:empty { display: none; }

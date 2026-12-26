@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui";
 import { ROLES, type Applicant, type Helper, type Mailed } from "@/lib/apply-rules";
+import { groups } from "@/lib/data";
 import { LANG_NAMES } from "@/lib/i18n/lang";
 import { en as t } from "@/lib/i18n/words/en";
 import type { Role } from "@/lib/team-rules";
@@ -14,6 +15,8 @@ const MARKS = { new: "New", yes: "Yes", no: "No" } as const;
 type Mark = keyof typeof MARKS;
 type Data = { applications: Applicant[]; team: Helper[]; mailOn?: boolean; mailed?: Mailed };
 const day = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("en", { dateStyle: "medium" });
+
+const groupName = (slug: string) => groups.find((g) => g.slug === slug)?.name ?? slug;
 
 /** Opens the owner's own email app with the message ready. Only until the site can send it. */
 function WriteEmail({ to, role }: { to: string; role: Role }) {
@@ -34,7 +37,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
   }, [adminKey]);
 
   /** { id, mark } sorts an application. { id, role } puts someone on the team, changes their role, or with null takes them off. { id, welcome } sends the welcome email again. */
-  async function change(body: { id: string; mark: Mark } | { id: string; role: Role | null } | { id: string; welcome: true }) {
+  async function change(body: { id: string; mark: Mark } | { id: string; role: Role | null } | { id: string; welcome: true } | { id: string; group: true | null }) {
     setBusy(true);
     setProblem("");
     try {
@@ -54,7 +57,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
     <>
       <p className="admin-intro">
         {view === "team"
-          ? "These people can open the team page, where moderators hide nicknames and contributors send you things to check. Pink is the role someone has now. Nobody here can see this admin page."
+          ? "These people can open the team page, where moderators hide nicknames and contributors send you things to check. A contributor can look after one group, and the group page then says so. Pink is the role someone has now. Nobody here can see this admin page."
           : `People who want to help run Chouchou, newest first. They cannot see how you sort them. Someone gets access only when you add them to the team, and then their tools appear by themselves: in a welcome the next time they open Chouchou, in My account and in the footer. ${data.mailOn ? "They get a welcome email at the same moment." : "Then press Write welcome email: it opens your own email app with the message ready to send."}`}
       </p>
       <p role="alert" className="is-problem">{problem || (data.mailed?.sent === false && `They are on the team, but the email to ${data.mailed.to} was not sent. Check the two Gmail settings in Cloudflare, then press Send welcome email.`)}</p>
@@ -68,11 +71,13 @@ export function Applications({ adminKey }: { adminKey: string }) {
           <li key={h.id} className="admin-group">
             <h2>{h.nickname ?? "No nickname yet"}</h2>
             <p><a href={`mailto:${h.email}`}>{h.email}</a></p>
-            <p className="muted">On the team since {day(h.since)}</p>
+            <p className="muted">On the team since {day(h.since)}{h.group && ` · ${h.yes ? "Looks after" : "Wants to look after"} ${groupName(h.group)}`}</p>
             <div className="fan-actions">
               <div role="group" aria-label={`Role of ${h.email}`} className="view-switch role-switch">
                 {ROLES.map((role) => <button key={role} type="button" disabled={busy} aria-pressed={h.role === role} onClick={() => h.role !== role && change({ id: h.id, role })}>{t.roles[role][0]}</button>)}
               </div>
+              {h.group && !h.yes && (data.team.some((o) => o.yes && o.group === h.group) ? <span className="muted">Someone else looks after {groupName(h.group)}</span> : <Button look="pink" disabled={busy} onClick={() => change({ id: h.id, group: true })}>Give them {groupName(h.group)}<span className="vh">: {h.email}</span></Button>)}
+              {h.group && <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, group: null })}>{h.yes ? "Take back" : "Say no to"} {groupName(h.group)}<span className="vh">: {h.email}</span></Button>}
               {welcome(h)}
               <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, role: null })}>Take off the team<span className="vh">: {h.email}</span></Button>
             </div>
@@ -83,6 +88,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
             <h2>{t.roles[r.role][0]}</h2>
             <p><a href={`mailto:${r.email}`}>{r.email}</a>{r.nickname && ` · ${r.nickname}`}</p>
             <p className="muted">{day(r.sentAt)} · {r.languages.map((l) => LANG_NAMES[l]).join(", ")}{r.helps.length > 0 && ` · ${r.helps.map((h) => t.helps[h]).join(", ")}`}</p>
+            {r.group && <p><b>{r.yes ? "Looks after" : "Wants to look after"} {groupName(r.group)}</b></p>}
             <p className="apply-text">{r.why}</p>
             <div className="fan-actions">
               {view === "yes" && (data.team.some((h) => h.id === r.id) ? <><span className="muted">On the team</span>{welcome(data.team.find((h) => h.id === r.id)!)}</> : <Button look="quiet" disabled={busy} onClick={() => change({ id: r.id, role: r.role })}>Add to the team<span className="vh">: {r.email}</span></Button>)}

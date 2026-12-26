@@ -29,12 +29,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>your stickers, follows, reminders, poll votes and cheers</li>
         <li>if you make a fan card: your nickname, your animal, its color and outfit, the favorite and the line you picked, your friends, friend requests and anyone you block</li>
         <li>if you apply to help: the role, what you can help with, your languages, your message, when you sent it and whether we would like you to join</li>
+        <li>if you ask to look after a group: the group, when, and whether your nickname may show on its page</li>
         <li>if you join the team: your role, since when, the nicknames you hide as a moderator, the photos, texts and links you send or keep in drafts as a contributor, and your messages in the team chat, which the team sees with your nickname</li>
         <li>when you signed in, and until when you stay signed in</li>
       </ul>
       <p>We do not keep your Google photo, and we never see your Google password. We cannot read your Gmail, contacts or anything else in your Google account.</p>
       <p>Other visitors see only the total number of votes and cheers, never who sent them. Beside the cheers we show the animals of the latest fans, without nicknames.</p>
-      <p>Only the site owner reads applications to help, and uses your email address to answer. You can change yours or take it back on <Link href="/apply">the application page</Link>. The site owner also sees who is on the team and what contributors send, with their email address. An accepted photo or fact can show on the site, without your name.</p>
+      <p>Only the site owner reads applications to help, and uses your email address to answer. You can change yours or take it back on <Link href="/apply">the application page</Link>. The site owner also sees who is on the team and what contributors send, with their email address. An accepted photo or fact can show on the site, without your name. If you look after a group and agree to show your nickname, everyone who opens that group’s page sees your nickname and your animal.</p>
 
       <h2 className="subtitle">Your fan card</h2>
       <p>A fan card is private until you choose to share it. While you share it, anyone who has your card, QR code or link can see your nickname, your animal with its color and outfit, the favorite and the line you picked, the groups you follow and the stickers you collected. They never see your real name, email, votes, cheers or reminders.</p>
@@ -74,12 +75,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>스티커, 팔로우, 알림, 투표, 응원</li>
         <li>팬 카드를 만들었다면 닉네임, 동물, 색과 소품, 골라 둔 최애와 한마디, 친구, 친구 신청, 차단한 사람</li>
         <li>팀에 지원했다면 역할, 도울 수 있는 일, 언어, 쓴 글, 보낸 때, 함께할지에 대한 운영자의 표시</li>
+        <li>그룹을 맡고 싶다고 신청했다면 그 그룹, 날짜, 그룹 페이지에 닉네임을 보여도 되는지</li>
         <li>팀원이 되었다면 역할, 시작한 때, 운영진으로서 가린 닉네임, 기여자로서 보내거나 임시 저장한 사진, 글, 링크, 팀 채팅에 쓴 메시지(팀원에게 닉네임과 함께 보여요)</li>
         <li>로그인한 시각과 로그인이 유지되는 기한</li>
       </ul>
       <p>Google 프로필 사진은 보관하지 않고, Google 비밀번호는 볼 수 없어요. Gmail, 연락처 등 Google 계정의 다른 내용도 읽을 수 없어요.</p>
       <p>다른 방문자에게는 전체 투표수와 응원 수만 보이고, 누가 보냈는지는 보이지 않아요. 응원 옆에는 최근에 응원한 팬들의 동물만 닉네임 없이 보여요.</p>
-      <p>지원서는 사이트 운영자만 읽고, 답장을 보낼 때 이메일 주소를 써요. <Link href="/apply">지원 페이지</Link>에서 고치거나 취소할 수 있어요. 사이트 운영자는 누가 팀원인지, 기여자가 무엇을 보냈는지도 이메일 주소와 함께 볼 수 있어요. 채택된 사진이나 정보는 이름 없이 사이트에 보일 수 있어요.</p>
+      <p>지원서는 사이트 운영자만 읽고, 답장을 보낼 때 이메일 주소를 써요. <Link href="/apply">지원 페이지</Link>에서 고치거나 취소할 수 있어요. 사이트 운영자는 누가 팀원인지, 기여자가 무엇을 보냈는지도 이메일 주소와 함께 볼 수 있어요. 채택된 사진이나 정보는 이름 없이 사이트에 보일 수 있어요. 그룹을 맡고 닉네임 표시에 동의하면, 그 그룹 페이지를 여는 모든 사람이 닉네임과 동물을 볼 수 있어요.</p>
 
       <h2 className="subtitle">팬 카드</h2>
       <p>팬 카드는 직접 공유하기 전까지 비공개예요. 공유하는 동안에는 카드, QR 코드, 링크를 가진 사람이 닉네임, 색과 소품으로 꾸민 동물, 골라 둔 최애와 한마디, 팔로우한 그룹, 모은 스티커를 볼 수 있어요. 실명, 이메일, 투표, 응원, 알림은 절대 보이지 않아요.</p>
@@ -119,12 +121,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>シール、フォロー、お知らせ、投票、応援</li>
         <li>ファンカードを作った場合は、ニックネーム、動物、色と小物、選んだ推しとひとこと、友だち、友だち申請、ブロックした人</li>
         <li>チームに応募した場合は、役割、手伝えること、言語、書いた内容、送った日時、お願いするかどうかの運営者のメモ</li>
+        <li>グループの担当に応募した場合は、そのグループ、日時、グループのページにニックネームを表示してよいか</li>
         <li>チームに入った場合は、役割、始めた日時、モデレーターとして非表示にしたニックネーム、協力スタッフとして送った、または下書きに保存した写真、文章、リンク、チームチャットのメッセージ(チームにニックネームと一緒に表示されます)</li>
         <li>ログインした日時と、ログインが続く期限</li>
       </ul>
       <p>Googleのプロフィール写真は保存しません。Googleのパスワードを見ることもありません。Gmailや連絡先など、Googleアカウントのほかの内容を読むこともできません。</p>
       <p>ほかの人に見えるのは投票と応援の合計数だけで、誰が送ったかは見えません。応援の横には、最近応援したファンの動物だけを、ニックネームなしで表示します。</p>
-      <p>応募内容を読むのはサイトの運営者だけで、返事にはメールアドレスを使います。<Link href="/apply">応募ページ</Link>で変更や取り消しができます。サイトの運営者は、誰がチームにいるか、協力スタッフが何を送ったかも、メールアドレスと一緒に見られます。採用した写真や情報は、名前を出さずにサイトに載ることがあります。</p>
+      <p>応募内容を読むのはサイトの運営者だけで、返事にはメールアドレスを使います。<Link href="/apply">応募ページ</Link>で変更や取り消しができます。サイトの運営者は、誰がチームにいるか、協力スタッフが何を送ったかも、メールアドレスと一緒に見られます。採用した写真や情報は、名前を出さずにサイトに載ることがあります。グループを担当し、ニックネームの表示に同意すると、そのグループのページを開いた人全員にニックネームと動物が表示されます。</p>
 
       <h2 className="subtitle">ファンカード</h2>
       <p>ファンカードは、自分で共有するまで非公開です。共有している間は、カード、QRコード、リンクを持っている人が、ニックネーム、色と小物で飾った動物、選んだ推しとひとこと、フォロー中のグループ、集めたシールを見られます。本名、メールアドレス、投票、応援、お知らせは見えません。</p>
@@ -164,12 +167,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>ang iyong mga sticker, follow, paalala, boto at cheer</li>
         <li>kung gagawa ka ng fan card: ang palayaw mo, ang hayop mo, kulay at suot nito, ang paborito at linyang pinili mo, ang mga kaibigan mo, mga friend request at sinumang i-block mo</li>
         <li>kung mag-a-apply ka para tumulong: ang papel, kung saan ka makakatulong, ang mga wika mo, ang mensahe mo, kung kailan mo ito ipinadala at kung gusto naming sumali ka</li>
+        <li>kung hiniling mong mag-alaga ng grupo: ang grupo, kung kailan, at kung puwedeng ipakita ang palayaw mo sa page nito</li>
         <li>kung sasali ka sa team: ang papel mo, kung mula kailan, ang mga palayaw na itinatago mo bilang moderator, ang mga larawan, teksto at link na ipinapadala mo o nasa draft mo bilang contributor, at ang mga mensahe mo sa chat ng team, na nakikita ng team kasama ang palayaw mo</li>
         <li>kung kailan ka nag-sign in, at hanggang kailan ka naka-sign in</li>
       </ul>
       <p>Hindi namin itinatago ang larawan mo sa Google, at hindi namin nakikita ang password mo sa Google. Hindi namin mababasa ang Gmail, contacts o anumang iba pa sa Google account mo.</p>
       <p>Kabuuang bilang lang ng boto at cheer ang nakikita ng ibang bisita, hindi kung sino ang nagpadala. Sa tabi ng mga cheer, ipinapakita namin ang mga hayop ng mga huling fan, nang walang palayaw.</p>
-      <p>Ang may-ari lang ng site ang nagbabasa ng mga application para tumulong, at ginagamit niya ang email address mo para sumagot. Puwede mong baguhin o bawiin ang sa iyo sa <Link href="/apply">page ng application</Link>. Nakikita rin ng may-ari ng site kung sino ang nasa team at kung ano ang ipinapadala ng mga contributor, kasama ang email address nila. Puwedeng lumabas sa site ang tinanggap na larawan o impormasyon, nang wala ang pangalan mo.</p>
+      <p>Ang may-ari lang ng site ang nagbabasa ng mga application para tumulong, at ginagamit niya ang email address mo para sumagot. Puwede mong baguhin o bawiin ang sa iyo sa <Link href="/apply">page ng application</Link>. Nakikita rin ng may-ari ng site kung sino ang nasa team at kung ano ang ipinapadala ng mga contributor, kasama ang email address nila. Puwedeng lumabas sa site ang tinanggap na larawan o impormasyon, nang wala ang pangalan mo. Kung nag-aalaga ka ng grupo at pumayag kang ipakita ang palayaw mo, makikita ng lahat ng nagbubukas ng page ng grupo ang palayaw at hayop mo.</p>
 
       <h2 className="subtitle">Ang fan card mo</h2>
       <p>Pribado ang fan card hanggang piliin mong ibahagi ito. Habang ibinabahagi mo ito, makikita ng sinumang may card, QR code o link mo ang palayaw mo, ang hayop mo kasama ang kulay at suot nito, ang paborito at linyang pinili mo, ang mga grupong naka-follow ka at ang mga sticker na nakolekta mo. Hindi nila makikita ang tunay mong pangalan, email, boto, cheer o paalala.</p>
@@ -209,12 +213,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>stiker, grup yang diikuti, pengingat, vote dan dukunganmu</li>
         <li>kalau kamu membuat kartu fan: nama panggilan, hewan, warna dan pakaiannya, favorit dan kalimat yang kamu pilih, teman, permintaan pertemanan dan siapa pun yang kamu blokir</li>
         <li>kalau kamu melamar untuk membantu: perannya, apa yang bisa kamu bantu, bahasamu, pesanmu, kapan kamu mengirimnya dan apakah kami ingin kamu bergabung</li>
+        <li>kalau kamu meminta untuk merawat grup: grupnya, kapan, dan apakah nama panggilanmu boleh tampil di halamannya</li>
         <li>kalau kamu bergabung dengan tim: peranmu, sejak kapan, nama panggilan yang kamu sembunyikan sebagai moderator, foto, teks serta tautan yang kamu kirim atau simpan sebagai draf sebagai kontributor, dan pesanmu di chat tim, yang dilihat tim bersama nama panggilanmu</li>
         <li>kapan kamu masuk, dan sampai kapan kamu tetap masuk</li>
       </ul>
       <p>Kami tidak menyimpan foto Google-mu, dan tidak pernah melihat kata sandi Google-mu. Kami tidak bisa membaca Gmail, kontak atau apa pun di akun Google-mu.</p>
       <p>Pengunjung lain hanya melihat jumlah total vote dan dukungan, tidak pernah siapa pengirimnya. Di samping dukungan, kami menampilkan hewan dari fan terbaru, tanpa nama panggilan.</p>
-      <p>Hanya pemilik situs yang membaca lamaran untuk membantu, dan memakai alamat emailmu untuk menjawab. Kamu bisa mengubah atau menariknya di <Link href="/apply">halaman lamaran</Link>. Pemilik situs juga melihat siapa yang ada di tim dan apa yang dikirim kontributor, beserta alamat emailnya. Foto atau fakta yang diterima bisa tampil di situs, tanpa namamu.</p>
+      <p>Hanya pemilik situs yang membaca lamaran untuk membantu, dan memakai alamat emailmu untuk menjawab. Kamu bisa mengubah atau menariknya di <Link href="/apply">halaman lamaran</Link>. Pemilik situs juga melihat siapa yang ada di tim dan apa yang dikirim kontributor, beserta alamat emailnya. Foto atau fakta yang diterima bisa tampil di situs, tanpa namamu. Kalau kamu merawat grup dan setuju menampilkan nama panggilanmu, semua orang yang membuka halaman grup itu melihat nama panggilan dan hewanmu.</p>
 
       <h2 className="subtitle">Kartu fan kamu</h2>
       <p>Kartu fan bersifat pribadi sampai kamu memilih membagikannya. Selama dibagikan, siapa pun yang punya kartu, kode QR atau tautanmu bisa melihat nama panggilanmu, hewanmu dengan warna dan pakaiannya, favorit dan kalimat yang kamu pilih, grup yang kamu ikuti dan stiker yang kamu koleksi. Mereka tidak pernah melihat nama asli, email, vote, dukungan atau pengingatmu.</p>
@@ -254,12 +259,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>tus stickers, grupos seguidos, recordatorios, votos y ánimos</li>
         <li>si haces una tarjeta de fan: tu apodo, tu animal, su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, tus amistades, las solicitudes de amistad y a quien bloquees</li>
         <li>si envías una solicitud para ayudar: el papel, con qué puedes ayudar, tus idiomas, tu mensaje, cuándo lo enviaste y si nos gustaría que te unieras</li>
+        <li>si pides cuidar de un grupo: el grupo, cuándo y si tu apodo puede verse en su página</li>
         <li>si te unes al equipo: tu papel, desde cuándo, los apodos que ocultas al moderar, las fotos, textos y enlaces que envías o guardas en borradores al colaborar y tus mensajes en el chat del equipo, que el equipo ve con tu apodo</li>
         <li>cuándo iniciaste sesión y hasta cuándo seguirá abierta</li>
       </ul>
       <p>No guardamos tu foto de Google y nunca vemos tu contraseña de Google. No podemos leer tu Gmail, tus contactos ni nada más de tu cuenta de Google.</p>
       <p>Los demás visitantes solo ven el número total de votos y ánimos, nunca quién los envió. Junto a los ánimos mostramos los animales de los últimos fans, sin apodos.</p>
-      <p>Solo la administración del sitio lee las solicitudes para ayudar y usa tu correo para responder. Puedes cambiar o retirar la tuya en <Link href="/apply">la página de solicitud</Link>. La administración también ve quién está en el equipo y lo que envían los colaboradores, con su correo. Una foto o un dato aceptado puede mostrarse en el sitio, sin tu nombre.</p>
+      <p>Solo la administración del sitio lee las solicitudes para ayudar y usa tu correo para responder. Puedes cambiar o retirar la tuya en <Link href="/apply">la página de solicitud</Link>. La administración también ve quién está en el equipo y lo que envían los colaboradores, con su correo. Una foto o un dato aceptado puede mostrarse en el sitio, sin tu nombre. Si cuidas de un grupo y aceptas mostrar tu apodo, todas las personas que abran la página de ese grupo verán tu apodo y tu animal.</p>
 
       <h2 className="subtitle">Tu tarjeta de fan</h2>
       <p>La tarjeta de fan es privada hasta que decides compartirla. Mientras la compartes, quien tenga tu tarjeta, código QR o enlace puede ver tu apodo, tu animal con su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, los grupos que sigues y los stickers que coleccionaste. Nunca ve tu nombre real, correo, votos, ánimos ni recordatorios.</p>
@@ -299,12 +305,13 @@ const text: Record<Lang, React.ReactNode> = {
         <li>tes stickers, groupes suivis, rappels, votes et encouragements</li>
         <li>si tu crées une carte de fan : ton pseudo, ton animal, sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, tes amis, les demandes d’ami et les personnes que tu bloques</li>
         <li>si tu postules pour aider : le rôle, ce que tu peux faire, tes langues, ton message, la date d’envoi et si nous aimerions que tu nous rejoignes</li>
+        <li>si tu demandes à t’occuper d’un groupe : le groupe, la date et si ton pseudo peut s’afficher sur sa page</li>
         <li>si tu rejoins l’équipe : ton rôle, depuis quand, les pseudos que tu masques à la modération, les photos, textes et liens que tu envoies ou gardes en brouillon pour contribuer, et tes messages dans le chat de l’équipe, que l’équipe voit avec ton pseudo</li>
         <li>quand tu t’es connecté, et jusqu’à quand tu le restes</li>
       </ul>
       <p>Nous ne gardons pas ta photo Google, et nous ne voyons jamais ton mot de passe Google. Nous ne pouvons pas lire ton Gmail, tes contacts ni rien d’autre dans ton compte Google.</p>
       <p>Les autres visiteurs voient seulement le nombre total de votes et d’encouragements, jamais qui les a envoyés. À côté des encouragements, nous montrons les animaux des derniers fans, sans pseudo.</p>
-      <p>Seule l’administration du site lit les candidatures, et elle utilise ton adresse e-mail pour répondre. Tu peux modifier ou retirer la tienne sur <Link href="/apply">la page de candidature</Link>. L’administration voit aussi qui est dans l’équipe et ce que les contributeurs envoient, avec leur adresse e-mail. Une photo ou une info acceptée peut s’afficher sur le site, sans ton nom.</p>
+      <p>Seule l’administration du site lit les candidatures, et elle utilise ton adresse e-mail pour répondre. Tu peux modifier ou retirer la tienne sur <Link href="/apply">la page de candidature</Link>. L’administration voit aussi qui est dans l’équipe et ce que les contributeurs envoient, avec leur adresse e-mail. Une photo ou une info acceptée peut s’afficher sur le site, sans ton nom. Si tu t’occupes d’un groupe et acceptes d’afficher ton pseudo, toutes les personnes qui ouvrent la page de ce groupe voient ton pseudo et ton animal.</p>
 
       <h2 className="subtitle">Ta carte de fan</h2>
       <p>Une carte de fan est privée jusqu’à ce que tu choisisses de la partager. Tant que tu la partages, toute personne qui a ta carte, ton code QR ou ton lien peut voir ton pseudo, ton animal avec sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, les groupes que tu suis et les stickers de ta collection. Elle ne voit jamais ton vrai nom, ton e-mail, tes votes, tes encouragements ni tes rappels.</p>
