@@ -21,3 +21,5 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 `node ad/birthday-poster.mjs twice/sana` makes `ad/birthday-twice-sana.png`, a birthday greeting for one member, in their group's color and with their animal. It uses no photos of members. The name, day and group come from the live site. Add `--photo` to put the member's photo from the site in the middle (saved with `-photo` in its name). Post that one only if the photo may be used that way. None of these pictures are saved in the repo.
 
 `node ad/new-group-poster.mjs enhypen` makes `ad/new-group-enhypen.png`, which says a group is new on Chouchou. It works for any group on the live site, so publish the group first. `--photo` works the same way as for birthdays.
+
+`node ad/facebook-cover.mjs` makes `ad/facebook-cover.png`, the cover photo of the Facebook Page.
