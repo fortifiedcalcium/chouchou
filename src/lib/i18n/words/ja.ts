@@ -132,7 +132,7 @@ export const ja: Words = {
   pageSave: "下書きを保存", pageReady: "掲載の準備完了", pagePreview: "プレビューを見る", pageNothing: "文章やアルバムはまだありません。上で追加すると、ここに表示されます。", pagePreviewHide: "プレビューを閉じる", pageDrop: "この下書きを捨てる", pageDropSure: "この下書きを捨てますか?サイトの内容はそのまま残ります。",
   pageSaved: "保存しました。この下書きは訪問者には見えません。", pageSent: "送りました! サイトの運営者が確認してからサイトに載せます。", pageUnsaved: "保存していない変更があります。このまま移動しますか?",
   pageNeed: { empty: "先に文章を書くか、アルバムを追加してください。", album: "すべてのアルバムにタイトルを付けてください。", link: "どこで読んだか、https://で始まるリンクを入れてください。", note: "誰が撮った写真か、なぜ使えるのかを書いてください。" },
-  pageAllowed: "自分で撮った写真、または撮影者がChouchouでの使用を認めた写真です。", pageStory: (name) => `${name}を知ろう`,
+  pageAllowed: "自分で撮った写真、または撮影者がChouchouでの使用を認めた写真です。", pageStory: (name) => `${name}のストーリー`,
   chatTitle: "チームチャット", chatIntro: "サイトの運営者、モデレーター、協力スタッフのためのチャットです。個人情報は書かないでください。", chatEmpty: "まだメッセージがありません。あいさつしてみましょう!", chatWrite: "メッセージ", chatSend: "送信", chatDelete: "このメッセージを削除",
   chatOwner: "サイトの運営者", chatYou: "自分", chatLong: "メッセージは500文字までです。", chatWait: "メッセージが多すぎます。少し待ってください。", chatOlder: "前のメッセージ",
   apply: "チームに応募", applyWhy: "世界中のファンがChouchouを楽しめるように、手伝ってください。無償で、時間があるときだけで大丈夫です。",

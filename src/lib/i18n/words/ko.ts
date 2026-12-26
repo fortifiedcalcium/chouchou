@@ -132,7 +132,7 @@ export const ko: Words = {
   pageSave: "임시 저장", pageReady: "올릴 준비 완료", pagePreview: "미리 보기", pageNothing: "아직 글이나 앨범이 없어요. 위에서 추가하면 여기에 보여요.", pagePreviewHide: "미리 보기 닫기", pageDrop: "이 임시글 버리기", pageDropSure: "이 임시글을 버릴까요? 사이트에 있는 내용은 그대로예요.",
   pageSaved: "저장했어요. 방문자에게는 보이지 않아요.", pageSent: "보냈어요! 사이트 운영자가 확인한 뒤 사이트에 올려요.", pageUnsaved: "저장하지 않은 내용이 있어요. 그냥 나갈까요?",
   pageNeed: { empty: "먼저 글을 쓰거나 앨범을 추가해 주세요.", album: "모든 앨범에 제목을 써 주세요.", link: "어디에서 읽었는지 https://로 시작하는 링크를 넣어 주세요.", note: "누가 찍은 사진인지, 왜 써도 되는지 알려 주세요." },
-  pageAllowed: "제가 찍은 사진이거나, 찍은 분이 Chouchou에서 써도 된다고 했어요.", pageStory: (name) => `${name} 알아보기`,
+  pageAllowed: "제가 찍은 사진이거나, 찍은 분이 Chouchou에서 써도 된다고 했어요.", pageStory: (name) => `${name} 이야기`,
   chatTitle: "팀 채팅", chatIntro: "사이트 운영자, 운영진, 기여자를 위한 채팅이에요. 개인 정보는 쓰지 말아 주세요.", chatEmpty: "아직 메시지가 없어요. 인사해 보세요!", chatWrite: "메시지", chatSend: "보내기", chatDelete: "이 메시지 삭제",
   chatOwner: "사이트 운영자", chatYou: "나", chatLong: "메시지는 500자까지 쓸 수 있어요.", chatWait: "메시지를 너무 많이 보냈어요. 잠시 기다려 주세요.", chatOlder: "이전 메시지",
   apply: "팀에 지원하기", applyWhy: "모든 팬이 Chouchou를 즐길 수 있게 도와주세요. 보수는 없고, 시간이 될 때 도와주시면 돼요.",

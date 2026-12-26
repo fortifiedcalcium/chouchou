@@ -137,7 +137,7 @@ export const en = {
   pageSave: "Save draft", pageReady: "Ready to post", pagePreview: "See how it looks", pageNothing: "No story or albums yet. Add some above, and they show here.", pagePreviewHide: "Hide the preview", pageDrop: "Throw away this draft", pageDropSure: "Throw away this draft? What is on the site stays as it is.",
   pageSaved: "Saved. Visitors cannot see this draft.", pageSent: "Sent! The site owner looks at it before it goes on the site.", pageUnsaved: "You have changes that are not saved. Leave them?",
   pageNeed: { empty: "Please write something or add an album first.", album: "Please give every album a title.", link: "Please add the link where you read it. It starts with https://", note: "Please say who took the photos, and why we may use them." },
-  pageAllowed: "I took these photos, or the people who did said Chouchou may use them.", pageStory: (name: string) => `Get to know ${name}`,
+  pageAllowed: "I took these photos, or the people who did said Chouchou may use them.", pageStory: (name: string) => `${name}'s story`,
   chatTitle: "Team chat", chatIntro: "For the site owner, moderators and contributors. Please keep private details out.", chatEmpty: "No messages yet. Say hello!", chatWrite: "Your message", chatSend: "Send", chatDelete: "Delete this message",
   chatOwner: "Site owner", chatYou: "You", chatLong: "Messages can have up to 500 letters.", chatWait: "That was a lot of messages. Please wait a minute.", chatOlder: "Older messages",
   apply: "Join the team", applyWhy: "Help fans everywhere enjoy Chouchou. It is unpaid, and you help when you have time.",

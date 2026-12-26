@@ -133,7 +133,7 @@ export const fil: Words = {
   pageSave: "I-save ang draft", pageReady: "Handa nang i-post", pagePreview: "Tingnan ang itsura", pageNothing: "Wala pang teksto o album. Magdagdag sa itaas, at makikita ito rito.", pagePreviewHide: "Itago ang preview", pageDrop: "Itapon ang draft na ito", pageDropSure: "Itapon ang draft na ito? Hindi magbabago ang nasa site.",
   pageSaved: "Na-save na. Hindi ito nakikita ng mga bisita.", pageSent: "Naipadala na! Titingnan muna ito ng may-ari bago ilagay sa site.", pageUnsaved: "May mga pagbabagong hindi pa naka-save. Iwan na lang?",
   pageNeed: { empty: "Magsulat muna o magdagdag ng album.", album: "Lagyan ng pamagat ang bawat album.", link: "Ilagay ang link kung saan mo ito nabasa. Nagsisimula ito sa https://", note: "Sabihin kung sino ang kumuha ng mga larawan, at bakit namin ito puwedeng gamitin." },
-  pageAllowed: "Ako ang kumuha ng mga larawang ito, o pumayag ang kumuha na gamitin ito ng Chouchou.", pageStory: (name) => `Kilalanin si ${name}`,
+  pageAllowed: "Ako ang kumuha ng mga larawang ito, o pumayag ang kumuha na gamitin ito ng Chouchou.", pageStory: (name) => `Kuwento: ${name}`,
   chatTitle: "Chat ng team", chatIntro: "Para sa may-ari ng site, mga moderator at mga contributor. Huwag maglagay ng pribadong detalye.", chatEmpty: "Wala pang mensahe. Mag-hello ka na!", chatWrite: "Mensahe mo", chatSend: "Ipadala", chatDelete: "Burahin ang mensaheng ito",
   chatOwner: "May-ari ng site", chatYou: "Ikaw", chatLong: "Hanggang 500 letra ang isang mensahe.", chatWait: "Masyadong maraming mensahe. Maghintay muna ng isang minuto.", chatOlder: "Mga mas lumang mensahe",
   apply: "Sumali sa team", applyWhy: "Tulungan ang mga fan saanman na mag-enjoy sa Chouchou. Walang bayad ito, at tutulong ka kapag may oras ka.",

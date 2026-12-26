@@ -136,7 +136,7 @@ export const es: Words = {
   pageSave: "Guardar borrador", pageReady: "Listo para publicar", pagePreview: "Ver cómo queda", pageNothing: "Aún no hay texto ni álbumes. Añádelos arriba y se verán aquí.", pagePreviewHide: "Ocultar la vista previa", pageDrop: "Descartar este borrador", pageDropSure: "¿Descartar este borrador? Lo que está en el sitio no cambia.",
   pageSaved: "Guardado. Las visitas no ven este borrador.", pageSent: "¡Enviado! La administración lo revisa antes de ponerlo en el sitio.", pageUnsaved: "Hay cambios sin guardar. ¿Quieres dejarlos?",
   pageNeed: { empty: "Primero escribe algo o añade un álbum.", album: "Pon un título a cada álbum.", link: "Añade el enlace donde lo leíste. Empieza por https://", note: "Di quién hizo las fotos y por qué podemos usarlas." },
-  pageAllowed: "Hice estas fotos, o quien las hizo dijo que Chouchou puede usarlas.", pageStory: (name) => `Conoce a ${name}`,
+  pageAllowed: "Hice estas fotos, o quien las hizo dijo que Chouchou puede usarlas.", pageStory: (name) => `La historia de ${name}`,
   chatTitle: "Chat del equipo", chatIntro: "Para la administración, los moderadores y los colaboradores. No escribas datos privados.", chatEmpty: "Aún no hay mensajes. ¡Saluda!", chatWrite: "Tu mensaje", chatSend: "Enviar", chatDelete: "Borrar este mensaje",
   chatOwner: "Administración", chatYou: "Tú", chatLong: "Un mensaje puede tener hasta 500 letras.", chatWait: "Son muchos mensajes. Espera un minuto.", chatOlder: "Mensajes anteriores",
   apply: "Únete al equipo", applyWhy: "Ayuda a fans de todas partes a disfrutar de Chouchou. No es un trabajo pagado y ayudas cuando tienes tiempo.",
