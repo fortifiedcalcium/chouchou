@@ -1,10 +1,22 @@
 // Sends one email through the owner's Gmail account for Chouchou, with an app password. Both are secrets: the repo is public.
 export type Socket = { readable: ReadableStream<Uint8Array>; writable: WritableStream<Uint8Array>; close(): Promise<void> };
-type Mail = { to: string; subject: string; text: string };
+type Mail = { to: string; subject: string; text: string; html: string };
 
 const ADDRESS = /^[^\s<>"(),:;@\\]+@[^\s<>"(),:;@\\]+$/;
 const PATIENCE = 10_000;
 const base64 = (text: string) => btoa(String.fromCharCode(...new TextEncoder().encode(text)));
+
+/** Quoted-printable: plain letters stay readable, which spam filters like better than base64. Lines stay short, and none starts with a dot. */
+export const quoted = (text: string) => text.split("\n").map((line) => {
+  let row = "";
+  let out = "";
+  const units = [...line].map((c, i, all) => (/[!-<>-~]/.test(c) || (c === " " && i < all.length - 1) ? c : [...new TextEncoder().encode(c)].map((b) => `=${b.toString(16).toUpperCase().padStart(2, "0")}`).join("")));
+  for (const unit of units) {
+    if (row.length + unit.length > 75) { out += `${row}=\r\n`; row = ""; }
+    row += row === "" && unit === "." ? "=2E" : unit;
+  }
+  return out + row;
+}).join("\r\n");
 
 export const mailIsOn = (env: CloudflareEnv) => Boolean(env.GMAIL_ADDRESS && env.GMAIL_APP_PASSWORD);
 
@@ -15,7 +27,7 @@ async function gmail(): Promise<Socket> {
 }
 
 /** Talks to Gmail one line at a time: each step waits for the answer it should get. */
-async function talk(socket: Socket, from: string, password: string, { to, subject, text }: Mail) {
+async function talk(socket: Socket, from: string, password: string, { to, subject, text, html }: Mail) {
   const reader = socket.readable.getReader();
   const writer = socket.writable.getWriter();
   const decoder = new TextDecoder();
@@ -36,16 +48,19 @@ async function talk(socket: Socket, from: string, password: string, { to, subjec
     await hear(code);
   }
   await hear("220");
-  await say("EHLO chouchou", "250");
+  await say("EHLO mychouchou.pages.dev", "250");
   await say(`AUTH PLAIN ${base64(`\0${from}\0${password}`)}`, "235");
   await say(`MAIL FROM:<${from}>`, "250");
   await say(`RCPT TO:<${to}>`, "250");
   await say("DATA", "354");
-  const head = [
+  // Gmail adds the message's own number. One made up here would make it look forged.
+  const edge = `chouchou-${crypto.randomUUID()}`;
+  const part = (type: string, body: string) => [`--${edge}`, `Content-Type: text/${type}; charset=utf-8`, "Content-Transfer-Encoding: quoted-printable", "", quoted(body)];
+  await say([
     `From: Chouchou <${from}>`, `To: <${to}>`, `Subject: ${subject}`, `Date: ${new Date().toUTCString().replace("GMT", "+0000")}`,
-    `Message-ID: <${crypto.randomUUID()}@${from.split("@")[1]}>`, "MIME-Version: 1.0", "Content-Type: text/plain; charset=utf-8", "Content-Transfer-Encoding: base64",
-  ];
-  await say([...head, "", ...base64(text.replace(/\n/g, "\r\n")).match(/.{1,76}/g)!, "."].join("\r\n"), "250");
+    "MIME-Version: 1.0", "Content-Type: multipart/alternative;", ` boundary="${edge}"`, "",
+    ...part("plain", text), ...part("html", html), `--${edge}--`, ".",
+  ].join("\r\n"), "250");
   // The email is accepted now, so a problem with the goodbye does not matter.
   await writer.write(new TextEncoder().encode("QUIT\r\n")).catch(() => {});
 }

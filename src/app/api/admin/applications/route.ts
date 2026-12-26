@@ -28,9 +28,9 @@ async function everything(env: CloudflareEnv, mailed?: Mailed) {
 
 /** Writes to someone who is on the team, at the address of their account. */
 async function welcome(env: CloudflareEnv, id: string): Promise<Mailed | undefined> {
-  const person = await env.DB.prepare(`SELECT u.email, h.role FROM helpers h JOIN "user" u ON u.id = h.user_id WHERE h.user_id = ?`).bind(id).first<{ email: string; role: Role }>();
+  const person = await env.DB.prepare(`SELECT u.email, h.role, f.nickname FROM helpers h JOIN "user" u ON u.id = h.user_id LEFT JOIN fans f ON f.user_id = h.user_id WHERE h.user_id = ?`).bind(id).first<{ email: string; role: Role; nickname: string | null }>();
   if (!person || !mailIsOn(env)) return;
-  return { to: person.email, sent: await sendMail(env, { to: person.email, ...welcomeEmail(person.email, person.role, env.SITE_URL) }) };
+  return { to: person.email, sent: await sendMail(env, { to: person.email, ...welcomeEmail(person.role, env.SITE_URL, person.nickname) }) };
 }
 
 export async function GET(request: Request) {

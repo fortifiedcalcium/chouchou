@@ -17,7 +17,7 @@ const day = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("en
 
 /** Opens the owner's own email app with the message ready. Only until the site can send it. */
 function WriteEmail({ to, role }: { to: string; role: Role }) {
-  const { subject, text } = welcomeEmail(to, role, window.location.origin);
+  const { subject, text } = welcomeEmail(role, window.location.origin);
   return <a className="btn btn-quiet" href={`mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`}>Write welcome email<span className="vh">: {to}</span></a>;
 }
 
@@ -58,7 +58,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
           : `People who want to help run Chouchou, newest first. They cannot see how you sort them. Someone gets access only when you add them to the team, and then their tools appear by themselves: in a welcome the next time they open Chouchou, in My account and in the footer. ${data.mailOn ? "They get a welcome email at the same moment." : "Then press Write welcome email: it opens your own email app with the message ready to send."}`}
       </p>
       <p role="alert" className="is-problem">{problem || (data.mailed?.sent === false && `They are on the team, but the email to ${data.mailed.to} was not sent. Check the two Gmail settings in Cloudflare, then press Send welcome email.`)}</p>
-      <p role="status">{!problem && data.mailed?.sent && `Welcome email sent to ${data.mailed.to}.`}</p>
+      <p role="status">{!problem && data.mailed?.sent && `Welcome email sent to ${data.mailed.to}. If they cannot find it, ask them to look in their spam folder.`}</p>
       <div role="group" aria-label="Which people" className="view-switch admin-tabs">
         {([...Object.keys(MARKS), "team"] as (Mark | "team")[]).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === "team" ? "Team" : MARKS[v]} ({count(v)})</button>)}
       </div>

@@ -174,7 +174,7 @@ test("team messages are short and never empty", () => {
 
 test("the welcome email reaches Gmail in the right order, and a refusal is noticed", async () => {
   const env = { GMAIL_ADDRESS: "site@gmail.com", GMAIL_APP_PASSWORD: "abcd efgh ijkl mnop" } as CloudflareEnv;
-  const mail = { to: "new@example.com", ...welcomeEmail("new@example.com", "contributor", "https://example.com") };
+  const mail = { to: "new@example.com", ...welcomeEmail("contributor", "https://example.com", "Zoë <b>") };
   const fake = (signIn: string, said: string[]) => async (): Promise<Socket> => {
     let out!: ReadableStreamDefaultController<Uint8Array>;
     const answer = (text: string) => { for (const part of text.match(/[^]{1,7}/g)!) out.enqueue(new TextEncoder().encode(part)); };
@@ -195,7 +195,13 @@ test("the welcome email reaches Gmail in the right order, and a refusal is notic
   assert.equal(atob(said[1].split(" ")[2]), "\0site@gmail.com\0abcdefghijklmnop");
   const [head, body] = said[5].split("\r\n\r\n");
   assert.match(head, /^To: <new@example.com>$/m);
-  assert.equal(atob(body.replace(/\r\n\.\r\n$/, "").replace(/\s/g, "")).replace(/\r/g, ""), mail.text);
+  // Both parts come out as they went in, and no line is too long or ends the email early.
+  const edge = head.match(/boundary="(.+)"/)![1];
+  const plain = (x: string) => new TextDecoder().decode(Uint8Array.from(x.replace(/=\r\n/g, "").replace(/\r\n/g, "\n").replace(/=([0-9A-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))), (c) => c.charCodeAt(0)));
+  const parts = said[5].slice(head.length).split(`--${edge}`).slice(1, 3).map((x) => plain(x.slice(x.indexOf("\r\n\r\n") + 4, -2)));
+  assert.deepEqual(parts, [mail.text, mail.html]);
+  assert.ok(body && said[5].split("\r\n").slice(0, -2).every((l) => l.length <= 80 && !l.startsWith(".")));
+  assert.ok(mail.html.includes("Zoë &#60;b&#62;") && !mail.html.includes("<b>"));
   const quiet = console.error;
   console.error = () => {};
   const refused: string[] = [];
