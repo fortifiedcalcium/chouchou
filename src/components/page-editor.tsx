@@ -208,7 +208,8 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
 
       <div className="card-form page-pick">
         <label htmlFor="page-lang">{t.pageLang}</label>
-        <select id="page-lang" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l} value={l}>{LANG_NAMES[l]}{content.text[l] || content.albums.some((a) => a.text[l]) ? " ✓" : ""}</option>)}</select>
+        <select id="page-lang" aria-describedby="page-lang-hint" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l} value={l}>{LANG_NAMES[l]}{content.text[l] || content.albums.some((a) => a.text[l]) ? " ✓" : ""}</option>)}</select>
+        <p id="page-lang-hint" className="muted">{t.pageLangHint}</p>
       </div>
       <Suspense><PageFacts about={about} lang={lang} desk={facts} /></Suspense>
 

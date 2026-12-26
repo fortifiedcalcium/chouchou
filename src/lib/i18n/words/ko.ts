@@ -126,7 +126,7 @@ export const ko: Words = {
   workBack: "사이트로 돌아가기", pageFacts: "지금 페이지에 있는 정보",
   pageTitle: "페이지 쓰기", pageIntro: "그룹, 멤버, 앨범 이야기를 써 보세요. 몇 번이든 저장할 수 있고, 임시글은 아무에게도 보이지 않아요. 준비되면 사이트 운영자가 확인하고 사이트에 올려요.",
   pageDrafts: "내 임시글", pageOpen: "열기", pageStates: { draft: "임시글", sent: "운영자 확인을 기다리는 중", no: "수정이 필요해요", live: "사이트에 올라감", hidden: "사이트에 없음", none: "아직 쓴 글이 없어요" },
-  pagePhoto: "대표 사진", pageLang: "페이지 언어", pageText: "이야기", pageTextHint: "조금 더 긴 소개 글이에요. 페이지에 따로 카드로 보여요.", textTools: { heading: "제목", bold: "굵게", list: "목록" },
+  pagePhoto: "대표 사진", pageLang: "페이지 언어", pageLangHint: "언어를 고르면 그 언어의 페이지를 보고 쓸 수 있어요. 새로 쓴 글은 자동으로 번역되지 않아요. 이야기는 이 언어로 쓰기 전까지 영어로 보이고, 정보는 고른 언어에서만 바뀌어요.", pageText: "이야기", pageTextHint: "조금 더 긴 소개 글이에요. 페이지에 따로 카드로 보여요.", textTools: { heading: "제목", bold: "굵게", list: "목록" },
   albums: "디스코그래피", albumAdd: "앨범 추가", albumRemove: "이 앨범 빼기", albumName: "앨범 제목", albumKind: "종류", albumYear: "연도", albumText: "앨범 소개",
   albumKinds: { album: "정규 앨범", mini: "미니 앨범", single: "싱글", ep: "EP", best: "베스트 앨범", soundtrack: "OST", other: "기타" }, pageSource: "출처",
   pageSave: "임시 저장", pageReady: "올릴 준비 완료", pagePreview: "미리 보기", pageNothing: "아직 글이나 앨범이 없어요. 위에서 추가하면 여기에 보여요.", pagePreviewHide: "미리 보기 닫기", pageDrop: "이 임시글 버리기", pageDropSure: "이 임시글을 버릴까요? 사이트에 있는 내용은 그대로예요.",
