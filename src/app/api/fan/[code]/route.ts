@@ -67,8 +67,10 @@ export async function POST(request: Request, { params }: Props) {
   else if (action === "block") {
     // Only someone whose card you can open, or who asked you or was asked. Anything else would show what is on a private card.
     if ((!them.shared || them.hidden) && them.asked === null && them.asked_me === null) return missing();
+    // The list keeps only a name they can see already. Having asked is not enough: that card may be private by now.
+    const seen = !them.hidden && (them.shared === 1 || them.asked === 1 || them.asked_me !== null);
     await env.DB.batch([
-      env.DB.prepare("INSERT INTO blocks (user_id, blocked_id, code, nickname, animal) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, them.user_id, code, them.hidden ? null : them.nickname, them.animal),
+      env.DB.prepare("INSERT INTO blocks (user_id, blocked_id, code, nickname, animal) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, them.user_id, code, seen ? them.nickname : null, them.animal),
       unfriend,
     ]);
   }

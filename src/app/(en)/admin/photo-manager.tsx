@@ -15,7 +15,9 @@ import { Applications } from "./applications";
 import { AdjustPhoto } from "./adjust-photo";
 import { AdminNames } from "./admin-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
+import { askAdmin } from "./ask";
 import { Messages } from "./messages";
+import type { SentMessage } from "@/lib/contact-rules";
 import { Posts } from "./posts";
 import { Suggestions } from "./suggestions";
 
@@ -41,6 +43,7 @@ export function PhotoManager() {
   const [adjusting, setAdjusting] = useState<{ group: Group; label: string; photo: PhotoRow }>();
   const [problem, setProblem] = useState("");
   const [view, setView] = useState<View>("Pages");
+  const [waiting, setWaiting] = useState(0);
 
   const headers = useMemo(() => ({ "x-admin-key": key }), [key]);
   const desk = useMemo((): Desk => ({ by: "owner", where: "/api/admin/pages", headers }), [headers]);
@@ -56,6 +59,8 @@ export function PhotoManager() {
     try {
       await load();
       rememberOwner();
+      // Only for the number beside Messages, so the page does not wait for it.
+      askAdmin<{ messages: SentMessage[] }>(key, "messages").then((d) => setWaiting(d.messages.filter((m) => !m.done).length), () => {});
     } catch (error) {
       setProblem(message(error));
     }
@@ -107,13 +112,13 @@ export function PhotoManager() {
   }
 
   const used = Object.values(photos).reduce((sum, p) => sum + p.bytes, 0);
-  const work = (tool: ReactNode) => <Workspace role={t.chatOwner} tools={TOOLS} open={view} onOpen={setView}>{tool}</Workspace>;
+  const work = (tool: ReactNode) => <Workspace role={t.chatOwner} tools={TOOLS.map((x) => (x.id === "Messages" ? { ...x, count: waiting } : x))} open={view} onOpen={setView}>{tool}</Workspace>;
   if (view === "Pages") return work(<PageEditor desk={desk} facts={{ by: "owner", headers }} />);
   if (view === "Team chat") return work(<TeamChat where="/api/admin/chat" headers={headers} />);
   if (view === "Posts") return work(<Posts adminKey={key} />);
   if (view === "Fan names") return work(<AdminNames adminKey={key} />);
   if (view === "Suggestions") return work(<Suggestions adminKey={key} onPhoto={load} />);
-  if (view === "Messages") return work(<Messages adminKey={key} />);
+  if (view === "Messages") return work(<Messages adminKey={key} onWaiting={setWaiting} />);
   if (view === "Applications") return work(<Applications adminKey={key} />);
   return work(
     <>

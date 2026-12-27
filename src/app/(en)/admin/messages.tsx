@@ -13,7 +13,7 @@ const VIEWS = [["New", false], ["Done", true]] as const;
 const day = (seconds: number) => new Date(seconds * 1000).toLocaleDateString("en", { dateStyle: "medium" });
 
 /** What people wrote on the Contact page, newest first. */
-export function Messages({ adminKey }: { adminKey: string }) {
+export function Messages({ adminKey, onWaiting }: { adminKey: string; /** Hears how many are not done yet. */ onWaiting: (count: number) => void }) {
   const [messages, setMessages] = useState<SentMessage[]>();
   const [done, setDone] = useState(false);
   const [asking, setAsking] = useState<string>();
@@ -35,6 +35,8 @@ export function Messages({ adminKey }: { adminKey: string }) {
     }
     setBusy(false);
   }
+
+  useEffect(() => { if (messages) onWaiting(messages.filter((m) => !m.done).length); }, [messages, onWaiting]);
 
   const shown = messages?.filter((m) => m.done === done);
   return (

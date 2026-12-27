@@ -2,7 +2,8 @@
 ALTER TABLE blocks ADD COLUMN code TEXT;
 ALTER TABLE blocks ADD COLUMN nickname TEXT;
 ALTER TABLE blocks ADD COLUMN animal TEXT NOT NULL DEFAULT 'bunny';
-UPDATE blocks SET code = f.code, nickname = f.nickname, animal = f.animal FROM fans f WHERE f.user_id = blocks.blocked_id;
+-- Older blocks get a made-up code and no name: they can be undone, and say nothing about the card as it is now.
+UPDATE blocks SET code = lower(hex(randomblob(8)));
 
 -- Messages from the Contact page. Anyone can write, also without an account, so nothing here says who sent it unless they gave an email address.
 CREATE TABLE messages (

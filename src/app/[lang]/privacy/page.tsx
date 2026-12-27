@@ -43,7 +43,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>On <Link href="/fan">your fan card</Link> you can stop sharing, get a new code, block someone or delete the card. Pictures of your card that you already gave to others stay with them, but the old code stops working. Someone who blocks you sees only the nickname and animal you had then, never your new ones.</p>
 
       <h2 className="subtitle">When you write to us</h2>
-      <p>If you use the <Link href="/contact">Contact page</Link>, we keep what it is about, your message, when you sent it, the code of the fan card if you report one, and your email address if you gave it. Only the site owner reads this, and uses the address only to answer. It is not connected to your account. We delete a message when it is dealt with or when you ask us to.</p>
+      <p>If you use the <Link href="/contact">Contact page</Link>, we keep what it is about, your message, when you sent it, the code of the fan card if you report one, and your email address if you gave it. Only the site owner reads this, and uses the address only to answer. It is not connected to your account. We delete a message when we no longer need it or when you ask us to.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>We use cookies only for signing in and staying signed in. There are no ads and no tracking cookies.</p>
@@ -92,7 +92,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p><Link href="/fan">내 팬 카드</Link>에서 공유를 멈추거나, 새 코드를 받거나, 다른 사람을 차단하거나, 카드를 삭제할 수 있어요. 이미 다른 사람에게 준 카드 이미지는 그 사람에게 남지만, 이전 코드는 작동하지 않아요. 나를 차단한 사람에게는 그때의 닉네임과 동물만 보이고, 새로 바꾼 것은 보이지 않아요.</p>
 
       <h2 className="subtitle">저희에게 연락할 때</h2>
-      <p><Link href="/contact">문의 페이지</Link>를 쓰면 주제, 메시지, 보낸 때, 신고한 팬 카드의 코드, 직접 남긴 이메일 주소를 보관해요. 사이트 운영자만 읽고, 주소는 답장할 때만 써요. 계정과 연결하지 않아요. 처리가 끝났거나 삭제를 요청하시면 메시지를 지워요.</p>
+      <p><Link href="/contact">문의 페이지</Link>를 쓰면 주제, 메시지, 보낸 때, 신고한 팬 카드의 코드, 직접 남긴 이메일 주소를 보관해요. 사이트 운영자만 읽고, 주소는 답장할 때만 써요. 계정과 연결하지 않아요. 더 필요하지 않거나 삭제를 요청하시면 메시지를 지워요.</p>
 
       <h2 className="subtitle">쿠키</h2>
       <p>쿠키는 로그인하고 로그인 상태를 유지하는 데만 써요. 광고도, 추적 쿠키도 없어요.</p>
@@ -141,7 +141,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p><Link href="/fan">マイファンカード</Link>で、共有をやめる、新しいコードにする、人をブロックする、カードを削除することができます。すでに渡したカードの画像は相手の手元に残りますが、前のコードは使えなくなります。あなたをブロックした人に見えるのは、そのときのニックネームと動物だけです。新しいものは見えません。</p>
 
       <h2 className="subtitle">お問い合わせの場合</h2>
-      <p><Link href="/contact">お問い合わせページ</Link>を使うと、内容の種類、メッセージ、送った日時、報告したファンカードのコード、記入した場合はメールアドレスを保存します。読むのはサイトの運営者だけで、メールアドレスは返信にだけ使います。アカウントとは結び付けません。対応が終わったとき、または削除を希望されたときに、メッセージを削除します。</p>
+      <p><Link href="/contact">お問い合わせページ</Link>を使うと、内容の種類、メッセージ、送った日時、報告したファンカードのコード、記入した場合はメールアドレスを保存します。読むのはサイトの運営者だけで、メールアドレスは返信にだけ使います。アカウントとは結び付けません。必要がなくなったとき、または削除を希望されたときに、メッセージを削除します。</p>
 
       <h2 className="subtitle">Cookie</h2>
       <p>Cookieは、ログインとログイン状態の維持だけに使います。広告も、追跡用のCookieもありません。</p>
@@ -190,7 +190,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Sa <Link href="/fan">fan card mo</Link>, puwede kang tumigil sa pagbabahagi, kumuha ng bagong code, mag-block o burahin ang card. Mananatili sa iba ang mga larawan ng card na naibigay mo na, pero hindi na gagana ang lumang code. Ang nag-block sa iyo ay nakakakita lang ng palayaw at hayop mo noong panahong iyon, hindi ng mga bago.</p>
 
       <h2 className="subtitle">Kapag sumulat ka sa amin</h2>
-      <p>Kung gagamitin mo ang <Link href="/contact">contact page</Link>, itinatago namin kung tungkol saan ito, ang mensahe mo, kung kailan mo ito ipinadala, ang code ng fan card kung may ini-report ka, at ang email address mo kung ibinigay mo. Ang may-ari lang ng site ang nakakabasa nito, at ginagamit lang ang address para sumagot. Hindi ito nakakonekta sa account mo. Binubura namin ang mensahe kapag naasikaso na ito o kapag hiniling mo.</p>
+      <p>Kung gagamitin mo ang <Link href="/contact">contact page</Link>, itinatago namin kung tungkol saan ito, ang mensahe mo, kung kailan mo ito ipinadala, ang code ng fan card kung may ini-report ka, at ang email address mo kung ibinigay mo. Ang may-ari lang ng site ang nakakabasa nito, at ginagamit lang ang address para sumagot. Hindi ito nakakonekta sa account mo. Binubura namin ang mensahe kapag hindi na ito kailangan o kapag hiniling mo.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>Gumagamit lang kami ng cookies para sa pag-sign in at pananatiling naka-sign in. Walang ad at walang tracking cookies.</p>
@@ -239,7 +239,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Di <Link href="/fan">kartu fan kamu</Link> kamu bisa berhenti berbagi, membuat kode baru, memblokir seseorang atau menghapus kartu. Gambar kartu yang sudah kamu berikan tetap ada pada orang lain, tetapi kode lamanya tidak berfungsi lagi. Orang yang memblokirmu hanya melihat nama panggilan dan hewanmu saat itu, bukan yang baru.</p>
 
       <h2 className="subtitle">Saat kamu menulis kepada kami</h2>
-      <p>Kalau kamu memakai <Link href="/contact">halaman kontak</Link>, kami menyimpan topiknya, pesanmu, kapan kamu mengirimnya, kode kartu fan kalau kamu melaporkannya, dan alamat emailmu kalau kamu mengisinya. Hanya pemilik situs yang membacanya, dan alamat itu hanya dipakai untuk membalas. Pesan ini tidak dihubungkan dengan akunmu. Kami menghapus pesan setelah selesai ditangani atau kalau kamu memintanya.</p>
+      <p>Kalau kamu memakai <Link href="/contact">halaman kontak</Link>, kami menyimpan topiknya, pesanmu, kapan kamu mengirimnya, kode kartu fan kalau kamu melaporkannya, dan alamat emailmu kalau kamu mengisinya. Hanya pemilik situs yang membacanya, dan alamat itu hanya dipakai untuk membalas. Pesan ini tidak dihubungkan dengan akunmu. Kami menghapus pesan kalau sudah tidak diperlukan atau kalau kamu memintanya.</p>
 
       <h2 className="subtitle">Cookie</h2>
       <p>Kami memakai cookie hanya untuk masuk dan tetap masuk. Tidak ada iklan dan tidak ada cookie pelacak.</p>
@@ -288,7 +288,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>En <Link href="/fan">tu tarjeta de fan</Link> puedes dejar de compartir, crear otro código, bloquear a alguien o eliminar la tarjeta. Las imágenes de tu tarjeta que ya diste se quedan con esas personas, pero el código anterior deja de funcionar. Quien te bloquea solo ve el apodo y el animal que tenías entonces, nunca los nuevos.</p>
 
       <h2 className="subtitle">Cuando nos escribes</h2>
-      <p>Si usas la <Link href="/contact">página de contacto</Link>, guardamos el tema, tu mensaje, cuándo lo enviaste, el código de la tarjeta de fan si denuncias una y tu correo si lo diste. Solo la administración del sitio lo lee, y usa el correo solo para responder. No se relaciona con tu cuenta. Eliminamos el mensaje cuando el asunto está resuelto o cuando lo pides.</p>
+      <p>Si usas la <Link href="/contact">página de contacto</Link>, guardamos el tema, tu mensaje, cuándo lo enviaste, el código de la tarjeta de fan si denuncias una y tu correo si lo diste. Solo la administración del sitio lo lee, y usa el correo solo para responder. No se relaciona con tu cuenta. Eliminamos el mensaje cuando ya no lo necesitamos o cuando lo pides.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>Usamos cookies solo para iniciar sesión y mantenerla abierta. No hay anuncios ni cookies de seguimiento.</p>
@@ -337,7 +337,7 @@ const text: Record<Lang, React.ReactNode> = {
       <p>Sur <Link href="/fan">ta carte de fan</Link>, tu peux arrêter de partager, créer un nouveau code, bloquer quelqu’un ou supprimer la carte. Les images de ta carte déjà données restent chez les autres, mais l’ancien code ne marche plus. Une personne qui te bloque voit seulement le pseudo et l’animal que tu avais à ce moment-là, jamais les nouveaux.</p>
 
       <h2 className="subtitle">Quand tu nous écris</h2>
-      <p>Si tu utilises la <Link href="/contact">page de contact</Link>, nous gardons le sujet, ton message, la date d’envoi, le code de la carte de fan si tu en signales une, et ton e-mail si tu l’as donné. Seule l’administration du site lit ceci, et utilise l’adresse seulement pour répondre. Ce n’est pas relié à ton compte. Nous supprimons un message quand il est traité ou quand tu le demandes.</p>
+      <p>Si tu utilises la <Link href="/contact">page de contact</Link>, nous gardons le sujet, ton message, la date d’envoi, le code de la carte de fan si tu en signales une, et ton e-mail si tu l’as donné. Seule l’administration du site lit ceci, et utilise l’adresse seulement pour répondre. Ce n’est pas relié à ton compte. Nous supprimons un message quand nous n’en avons plus besoin ou quand tu le demandes.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>Nous utilisons des cookies seulement pour la connexion et pour te garder connecté. Il n’y a ni publicité ni cookies de suivi.</p>

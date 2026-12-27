@@ -31,7 +31,7 @@ export function WorkBar() {
   );
 }
 
-export type Tool<Id extends string> = { id: Id; label: string; icon: IconName };
+export type Tool<Id extends string> = { id: Id; label: string; icon: IconName; /** How many things wait there. */ count?: number };
 
 /** One workspace: who you are, your tools in one list, and the tool that is open. */
 export function Workspace<Id extends string>({ role, tools, open, onOpen, children }: { role: string; tools: Tool<Id>[]; open: Id; onOpen: (id: Id) => void; children: ReactNode }) {
@@ -39,7 +39,7 @@ export function Workspace<Id extends string>({ role, tools, open, onOpen, childr
     <div className="work">
       <nav className="work-tools" aria-label={role}>
         <p className="team-role">{role}</p>
-        <ul>{tools.map((x) => <li key={x.id}><button type="button" aria-current={x.id === open ? "page" : undefined} onClick={() => onOpen(x.id)}><Icon name={x.icon} size={24} stroke={2.5} /><span>{x.label}</span></button></li>)}</ul>
+        <ul>{tools.map((x) => <li key={x.id}><button type="button" aria-current={x.id === open ? "page" : undefined} onClick={() => onOpen(x.id)}><Icon name={x.icon} size={24} stroke={2.5} /><span>{x.label}{Boolean(x.count) && <b className="work-count">{x.count}<span className="vh"> new</span></b>}</span></button></li>)}</ul>
       </nav>
       <div className="work-open">
         <h1 className="title">{tools.find((x) => x.id === open)?.label}</h1>

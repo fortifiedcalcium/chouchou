@@ -18,8 +18,8 @@ export async function loadMyFan(env: CloudflareEnv, userId: string): Promise<MyF
       `SELECT ${FACE}, x.accepted, x.asker = ?1 AS mine FROM friends x JOIN fans f ON f.user_id = CASE WHEN x.asker = ?1 THEN x.other ELSE x.asker END ${HIDDEN}
        WHERE x.asker = ?1 OR x.other = ?1 ORDER BY x.created_at DESC`,
     ).bind(userId),
-    // As the card was when it was blocked. Never look at the card itself here.
-    env.DB.prepare("SELECT code, nickname, animal FROM blocks WHERE user_id = ?1 AND code IS NOT NULL").bind(userId),
+    // As the card was when it was blocked, less a name the owner hid since. Never look at the card itself here.
+    env.DB.prepare("SELECT b.code, CASE WHEN h.user_id IS NULL THEN b.nickname END AS nickname, b.animal FROM blocks b LEFT JOIN hidden_fans h ON h.user_id = b.blocked_id WHERE b.user_id = ?1 AND b.code IS NOT NULL").bind(userId),
   ]);
   const own = me.results.at(0);
   const those = (test: (r: { accepted: number; mine: number }) => boolean) => friends.results.filter(test).map(face);

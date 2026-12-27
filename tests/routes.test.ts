@@ -29,7 +29,10 @@ const statement = (sql: string, values: SQLInputValue[] = []) => {
 const env = { SITE_URL: SITE, ADMIN_KEY: "key", DB: { prepare: (sql: string) => statement(sql), batch: (list: ReturnType<typeof statement>[]) => Promise.all(list.map((s) => s.all())) } };
 (globalThis as Record<symbol, unknown>)[Symbol.for("__cloudflare-context__")] = { env, ctx: {}, cf: {} };
 
-const post = (body: object, headers: Record<string, string> = { origin: SITE }) => new Request(SITE, { method: "POST", headers, body: JSON.stringify(body) });
+const post = (body: object, headers: Record<string, string> = { origin: SITE }) => {
+  const text = JSON.stringify(body);
+  return new Request(SITE, { method: "POST", headers: { "content-length": String(text.length), ...headers }, body: text });
+};
 const as = (id: string | null) => { signedIn.id = id; };
 const at = (code: string) => ({ params: Promise.resolve({ code }) });
 const look = async (who: string | null, code: string) => { as(who); return card.GET(new Request(SITE), at(code)); };
@@ -100,6 +103,29 @@ test("a request without an answer does not lead to a new code or a name that is 
   assert.equal((await list(friend.id)).blocked[0].nickname, "Asker");
 });
 
+test("someone who asked learns no new name by blocking, once the card is private", async () => {
+  const [sunny, other] = [await fan("Sunny", true), await fan("Other", true)];
+  await act(other.id, sunny.code, "add");
+  await change(sunny.id, { shared: false });
+  await change(sunny.id, { nickname: "Moonlight", animal: "cat", ...style });
+  assert.doesNotMatch(await (await act(other.id, sunny.code, "block")).text(), /Moonlight/);
+  assert.equal((await list(other.id)).blocked.length, 1);
+});
+
+test("a new code also drops the requests someone sent", async () => {
+  const [sunny, other] = [await fan("Sunny", true), await fan("Other", true)];
+  await act(sunny.id, other.code, "add");
+  await change(sunny.id, { newCode: true });
+  assert.deepEqual((await list(other.id)).asks, []);
+});
+
+test("a nickname the owner hides goes from block lists too", async () => {
+  const [sunny, other] = [await fan("Sunny", true), await fan("Other", true)];
+  await act(other.id, sunny.code, "block");
+  db.prepare("INSERT INTO hidden_fans (user_id) VALUES (?)").run(sunny.id);
+  assert.equal((await list(other.id)).blocked[0].nickname, null);
+});
+
 test("a card never holds the name or email from Google", async () => {
   const sunny = await fan("Sunny", true);
   assert.doesNotMatch(await (await look(null, sunny.code)).text(), /Real Name|@example/);
@@ -107,6 +133,7 @@ test("a card never holds the name or email from Google", async () => {
 
 test("anyone can write to the owner, only from our own pages, and only the owner reads it", async () => {
   as(null);
+  assert.equal((await contact.POST(post({ text: "x".repeat(MOST.bytes) }))).status, 413);
   const good = { kind: "photo", card: "", text: "This photo is mine, please remove it.", email: "me@example.com" };
   assert.equal((await contact.POST(post(good, { origin: "https://elsewhere.test" }))).status, 403);
   assert.equal((await contact.POST(post(good, {}))).status, 403);

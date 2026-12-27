@@ -9,6 +9,7 @@ export async function POST(request: Request) {
   const { env } = getCloudflareContext();
   const refusal = refuseOtherSites(request, env);
   if (refusal) return refusal;
+  if (Number(request.headers.get("content-length") ?? Infinity) > MOST.bytes) return reply({ error: "That message is too long." }, 413);
   const body = (await request.json().catch(() => null)) as { website?: unknown } | null;
   if (body?.website) return reply({ ok: true }); // People never see this field. Programs that fill in everything do.
   const message = cleanMessage(body);
@@ -16,7 +17,7 @@ export async function POST(request: Request) {
   if ("problem" in message) return reply(message, 422);
   const { meta } = await env.DB.prepare(
     `INSERT INTO messages (id, kind, card, text, email) SELECT ?1, ?2, ?3, ?4, ?5
-     WHERE (SELECT COUNT(*) FROM messages) < ?6 AND (SELECT COUNT(*) FROM messages WHERE sent_at > unixepoch() - 86400) < ?7`,
-  ).bind(crypto.randomUUID(), message.kind, message.card, message.text, message.email, MOST.inAll, MOST.aDay).run();
+     WHERE (SELECT COUNT(*) FROM messages WHERE done = 0) < ?6 AND (SELECT COUNT(*) FROM messages WHERE sent_at > unixepoch() - 86400) < ?7`,
+  ).bind(crypto.randomUUID(), message.kind, message.card, message.text, message.email, MOST.waiting, MOST.aDay).run();
   return meta.changes ? reply({ ok: true }) : reply({ error: "Too many messages today." }, 429);
 }

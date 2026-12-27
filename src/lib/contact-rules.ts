@@ -3,8 +3,8 @@ import { isCode } from "./fan-rules";
 // Shared by the browser and the server.
 export const TOPICS = ["photo", "fact", "fan", "other"] as const;
 export const MESSAGE = { min: 10, max: 1000 };
-/** Anyone can write without an account, so there is a limit for everyone together: it keeps a flood out of the database. */
-export const MOST = { aDay: 50, inAll: 1000 };
+/** Anyone can write without an account, so there is a limit for everyone together: it keeps a flood out of the database. `waiting` counts messages the owner has not marked as done. */
+export const MOST = { aDay: 200, waiting: 1000, bytes: 10_000 };
 
 export type Message = { kind: (typeof TOPICS)[number]; /** The code of the fan card it is about, or "". */ card: string; text: string; /** Where to answer, or "". */ email: string };
 /** What the owner sees. */
