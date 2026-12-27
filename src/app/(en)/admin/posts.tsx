@@ -80,7 +80,7 @@ export function Posts({ adminKey }: { adminKey: string }) {
       const data = await response.json().catch(() => null);
       if (!response.ok) throw new Error(data?.error ?? PROBLEM);
       setPosts(data.posts); setPlan(EMPTY); show(); setView("wait");
-      setNote(plan.soon ? "Saved. It goes out at the next round, usually within half an hour." : `Saved for ${when(dueAt)}.`);
+      setNote(plan.soon ? "Saved. It goes out by itself, often only after a few hours." : `Saved for ${when(dueAt)}.`);
     });
   }
 
@@ -113,7 +113,7 @@ export function Posts({ adminKey }: { adminKey: string }) {
         </fieldset>
         {!plan.soon && <><label htmlFor="post-at">Date and time</label><input id="post-at" type="datetime-local" min={fieldNow()} value={plan.at} onChange={(e) => setPlan({ ...plan, at: e.target.value })} /></>}
         {sameDay.length > 0 && <p>A birthday post for {sameDay.map((b) => b.member.name).join(" and ")} also goes out that day, at {greetsAt(sameDay[0].date).toLocaleTimeString("en", { hour: "numeric", minute: "2-digit" })}.</p>}
-        <p className="muted">{plan.soon ? "It usually goes out within half an hour." : "This is the time on your device. A post can go out a little later than planned."}</p>
+        <p className="muted">{plan.soon ? "It goes out by itself, often only after a few hours." : "This is the time on your device. A post can go out a few hours later than planned."}</p>
         <p role="alert" className="account-problem">{problem}</p>
         <p role="status">{note}</p>
         <Button type="submit" look="pink" disabled={busy}>{plan.soon ? "Post it" : "Plan it"}</Button>

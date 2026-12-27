@@ -1,4 +1,5 @@
 // The automatic posts: the right people on the right day, never the same post twice, and nobody else can ask for them.
+import { readFileSync } from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { groups } from "@/lib/data";
@@ -66,4 +67,12 @@ test("only our own posting job on GitHub is let in", async () => {
   assert.equal(await check({}, other), false, "signed by someone else");
   assert.equal(await check({}, ours, { alg: "none", kid: "k" }), false);
   assert.equal(await isOurJob("a.b.c", keys, site, now), false);
+});
+
+test("the birthday job never waits longer than it may run", () => {
+  const job = readFileSync(".github/workflows/birthdays.yml", "utf8");
+  const [, minute, hour] = /cron: "(\d+),\S* (\d+)-/.exec(job)!;
+  const start = Date.parse(`2026-12-28T${hour}:${minute.padStart(2, "0")}Z`);
+  assert.equal(greetingDay(start), "2026-12-29");
+  assert.ok((greetingAt("2026-12-29") - start) / 60_000 + 20 < Number(/timeout-minutes: (\d+)/.exec(job)![1]));
 });

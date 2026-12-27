@@ -3,8 +3,8 @@ name: Birthday posts
 on:
   schedule:
     # Posts go up at 11 at night in the Philippines, the night before the birthday (15:00 here).
-    - cron: "17 14 * * *" # Early, because GitHub can be late. The script waits for the right moment.
-    - cron: "41 16 * * *" # Again later, only for what did not work the first time
+    # Many times from five hours before, because GitHub skips a lot of them. The first one waits for the right moment, the rest only do what did not work.
+    - cron: "9,24,39,54 10-18 * * *"
   workflow_dispatch:
     inputs:
       what:
@@ -17,7 +17,7 @@ concurrency: birthday-posts
 jobs:
   post:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 350
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
