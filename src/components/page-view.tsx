@@ -11,10 +11,13 @@ function pick(texts: Texts, lang: Lang) {
   return from && <div lang={from === lang ? undefined : from}><RichText text={texts[from]!} /></div>;
 }
 
+/** Newest first. */
+export const byYear = (albums: Album[]) => albums.toSorted((a, b) => b.year.localeCompare(a.year));
+
 /** The text and albums someone wrote for a page. The same on the site and in the preview, where `coverOf` shows photos that are not on the site yet. */
 export function PageView({ about, name, content, lang, t, coverOf }: { about: string; name: string; content: PageContent; lang: Lang; t: Words; coverOf?: (album: Album) => ReactNode }) {
   const story = pick(content.text, lang);
-  const albums = content.albums.toSorted((a, b) => b.year.localeCompare(a.year));
+  const albums = byYear(content.albums);
   const source = content.source && <p className="muted">{t.pageSource}: <a href={content.source} rel="noopener nofollow">{new URL(content.source).hostname.replace(/^www\./, "")}</a></p>;
   return (
     <>

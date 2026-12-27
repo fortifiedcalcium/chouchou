@@ -1,15 +1,16 @@
 "use client";
 
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { memberId } from "@/lib/data";
 import { LANG_NAMES, LANGS, type Lang } from "@/lib/i18n/lang";
+import { stayStill } from "@/lib/feel";
 import { groupsIn } from "@/lib/i18n/names";
 import { ALBUM_KINDS, albumSlot, EMPTY, isAbout, LIMITS, mainSlot, newAlbum, newPhotos, pageProblem, releaseSlot, type Album, type DraftRow, type PageContent, type PageWork } from "@/lib/page-rules";
 import type { Size } from "@/lib/photo-rules";
 import { during, patience } from "@/lib/waiting";
 import { useLang, useWords } from "./lang";
 import type { FactsDesk } from "./page-facts";
-import { PageView } from "./page-view";
+import { byYear, PageView } from "./page-view";
 import { DraftPhoto, Photo, refreshPhotos } from "./photo";
 import { PhotoPick, type PickedPhoto } from "./photo-pick";
 import { TextEditor } from "./text-editor";
@@ -34,6 +35,10 @@ async function ask<T>(desk: Desk, query: string, body?: object | FormData): Prom
 
 const askedFor = () => { const page = new URLSearchParams(window.location.search).get("page"); return isAbout(page) ? page : ""; };
 const slugOf = (about: string) => about.split("/")[0];
+
+// Where there is room, the preview stays beside the form. It is wide enough at the same width as `.page-work.is-split` in globals.css.
+const WIDE = "(min-width: 1100px)";
+const useWide = () => useSyncExternalStore((tell) => { const m = window.matchMedia(WIDE); m.addEventListener("change", tell); return () => m.removeEventListener("change", tell); }, () => window.matchMedia(WIDE).matches, () => false);
 
 // Outside the editor, so it runs once when the preview opens and not while someone types.
 const showBox = (box: HTMLElement | null) => box?.scrollIntoView({ block: "start" });
@@ -114,6 +119,8 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
   const [round, setRound] = useState(0); // Starts the text boxes over when something else was loaded.
   const [busy, setBusy] = useState(false);
   const [preview, setPreview] = useState(false);
+  const wide = useWide();
+  const shown = useRef<HTMLDivElement>(null);
   const [problem, setProblem] = useState("");
   const [done, setDone] = useState("");
 
@@ -190,97 +197,115 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
 
   const photoOf = (slot: string, id: string | undefined, alt: string, icon: "music" | "groups" = "music") =>
     picked[slot] || id ? <DraftPhoto photo={picked[slot]?.[480 as Size]} from={`${desk.where}/photo?id=${id}`} headers={desk.headers} alt={alt} /> : <Photo key={round} slot={slot} label={<Icon name={icon} size={36} />} alt={alt} />;
+  /** Beside the form, the preview goes to the part someone starts working on. */
+  const follow = (part: string) => () => {
+    const box = shown.current;
+    if (!wide || !box) return;
+    const album = byYear(content.albums).findIndex((a) => a.id === part);
+    const place = part === "story" ? box.querySelector(".story") : box.querySelectorAll(".albums > li")[album];
+    const top = part === "top" ? 0 : place && place.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop - 20;
+    if (top != null) box.scrollTo({ top, behavior: stayStill() ? "auto" : "smooth" });
+  };
   const nothing = content.albums.length === 0 && !LANGS.some((l) => content.text[l]);
   const mine = newPhotos(about, content).length > 0 || hasNew;
 
   return (
-    <div className="page-work" aria-busy={busy}>
+    <div className={`page-work${wide ? " is-split" : ""}`} aria-busy={busy}>
       <div className="page-work-head"><h2 className="subtitle">{name}</h2><span className="page-state">{t.pageStates[state]}</span></div>
 
-      <section className="admin-group page-photos">
-        {[{ title: t.pagePhoto, slot: mainSlot(about), id: content.photo, icon: "groups" as const }, ...(cover ? [{ title: `${t.latestRelease}: ${t.cover}`, slot: cover, id: content.cover, icon: "music" as const }] : [])].map((p) => (
-          <div key={p.slot} className="page-part">
-            <h3>{p.title}</h3>
-            <div className="page-photo">{photoOf(p.slot, p.id, p.title, p.icon)}</div>
-            <PhotoPick onPhoto={choose(p.slot)} onProblem={setProblem} />
-          </div>
-        ))}
-      </section>
-
-      <div className="card-form page-pick">
-        <label htmlFor="page-lang">{t.pageLang}</label>
-        <select id="page-lang" aria-describedby="page-lang-hint" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l} value={l}>{LANG_NAMES[l]}{content.text[l] || content.albums.some((a) => a.text[l]) ? " ✓" : ""}</option>)}</select>
-        <p id="page-lang-hint" className="muted">{t.pageLangHint}</p>
-      </div>
-      <Suspense><PageFacts about={about} lang={lang} desk={facts} /></Suspense>
-
-      <section className="admin-group page-part">
-        <h3>{t.pageText}</h3>
-        <p>{t.pageTextHint}</p>
-        <TextEditor key={`${round} ${lang}`} label={`${t.pageText}, ${LANG_NAMES[lang]}`} lang={lang} text={content.text[lang] ?? ""} most={LIMITS.text} onText={(text) => change({ text: { ...content.text, [lang]: text } })} />
-        <p className="muted">{t.sendRules}</p>
-      </section>
-
-      <section className="admin-group page-part">
-        <h3>{t.albums}</h3>
-        {content.albums.map((a, i) => (
-          <fieldset key={a.id} className="album-edit">
-            <legend className="vh">{a.title || `${t.albums} ${i + 1}`}</legend>
-            <div className="album-edit-cover">
-              <div className="album-cover">{photoOf(albumSlot(about, a.id), a.photo, a.title)}</div>
-              <PhotoPick onPhoto={choose(albumSlot(about, a.id))} onProblem={setProblem} />
+      <div className="page-form">
+        <section className="admin-group page-photos" onFocus={follow("top")}>
+          {[{ title: t.pagePhoto, slot: mainSlot(about), id: content.photo, icon: "groups" as const }, ...(cover ? [{ title: `${t.latestRelease}: ${t.cover}`, slot: cover, id: content.cover, icon: "music" as const }] : [])].map((p) => (
+            <div key={p.slot} className="page-part">
+              <h3>{p.title}</h3>
+              <div className="page-photo">{photoOf(p.slot, p.id, p.title, p.icon)}</div>
+              <PhotoPick onPhoto={choose(p.slot)} onProblem={setProblem} />
             </div>
-            <div className="album-edit-words">
-              <label>{t.albumName}<input type="text" autoComplete="off" maxLength={LIMITS.title} value={a.title} onChange={(e) => changeAlbum(a.id, { title: e.target.value })} /></label>
-              <div className="album-edit-row">
-                <label>{t.albumKind}<select value={a.kind} onChange={(e) => changeAlbum(a.id, { kind: e.target.value as Album["kind"] })}>{ALBUM_KINDS.map((k) => <option key={k} value={k}>{t.albumKinds[k]}</option>)}</select></label>
-                <label>{t.albumYear}<select value={a.year} onChange={(e) => changeAlbum(a.id, { year: e.target.value })}><option value="">-</option>{Array.from({ length: new Date().getFullYear() - 1995 }, (_, n) => String(new Date().getFullYear() - n)).map((y) => <option key={y}>{y}</option>)}</select></label>
-              </div>
-              <b>{t.albumText}</b>
-              <TextEditor key={`${round} ${lang}`} label={`${t.albumText}, ${LANG_NAMES[lang]}`} lang={lang} text={a.text[lang] ?? ""} most={LIMITS.albumText} onText={(text) => changeAlbum(a.id, { text: { ...a.text, [lang]: text } })} />
-              <Button look="quiet" className="edit-add" onClick={() => change({ albums: content.albums.filter((b) => b.id !== a.id) })}>{t.albumRemove}<span className="vh">: {a.title}</span></Button>
-            </div>
-          </fieldset>
-        ))}
-        {content.albums.length < LIMITS.albums && <Button look="quiet" onClick={() => change({ albums: [...content.albums, newAlbum()] })}><Icon name="plus" size={20} />{t.albumAdd}</Button>}
-      </section>
+          ))}
+        </section>
 
-      <section className="admin-group page-part">
-        <label htmlFor="page-source">{owner ? t.sendLinkMaybe : t.sendLink}</label>
-        <input id="page-source" type="url" autoComplete="off" maxLength={500} placeholder="https://" value={content.source} onChange={(e) => change({ source: e.target.value })} />
-        {!owner && mine && (
-          <>
-            <label htmlFor="page-note">{t.sendTexts.photo}</label>
-            <textarea id="page-note" rows={3} maxLength={LIMITS.note} value={note} onChange={(e) => { setNote(e.target.value); change({}); }} />
-            {hasNew && <label className="apply-adult"><input type="checkbox" checked={allowed} onChange={(e) => { setAllowed(e.target.checked); setProblem(""); }} />{t.pageAllowed}</label>}
-          </>
-        )}
-        {owner && <p className="muted">Only use photos you are allowed to use.</p>}
-      </section>
-
-      {preview && (
-        <div className="page-preview" ref={showBox}>
-          <section className="card page-preview-top">
-            <h2>{name}</h2>
-            <div className="row">
-              <div className="page-photo">{photoOf(mainSlot(about), content.photo, t.pagePhoto, "groups")}</div>
-              {cover && (picked[cover] || content.cover) && <div className="page-photo">{photoOf(cover, content.cover, t.cover)}</div>}
-            </div>
-            {nothing && <p>{t.pageNothing}</p>}
-          </section>
-          <PageView about={about} name={name} content={{ ...content, source: /^https:\/\/[^\s/]+/.test(content.source) ? content.source : "" }} lang={lang} t={t} coverOf={(a) => photoOf(albumSlot(about, a.id), a.photo, a.title)} />
+        <div className="card-form page-pick">
+          <label htmlFor="page-lang">{t.pageLang}</label>
+          <select id="page-lang" aria-describedby="page-lang-hint" value={lang} onChange={(e) => setLang(e.target.value as Lang)}>{LANGS.map((l) => <option key={l} value={l}>{LANG_NAMES[l]}{content.text[l] || content.albums.some((a) => a.text[l]) ? " ✓" : ""}</option>)}</select>
+          <p id="page-lang-hint" className="muted">{t.pageLangHint}</p>
         </div>
-      )}
+        <Suspense><PageFacts about={about} lang={lang} desk={facts} /></Suspense>
 
-      <div className="page-actions">
-        <p role="alert" className="account-problem">{problem}</p>
-        <p role="status">{done}</p>
-        <div className="row">
-          <Button look="pink" disabled={busy} onClick={() => (owner ? run("post", "Posted. Visitors see it within about a minute.") : run("send", t.pageSent))}>{owner ? "Post to the site" : t.pageReady}</Button>
-          <Button disabled={busy} onClick={() => run("save", t.pageSaved)}>{t.pageSave}</Button>
-          <Button aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? t.pagePreviewHide : t.pagePreview}</Button>
-          {owner && work.live && <Button disabled={busy} onClick={() => run(work.live!.shown ? "hide" : "show", work.live!.shown ? "Taken off the site. Your words and albums are kept here." : "Back on the site.")}>{work.live.shown ? "Take off the site" : "Put back on the site"}</Button>}
-          {work.draft && <Button disabled={busy} onClick={() => { if (window.confirm(t.pageDropSure)) run("drop", ""); }}>{t.pageDrop}</Button>}
+        <section className="admin-group page-part" onFocus={follow("story")}>
+          <h3>{t.pageText}</h3>
+          <p>{t.pageTextHint}</p>
+          <TextEditor key={`${round} ${lang}`} label={`${t.pageText}, ${LANG_NAMES[lang]}`} lang={lang} text={content.text[lang] ?? ""} most={LIMITS.text} onText={(text) => change({ text: { ...content.text, [lang]: text } })} />
+          <p className="muted">{t.sendRules}</p>
+        </section>
+
+        <section className="admin-group page-part">
+          <h3>{t.albums}</h3>
+          {content.albums.map((a, i) => (
+            <fieldset key={a.id} className="album-edit" onFocus={follow(a.id)}>
+              <legend className="vh">{a.title || `${t.albums} ${i + 1}`}</legend>
+              <div className="album-edit-cover">
+                <div className="album-cover">{photoOf(albumSlot(about, a.id), a.photo, a.title)}</div>
+                <PhotoPick onPhoto={choose(albumSlot(about, a.id))} onProblem={setProblem} />
+              </div>
+              <div className="album-edit-words">
+                <label>{t.albumName}<input type="text" autoComplete="off" maxLength={LIMITS.title} value={a.title} onChange={(e) => changeAlbum(a.id, { title: e.target.value })} /></label>
+                <div className="album-edit-row">
+                  <label>{t.albumKind}<select value={a.kind} onChange={(e) => changeAlbum(a.id, { kind: e.target.value as Album["kind"] })}>{ALBUM_KINDS.map((k) => <option key={k} value={k}>{t.albumKinds[k]}</option>)}</select></label>
+                  <label>{t.albumYear}<select value={a.year} onChange={(e) => changeAlbum(a.id, { year: e.target.value })}><option value="">-</option>{Array.from({ length: new Date().getFullYear() - 1995 }, (_, n) => String(new Date().getFullYear() - n)).map((y) => <option key={y}>{y}</option>)}</select></label>
+                </div>
+                <b>{t.albumText}</b>
+                <TextEditor key={`${round} ${lang}`} label={`${t.albumText}, ${LANG_NAMES[lang]}`} lang={lang} text={a.text[lang] ?? ""} most={LIMITS.albumText} onText={(text) => changeAlbum(a.id, { text: { ...a.text, [lang]: text } })} />
+                <Button look="quiet" className="edit-add" onClick={() => change({ albums: content.albums.filter((b) => b.id !== a.id) })}>{t.albumRemove}<span className="vh">: {a.title}</span></Button>
+              </div>
+            </fieldset>
+          ))}
+          {content.albums.length < LIMITS.albums && <Button look="quiet" onClick={() => change({ albums: [...content.albums, newAlbum()] })}><Icon name="plus" size={20} />{t.albumAdd}</Button>}
+        </section>
+
+        <section className="admin-group page-part">
+          <label htmlFor="page-source">{owner ? t.sendLinkMaybe : t.sendLink}</label>
+          <input id="page-source" type="url" autoComplete="off" maxLength={500} placeholder="https://" value={content.source} onChange={(e) => change({ source: e.target.value })} />
+          {!owner && mine && (
+            <>
+              <label htmlFor="page-note">{t.sendTexts.photo}</label>
+              <textarea id="page-note" rows={3} maxLength={LIMITS.note} value={note} onChange={(e) => { setNote(e.target.value); change({}); }} />
+              {hasNew && <label className="apply-adult"><input type="checkbox" checked={allowed} onChange={(e) => { setAllowed(e.target.checked); setProblem(""); }} />{t.pageAllowed}</label>}
+            </>
+          )}
+          {owner && <p className="muted">Only use photos you are allowed to use.</p>}
+        </section>
+
+      </div>
+
+      <div className="page-side">
+        {(wide || preview) && (
+          <section className="page-preview" aria-label={t.pagePreview} ref={wide ? undefined : showBox}>
+            {wide && <h3>{t.pagePreview}</h3>}
+            {/* It scrolls by itself, so the keyboard must reach it too. */}
+            <div ref={shown} tabIndex={wide ? 0 : undefined}>
+              <div className="card page-preview-top">
+                <h2>{name}</h2>
+                <div className="row">
+                  <div className="page-photo">{photoOf(mainSlot(about), content.photo, t.pagePhoto, "groups")}</div>
+                  {cover && (picked[cover] || content.cover) && <div className="page-photo">{photoOf(cover, content.cover, t.cover)}</div>}
+                </div>
+                {nothing && <p>{t.pageNothing}</p>}
+              </div>
+              <PageView about={about} name={name} content={{ ...content, source: /^https:\/\/[^\s/]+/.test(content.source) ? content.source : "" }} lang={lang} t={t} coverOf={(a) => photoOf(albumSlot(about, a.id), a.photo, a.title)} />
+            </div>
+          </section>
+        )}
+
+        <div className="page-actions">
+          <p role="alert" className="account-problem">{problem}</p>
+          <p role="status">{done}</p>
+          <div className="row">
+            <Button look="pink" disabled={busy} onClick={() => (owner ? run("post", "Posted. Visitors see it within about a minute.") : run("send", t.pageSent))}>{owner ? "Post to the site" : t.pageReady}</Button>
+            <Button disabled={busy} onClick={() => run("save", t.pageSaved)}>{t.pageSave}</Button>
+            {!wide && <Button aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? t.pagePreviewHide : t.pagePreview}</Button>}
+            {owner && work.live && <Button disabled={busy} onClick={() => run(work.live!.shown ? "hide" : "show", work.live!.shown ? "Taken off the site. Your words and albums are kept here." : "Back on the site.")}>{work.live.shown ? "Take off the site" : "Put back on the site"}</Button>}
+            {work.draft && <Button disabled={busy} onClick={() => { if (window.confirm(t.pageDropSure)) run("drop", ""); }}>{t.pageDrop}</Button>}
+          </div>
         </div>
       </div>
     </div>
