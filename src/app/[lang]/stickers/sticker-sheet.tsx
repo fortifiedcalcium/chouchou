@@ -1,13 +1,16 @@
 "use client";
 
+import { useRef, useState } from "react";
 import { useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { GroupTabs } from "@/components/group-tabs";
 import { Bar, Bubble, ButtonLink, Icon } from "@/components/ui";
 import { memberId, type Group } from "@/lib/data";
 import { groupsIn } from "@/lib/i18n/names";
+import { SwipeRow } from "@/components/swipe-row";
+import { celebrate, feel } from "@/lib/feel";
 import { toggle, useSaved } from "@/lib/saved";
-import { Sticker } from "./sticker";
+import { Place, Waiting } from "./sticker";
 
 // Three in a row for 5, 6 or 9 members and four for 4, 7 or 8, so nobody ends up alone on the last line.
 const shapes = ["circle", "square", "egg", "dome"] as const;
@@ -23,6 +26,19 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
   const left = members.length - count;
   const waiting = groups.find((g) => g.slug !== group.slug && follows.includes(g.slug) && !stickers.some((id) => id.startsWith(`${g.slug}/`)));
 
+  const [away, setAway] = useState<string[]>([]); // Collected, but still in the air.
+  const [fresh, setFresh] = useState<string[]>([]);
+  const peelers = useRef(new Map<string, () => void>());
+  const without = (id: string) => (list: string[]) => list.filter((x) => x !== id);
+  const all = members.map((member, i) => { const id = memberId(group, member); return { id, group, member, shape: shapes[i % 4], has: stickers.includes(id) }; });
+  const waitingHere = all.filter((s) => !s.has || away.includes(s.id));
+  function landed(id: string) {
+    setAway(without(id));
+    setFresh((list) => [...list, id]);
+    const place = document.getElementById(`place-${id}`);
+    if (place) celebrate(place, left === 0);
+  }
+
   return (
     <>
       <GroupTabs page="stickers" current={group} />
@@ -35,20 +51,36 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
           </Bubble>
         </div>
       </div>
-      <section className="sheet">
-        <div className="sheet-head">
-          <h1>{t.groupSheet(group.name)}</h1>
-          <b>{t.countOf(count, members.length)}</b>
-        </div>
-        <Bar percent={(count / members.length) * 100} />
-        <div className="sheet-grid" style={{ "--cols": members.length % 4 === 0 || members.length % 4 === 3 ? 4 : 3 } as React.CSSProperties}>
-          {members.map((m, i) => {
-            const id = memberId(group, m);
-            const has = stickers.includes(id);
-            return <Sticker key={id} group={group} member={m} shape={shapes[i % 4]} has={has} last={left === 1} hint={i === 0 && count === 0} onToggle={() => toggle("stickers", id)} />;
-          })}
-        </div>
-      </section>
+      <div className="sticker-desk">
+        <section className="sheet">
+          <div className="sheet-head">
+            <h1>{t.groupSheet(group.name)}</h1>
+            <b>{t.countOf(count, members.length)}</b>
+          </div>
+          <Bar percent={(count / members.length) * 100} />
+          <div className="sheet-grid" style={{ "--cols": members.length % 4 === 0 || members.length % 4 === 3 ? 4 : 3 } as React.CSSProperties}>
+            {all.map((s) => (
+              <Place key={s.id} {...s} on={s.has && !away.includes(s.id)} fresh={fresh.includes(s.id)} onPress={() => {
+                if (away.includes(s.id)) return;
+                if (!s.has) return peelers.current.get(s.id)?.();
+                feel("sad");
+                setFresh(without(s.id));
+                toggle("stickers", s.id);
+              }} />
+            ))}
+          </div>
+        </section>
+        {/* The stickers still on their backing paper, always within reach. The Collect buttons do the same, so readers skip it. */}
+        {waitingHere.length > 0 && (
+          <div className="backing" aria-hidden="true">
+            <SwipeRow className="backing-row">
+              {waitingHere.map(({ has, ...s }, i) => (
+                <Waiting key={s.id} {...s} hint={i === 0 && count === 0} away={has} peelers={peelers} onLeave={() => { setAway((list) => [...list, s.id]); toggle("stickers", s.id); }} onLand={() => landed(s.id)} />
+              ))}
+            </SwipeRow>
+          </div>
+        )}
+      </div>
       {waiting && (
         <section className="sheet-empty">
           <Mascot size={120} mood="sleepy" />

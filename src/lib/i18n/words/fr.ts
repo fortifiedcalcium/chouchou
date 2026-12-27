@@ -55,7 +55,7 @@ export const fr: Words = {
 
   myStickers: "Mes stickers", groupStickers: (group) => `Stickers ${of_(group)}`, sheetIsEmpty: "Ta planche est vide.",
   haveStickers: (n) => (n === 1 ? "Tu as 1 sticker." : `Tu as ${n} stickers.`),
-  peelHint: "Tire un coin pour décoller le premier.",
+  peelHint: "Décolle un sticker pour le mettre sur ta planche.",
   complete: (group) => `${group} est au complet !`, moreToFinish: (n, group) => `Encore ${n} pour terminer ${group} !`,
   groupSheet: (group) => `Planche ${of_(group)}`, countOf: (n, of) => `${n} sur ${of}`,
   groupSheetEmpty: (group) => `Ta planche ${of_(group)} est vide`, wakeMe: "Collectionne ton premier membre pour me réveiller.", see: (group) => `Voir ${group}`,

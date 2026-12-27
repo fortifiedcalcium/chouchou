@@ -54,7 +54,7 @@ export const es: Words = {
 
   myStickers: "Mis stickers", groupStickers: (group) => `Stickers de ${group}`, sheetIsEmpty: "Tu hoja está vacía.",
   haveStickers: (n) => (n === 1 ? "Tienes 1 sticker." : `Tienes ${n} stickers.`),
-  peelHint: "Tira de una esquina para despegar la primera.",
+  peelHint: "Despega un sticker y pégalo en tu hoja.",
   complete: (group) => `¡${group} está completo!`, moreToFinish: (n, group) => `¡${n === 1 ? "Falta" : "Faltan"} ${n} para completar ${group}!`,
   groupSheet: (group) => `Hoja de ${group}`, countOf: (n, of) => `${n} de ${of}`,
   groupSheetEmpty: (group) => `Tu hoja de ${group} está vacía`, wakeMe: "Colecciona tu primer sticker para despertarme.", see: (group) => `Ver ${group}`,

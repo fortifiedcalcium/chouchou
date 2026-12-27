@@ -1,35 +1,63 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AnimalFace } from "@/components/art";
 import { useWords } from "@/components/lang";
 import { Frame, Photo } from "@/components/photo";
 import { Button } from "@/components/ui";
 import { memberSlot, type Group, type Member } from "@/lib/data";
-import { celebrate, feel, stayStill } from "@/lib/feel";
+import { stayStill } from "@/lib/feel";
 import { cornerOf, fold, folded, grab, LOOSE, REST, type Point } from "@/lib/peel";
 
 type Shape = "circle" | "square" | "egg" | "dome";
 type Hold = { x: number; y: number; size: number; from?: Point; start?: Point; to?: Point; loose?: boolean; /** Where the finger was a moment ago, for the tilt. */ was?: Point; still?: number };
+/** A sticker in the air: a copy above the whole page, as big as its place, so it can leave the backing sheet. */
+type Flight = { el: HTMLElement; size: number; /** How much smaller it was on the backing sheet. */ small: number; at: Point; big: number };
 
-/**
- * One place on the sheet. A sticker that is not collected yet waits there with a lifted corner. Pull it off with a finger
- * or the mouse and let go, or press Collect: the button does the same for everyone, also with a keyboard.
- */
-export function Sticker({ group, member, shape, has, last, hint, onToggle }: {
-  group: Group; member: Member; shape: Shape; has: boolean; /** The one that finishes the sheet. */ last: boolean; /** Lifts its corner once, to show how it works. */ hint: boolean; onToggle: () => void;
+/** In the hand a sticker is a little bigger than its place. */
+const HAND = 1.12;
+const placeId = (id: string) => `place-${id}`;
+const middle = (el: Element): Point => { const box = el.getBoundingClientRect(); return [box.left + box.width / 2, box.top + box.height / 2]; };
+
+/** One place on the album sheet, with the button that does the same as peeling and placing by hand, also for keyboards and screen readers. */
+export function Place({ id, group, member, shape, on, fresh, has, onPress }: {
+  id: string; group: Group; member: Member; shape: Shape; /** The sticker is on the paper. */ on: boolean; /** Stuck on just now. */ fresh: boolean; has: boolean; onPress: () => void;
 }) {
   const t = useWords();
-  const [leaving, setLeaving] = useState(false); // Collected, but still coming off.
-  const [fresh, setFresh] = useState(false); // Stuck on just now.
-  const slot = useRef<HTMLDivElement>(null);
+  return (
+    <div className="sticker lively">
+      <div id={placeId(id)} className="sticker-place">
+        {on ? (
+          <Frame className={fresh ? "frame-sheet is-stuck" : "frame-sheet"} shape={shape} tint={member.tint} animal={member.animal} feeling="happy">
+            <Photo slot={memberSlot(group, member)} label={t.photo} alt={member.name} />
+          </Frame>
+        ) : <div className={`sticker-gap shape-${shape}`} aria-hidden="true"><AnimalFace animal={member.animal} size={95} feeling="asleep" /></div>}
+      </div>
+      <b>{member.name}</b>
+      <Button look={has ? "outline" : "pink"} aria-label={t.withName(has ? t.remove : t.collect, member.name)} onClick={onPress}>{has ? t.remove : t.collect}</Button>
+    </div>
+  );
+}
+
+/**
+ * A sticker on the backing sheet, with a lifted corner. Pull it off with a finger or the mouse and let go over the album:
+ * it lands on its own place. Over the backing sheet it goes back. A tap peels and places it by itself.
+ */
+export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave, onLand }: {
+  id: string; group: Group; member: Member; shape: Shape; /** Lifts its corner once, to show how it works. */ hint: boolean; /** On its way to the album. */ away: boolean;
+  /** Where the Collect button finds the way to peel each sticker. */ peelers: React.RefObject<Map<string, () => void>>; onLeave: () => void; onLand: () => void;
+}) {
+  const t = useWords();
   const sticker = useRef<HTMLDivElement>(null);
   const flat = useRef<HTMLDivElement>(null);
   const flap = useRef<HTMLDivElement>(null);
   const hold = useRef<Hold>(null);
+  const flight = useRef<Flight>(null);
   const moving = useRef(0);
+  const leaving = useRef(false);
   const corner = cornerOf(shape);
   const rest = fold(corner, folded(corner, REST));
+  const place = () => document.getElementById(placeId(id))!;
 
   // While something moves, only these styles change, so the page is not drawn again for every step.
   function show(from: Point, to: Point) {
@@ -50,60 +78,112 @@ export function Sticker({ group, member, shape, has, last, hint, onToggle }: {
     };
     moving.current = requestAnimationFrame(next);
   }
-  /** In the air, `x` and `y` pixels from its place. `high` 1 is in the hand, 0 is on the paper. */
-  function lift(x: number, y: number, high = 1) {
-    if (sticker.current) sticker.current.style.transform = `translate(${x}px, ${y}px) rotate(${-5 * high}deg) scale(${1 + 0.14 * high})`;
+  function float(at: Point, big: number) {
+    const f = flight.current;
+    if (!f) return;
+    Object.assign(f, { at, big });
+    f.el.style.translate = `${at[0] - f.size / 2}px ${at[1] - f.size / 2}px`;
+    f.el.style.scale = String(big);
   }
-  /** It comes loose: flat again, and it turns its picture to you from the side it was pulled to. */
+  /** It comes loose: flat again, and it turns its picture to you from the side it was pulled to. Its place on the album shows itself. */
   function letGo([x, y]: Point) {
+    const from = sticker.current!;
+    const to = place();
     show(corner, corner);
-    sticker.current?.classList.add("is-loose");
+    const size = to.firstElementChild!.getBoundingClientRect().width - 8; // Inside the dashed line.
+    const el = from.cloneNode(true) as HTMLElement;
+    el.className = `peel is-loose is-flying shape-${shape}`;
+    el.style.width = el.style.height = `${size}px`;
+    document.body.append(el);
+    from.style.opacity = "0";
+    const small = from.offsetWidth / size;
+    flight.current = { el, size, small, at: [0, 0], big: small };
+    float(middle(from), small);
+    void el.offsetWidth; // From here on, changes of size are smooth.
+    to.dataset.target = "";
     const far = Math.hypot(x, y) || 1;
-    if (!stayStill()) flat.current?.animate([{ transform: `perspective(500px) rotate3d(${-y / far}, ${x / far}, 0, -82deg)`, filter: "brightness(1.35)" }, { transform: "perspective(500px) rotate3d(0, 0, 0, 0deg)", filter: "none" }], { duration: 260, easing: "cubic-bezier(0.2, 0.9, 0.3, 1.2)" });
+    if (!stayStill()) el.firstElementChild!.animate([{ transform: `perspective(500px) rotate3d(${-y / far}, ${x / far}, 0, -82deg)`, filter: "brightness(1.35)" }, { transform: "perspective(500px) rotate3d(0, 0, 0, 0deg)", filter: "none" }], { duration: 260, easing: "cubic-bezier(0.2, 0.9, 0.3, 1.2)" });
+    // Bring the place into view when it hides behind the edge or the backing sheet.
+    const box = to.getBoundingClientRect();
+    if (box.top < 8 || box.bottom > from.closest(".backing")!.getBoundingClientRect().top) to.scrollIntoView({ block: "center", behavior: stayStill() ? "auto" : "smooth" });
   }
   /** Like paper in the air, it leans back against the way it moves, and light runs over it. */
   function tilt(x: number, y: number) {
-    if (!flat.current || stayStill()) return;
+    const front = flight.current?.el.firstElementChild as HTMLElement | undefined;
+    if (!front || stayStill()) return;
     const most = (v: number) => Math.max(-28, Math.min(28, v));
-    flat.current.style.transform = `perspective(500px) rotateX(${most(-y)}deg) rotateY(${most(x)}deg)`;
-    flat.current.style.setProperty("--light", `${50 + most(x + y) * 1.6}%`);
+    front.style.transform = `perspective(500px) rotateX(${most(-y)}deg) rotateY(${most(x)}deg)`;
+    front.style.setProperty("--light", `${50 + most(x + y) * 1.6}%`);
+  }
+  function land() {
+    flight.current?.el.remove();
+    flight.current = null;
+    delete place()?.dataset.target;
   }
 
-  useEffect(() => () => { cancelAnimationFrame(moving.current); clearTimeout(hold.current?.still); }, []);
+  useEffect(() => () => {
+    cancelAnimationFrame(moving.current);
+    clearTimeout(hold.current?.still);
+    if (flight.current) land();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   useEffect(() => {
     if (!hint || stayStill()) return;
-    const wait = setTimeout(() => { if (!hold.current) move(1100, (at) => show(corner, folded(corner, REST + 0.24 * Math.sin(at * Math.PI)))); }, 1200);
+    const wait = setTimeout(() => { if (!hold.current && !leaving.current) move(1100, (at) => show(corner, folded(corner, REST + 0.24 * Math.sin(at * Math.PI)))); }, 1200);
     return () => clearTimeout(wait);
     // Once, when the sheet opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hint]);
+  useEffect(() => {
+    const all = peelers.current;
+    all.set(id, collect);
+    return () => { all.delete(id); };
+  });
 
-  function stick() {
-    setLeaving(false);
-    setFresh(true);
-    if (slot.current) celebrate(slot.current, last);
-  }
-  /** Falls onto its place, faster and faster. */
-  function fall(x: number, y: number, high: number, ms = 130) {
-    tilt(0, 0);
-    move(ms, (at) => { const left = 1 - at * at; lift(x * left, y * left, high * left); }, stick);
+  /** Glides over to `goal`, wherever the page scrolls meanwhile, and comes down with a slap. */
+  function glide(goal: () => Element, end: number, then: () => void) {
+    const { at: from, big } = flight.current!;
+    flight.current!.el.classList.add("is-gliding");
+    const to = middle(goal());
+    let was = from;
+    move(Math.min(640, 300 + Math.hypot(to[0] - from[0], to[1] - from[1]) * 0.5), (at) => {
+      const [x, y] = middle(goal());
+      const way = Math.min(1, at / 0.85);
+      const eased = way * way * (3 - 2 * way);
+      const down = Math.max(0, (at - 0.75) / 0.25) ** 2;
+      const now: Point = [from[0] + (x - from[0]) * eased, from[1] + (y - from[1]) * eased];
+      float(now, at < 0.3 ? big + (HAND - big) * (at / 0.3) : HAND + (end - HAND) * down);
+      tilt((now[0] - was[0]) * (1 - down), (now[1] - was[1]) * (1 - down));
+      was = now;
+    }, then);
   }
   /** Saved at once, so leaving the page halfway loses nothing. */
-  function collect() {
-    onToggle();
-    setLeaving(true);
-    const far = (slot.current?.offsetWidth ?? 0) * 0.55;
-    if (stayStill()) return stick();
-    // Off the paper, up towards you, and down with a slap.
-    move(420, (at) => show(corner, folded(corner, REST + 1.1 * at * at * (3 - 2 * at))), () => {
-      lift(-far, -far);
-      letGo([-1, -1]);
-      move(260, (at) => { const left = (1 - at) ** 2; lift(-far * left, -far * left - far * 0.3 * at, 1 + at); }, () => fall(0, -far * 0.3, 2));
+  function putOn() {
+    leaving.current = true;
+    onLeave();
+    glide(() => place().firstElementChild!, 1, () => { land(); onLand(); });
+  }
+  function putBack() {
+    leaving.current = true;
+    glide(() => sticker.current!, flight.current!.small, () => {
+      land();
+      leaving.current = false;
+      if (sticker.current) sticker.current.style.opacity = "";
+      move(160, (at) => show(corner, folded(corner, REST * at)));
     });
+  }
+  function collect() {
+    if (leaving.current || hold.current) return;
+    leaving.current = true;
+    const el = sticker.current!;
+    const row = el.closest(".swipe-row")!;
+    const [box, edge] = [el.getBoundingClientRect(), row.getBoundingClientRect()];
+    if (box.left < edge.left || box.right > edge.right) row.scrollLeft += box.left + box.width / 2 - edge.left - edge.width / 2;
+    move(380, (at) => show(corner, folded(corner, REST + 1.1 * at * at * (3 - 2 * at))), () => { letGo([-1, -1]); putOn(); });
   }
 
   function down(e: React.PointerEvent) {
-    if (leaving || e.button !== 0 || !e.isPrimary) return;
+    if (leaving.current || e.button !== 0 || !e.isPrimary) return;
     e.currentTarget.setPointerCapture(e.pointerId);
     hold.current = { x: e.clientX, y: e.clientY, size: e.currentTarget.getBoundingClientRect().width };
   }
@@ -112,7 +192,7 @@ export function Sticker({ group, member, shape, has, last, hint, onToggle }: {
     if (!h) return;
     const [x, y] = [e.clientX - h.x, e.clientY - h.y];
     if (h.loose) {
-      lift(x, y);
+      float([e.clientX, e.clientY], HAND);
       const was = h.was ?? [x, y];
       tilt((x - was[0]) * 2.4, (y - was[1]) * 2.4);
       h.was = [x, y];
@@ -128,7 +208,7 @@ export function Sticker({ group, member, shape, has, last, hint, onToggle }: {
     if (Math.hypot(h.to[0] - h.from![0], h.to[1] - h.from![1]) > LOOSE) {
       h.loose = true;
       letGo([h.to[0] - h.from![0], h.to[1] - h.from![1]]);
-      lift(x, y);
+      float([e.clientX, e.clientY], HAND);
     } else show(h.from!, h.to);
   }
   function drop(e: React.PointerEvent, stopped = false) {
@@ -137,10 +217,10 @@ export function Sticker({ group, member, shape, has, last, hint, onToggle }: {
     if (!h) return;
     clearTimeout(h.still);
     if (h.loose) {
-      const [x, y] = [e.clientX - h.x, e.clientY - h.y];
-      onToggle();
-      setLeaving(true);
-      fall(x, y, 1, stopped ? 1 : 170);
+      const paper = sticker.current!.closest(".backing")!.getBoundingClientRect();
+      const over = e.clientX > paper.left && e.clientX < paper.right && e.clientY > paper.top && e.clientY < paper.bottom;
+      if (stopped || over) putBack();
+      else putOn();
     } else if (!h.from) {
       if (!stopped) collect();
     } else {
@@ -151,29 +231,20 @@ export function Sticker({ group, member, shape, has, last, hint, onToggle }: {
       move(200, (at) => show(from, [to![0] + (end[0] - to![0]) * at, to![1] + (end[1] - to![1]) * at]), () => { if (!same) move(160, (at) => show(corner, folded(corner, REST * at))); });
     }
   }
+  const hover = (e: React.PointerEvent, over: boolean) => {
+    if (e.pointerType === "mouse" && !hold.current && !leaving.current) move(160, (at) => show(corner, folded(corner, REST + 0.12 * (over ? at : 1 - at))));
+  };
 
-  const on = has && !leaving;
   return (
-    <div className="sticker lively">
-      {on ? (
-        <Frame className={fresh ? "frame-sheet is-stuck" : "frame-sheet"} shape={shape} tint={member.tint} animal={member.animal} feeling="happy">
-          <Photo slot={memberSlot(group, member)} label={t.photo} alt={member.name} />
-        </Frame>
-      ) : (
-        <div ref={slot} className={`sticker-gap shape-${shape}`} aria-hidden="true">
-          <AnimalFace animal={member.animal} size={95} feeling="asleep" />
-          <div ref={sticker} className="peel" onPointerDown={down} onPointerMove={drag} onPointerUp={drop} onPointerCancel={(e) => drop(e, true)}
-            onPointerEnter={(e) => { if (e.pointerType === "mouse" && !hold.current && !leaving) move(160, (at) => show(corner, folded(corner, REST + 0.12 * at))); }}
-            onPointerLeave={(e) => { if (e.pointerType === "mouse" && !hold.current && !leaving) move(160, (at) => show(corner, folded(corner, REST + 0.12 * (1 - at)))); }}>
-            <div ref={flat} className="peel-front" style={{ clipPath: rest.flat, "--tint": member.tint } as React.CSSProperties}><Photo slot={memberSlot(group, member)} label={t.photo} alt="" /></div>
-            <div className="peel-lift"><div ref={flap} className="peel-back" style={rest.flap} /></div>
-            <span className="peel-corner" />
-          </div>
+    <div className={away ? "waiting is-away" : "waiting"}>
+      <div className={`waiting-hole shape-${shape}`}>
+        <div ref={sticker} className="peel" onPointerDown={down} onPointerMove={drag} onPointerUp={drop} onPointerCancel={(e) => drop(e, true)} onPointerEnter={(e) => hover(e, true)} onPointerLeave={(e) => hover(e, false)}>
+          <div ref={flat} className="peel-front" style={{ clipPath: rest.flat, "--tint": member.tint } as React.CSSProperties}><Photo slot={memberSlot(group, member)} label={t.photo} alt="" /></div>
+          <div className="peel-lift"><div ref={flap} className="peel-back" style={rest.flap} /></div>
+          <span className="peel-corner" />
         </div>
-      )}
-      <b>{member.name}</b>
-      <Button look={has ? "outline" : "pink"} aria-label={t.withName(has ? t.remove : t.collect, member.name)}
-        onClick={() => { if (leaving || hold.current) return; if (!has) return collect(); feel("sad"); setFresh(false); onToggle(); }}>{has ? t.remove : t.collect}</Button>
+      </div>
+      <span>{member.name}</span>
     </div>
   );
 }

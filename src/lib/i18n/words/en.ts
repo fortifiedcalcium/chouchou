@@ -55,7 +55,7 @@ export const en = {
 
   myStickers: "My stickers", groupStickers: (group: string) => `${group} stickers`, sheetIsEmpty: "Your sheet is empty.",
   haveStickers: (n: number) => (n === 1 ? "You have 1 sticker." : `You have ${n} stickers.`),
-  peelHint: "Pull a corner to peel off your first one.",
+  peelHint: "Peel off a sticker and put it on your sheet.",
   complete: (group: string) => `${group} is complete!`, moreToFinish: (n: number, group: string) => `${COUNT[n] ?? n} more to finish ${group}!`,
   groupSheet: (group: string) => `${group} sheet`, countOf: (n: number, of: number) => `${n} of ${of}`,
   groupSheetEmpty: (group: string) => `Your ${group} sheet is empty`, wakeMe: "Collect your first member to wake me up.", see: (group: string) => `See ${group}`,

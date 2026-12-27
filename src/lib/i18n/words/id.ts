@@ -52,7 +52,7 @@ export const id: Words = {
 
   myStickers: "Stiker saya", groupStickers: (group) => `Stiker ${group}`, sheetIsEmpty: "Lembarmu masih kosong.",
   haveStickers: (n) => `Kamu punya ${n} stiker.`,
-  peelHint: "Tarik sudutnya untuk mengelupas stiker pertamamu.",
+  peelHint: "Kelupas stiker, lalu tempel di lembarmu.",
   complete: (group) => `${group} sudah lengkap!`, moreToFinish: (n, group) => `${n} lagi untuk melengkapi ${group}!`,
   groupSheet: (group) => `Lembar ${group}`, countOf: (n, of) => `${n} dari ${of}`,
   groupSheetEmpty: (group) => `Lembar ${group} milikmu masih kosong`, wakeMe: "Koleksi member pertamamu untuk membangunkanku.", see: (group) => `Lihat ${group}`,

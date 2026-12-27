@@ -51,7 +51,7 @@ export const fil: Words = {
 
   myStickers: "Aking mga sticker", groupStickers: (group) => `Mga sticker ng ${group}`, sheetIsEmpty: "Wala pang laman ang sheet mo.",
   haveStickers: (n) => `Mayroon kang ${n} sticker.`,
-  peelHint: "Hilahin ang sulok para matanggal ang una mong sticker.",
+  peelHint: "Tanggalin ang sticker at idikit sa sheet mo.",
   complete: (group) => `Kumpleto na ang ${group}!`, moreToFinish: (n, group) => `${n} pa para makumpleto ang ${group}!`,
   groupSheet: (group) => `Sheet ng ${group}`, countOf: (n, of) => `${n} sa ${of}`,
   groupSheetEmpty: (group) => `Wala pang laman ang sheet mo ng ${group}`, wakeMe: "Kolektahin ang una mong member para magising ako.", see: (group) => `Tingnan ang ${group}`,
