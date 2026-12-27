@@ -1,0 +1,25 @@
+# Posts the New Year greeting to Facebook and Instagram at midnight in the Philippines, January 1, 2027. See ad/post-poster.mjs.
+# Started by hand before that day, it only checks that all is ready. Remove this file once the greeting is up.
+name: New Year post
+on:
+  schedule:
+    # From six hours before (midnight there is 16:00 here), many times, because GitHub skips a lot of them. The first one waits, the rest skip what is up.
+    - cron: "8,23,38,53 10-23 31 12 *"
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: new-year-post
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 358
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci --ignore-scripts
+      - run: npm install --no-save --ignore-scripts playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: node ad/post-poster.mjs new-year
+        env:
+          META_TOKEN: ${{ secrets.META_TOKEN }}

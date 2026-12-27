@@ -2,10 +2,12 @@
 //   node ad/post-poster.mjs xonara --try   makes the picture and shows the captions, posts nothing
 //   node ad/post-poster.mjs xonara         posts "say hello" to that group. Safe to run again: it skips a place where it is up already.
 //   node ad/post-poster.mjs contributors   posts the one that asks for contributors
+//   node ad/post-poster.mjs new-year       waits for midnight in the Philippines, then posts the New Year greeting (.github/workflows/new-year.yml)
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
+import { setTimeout } from "node:timers/promises";
 import { groups } from "../src/lib/data.ts";
 import { connect, toFacebook, toInstagram } from "./meta.mjs";
 
@@ -27,6 +29,14 @@ function plan() {
       alt: "Poster: contributors wanted. How to join: open mychouchou.pages.dev/apply, sign in with Google, fill in the short form and check your email. For fans who are 18 or older.",
     };
   }
+  if (what === "new-year") {
+    const first = "Happy New Year from all of us at Chouchou! 🎉";
+    const caption = `${first}\n\nThank you for spending the last days of 2026 with us. Here's to more stickers, more birthdays and more time with your favorites in 2027. 💖\n\nWho will be your first sticker of the year?\n\nmychouchou.pages.dev\n\n#HappyNewYear #NewYear2027 #GirlGroups #BoyGroups #Chouchou`;
+    return {
+      script: ["ad/new-year-poster.mjs"], file: "new-year-2027", first, facebook: caption, instagram: caption, at: Date.parse("2027-01-01T00:00:00+08:00"),
+      alt: "New Year poster in bright color tiles: Happy 2027 New Year, with a smiling star, a bear, a chick, a bunny and a cat",
+    };
+  }
   const group = groups.find((g) => g.slug === what);
   if (!group) throw new Error("There is no such poster.");
   const names = group.members.map((m) => m.name);
@@ -41,7 +51,7 @@ function plan() {
     alt: `Poster: say hello to ${group.name}, with ${names.join(", ")}`,
   };
 }
-const { script, file: name, first, facebook, instagram, alt } = plan();
+const { script, file: name, first, facebook, instagram, alt, at } = plan();
 
 const file = new URL(`ad/${name}.png`, root);
 const made = spawnSync(process.execPath, script, { cwd: root, stdio: "inherit", timeout: 180_000, env: { ...process.env, META_TOKEN: "" } });
@@ -57,7 +67,13 @@ await browser.close();
 if (process.argv[3] === "--try") {
   await writeFile(new URL(file.href.replace(/\.png$/, ".jpg")), picture);
   console.log(`--- Facebook\n${facebook}\n\n--- Instagram\n${instagram}\n\nPicture: ${Math.round(picture.length / 1024)} KB`);
+} else if (at && Date.now() > at + 86_400_000) {
+  console.log("Its day has passed. Nothing was posted.");
+} else if (at && at - Date.now() > 6 * 3_600_000) {
+  await connect(); // Shows that the key works.
+  console.log(`Ready, but it is too early: it goes up at ${new Date(at).toISOString()}. Nothing was posted.`);
 } else {
+  if (at > Date.now()) { console.log(`Waiting ${Math.ceil((at - Date.now()) / 60_000)} minutes.`); await setTimeout(at - Date.now()); }
   const { page: to, ...posts } = await connect();
   const blob = new Blob([picture], { type: "image/jpeg" });
   for (const [where, up, send] of [["Facebook", posts.facebook, () => toFacebook(to, blob, facebook, alt)], ["Instagram", posts.instagram, () => toInstagram(to, blob, instagram, alt)]]) {
