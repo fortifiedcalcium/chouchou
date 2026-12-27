@@ -69,6 +69,7 @@ test("the footer stays short", () => {
   const footer = read("src/components/footer.tsx");
   const links = [...footer.matchAll(/, "(\/[a-z]+)"\]/g)].map((m) => m[1]);
   assert.deepEqual(links, ["/about", "/fan", "/team", "/apply", "/contact", "/privacy", "/terms"], "The owner asked for a short footer");
+  assert.match(footer, /ourAccounts\.map/, "Our own accounts are in the footer");
   assert.match(footer, /t\.fanMade/, "The note that the site is fan-made stays");
 });
 

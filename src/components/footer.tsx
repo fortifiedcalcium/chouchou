@@ -1,7 +1,9 @@
 "use client";
 
+import { ourAccounts } from "@/lib/our-accounts";
 import { useAccount } from "@/lib/saved";
 import { Link, useWords } from "./lang";
+import { Icon } from "./ui";
 
 // Kept short on purpose (owner's wish): only what the menu, the Groups page and the globe button do not already have.
 export function Footer() {
@@ -19,6 +21,7 @@ export function Footer() {
           <ul>{links.map(([name, href]) => <li key={href}><Link href={href}>{name}</Link></li>)}</ul>
         </nav>
         <div className="footer-end">
+          <ul className="footer-social">{ourAccounts.map(({ site, icon, link }) => <li key={site}><a href={link} rel="me" className="social-link"><Icon name={icon} size={22} stroke={2.4} /><span>{site}</span></a></li>)}</ul>
           <p>{t.fanMade}</p>
           <span role="img" aria-label="Anthracite" className="footer-anthracite" />
         </div>

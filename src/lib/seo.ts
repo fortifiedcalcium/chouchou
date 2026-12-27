@@ -1,6 +1,7 @@
 import { everyone, groups, groupSlot, memberHref, memberSlot, type Group, type Member } from "./data";
 import { inLang, type Lang } from "./i18n/lang";
 import type { Words } from "./i18n/words/en";
+import { ourAccounts } from "./our-accounts";
 import { photoNow } from "./photo-rules";
 import { socialRows } from "./social";
 
@@ -28,7 +29,7 @@ const trail = (lang: Lang, steps: [name: string, path: string][]) => ({
 });
 const graph = (...items: object[]) => ({ "@context": "https://schema.org", "@graph": items });
 
-export const siteLabels = (lang: Lang) => graph({ "@type": "WebSite", name: "Chouchou", url: at(lang, "/"), inLanguage: lang });
+export const siteLabels = (lang: Lang) => graph({ "@type": "WebSite", name: "Chouchou", url: at(lang, "/"), inLanguage: lang, publisher: { "@type": "Organization", name: "Chouchou", url: at("en", "/"), sameAs: ourAccounts.map((a) => a.link) } });
 
 export const groupLabels = (lang: Lang, t: Words, g: Group) => graph(
   {

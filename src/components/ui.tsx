@@ -16,6 +16,7 @@ const paths = {
   globe: <><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18" /></>,
   close: <path d="M6 6l12 12M18 6L6 18" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  facebook: <path d="M18 2.500h-3a5 5 0 0 0-5 5V10H7v4h3v7.500h4V14h3l1-4h-4V7.500a1 1 0 0 1 1-1h3z" />,
   instagram: <><rect x="3" y="3" width="18" height="18" rx="5.5" /><circle cx="12" cy="12" r="4" /><path d="M17 7h.01" /></>,
   tiktok: <path d="M13 3v12.5a4 4 0 1 1-4-4M13 3c.4 3 2.6 5 6 5.2" />,
   youtube: <><rect x="2" y="5" width="20" height="14" rx="4.5" /><path d="M10.5 9.5v5l4-2.5z" fill="currentColor" /></>,
