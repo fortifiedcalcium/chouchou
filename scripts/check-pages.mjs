@@ -1,9 +1,11 @@
 // Runs after the site is built. Reads every finished page and stops the publish if a link, picture or title is missing.
 import { access, readFile, readdir } from "node:fs/promises";
+import { join, relative } from "node:path";
 import { build } from "esbuild";
 
 const APP = ".next/server/app/";
-const files = (await readdir(APP, { recursive: true })).filter((f) => f.endsWith(".html") && !f.startsWith("_"));
+// Only files: Google's proof of ownership is an address that ends in .html, and its folder does too.
+const files = (await readdir(APP, { recursive: true, withFileTypes: true })).filter((f) => f.isFile()).map((f) => relative(APP, join(f.parentPath, f.name))).filter((f) => f.endsWith(".html") && !f.startsWith("_"));
 const pages = new Map(await Promise.all(files.map(async (f) => [`/${f.slice(0, -5)}`.replace(/^\/index$/, "/"), await readFile(APP + f, "utf8")])));
 const problems = [];
 const titles = new Map();
