@@ -211,8 +211,8 @@ button { font-family: inherit; cursor: pointer; }
 .footer-links a { display: inline-block; padding: 8px 0; font-weight: 600; text-decoration: none; }
 .footer-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .footer-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 15px; color: var(--muted); }
-.footer-social { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 20px; color: var(--text); }
-.footer-social a span { font-weight: 600; text-decoration: none; } .footer-social a:hover span { text-decoration: underline; text-underline-offset: 4px; }
+.footer-social { display: flex; gap: 4px; margin-left: -9px; color: var(--text); } .footer-social a { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; } .footer-social a:hover { background: var(--quiet); }
+@media (max-width: 899px) { .footer-social { margin-left: 0; } }
 .footer-anthracite { width: 132px; aspect-ratio: 920 / 118; background: var(--green); mask: url("/anthracite.svg") center / contain no-repeat; }
 
 /* Mascot bubble */

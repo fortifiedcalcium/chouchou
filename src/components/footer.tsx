@@ -21,7 +21,7 @@ export function Footer() {
           <ul>{links.map(([name, href]) => <li key={href}><Link href={href}>{name}</Link></li>)}</ul>
         </nav>
         <div className="footer-end">
-          <ul className="footer-social">{ourAccounts.map(({ site, icon, link }) => <li key={site}><a href={link} rel="me" className="social-link"><Icon name={icon} size={22} stroke={2.4} /><span>{site}</span></a></li>)}</ul>
+          <ul className="footer-social">{ourAccounts.map(({ site, icon, link }) => <li key={site}><a href={link} rel="me" aria-label={site} title={site}><Icon name={icon} size={26} stroke={2.2} /></a></li>)}</ul>
           <p>{t.fanMade}</p>
           <span role="img" aria-label="Anthracite" className="footer-anthracite" />
         </div>
