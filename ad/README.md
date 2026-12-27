@@ -35,6 +35,8 @@ To post a film on Facebook and Instagram (2026-12-27): add its caption to `ad/po
 
 `node ad/new-group-poster.mjs enhypen` makes `ad/new-group-enhypen.png`, which says a group is new on Chouchou. It works for any group on the live site, so publish the group first. `--photo` works the same way as for birthdays. `node ad/post-poster.mjs enhypen --try` shows its captions (`contributors` for the poster below); the job Poster post on GitHub posts it to Facebook and Instagram, only when the owner asks.
 
+`node ad/new-year-poster.mjs` makes `ad/new-year-2027.png`, the New Year greeting, in a second style (2026-12-27): sheets of cut paper stacked like a small stage. Add `--story` for a tall one. The star, the animals and the colors are the site's, drawn again as paper; the logo is the real one.
+
 `node ad/follow-poster.mjs` makes `ad/follow-us.png`, the poster that says Chouchou is on Facebook and Instagram.
 
 `node ad/facebook-cover.mjs` makes `ad/facebook-cover.png`, the cover photo of the Facebook Page.
