@@ -80,11 +80,11 @@ button { font-family: inherit; cursor: pointer; }
 [data-season="christmas"] .for-christmas, [data-season="new-year"] .for-new-year { display: inline; }
 [data-season] .page { isolation: isolate; }
 [data-season] .falling { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
-.falling svg { position: absolute; } .falling .for-christmas { fill: none; stroke: var(--snow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .falling .for-new-year { opacity: 0.55; }
+.falling svg { position: absolute; } .falling path.for-christmas { fill: none; stroke: var(--snow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .falling path.for-new-year, .falling rect.for-new-year { opacity: 0.8; } [data-theme="dark"] .falling .for-new-year { opacity: 0.6; } @media (max-width: 899px) { [data-season] .falling svg:nth-child(n + 28) { display: none; } }
 [data-season] .garland { display: block; position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; }
 .wire { fill: none; stroke: var(--green); stroke-width: 3; } .cap { fill: var(--green); }
 [data-season] .site-header { margin-top: 24px; }
-[data-season] .wish { display: block; width: fit-content; margin: 0 0 16px; padding: 8px 20px; border-radius: 999px; background: var(--bubble); color: var(--bubble-ink); font-size: 18px; font-weight: 700; text-align: center; }
+[data-season] .wish { display: block; width: fit-content; margin: 0 0 20px; padding: 12px 20px; border-radius: 28px; background: var(--bubble); color: var(--bubble-ink); font: 400 22px/1.2 var(--display); text-align: center; text-wrap: balance; }
 
 /* Living things. Everything that moves by itself is here, and only for people who have not asked for less motion. */
 .mascot, .animal, .star { flex: none; overflow: visible; }
@@ -873,7 +873,7 @@ button.mile-card:active { translate: 0 4px; box-shadow: none; }
   .hero { display: flex; flex-direction: column; align-items: center; }
   .hero h1 { position: static; width: 100%; max-width: 720px; height: auto; overflow: visible; clip-path: none; }
   .hero img { display: block; width: 100%; height: auto; }
-  [data-season] .hero > .wish { margin: 0 0 20px; }
+  [data-season] .hero > .wish { margin: 0 0 24px; padding: 16px 32px; border-radius: 40px; font-size: 40px; }
   .hero > p { display: block; margin: 20px 0 24px; font-size: 22px; text-align: center; }
   .hero > .row { display: flex; justify-content: center; gap: 16px; }
   .home .site-search { max-width: 440px; margin: 32px auto 0; }
