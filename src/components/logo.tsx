@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { celebrate, stayStill } from "@/lib/feel";
 
 const STILL = "(prefers-reduced-motion: reduce)";
@@ -29,3 +29,29 @@ export const PhoneLogo = () => (
     <img src="/logo-small-moving.svg" alt="" />
   </picture>
 );
+
+/** The logo on the loading screen, where the star hops over the letters. It is made by `npm run logo`. */
+export const LoadingLogo = () => (
+  <picture className="loading-logo">
+    <source media={STILL} srcSet="/logo-small.svg" />
+    <img src="/logo-loading.svg" alt="" width={635} height={278} />
+  </picture>
+);
+
+/** Gets the loading logo once the page is complete, or at once when something is already waiting. True when it is there: until then the star shows alone. */
+export function useLoadingLogo(now: boolean) {
+  const [here, setHere] = useState(false);
+  const kept = useRef<HTMLImageElement>(null); // Held, so the browser does not let go of it.
+  useEffect(() => {
+    const get = () => {
+      if (kept.current) return;
+      const img = new Image();
+      kept.current = img;
+      img.onload = () => setHere(true);
+      img.src = stayStill() ? "/logo-small.svg" : "/logo-loading.svg";
+    };
+    if (now || document.readyState === "complete") get(); else window.addEventListener("load", get, { once: true });
+    return () => window.removeEventListener("load", get);
+  }, [now]);
+  return here;
+}
