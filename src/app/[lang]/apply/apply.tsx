@@ -35,9 +35,12 @@ export function Apply() {
   const [problem, setProblem] = useState("");
   const email = me?.user?.email;
 
-  // A group page leads here with its group picked, also for someone who has groups already.
-  const picked = () => new URLSearchParams(window.location.search).get("group");
-  const add = (w: Wish) => cleanWish({ ...w, groups: [...w.groups, picked()] }) ?? w;
+  // A group page leads here with its group picked, and signing in comes back with every pick: ?group=bts,twice.
+  const picked = () => {
+    const asked = new URLSearchParams(window.location.search).get("group")?.split(",") ?? [];
+    return groups.map((g) => g.slug).filter((slug) => asked.includes(slug));
+  };
+  const add = (w: Wish) => cleanWish({ ...w, groups: [...w.groups, ...picked()] }) ?? w;
   useEffect(() => { setWish(add); }, []);
   function keep(a: Partial<Answer>, first = false) {
     if (a.application !== undefined) setSent(a.application);
@@ -91,7 +94,7 @@ export function Apply() {
         <>
           <GroupPicks wish={wish} setWish={setWish} />
           <p>{me.login ? t.applySignIn : t.signInNotReady}</p>
-          {me.login && <Button look="pink" disabled={busy} onClick={() => run(() => signIn(inLang(lang, `/apply${wish.groups.length === 1 ? `?group=${wish.groups[0]}` : ""}`)))}>{wish.groups.length === 1 ? t.keeperGo(names(wish.groups)) : t.signInGoogle}</Button>}
+          {me.login && <Button look="pink" disabled={busy} onClick={() => run(() => signIn(inLang(lang, `/apply${wish.groups.length ? `?group=${wish.groups.join()}` : ""}`)))}>{wish.groups.length === 1 ? t.keeperGo(names(wish.groups)) : t.signInGoogle}</Button>}
         </>
       )}
       {me?.team && <ButtonLink look="pink" href="/team">{t.tools[me.team]}</ButtonLink>}

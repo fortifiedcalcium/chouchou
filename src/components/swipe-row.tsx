@@ -6,7 +6,8 @@ import { Button, Icon } from "./ui";
 
 /**
  * One line of buttons or cards, the same for any number of them. What does not fit is reached by swiping, or with
- * arrows where there is a mouse. `current` is whose turn it is: the item with aria-current is brought to the middle.
+ * arrows where there is a mouse. Without a label the row itself is no stop for the keyboard, only what is in it.
+ * `current` is whose turn it is: the item with aria-current is brought to the middle.
  */
 export function SwipeRow({ className, label, current, children }: { className: string; label?: string; current?: string; children: React.ReactNode }) {
   const row = useRef<HTMLDivElement>(null);
@@ -38,7 +39,7 @@ export function SwipeRow({ className, label, current, children }: { className: s
   );
   return (
     <div className={`swipe ${className}`} data-before={more.before || undefined} data-after={more.after || undefined}>
-      <div ref={row} role={label ? "navigation" : undefined} aria-label={label} className="swipe-row">{children}</div>
+      <div ref={row} role={label ? "navigation" : undefined} aria-label={label} tabIndex={label ? undefined : -1} className="swipe-row">{children}</div>
       {more.before && arrow(-1)}
       {more.after && arrow(1)}
     </div>

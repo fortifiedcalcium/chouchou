@@ -439,16 +439,15 @@ button { font-family: inherit; cursor: pointer; }
 .sticker-gap { width: 112px; height: 112px; margin: 11px; border: 4px dashed var(--dash); display: flex; align-items: center; justify-content: center; }
 .sticker-place { position: relative; } .sticker-place[data-target] .sticker-gap { border-color: var(--pink); background: var(--quiet); box-shadow: 0 0 0 6px var(--quiet); }
 .sticker-gap > svg { width: 56px; height: 56px; opacity: 0.35; filter: grayscale(1); }
-/* A sticker that waits to be peeled off. src/lib/peel.ts draws the fold. It lies on the backing sheet, which moves sideways under a finger; any other pull peels. */
+/* A sticker that waits to be peeled off. src/lib/peel.ts draws the fold. It lies on the backing sheet, which moves sideways under a finger. A swipe over it scrolls the page; the lifted corner, or a finger that holds on for a moment, peels. */
 /* The backing sheet stays at the bottom of the screen while the album is in view, so every place can be reached. */
 .backing { position: sticky; bottom: calc(88px + env(safe-area-inset-bottom)); z-index: 4; margin-top: 16px; border-radius: 28px; background: var(--peel-back); color: var(--photo-ink); box-shadow: inset 0 0 0 3px #ffffff, 0 6px 20px var(--peel-shadow); }
-.backing .swipe { margin: 0; } .backing .swipe-row { gap: 0; padding: 14px 10px 10px; border-radius: inherit; } .backing-row .swipe-row > :first-child { margin-left: auto; } .backing-row .swipe-row > :last-child { margin-right: auto; }
+.backing .swipe { margin: 0; } .backing .swipe-row { overflow-y: hidden; gap: 0; padding: 14px 10px 10px; border-radius: inherit; } .backing-row .swipe-row > :first-child { margin-left: auto; } .backing-row .swipe-row > :last-child { margin-right: auto; }
 .waiting { --size: 76px; width: calc(var(--size) + 16px); display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; white-space: nowrap; }
 .waiting-hole { position: relative; width: var(--size); height: var(--size); box-shadow: inset 0 0 0 1.5px var(--peel-fold), inset 0 2px 4px var(--peel-shadow); }
 .waiting.is-away { width: 0; opacity: 0; }
-@media (max-height: 560px) { .backing { position: static; } }
 .sticker .btn { scroll-margin-bottom: 240px; } .sticker-place { scroll-margin-bottom: 180px; }
-.peel { position: absolute; inset: 0; cursor: grab; touch-action: pan-x; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 2px 3px var(--peel-shadow)); }
+.peel { position: absolute; inset: 0; cursor: grab; touch-action: pan-x pan-y; -webkit-touch-callout: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; filter: drop-shadow(0 2px 3px var(--peel-shadow)); }
 .peel:active { cursor: grabbing; }
 .peel-front, .peel-lift, .peel-back { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
 .peel-front { overflow: hidden; border: 4px solid #ffffff; background: var(--tint); color: var(--photo-ink); display: flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 600; }
@@ -460,7 +459,7 @@ button { font-family: inherit; cursor: pointer; }
 .peel-front::after { content: ""; position: absolute; inset: 0; opacity: 0; background: linear-gradient(115deg, transparent 38%, #ffffff8c 48%, #ffffff33 54%, transparent 62%) var(--light, 50%) 0 / 300% 100%; }
 .is-loose .peel-front::after { opacity: 1; }
 .is-stuck::before { content: ""; position: absolute; inset: -11px; border: 4px solid var(--ring); border-radius: inherit; opacity: 0; pointer-events: none; }
-.peel-corner { position: absolute; right: 0; bottom: 0; width: 46%; height: 46%; touch-action: none; }
+.peel-corner { position: absolute; right: 0; bottom: 0; width: 50%; height: 50%; touch-action: none; }
 .peel:not(.is-flying) { border-radius: inherit; }
 .peel.is-flying { position: fixed; inset: 0 auto auto 0; z-index: 19; pointer-events: none; filter: drop-shadow(0 12px 12px var(--peel-shadow)); }
 .sheet-empty { margin-top: 24px; border: 4px dashed var(--dash-soft); border-radius: 32px; padding: 20px 20px 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; }
@@ -993,3 +992,6 @@ button.mile-card:active { translate: 0 4px; box-shadow: none; }
   .btn, .pop, .bar div { transition: none; }
 }
 @media (min-width: 1184px) { .groups-grid { --columns: 4; } }
+/* Low screens, also a phone on its side: a slim backing sheet, so some of the album shows above it. */
+@media (max-height: 620px) { .backing .swipe-row { padding: 8px 10px; } .waiting { --size: 56px; width: 70px; } .waiting > span { display: none; } }
+@media (max-width: 350px) { .footer-links:lang(ja) ul { grid-template-columns: repeat(2, auto); } }

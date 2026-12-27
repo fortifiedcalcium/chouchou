@@ -10,10 +10,14 @@ import { stayStill } from "@/lib/feel";
 import { cornerOf, fold, folded, grab, LOOSE, REST, type Point } from "@/lib/peel";
 
 type Shape = "circle" | "square" | "egg" | "dome";
-type Hold = { x: number; y: number; size: number; from?: Point; start?: Point; to?: Point; loose?: boolean; /** Where the finger was a moment ago, for the tilt. */ was?: Point; still?: number };
+type Hold = { x: number; y: number; size: number; from?: Point; start?: Point; to?: Point; loose?: boolean; /** A finger that may peel. Until then its swipe scrolls the page. */ held: boolean; since: number; wait?: number; /** Where the finger was a moment ago, for the tilt. */ was?: Point; still?: number };
 /** A sticker in the air: a copy above the whole page, as big as its place, so it can leave the backing sheet. */
 type Flight = { el: HTMLElement; size: number; /** How much smaller it was on the backing sheet. */ small: number; at: Point; big: number };
 
+/** A finger holds a sticker this long to peel it, unless it takes the lifted corner. */
+const HOLD = 160;
+/** Quicker than this is someone scrolling, not peeling. */
+const FLICK = 260;
 /** In the hand a sticker is a little bigger than its place. */
 const HAND = 1.12;
 const placeId = (id: string) => `place-${id}`;
@@ -40,7 +44,8 @@ export function Place({ id, group, member, shape, on, fresh, has, onPress }: {
 }
 
 /**
- * A sticker on the backing sheet, with a lifted corner. Pull it off with a finger or the mouse and let go over the album:
+ * A sticker on the backing sheet, with a lifted corner. Pull it off with the mouse, or with a finger by the corner or
+ * after holding it a moment, and let go over the album:
  * it lands on its own place. Over the backing sheet it goes back. A tap peels and places it by itself.
  */
 export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave, onLand }: {
@@ -103,9 +108,12 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
     to.dataset.target = "";
     const far = Math.hypot(x, y) || 1;
     if (!stayStill()) el.firstElementChild!.animate([{ transform: `perspective(500px) rotate3d(${-y / far}, ${x / far}, 0, -82deg)`, filter: "brightness(1.35)" }, { transform: "perspective(500px) rotate3d(0, 0, 0, 0deg)", filter: "none" }], { duration: 260, easing: "cubic-bezier(0.2, 0.9, 0.3, 1.2)" });
-    // Bring the place into view when it hides behind the edge or the backing sheet.
+  }
+  /** Brings the place into view when it hides behind the edge or the backing sheet. */
+  function reveal() {
+    const to = place();
     const box = to.getBoundingClientRect();
-    if (box.top < 8 || box.bottom > from.closest(".backing")!.getBoundingClientRect().top) to.scrollIntoView({ block: "center", behavior: stayStill() ? "auto" : "smooth" });
+    if (box.top < 8 || box.bottom > sticker.current!.closest(".backing")!.getBoundingClientRect().top) to.scrollIntoView({ block: "center", behavior: stayStill() ? "auto" : "smooth" });
   }
   /** Like paper in the air, it leans back against the way it moves, and light runs over it. */
   function tilt(x: number, y: number) {
@@ -124,6 +132,7 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
   useEffect(() => () => {
     cancelAnimationFrame(moving.current);
     clearTimeout(hold.current?.still);
+    clearTimeout(hold.current?.wait);
     if (flight.current) land();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -134,6 +143,13 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
     // Once, when the sheet opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hint]);
+  // Once a finger holds the sticker, the page keeps still under it. React cannot stop a scroll, so this listens by itself.
+  useEffect(() => {
+    const el = sticker.current!;
+    const still = (e: TouchEvent) => { if (hold.current?.held && e.cancelable) e.preventDefault(); };
+    el.addEventListener("touchmove", still, { passive: false });
+    return () => el.removeEventListener("touchmove", still);
+  }, []);
   useEffect(() => {
     const all = peelers.current;
     all.set(id, collect);
@@ -160,6 +176,7 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
   /** Saved at once, so leaving the page halfway loses nothing. */
   function putOn() {
     leaving.current = true;
+    reveal();
     onLeave();
     glide(() => place().firstElementChild!, 1, () => { land(); onLand(); });
   }
@@ -185,7 +202,10 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
   function down(e: React.PointerEvent) {
     if (leaving.current || e.button !== 0 || !e.isPrimary) return;
     e.currentTarget.setPointerCapture(e.pointerId);
-    hold.current = { x: e.clientX, y: e.clientY, size: e.currentTarget.getBoundingClientRect().width };
+    const mouse = e.pointerType === "mouse";
+    const h: Hold = { x: e.clientX, y: e.clientY, size: e.currentTarget.getBoundingClientRect().width, held: mouse || (e.target as Element).classList.contains("peel-corner"), since: mouse ? -Infinity : e.timeStamp };
+    if (!h.held) h.wait = window.setTimeout(() => { h.held = true; move(140, (at) => show(corner, folded(corner, REST + 0.14 * at))); }, HOLD);
+    hold.current = h;
   }
   function drag(e: React.PointerEvent) {
     const h = hold.current;
@@ -200,13 +220,17 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
       h.still = window.setTimeout(() => tilt(0, 0), 90);
       return;
     }
-    if (!h.from && Math.hypot(x, y) < 6) return;
+    // A finger that moves off before the hold is over is scrolling, however slowly.
+    if (!h.held && Math.hypot(x, y) > 8) clearTimeout(h.wait);
+    if (!h.held || (!h.from && Math.hypot(x, y) < 6)) return;
     cancelAnimationFrame(moving.current);
     const pull: Point = [x / h.size, y / h.size];
     if (!h.from) Object.assign(h, grab(shape, pull));
     h.to = [h.start![0] + pull[0], h.start![1] + pull[1]];
     if (Math.hypot(h.to[0] - h.from![0], h.to[1] - h.from![1]) > LOOSE) {
       h.loose = true;
+      // Not at once: a quick flick only scrolls, and the page must not jump for it.
+      h.wait = window.setTimeout(reveal, Math.max(0, h.since + FLICK - e.timeStamp));
       letGo([h.to[0] - h.from![0], h.to[1] - h.from![1]]);
       float([e.clientX, e.clientY], HAND);
     } else show(h.from!, h.to);
@@ -216,13 +240,15 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
     hold.current = null;
     if (!h) return;
     clearTimeout(h.still);
+    clearTimeout(h.wait);
     if (h.loose) {
       const paper = sticker.current!.closest(".backing")!.getBoundingClientRect();
       const over = e.clientX > paper.left && e.clientX < paper.right && e.clientY > paper.top && e.clientY < paper.bottom;
-      if (stopped || over) putBack();
+      if (stopped || over || e.timeStamp - h.since < FLICK) putBack();
       else putOn();
     } else if (!h.from) {
-      if (!stopped) collect();
+      if (!stopped && Math.hypot(e.clientX - h.x, e.clientY - h.y) < 10) collect();
+      else if (h.held) move(160, (at) => show(corner, folded(corner, REST + 0.14 * (1 - at))));
     } else {
       // Not far enough: it folds back, and the corner stands up again.
       const { from, to } = h;
@@ -238,7 +264,7 @@ export function Waiting({ id, group, member, shape, hint, away, peelers, onLeave
   return (
     <div className={away ? "waiting is-away" : "waiting"}>
       <div className={`waiting-hole shape-${shape}`}>
-        <div ref={sticker} className="peel" onPointerDown={down} onPointerMove={drag} onPointerUp={drop} onPointerCancel={(e) => drop(e, true)} onPointerEnter={(e) => hover(e, true)} onPointerLeave={(e) => hover(e, false)}>
+        <div ref={sticker} className="peel" onContextMenu={(e) => e.preventDefault()} onPointerDown={down} onPointerMove={drag} onPointerUp={drop} onPointerCancel={(e) => drop(e, true)} onPointerEnter={(e) => hover(e, true)} onPointerLeave={(e) => hover(e, false)}>
           <div ref={flat} className="peel-front" style={{ clipPath: rest.flat, "--tint": member.tint } as React.CSSProperties}><Photo slot={memberSlot(group, member)} label={t.photo} alt="" /></div>
           <div className="peel-lift"><div ref={flap} className="peel-back" style={rest.flap} /></div>
           <span className="peel-corner" />
