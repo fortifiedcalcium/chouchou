@@ -50,6 +50,7 @@ export const ja: Words = {
 
   myStickers: "マイシール", groupStickers: (group) => `${group}のシール`, sheetIsEmpty: "シール帳は空っぽです。",
   haveStickers: (n) => `シールが${n}枚あります。`,
+  peelHint: "角を引っぱって、最初の1枚をはがそう。",
   complete: (group) => `${group}コンプリート!`, moreToFinish: (n, group) => `${group}コンプリートまであと${n}枚!`,
   groupSheet: (group) => `${group}のシール帳`, countOf: (n, of) => `${n}/${of}`,
   groupSheetEmpty: (group) => `${group}のシール帳は空っぽです`, wakeMe: "最初のメンバーを集めて、起こしてね。", see: (group) => `${group}を見る`,

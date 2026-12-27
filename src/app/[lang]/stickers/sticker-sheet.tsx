@@ -1,16 +1,13 @@
 "use client";
 
-import { useState } from "react";
-import { AnimalFace } from "@/components/art";
 import { useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
-import { Frame, Photo } from "@/components/photo";
 import { GroupTabs } from "@/components/group-tabs";
-import { Bar, Bubble, Button, ButtonLink, Icon } from "@/components/ui";
-import { memberId, memberSlot, type Group } from "@/lib/data";
-import { celebrate, feel } from "@/lib/feel";
+import { Bar, Bubble, ButtonLink, Icon } from "@/components/ui";
+import { memberId, type Group } from "@/lib/data";
 import { groupsIn } from "@/lib/i18n/names";
 import { toggle, useSaved } from "@/lib/saved";
+import { Sticker } from "./sticker";
 
 // Three in a row for 5, 6 or 9 members and four for 4, 7 or 8, so nobody ends up alone on the last line.
 const shapes = ["circle", "square", "egg", "dome"] as const;
@@ -20,7 +17,6 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
   const t = useWords();
   const groups = groupsIn(useLang());
   const { stickers, follows } = useSaved();
-  const [fresh, setFresh] = useState<string>(); // The sticker just collected here. It lands on the sheet.
   const group = chosen ?? groups.find((g) => stickers.at(-1)?.startsWith(`${g.slug}/`)) ?? groups[0];
   const { members } = group;
   const count = members.filter((m) => stickers.includes(memberId(group, m))).length;
@@ -35,7 +31,7 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
         <div aria-live="polite">
           <Bubble>
             <div className="say-main">{count === 0 ? t.sheetIsEmpty : t.haveStickers(count)}</div>
-            <div className="say-sub">{left === 0 ? t.complete(group.name) : t.moreToFinish(left, group.name)}</div>
+            <div className="say-sub">{count === 0 ? t.peelHint : left === 0 ? t.complete(group.name) : t.moreToFinish(left, group.name)}</div>
           </Bubble>
         </div>
       </div>
@@ -49,20 +45,7 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
           {members.map((m, i) => {
             const id = memberId(group, m);
             const has = stickers.includes(id);
-            const shape = shapes[i % 4];
-            return (
-              <div key={id} className="sticker lively">
-                {has ? (
-                  <Frame className={id === fresh ? "frame-sheet is-landing" : "frame-sheet"} shape={shape} tint={m.tint} animal={m.animal} feeling="happy">
-                    <Photo slot={memberSlot(group, m)} label={t.photo} alt={m.name} />
-                  </Frame>
-                ) : (
-                  <div className={`sticker-gap shape-${shape}`}><AnimalFace animal={m.animal} size={95} feeling="asleep" /></div>
-                )}
-                <b>{m.name}</b>
-                <Button look={has ? "outline" : "pink"} aria-label={t.withName(has ? t.remove : t.collect, m.name)} onClick={(e) => { if (has) feel("sad"); else celebrate(e.currentTarget, left === 1); setFresh(id); toggle("stickers", id); }}>{has ? t.remove : t.collect}</Button>
-              </div>
-            );
+            return <Sticker key={id} group={group} member={m} shape={shapes[i % 4]} has={has} last={left === 1} hint={i === 0 && count === 0} onToggle={() => toggle("stickers", id)} />;
           })}
         </div>
       </section>

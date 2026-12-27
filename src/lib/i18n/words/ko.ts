@@ -50,6 +50,7 @@ export const ko: Words = {
 
   myStickers: "내 스티커", groupStickers: (group) => `${group} 스티커`, sheetIsEmpty: "스티커판이 비어 있어요.",
   haveStickers: (n) => `스티커 ${n}장을 모았어요.`,
+  peelHint: "모서리를 당겨 첫 스티커를 떼어 보세요.",
   complete: (group) => `${group} 완성!`, moreToFinish: (n, group) => `${group} 완성까지 ${n}장 남았어요!`,
   groupSheet: (group) => `${group} 스티커판`, countOf: (n, of) => `${n}/${of}`,
   groupSheetEmpty: (group) => `${group} 스티커판이 비어 있어요`, wakeMe: "첫 멤버를 모아서 저를 깨워 주세요.", see: (group) => `${group} 보기`,
