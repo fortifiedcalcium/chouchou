@@ -2,6 +2,7 @@
 //   node ad/post-poster.mjs xonara --try   makes the picture and shows the captions, posts nothing
 //   node ad/post-poster.mjs xonara         posts "say hello" to that group. Safe to run again: it skips a place where it is up already.
 //   node ad/post-poster.mjs contributors   posts the one that asks for contributors
+//   node ad/post-poster.mjs contributors-january   the same with a New Year first line, on January 2, 2027 at 7 in the evening in the Philippines (.github/workflows/contributors-january.yml)
 //   node ad/post-poster.mjs new-year       waits for midnight in the Philippines, then posts the New Year greeting (.github/workflows/new-year.yml)
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
@@ -18,13 +19,14 @@ const tag = (words) => `#${words.replace(/[^\p{L}\p{N}]/gu, "")}`;
 
 /** What to make and what to say. The first line of a caption also tells whether the post is up already. */
 function plan() {
-  if (what === "contributors") {
+  if (what === "contributors" || what === "contributors-january") {
     if (!readFileSync(new URL("src/lib/apply-rules.ts", root), "utf8").includes("APPLICATIONS_OPEN = true")) throw new Error("Applications are closed.");
-    const first = "Chouchou is looking for contributors! ⭐";
+    const january = what === "contributors-january";
+    const first = `${january ? "New year, new team? " : ""}Chouchou is looking for contributors! ⭐`;
     const line = "Know your favorite groups by heart? Volunteer with us: share photos you may use, add facts, translate, or spot mistakes. For fans who are 18 or older.";
     const steps = (link) => `How to join:\n1️⃣ ${link}\n2️⃣ Sign in with Google\n3️⃣ Choose Contributor and fill in the short form\n4️⃣ Check your email, and your spam folder, for an answer in 1 to 3 days`;
     return {
-      script: ["ad/contributor-poster.mjs"], file: "chouchou-contributor-poster", first,
+      script: ["ad/contributor-poster.mjs"], file: "chouchou-contributor-poster", first, ...(january && { at: Date.parse("2027-01-02T19:00:00+08:00") }),
       facebook: `${first}\n\n${line}\n\n${steps("Open https://mychouchou.pages.dev/apply")}\n\n#Chouchou #GirlGroups #BoyGroups`,
       instagram: `${first}\n\n${line}\n\n${steps("Open the link in bio and go to Join the team")}\n\n#Chouchou #GirlGroups #BoyGroups`,
       alt: "Poster: contributors wanted. How to join: open mychouchou.pages.dev/apply, sign in with Google, fill in the short form and check your email. For fans who are 18 or older.",
