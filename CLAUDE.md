@@ -74,6 +74,8 @@ The build starts with the checks in `tests/` (`npm test`, about a second) and en
 
 For about a minute after a publish, pages and files of the old and new version can mix. `src/lib/recover.ts` gets a fresh page when a file is missing, and makes an open tab notice a new version (`/api/version`), so visitors are not left with a page that does not respond. When a page breaks anyway, `src/app/global-error.tsx` gets a fresh one by itself, once a minute at most, and otherwise shows the star with a button (2026-12-27; before that, visitors saw the framework's own black "This page couldn't load"). Missing files in a check right after publishing are normal; check again after two minutes.
 
+Site check (2026-12-27, owner's wish): about every 30 minutes GitHub runs `scripts/check-live.mjs` (`check-live.yml`) on the main pages, their files, the poll, photos and signing in. After three failed looks it opens an issue on GitHub that names the owner, so GitHub emails them, and closes it when the site works again. Never one email for each look. A new part of the site that fans depend on goes in `PARTS` there. Issues are public: no private details.
+
 `npm run deploy` still works from a computer signed in to Cloudflare.
 
 `ADMIN_KEY` is set in the Cloudflare dashboard (Workers, chouchou, Settings, Variables and Secrets) or with `npx wrangler secret put ADMIN_KEY`. Use a long random value.

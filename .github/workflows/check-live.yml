@@ -1,0 +1,27 @@
+# Looks whether the live site works, and tells the owner by email when it does not. See scripts/check-live.mjs.
+name: Site check
+on:
+  schedule:
+    - cron: "13,43 * * * *" # GitHub often starts a little later than this
+  workflow_dispatch:
+    inputs:
+      what:
+        description: What to do
+        type: choice
+        options: ["Check the site", "Send a practice alarm"]
+permissions:
+  contents: read
+  issues: write # To tell the owner
+concurrency: check-live
+jobs:
+  look:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/check-live.mjs ${{ github.event.inputs.what == 'Send a practice alarm' && '--practice' || '' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
