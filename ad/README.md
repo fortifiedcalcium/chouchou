@@ -21,6 +21,8 @@ A 38.5 second film (2026-12-27) in which two drawn hands use the live site on a 
 
 It works for these holidays only, because the site shows the looks by date. Both films share `ad/instruments.py`.
 
+To post a film on Facebook and Instagram (2026-12-27): add its caption to `ad/post-video.mjs`, push the film in a commit of its own on a working branch (never `main`), start `video.yml` with the name and the file's `git hash-object`, then take that commit off the branch again.
+
 ## The poster
 
 `node ad/poster.mjs` makes `ad/chouchou-poster.png` (2160 × 2700, for Instagram and X) from the live site: real screens, with the photos and the next birthday as they are that day. The picture is not saved in the repo.

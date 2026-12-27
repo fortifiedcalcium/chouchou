@@ -1,0 +1,29 @@
+# Posts one film to Facebook and Instagram. Only when started by hand. See ad/post-video.mjs.
+name: Video post
+on:
+  workflow_dispatch:
+    inputs:
+      what:
+        description: Which film, such as holidays
+        required: true
+      blob:
+        description: The file's id on GitHub, 40 letters and digits (see ad/README.md)
+        required: true
+permissions:
+  contents: read
+concurrency: video-post
+jobs:
+  post:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node ad/post-video.mjs "$WHAT" "$BLOB"
+        env:
+          WHAT: ${{ github.event.inputs.what }}
+          BLOB: ${{ github.event.inputs.blob }}
+          GITHUB_TOKEN: ${{ github.token }}
+          META_TOKEN: ${{ secrets.META_TOKEN }}
