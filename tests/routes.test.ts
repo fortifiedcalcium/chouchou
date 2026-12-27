@@ -11,6 +11,7 @@ import * as contact from "@/app/api/contact/route";
 import * as keepers from "@/app/api/keepers/route";
 import * as mine from "@/app/api/fan/route";
 import * as card from "@/app/api/fan/[code]/route";
+import * as photo from "@/app/photos/[slot]/[file]/route";
 import { MOST } from "@/lib/contact-rules";
 import type { Adoptions, Keepers } from "@/lib/adopt-rules";
 import type { MyFan } from "@/lib/fan-rules";
@@ -210,4 +211,13 @@ test("the badge on a card and a group page follows the accepted work, and says n
   assert.doesNotMatch(page + JSON.stringify(await seen(cara.code)), /fan-\d|example\.com|Real Name/);
   db.exec(`DELETE FROM helpers WHERE user_id = '${cara.id}'`);
   assert.equal((await seen(cara.code)).badge, null, "it goes when they leave the team");
+});
+
+test("the address of a photo that stays the same leads to the photo that is up, and only to known spaces", async () => {
+  db.exec("INSERT INTO photos (slot, version, bytes) VALUES ('member-twice-sana', 'v1', 10), ('secret', 'v2', 10)");
+  const ask = (slot: string, file = "latest-1200.webp") => photo.GET(new Request(SITE), { params: Promise.resolve({ slot, file }) });
+  const answer = await ask("member-twice-sana");
+  assert.equal(answer.status, 302);
+  assert.equal(answer.headers.get("location"), "/photos/member-twice-sana/v1-1200.webp");
+  for (const slot of ["secret", "member-twice-mina"]) assert.equal((await ask(slot)).status, 404, slot);
 });

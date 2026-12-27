@@ -5,6 +5,7 @@ import { test } from "node:test";
 import { signOf } from "@/lib/birth-rules";
 import { everyone, groups, memberId, photoSlots } from "@/lib/data";
 import { factsAboutGroup, factsAboutMember } from "@/lib/facts";
+import { findable, memberLabels, sitemap } from "@/lib/seo";
 import { socials } from "@/lib/social";
 import { LANGS, OTHERS } from "@/lib/i18n/lang";
 import { everyoneIn, groupsIn, hangulNames, valueIn } from "@/lib/i18n/names";
@@ -119,4 +120,17 @@ test("a group's country has a flag and a name in every language", () => {
     assert.ok(flag && existsSync(`public/flags/${flag}.svg`), country);
     for (const lang of ["ko", "ja", "id", "es"] as const) assert.notEqual(valueIn(lang, country as string), country, `${country} in ${lang}`);
   }
+});
+
+test("labels for search engines say only what is known, and the sitemap lists pages and photos in every language", () => {
+  for (const { group, member } of everyone) {
+    const [person] = memberLabels("en", words.en, group, member)["@graph"] as { name: string; birthDate?: string; sameAs?: string[] }[];
+    assert.equal(person.name, member.name);
+    if (member.born) assert.match(person.birthDate!, /^\d{4}-\d\d-\d\d$/); else assert.ok(!("birthDate" in person), member.name);
+  }
+  const map = sitemap(LANGS, new Map([["member-twice-sana", "v1"]]));
+  assert.equal(map.match(/<url>/g)?.length, findable.length * LANGS.length);
+  assert.match(map, /twice\/sana<\/loc><image:image><image:loc>https:\/\/mychouchou\.pages\.dev\/photos\/member-twice-sana\/v1-1200\.webp</);
+  assert.match(map, /<loc>https:\/\/mychouchou\.pages\.dev\/ko<\/loc>/);
+  assert.doesNotMatch(map, /\/(admin|team|account|fan|search)</);
 });

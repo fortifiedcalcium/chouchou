@@ -5,6 +5,13 @@ const filDay = (d: Day) => `${MONTHS[d.month - 1]} ${d.day}`;
 
 export const fil: Words = {
   tagline: "Kilalanin ang bawat member at kolektahin ang mga paborito mo.",
+  seo: {
+    home: "Fan site para sa mga girl group at boy group",
+    homeText: (names) => `Kilalanin ang mga member ng ${names} at iba pa: kaarawan, impormasyon, sticker at botohan, gawa ng mga fan.`,
+    groups: "Mga girl group at boy group", birthdays: "Kaarawan ng mga girl group at boy group",
+    group: (name) => `${name}: mga member, kaarawan at impormasyon`,
+    member: (name, born) => `${name}: ${born ? "kaarawan, " : ""}impormasyon at larawan`,
+  },
   previewBirthdays: "Alamin kung sino ang susunod na may kaarawan, at huwag palampasin ang araw.", previewStickers: "Kolektahin ang bawat member at buuin ang sheet.",
   home: "Home", groups: "Grupo", birthdays: "Kaarawan", stickers: "Sticker", poll: "Botohan", search: "Maghanap",
   mainMenu: "Pangunahing menu", homeLink: "Home ng Chouchou", language: "Wika",

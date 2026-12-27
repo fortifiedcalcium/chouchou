@@ -5,6 +5,7 @@ import { CheerBox } from "@/components/cheer-box";
 import { DetailRows, EditedText, Socials } from "@/components/edited";
 import { EditButton } from "@/components/edit-page";
 import { FactList } from "@/components/fact-list";
+import { Labels } from "@/components/labels";
 import { Link } from "@/components/lang";
 import { PageExtra } from "@/components/page-extra";
 import { Frame, Photo } from "@/components/photo";
@@ -18,6 +19,7 @@ import type { Lang } from "@/lib/i18n/lang";
 import { findGroupIn } from "@/lib/i18n/names";
 import { words } from "@/lib/i18n/words";
 import { memberRows } from "@/lib/page-details";
+import { memberLabels } from "@/lib/seo";
 import { socialRows } from "@/lib/social";
 import { CollectButton } from "./collect-button";
 
@@ -39,7 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!found) return {};
   const { lang, group, at } = found;
   const member = group.members[at];
-  return pageMetadata(lang, memberHref(group, member), `${member.name} (${group.name})`, `${member.born ? `${words[lang].birthday}: ${words[lang].date(member.born)}` : words[lang].listed(member.positions)}. ${words[lang].tagline}`);
+  const t = words[lang];
+  const about = [t.listed(member.positions), member.born && `${t.birthday}: ${t.date(member.born)}`, factsAboutMember(lang, group, member)?.facts[0]?.replace(/[.。]$/, "")];
+  return pageMetadata(lang, memberHref(group, member), t.seo.member(`${member.name} (${group.name})`, !!member.born), about.filter(Boolean).join(" · "));
 }
 
 export default async function MemberPage({ params }: Props) {
@@ -55,6 +59,7 @@ export default async function MemberPage({ params }: Props) {
 
   return (
     <main>
+      <Labels of={memberLabels(lang, t, group, m)} />
       <div className="member-head">
         <ButtonLink href={`/groups/${group.slug}`}><Icon name="left" />{group.name}</ButtonLink>
         <SwipeRow label={t.chooseMember} className="member-tabs" current={m.slug}>
@@ -70,7 +75,7 @@ export default async function MemberPage({ params }: Props) {
         <div className="member-side">
           <div className="member-photo lively">
             <Frame className="frame-member" shape="tall" tint={m.tint} animal={m.animal}>
-              <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={m.name} large />
+              <Photo slot={memberSlot(group, m)} label={t.photoOf(m.name)} alt={`${m.name} (${group.name})`} large />
             </Frame>
           </div>
           <Socials about={about} rows={social} />

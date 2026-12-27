@@ -6,6 +6,13 @@ const idDay = (d: Day) => `${d.day} ${MONTHS[d.month - 1]}`;
 
 export const id: Words = {
   tagline: "Kenali setiap member dan koleksi favoritmu.",
+  seo: {
+    home: "Situs penggemar girl group dan boy group",
+    homeText: (names) => `Kenali member ${names}, dan lainnya: ulang tahun, fakta, stiker, dan voting, buatan penggemar.`,
+    groups: "Girl group dan boy group", birthdays: "Ulang tahun member girl group dan boy group",
+    group: (name) => `${name}: member, ulang tahun, dan fakta`,
+    member: (name, born) => `${name}: ${born ? "ulang tahun, fakta, dan foto" : "fakta dan foto"}`,
+  },
   previewBirthdays: "Lihat siapa yang ulang tahun berikutnya, dan jangan sampai terlewat.", previewStickers: "Koleksi semua member dan lengkapi lembarnya.",
   home: "Beranda", groups: "Grup", birthdays: "Ulang tahun", stickers: "Stiker", poll: "Voting", search: "Cari",
   mainMenu: "Menu utama", homeLink: "Beranda Chouchou", language: "Bahasa",

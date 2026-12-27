@@ -7,7 +7,7 @@ type Props = { params: Promise<{ lang: string }> };
 
 export async function generateMetadata({ params }: Props) {
   const lang = (await params).lang as Lang;
-  return pageMetadata(lang, "/search", words[lang].search);
+  return { ...pageMetadata(lang, "/search", words[lang].search), robots: { index: false } };
 }
 
 export default function Page(_: Props) {

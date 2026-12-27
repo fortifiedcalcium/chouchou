@@ -33,6 +33,9 @@ export const sizeFor = (spot: Spot, large?: boolean): Size => (large || spot.zoo
 
 export const photoKey = (slot: string, version: string, size: Size) => `${slot}/${version}-${size}.webp`;
 
+/** The address of a photo that stays the same when the photo changes. */
+export const photoNow = (slot: string) => `/photos/${slot}/latest-1200.webp`;
+
 /** Checks the file's own header, because names and types sent by a browser can be wrong. */
 export function isWebp(bytes: Uint8Array) {
   const text = (at: number) => String.fromCharCode(...bytes.subarray(at, at + 4));

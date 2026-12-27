@@ -4,6 +4,13 @@ const jaDay = (d: Day) => `${d.month}月${d.day}日`;
 
 export const ja: Words = {
   tagline: "メンバー全員に出会って、推しを集めよう。",
+  seo: {
+    home: "ガールズグループとボーイズグループのファンサイト",
+    homeText: (names) => `${names}などのメンバーに出会えます。誕生日、プロフィール、シール、投票が楽しめる、ファンが作ったサイトです。`,
+    groups: "ガールズグループとボーイズグループ", birthdays: "ガールズグループとボーイズグループの誕生日",
+    group: (name) => `${name}のメンバー、誕生日、プロフィール`,
+    member: (name, born) => `${name}の${born ? "誕生日、" : ""}プロフィール、写真`,
+  },
   previewBirthdays: "次の誕生日をチェックして、その日を忘れないようにしよう。", previewStickers: "メンバー全員を集めて、シール帳を完成させよう。",
   home: "ホーム", groups: "グループ", birthdays: "誕生日", stickers: "シール", poll: "投票", search: "検索",
   mainMenu: "メインメニュー", homeLink: "Chouchou ホーム", language: "言語",

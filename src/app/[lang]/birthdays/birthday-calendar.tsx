@@ -137,7 +137,7 @@ export function BirthdayCalendar() {
       <section className="birthday-hero">
         <div className="birthday-hero-text">
           <p>{t.nextBirthday}{next && `, ${t.listed([...new Set(stars.map((s) => s.group.name))])}`}</p>
-          <h1 className={stars.length > 1 ? "title is-shared" : "title"}>{next ? t.listed(stars.map((s) => s.member.name)) : BLANK}</h1>
+          <h1 className={stars.length > 1 ? "title is-shared" : "title"}><span className="vh">{t.birthdays}: </span>{next ? t.listed(stars.map((s) => s.member.name)) : BLANK}</h1>
           <p className="birthday-when">{next ? t.day(next.born) : BLANK}<br />{next && today ? t.toGo(daysBetween(today, next.date)) : BLANK}</p>
         </div>
         <div className="birthday-stage">

@@ -4,6 +4,13 @@ const koDay = (d: Day) => `${d.month}월 ${d.day}일`;
 
 export const ko: Words = {
   tagline: "모든 멤버를 만나고 최애를 모아 보세요.",
+  seo: {
+    home: "걸그룹과 보이그룹 팬 사이트",
+    homeText: (names) => `${names} 등 여러 그룹의 멤버를 만나 보세요. 생일, 프로필, 스티커, 투표까지 팬이 만들었어요.`,
+    groups: "걸그룹과 보이그룹", birthdays: "걸그룹과 보이그룹 멤버 생일",
+    group: (name) => `${name} 멤버, 생일, 프로필`,
+    member: (name, born) => `${name} ${born ? "생일, " : ""}프로필, 사진`,
+  },
   previewBirthdays: "다음 생일이 누구인지 보고, 그날을 놓치지 마세요.", previewStickers: "모든 멤버를 모아 스티커판을 완성해 보세요.",
   home: "홈", groups: "그룹", birthdays: "생일", stickers: "스티커", poll: "투표", search: "검색",
   mainMenu: "주 메뉴", homeLink: "Chouchou 홈", language: "언어",

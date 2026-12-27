@@ -9,6 +9,14 @@ const enDay = (d: Day) => `${MONTHS[d.month - 1]} ${d.day}`;
 
 export const en = {
   tagline: "Meet every member and collect your favorites.",
+  // What search engines and browser tabs show. Say only what the page has.
+  seo: {
+    home: "Fan site for girl groups and boy groups",
+    homeText: (names: string) => `Meet the members of ${names} and more: birthdays, facts, stickers and a poll, made by fans.`,
+    groups: "Girl groups and boy groups", birthdays: "Girl group and boy group birthdays",
+    group: (name: string) => `${name} members, birthdays and facts`,
+    member: (name: string, born: boolean) => `${name}: ${born ? "birthday, " : ""}facts and photo`,
+  },
   previewBirthdays: "See whose birthday is next, and never miss the day.", previewStickers: "Collect every member and finish the sheet.",
   home: "Home", groups: "Groups", birthdays: "Birthdays", stickers: "Stickers", poll: "Poll", search: "Search",
   mainMenu: "Main", homeLink: "Chouchou home", language: "Language",

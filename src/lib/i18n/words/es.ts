@@ -8,6 +8,13 @@ const and = (names: string[]) => names.reduce((all, name) => `${all} ${/^h?i/i.t
 
 export const es: Words = {
   tagline: "Conoce a cada integrante y colecciona a tus favoritos.",
+  seo: {
+    home: "Sitio de fans de grupos de chicas y de chicos",
+    homeText: (names) => `Conoce a integrantes de ${names} y más: cumpleaños, datos, stickers y una votación, hecho por fans.`,
+    groups: "Grupos de chicas y grupos de chicos", birthdays: "Cumpleaños de grupos de chicas y de chicos",
+    group: (name) => `${name}: integrantes, cumpleaños y datos`,
+    member: (name, born) => `${name}: ${born ? "cumpleaños, " : ""}datos y foto`,
+  },
   previewBirthdays: "Mira de quién es el próximo cumpleaños y no te pierdas el día.", previewStickers: "Colecciona a cada integrante y completa la hoja.",
   home: "Inicio", groups: "Grupos", birthdays: "Cumpleaños", stickers: "Stickers", poll: "Votación", search: "Buscar",
   mainMenu: "Menú principal", homeLink: "Inicio de Chouchou", language: "Idioma",

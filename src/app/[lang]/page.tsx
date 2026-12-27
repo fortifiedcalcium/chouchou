@@ -1,11 +1,13 @@
 import { GroupOfTheWeek } from "@/components/group-of-the-week";
 import { SiteSearch } from "@/components/site-search";
 import { BigLogo } from "@/components/logo";
+import { Labels } from "@/components/labels";
 import { pageMetadata } from "@/components/shell";
 import { ButtonLink, Icon } from "@/components/ui";
 import { groups } from "@/lib/data";
 import type { Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
+import { siteLabels } from "@/lib/seo";
 import { turnAt } from "@/lib/week";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -17,6 +19,7 @@ export default async function Home({ params }: Props) {
   const t = words[lang];
   return (
     <main className="home">
+      <Labels of={siteLabels(lang)} />
       <div className="hero">
         <h1><BigLogo /></h1>
         <p>{t.tagline}</p>

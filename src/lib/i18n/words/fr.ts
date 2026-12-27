@@ -9,6 +9,13 @@ const of_ = (name: string) => (/^[aeiouéèêàâîôû]/i.test(name) ? `d’${n
 
 export const fr: Words = {
   tagline: "Rencontre chaque membre et collectionne tes chouchous.",
+  seo: {
+    home: "Site de fans de girl groups et de boys bands",
+    homeText: (names) => `Rencontre les membres de ${names} et d’autres groupes : anniversaires, infos, stickers et vote, par des fans.`,
+    groups: "Girl groups et boys bands", birthdays: "Anniversaires des girl groups et boys bands",
+    group: (name) => `${name} : membres, anniversaires et infos`,
+    member: (name, born) => `${name} : ${born ? "anniversaire, " : ""}infos et photo`,
+  },
   previewBirthdays: "Découvre le prochain anniversaire et ne rate jamais le jour.", previewStickers: "Collectionne chaque membre et termine la planche.",
   home: "Accueil", groups: "Groupes", birthdays: "Anniversaires", stickers: "Stickers", poll: "Vote", search: "Recherche",
   mainMenu: "Menu principal", homeLink: "Accueil de Chouchou", language: "Langue",

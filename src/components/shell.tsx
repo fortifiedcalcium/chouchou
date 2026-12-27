@@ -17,14 +17,16 @@ import { recoverScript } from "@/lib/recover";
 import { turnScript } from "@/lib/week";
 import { visitCounterScript } from "@/lib/visit-counter";
 import { earlyPhotosScript } from "@/lib/early-photos";
+import { groups } from "@/lib/data";
 import { PREVIEW, previewImage } from "@/lib/preview-image";
+import { SITE } from "@/lib/seo";
 
 export const siteViewport: Viewport = { viewportFit: "cover" };
 
 export const siteMetadata = (lang: Lang): Metadata => ({
-  metadataBase: new URL("https://mychouchou.pages.dev"),
-  title: { default: "Chouchou", template: "%s | Chouchou" },
-  description: words[lang].tagline,
+  metadataBase: new URL(SITE),
+  title: { default: `Chouchou | ${words[lang].seo.home}`, template: "%s | Chouchou" },
+  description: words[lang].seo.homeText(words[lang].listed(groups.slice(0, 4).map((g) => g.name))),
 });
 
 const LOCALES: Record<Lang, string> = { en: "en_US", ko: "ko_KR", ja: "ja_JP", fil: "fil_PH", id: "id_ID", es: "es_ES", fr: "fr_FR" };

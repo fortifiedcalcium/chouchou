@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { AnimalFace, SCALLOP_200, type Animal, type Feeling } from "./art";
 import { forgetEarlyPhotos } from "@/lib/early-photos";
-import { sizeFor, spotOf, spotStyle, type Size } from "@/lib/photo-rules";
+import { photoNow, sizeFor, spotOf, spotStyle, type Size } from "@/lib/photo-rules";
 import { groups, groupSlot, memberSlot, type Group, type Member, type Shape } from "@/lib/data";
 
 // Pages are pre-built, so the list of uploaded photos is fetched once per visit.
@@ -33,7 +33,7 @@ function usePhoto(slot: string) {
 /** The uploaded photo for a slot, or a labelled placeholder. */
 export function Photo({ slot, label, alt, large }: { slot: string; label: React.ReactNode; alt: string; large?: boolean }) {
   const [saved, setSaved] = usePhoto(slot);
-  if (!saved) return <span data-photo={slot} className="photo-wait">{label}</span>;
+  if (!saved) return <span data-photo={slot} className="photo-wait">{label}{alt && <noscript><img src={photoNow(slot)} alt={alt} className="photo-img" /></noscript>}</span>;
   const [version, x, y, zoom] = saved.split(" ");
   const spot = spotOf({ place: `${x} ${y}`, zoom: Number(zoom) });
   const size = sizeFor(spot, large);
