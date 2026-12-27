@@ -28,6 +28,14 @@ export const socials: Record<string, Social> = {
   "enhypen/sunghoon": { instagram: "sunghoon_pxrk" }, "enhypen/sunoo": { instagram: "sunuo.0" }, "enhypen/ni-ki": { instagram: "nlllilllkllli" },
 };
 
+/** The groups' own Instagram accounts, for tagging them in our posts. Each was on kprofiles.com and in a second source on 2026-12-27. */
+export const groupInstagram: Record<string, string> = {
+  blackpink: "blackpinkofficial", izna: "izna_offcl", twice: "twicetagram", aespa: "aespa_official", ive: "ivestarship", babymonster: "babymonster_ygofficial",
+  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen",
+};
+/** Tags for a caption on Instagram: the member's own account, if there is one, then the group's. */
+export const instagramTags = (slug: string, members: string[]) => [...members.map((m) => socials[`${slug}/${m}`]?.instagram), groupInstagram[slug]].filter(Boolean).map((name) => `@${name}`).join(" ");
+
 type Row = { site: string; icon: "instagram" | "tiktok" | "youtube"; shown: string; link: string };
 const account = { Instagram: "https://www.instagram.com/", TikTok: "https://www.tiktok.com/@" };
 /** A row with its icon. The address follows from the name, except on YouTube. */

@@ -1,5 +1,7 @@
 // Whose birthday it is, and what the automatic posts say. Kept apart from the posting so the checks can read it.
 
+import { instagramTags } from "../src/lib/social.ts";
+
 /** Everyone born on this day. `day` is year-month-day. Someone born on February 29 has March 1 in other years, as on the site. */
 export function birthdaysOn(groups, day) {
   const [year, month, date] = day.split("-").map(Number);
@@ -21,12 +23,15 @@ const tag = (words) => `#${words.replace(/[^\p{L}\p{N}]/gu, "")}`;
 /** The first line also tells whether a post is already up, so it must stay the same for one person. */
 export const firstLine = ({ name, group }) => `Happy birthday, ${name} of ${group}! 🎂`;
 
+/** Only on Instagram: on Facebook a name typed by a program is not a link. */
+const tagged = ({ id }) => { const [group, member] = id.split("/"); return [group, [member]]; };
+
 export function captions(person, turn) {
   const line = lines[turn % lines.length];
   const tags = `${tag(`Happy ${person.name} Day`)} ${tag(person.group)}`;
   return {
     facebook: `${firstLine(person)}\n\n${line}\nhttps://mychouchou.pages.dev/groups/${person.id}\n\n${tags}`,
-    instagram: `${firstLine(person)}\n\n${line} Link in bio ⭐\n\n${tags} #Chouchou`,
+    instagram: `${firstLine(person)}\n\n${line} Link in bio ⭐\n\n${instagramTags(...tagged(person))}\n\n${tags} #Chouchou`,
   };
 }
 

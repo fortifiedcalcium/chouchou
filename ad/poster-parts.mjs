@@ -67,7 +67,6 @@ ${call ? `<p class="call"><b>${call[0]}</b>${call[1]}</p>` : ""}
   await browser.close();
 }
 
-// For the birthday and new group posters, which have no white strip.
 const art = await readFile(`${root}src/components/art.tsx`, "utf8");
 export const [SCALLOP_200, STAR_24] = ["SCALLOP_200", "STAR_24"].map((k) => new RegExp(`${k} =\\s*"([^"]+)"`).exec(art)[1]);
 
@@ -102,3 +101,46 @@ export const plain = `.logo { width: 270px; margin-top: 44px; } h1 { margin-top:
 .foot { height: auto; bottom: 44px; padding: 0; background: none; } .features, .url, .anthracite, .end br { display: none; } .end { display: block; margin: 0; color: inherit; font-size: 23px; text-align: center; }
 .bit { position: absolute; overflow: visible; }
 .face { position: absolute; overflow: hidden; mask: url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><path d="${SCALLOP_200}"/></svg>`)}') center / 100% 100%; } .face img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }`;
+
+// The birthday and new group posters are bold color tiles, like the New Year poster (owner's choice, 2026-12-27).
+const tileCss = `
+@font-face { font-family: Dela; src: url("${file("node_modules/@fontsource/dela-gothic-one/files/dela-gothic-one-latin-400-normal.woff2")}"); }
+@font-face { font-family: Fig; font-weight: 300 900; src: url("${file("node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2")}"); }
+* { box-sizing: border-box; margin: 0; }
+body { --mascot-edge: #00401e; --yellow: #fff200; --pink: #ff9acb; --green: #00a14b; --bunny: #ffddea; width: 1080px; height: 1350px; display: grid; overflow: hidden; color: #00401e; font: 600 26px/1.3 Fig; }
+div { overflow: hidden; } .t { display: grid; place-items: center; align-content: center; text-align: center; }
+.word { display: block; overflow: visible; } .word text { font-family: Dela; letter-spacing: -0.01em; }
+.face, .face img { width: 100%; height: 100%; display: block; } .face img { object-fit: cover; object-position: 50% 0; }
+.eyes-open, .eyes-asleep { display: none; } .art svg { display: block; overflow: visible; width: 100%; height: auto; }`;
+/** Words as big as fit in `width` by `height`. They take the color of the text around them. */
+export const word = (text, width, height) => `<svg class="word" data-w="${width}" data-h="${height}"><text>${text}</text></svg>`;
+/** The logo, the address and the fan-made line, two tiles wide. */
+export const brand = (line, logo = 300) => `<div class="t" style="grid-column:span 2;background:#fff7fb"><img src="${file("public/logo.svg")}" width="${logo}" style="display:block"><b style="margin-top:12px;font-size:29px;line-height:1.2">${line}<br>mychouchou.pages.dev</b><span style="font-size:18.500px;margin-top:8px">Fan-made. Not affiliated with any artist or agency.</span></div>`;
+/** `grid` is the rows and columns. Short words in the tile `.name` get stars beside them. Saves ad/<name>.png, 2160 by 2700. */
+export async function saveTiles(name, grid, tiles, style = "") {
+  await writeFile(`${temp}/${name}.html`, `<!doctype html><html lang="en"><meta charset="utf-8"><style>${tileCss} body { grid-template: ${grid}; }${style}</style>${tiles}</html>`);
+  const p = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
+  await p.goto(pathToFileURL(`${temp}/${name}.html`).href);
+  await p.evaluate(async () => {
+    await Promise.all([document.fonts.load("100px Dela"), document.fonts.load("600 20px Fig")]);
+    const pen = document.createElement("canvas").getContext("2d"); pen.font = "200px Dela"; pen.letterSpacing = "-2px";
+    for (const svg of document.querySelectorAll(".word")) {
+      const m = pen.measureText(svg.textContent), l = -m.actualBoundingBoxLeft, w = m.actualBoundingBoxRight - l, h = m.actualBoundingBoxAscent + m.actualBoundingBoxDescent;
+      const k = Math.min(svg.dataset.w / w, svg.dataset.h / h);
+      svg.setAttribute("viewBox", `${l} ${-m.actualBoundingBoxAscent} ${w} ${h}`); svg.setAttribute("width", w * k); svg.setAttribute("height", h * k);
+      svg.firstElementChild.setAttribute("font-size", 200); svg.firstElementChild.setAttribute("fill", "currentColor");
+    }
+  });
+  await p.evaluate((d) => {
+    // Short names get stars beside them.
+    const tile = document.querySelector(".name"), room = (1080 - tile.querySelector(".word").getBoundingClientRect().width) / 2;
+    const count = room > 330 ? 2 : room > 190 ? 1 : 0;
+    for (const side of [0, 1]) for (let i = 0; i < count; i++) {
+      const size = 104 - i * 34, x = room * (i + 1) / (count + 1) - size / 2 - (count - 1) * (i ? -12 : 12);
+      tile.insertAdjacentHTML("beforeend", `<svg viewBox="0 0 24 24" style="position:absolute;overflow:visible;width:${size}px;top:${tile.offsetHeight / 2 - size / 2 + (i ? (side ? -38 : 38) : 0)}px;${side ? "right" : "left"}:${count - 1 ? room - x - size : x}px;transform:rotate(${side ? -8 : 10}deg)"><path d="${d}" fill="${(i + side) % 2 ? "#00a14b" : "#ff8a4c"}"/></svg>`);
+    }
+  }, STAR_24);
+  await p.waitForTimeout(400);
+  await p.screenshot({ path: `${root}ad/${name}.png` });
+  await browser.close();
+}

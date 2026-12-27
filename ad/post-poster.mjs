@@ -9,6 +9,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { setTimeout } from "node:timers/promises";
 import { groups } from "../src/lib/data.ts";
+import { instagramTags } from "../src/lib/social.ts";
 import { connect, toFacebook, toInstagram } from "./meta.mjs";
 
 const root = new URL("..", import.meta.url);
@@ -47,7 +48,7 @@ function plan() {
   return {
     script: ["ad/new-group-poster.mjs", group.slug, "--photo"], file: `new-group-${group.slug}-photo`, first,
     facebook: `${first}\n\n${line}\nhttps://mychouchou.pages.dev/groups/${group.slug}\n\n${tags}`,
-    instagram: `${first}\n\n${line} Link in bio!\n\n${tags} #Chouchou`,
+    instagram: `${first}\n\n${line} Link in bio!\n\n${instagramTags(group.slug, group.members.map((m) => m.slug))}\n\n${tags} #Chouchou`,
     alt: `Poster: say hello to ${group.name}, with ${names.join(", ")}`,
   };
 }

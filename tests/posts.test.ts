@@ -6,6 +6,7 @@ import { groups } from "@/lib/data";
 import { greetingAt, greetingDay } from "@/lib/greeting-time";
 import { isOurJob } from "@/lib/github-job";
 import { fitsInstagram, planProblem } from "@/lib/post-rules";
+import { groupInstagram } from "@/lib/social";
 import { alreadyUp, birthdaysOn, captions, firstLine } from "../ad/birthday-words.mjs";
 import { isUp } from "../ad/pubmat-words.mjs";
 
@@ -75,4 +76,10 @@ test("the birthday job never waits longer than it may run", () => {
   const start = Date.parse(`2026-12-28T${hour}:${minute.padStart(2, "0")}Z`);
   assert.equal(greetingDay(start), "2026-12-29");
   assert.ok((greetingAt("2026-12-29") - start) / 60_000 + 20 < Number(/timeout-minutes: (\d+)/.exec(job)![1]));
+});
+
+test("birthday captions on Instagram tag the member and the group", () => {
+  for (const g of groups) assert.match(groupInstagram[g.slug] ?? "", /^[a-z0-9._]+$/, g.slug);
+  assert.match(captions({ name: "Sana", group: "TWICE", id: "twice/sana" }, 0).instagram, /\n@m\.by__sana @twicetagram\n/);
+  assert.match(captions({ name: "Mai", group: "IZNA", id: "izna/mai" }, 0).instagram, /\n@izna_offcl\n/);
 });
