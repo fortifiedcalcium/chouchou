@@ -54,7 +54,7 @@ export async function connect() {
   console.log(given ? `Permissions missing from the key: ${missing.join(", ") || "none"}.` : "The permissions of the key could not be read.");
   const whole = token;
   token = pages.data.find((p) => p.name === PAGE)?.access_token ?? token;
-  const { id, name, instagram_business_account: linked } = await meta("me?fields=id,name,instagram_business_account{id,username}");
+  const { id, name, link, instagram_business_account: linked } = await meta("me?fields=id,name,link,instagram_business_account{id,username}");
   if (!linked) {
     // Helps to see which setting is missing: each line says only yes or no.
     const sees = (field, key) => { const own = token; token = key; return meta(`${id}?fields=${field}{id}`).then((a) => (a[field] ? "yes" : "no"), (e) => `no (${/\((\d+)\)/.exec(e.message)?.[1] ?? "error"})`).finally(() => { token = own; }); };
@@ -64,6 +64,6 @@ export async function connect() {
   if (name !== PAGE || linked?.username !== INSTAGRAM) throw new Error(`The key is ${name === PAGE ? "for the right Page, but" : "not for the Chouchou Page, or"} ${linked ? "another Instagram account is" : "no Instagram account is"} connected to it. Nothing was posted.`);
   const page = { id, instagram: linked.id };
   const [facebook, instagram] = await Promise.all([meta(`${id}/published_posts?fields=message,created_time&limit=25`), meta(`${linked.id}/media?fields=caption,timestamp&limit=25`)]);
-  console.log(`Connected to the ${name} Page and @${linked.username}.`);
+  console.log(`Connected to the ${name} Page (${link}) and @${linked.username}.`);
   return { page, facebook: facebook.data, instagram: instagram.data };
 }
