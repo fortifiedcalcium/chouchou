@@ -1,21 +1,22 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import type { Animal } from "@/components/art";
 import { getUser, getWriter, reply } from "@/lib/auth";
+import { starsFor } from "@/lib/badge-store";
 import { FRIEND_ACTIONS, isCode, type FanCard } from "@/lib/fan-rules";
 import { loadMyFan, styleOf } from "@/lib/fans";
+import { badgeFor } from "@/lib/milestone-rules";
 import { cleanSaved } from "@/lib/saved-rules";
 
 export const dynamic = "force-dynamic";
 
 type Props = { params: Promise<{ code: string }> };
-type Found = { user_id: string; nickname: string; animal: Animal; color: string; wears: string; says: string; favorite: string | null; shared: number; hidden: number; gold: number; i_blocked: number; blocked_me: number; asked: number | null; asked_me: number | null };
+type Found = { user_id: string; nickname: string; animal: Animal; color: string; wears: string; says: string; favorite: string | null; shared: number; hidden: number; i_blocked: number; blocked_me: number; asked: number | null; asked_me: number | null };
 
 /** The card behind a code, and how it stands with the person looking. `asked` holds whether that request was accepted. */
 const find = (env: CloudflareEnv, code: string, viewer: string) =>
   env.DB.prepare(
     `SELECT f.user_id, f.nickname, f.animal, f.color, f.wears, f.says, f.favorite, f.shared,
        EXISTS (SELECT 1 FROM hidden_fans WHERE user_id = f.user_id) AS hidden,
-       EXISTS (SELECT 1 FROM helpers WHERE user_id = f.user_id AND role = 'contributor') AS gold,
        EXISTS (SELECT 1 FROM blocks WHERE user_id = ?2 AND blocked_id = f.user_id) AS i_blocked,
        EXISTS (SELECT 1 FROM blocks WHERE user_id = f.user_id AND blocked_id = ?2) AS blocked_me,
        (SELECT accepted FROM friends WHERE asker = ?2 AND other = f.user_id) AS asked,
@@ -38,8 +39,9 @@ export async function GET(request: Request, { params }: Props) {
   const { results } = await env.DB.prepare("SELECT list, item FROM choices WHERE user_id = ? AND list IN ('follows', 'stickers') ORDER BY created_at").bind(card.user_id).all<{ list: string; item: string }>();
   const of = (list: string) => results.filter((r) => r.list === list).map((r) => r.item);
   const { follows, stickers } = cleanSaved({ follows: of("follows"), stickers: of("stickers") });
+  const stars = (await starsFor(env, [card.user_id])).get(card.user_id);
   const relation = me ? "me" : card.asked === 1 || card.asked_me === 1 ? "friends" : card.asked === 0 ? "sent" : card.asked_me === 0 ? "asked" : null;
-  return reply({ nickname: card.nickname, animal: card.animal, ...styleOf(card), gold: card.gold === 1, follows, stickers, relation } satisfies FanCard);
+  return reply({ nickname: card.nickname, animal: card.animal, ...styleOf(card), badge: stars === undefined ? null : badgeFor(stars), follows, stickers, relation } satisfies FanCard);
 }
 
 const MOST_WAITING = 30;

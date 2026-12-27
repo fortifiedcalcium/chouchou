@@ -1,3 +1,4 @@
+import type { Badge } from "./milestone-rules";
 import type { Animal, Wears } from "@/components/art";
 import { isItem } from "./saved-rules";
 
@@ -39,7 +40,7 @@ export type MyFan = {
   blocked: FanFace[];
 };
 /** What anyone with the link sees. */
-export type FanCard = FanStyle & { nickname: string; animal: Animal; /** A contributor, who has the gold badge. */ gold: boolean; follows: string[]; stickers: string[]; relation: "me" | "friends" | "sent" | "asked" | null };
+export type FanCard = FanStyle & { nickname: string; animal: Animal; /** Of a contributor. */ badge: Badge | null; follows: string[]; stickers: string[]; relation: "me" | "friends" | "sent" | "asked" | null };
 
 export const FRIEND_ACTIONS = ["add", "remove", "block", "unblock"] as const;
 export type FriendAction = (typeof FRIEND_ACTIONS)[number];

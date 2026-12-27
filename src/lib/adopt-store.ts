@@ -1,4 +1,6 @@
 import type { Adoptions, Keepers, Wish } from "./adopt-rules";
+import { starsFor } from "./badge-store";
+import { badgeFor } from "./milestone-rules";
 
 // Server side of "Adopt a group".
 export async function adoptionsOf(env: CloudflareEnv, userId: string): Promise<Adoptions> {
@@ -25,10 +27,11 @@ export const sayYesToOnly = (env: CloudflareEnv, userId: string) =>
 
 export async function keepers(env: CloudflareEnv): Promise<Keepers> {
   const { results } = await env.DB.prepare(
-    `SELECT k.group_id, f.nickname, f.animal FROM keepers k
+    `SELECT k.user_id, k.group_id, f.nickname, f.animal FROM keepers k
      LEFT JOIN fans f ON f.user_id = k.user_id AND k.credit = 1 AND f.user_id NOT IN (SELECT user_id FROM hidden_fans) WHERE k.yes = 1 ORDER BY k.since, k.user_id`,
-  ).all<{ group_id: string; nickname: string | null; animal: string | null }>();
+  ).all<{ user_id: string; group_id: string; nickname: string | null; animal: string | null }>();
+  const stars = await starsFor(env, [...new Set(results.filter((r) => r.nickname).map((r) => r.user_id))]);
   const all: Keepers = {};
-  for (const r of results) (all[r.group_id] ??= []).push(r.nickname && r.animal ? ({ nickname: r.nickname, animal: r.animal } as Keepers[string][number]) : null);
+  for (const r of results) (all[r.group_id] ??= []).push(r.nickname && r.animal ? ({ nickname: r.nickname, animal: r.animal, badge: badgeFor(stars.get(r.user_id) ?? 0) } as Keepers[string][number]) : null);
   return all;
 }

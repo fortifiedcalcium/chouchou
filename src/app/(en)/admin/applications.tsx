@@ -7,6 +7,7 @@ import { ROLES, type Applicant, type Helper, type Mailed } from "@/lib/apply-rul
 import { groups } from "@/lib/data";
 import { LANG_NAMES, listOf } from "@/lib/i18n/lang";
 import { en as t } from "@/lib/i18n/words/en";
+import { badgeFor } from "@/lib/milestone-rules";
 import type { Role } from "@/lib/team-rules";
 import { welcomeEmail } from "@/lib/welcome";
 import { during } from "@/lib/waiting";
@@ -78,7 +79,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
           <li key={h.id} className="admin-group">
             <h2>{h.nickname ?? "No nickname yet"}</h2>
             <p><a href={`mailto:${h.email}`}>{h.email}</a></p>
-            <p className="muted">On the team since {day(h.since)}</p>
+            <p className="muted">On the team since {day(h.since)}{h.stars !== undefined && ` · ${t.badges[badgeFor(h.stars)]} badge, ${t.stars(h.stars)}`}</p>
             <Groups of={h.adoptions} />
             <div className="fan-actions">
               <div role="group" aria-label={`Role of ${h.email}`} className="view-switch role-switch">

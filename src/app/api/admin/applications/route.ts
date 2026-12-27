@@ -1,6 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { fail, refuse } from "@/lib/admin";
 import { sayYes, sayYesToOnly } from "@/lib/adopt-store";
+import { starsFor } from "@/lib/badge-store";
 import { MARKS, ROLES, type Mailed } from "@/lib/apply-rules";
 import { mailIsOn, sendMail } from "@/lib/mail";
 import type { Role } from "@/lib/team-rules";
@@ -25,8 +26,9 @@ async function everything(env: CloudflareEnv, mailed?: Mailed) {
     ),
   ]);
   const theirs = (r: Record<string, string>) => (JSON.parse(r.adoptions) as { group: string; yes: number }[]).map((a) => ({ group: a.group, yes: a.yes === 1 }));
+  const stars = await starsFor(env, team.results.map((r) => r.id));
   return Response.json(
-    { applications: applications.results.map((r) => ({ ...r, adoptions: theirs(r), helps: JSON.parse(r.helps), languages: JSON.parse(r.languages) })), team: team.results.map((r) => ({ ...r, adoptions: theirs(r) })), mailOn: mailIsOn(env), mailed },
+    { applications: applications.results.map((r) => ({ ...r, adoptions: theirs(r), helps: JSON.parse(r.helps), languages: JSON.parse(r.languages) })), team: team.results.map((r) => ({ ...r, adoptions: theirs(r), stars: stars.get(r.id) })), mailOn: mailIsOn(env), mailed },
     { headers: { "Cache-Control": "no-store" } },
   );
 }

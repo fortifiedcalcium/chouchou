@@ -37,3 +37,10 @@ export function reached(credits: Credit[], slug: string): Milestone[] {
   };
   return MILESTONES.filter((m) => done[m]);
 }
+
+/** The badge of a contributor, by how many milestones they reached in all the groups they look after. Each one is a star. */
+export const BADGES = ["bronze", "silver", "gold"] as const;
+export type Badge = (typeof BADGES)[number];
+export const STARS_FOR: Record<Badge, number> = { bronze: 0, silver: 3, gold: 8 };
+export const starsOf = (credits: Credit[], slugs: string[]) => slugs.reduce((all, slug) => all + reached(credits, slug).length, 0);
+export const badgeFor = (stars: number): Badge => BADGES.findLast((b) => stars >= STARS_FOR[b])!;

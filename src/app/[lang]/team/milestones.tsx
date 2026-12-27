@@ -1,16 +1,17 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimalFace } from "@/components/art";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { SharePicture } from "@/components/share-picture";
 import { SwipeRow } from "@/components/swipe-row";
-import { Button, ButtonLink, Star } from "@/components/ui";
+import { Seal } from "@/components/badge";
+import { Button, ButtonLink, Icon, Star } from "@/components/ui";
 import type { Adoption } from "@/lib/adopt-rules";
 import { listOf } from "@/lib/i18n/lang";
 import { groupsIn } from "@/lib/i18n/names";
-import { MILESTONES, PICTURE, reached, type Credit, type Milestone } from "@/lib/milestone-rules";
+import { badgeFor, BADGES, MILESTONES, PICTURE, reached, STARS_FOR, starsOf, type Credit, type Milestone } from "@/lib/milestone-rules";
 import { useMyFan } from "@/lib/use-my-fan";
 
 const site = () => window.location.origin;
@@ -25,6 +26,7 @@ export function Milestones({ adoptions, credits }: { adoptions: Adoption[]; cred
   const group = mine.find((g) => g.slug === chosen) ?? mine[0];
   return (
     <>
+      <MyBadge stars={starsOf(credits, mine.map((g) => g.slug))} />
       {mine.length > 1 && (
         <SwipeRow label={t.chooseGroup} className="group-tabs mile-tabs" current={group.slug}>
           {mine.map((g) => <Button key={g.slug} look={g === group ? "pink" : "surface"} aria-current={g === group ? "true" : undefined} onClick={() => setChosen(g.slug)}>{g.name}</Button>)}
@@ -38,35 +40,66 @@ export function Milestones({ adoptions, credits }: { adoptions: Adoption[]; cred
   );
 }
 
+/** The badge you have, and how far the next one is. */
+function MyBadge({ stars }: { stars: number }) {
+  const t = useWords();
+  const badge = badgeFor(stars);
+  const next = BADGES[BADGES.indexOf(badge) + 1];
+  const top = STARS_FOR.gold;
+  return (
+    <section className="card my-badge">
+      <div className="my-badge-now">
+        <Seal badge={badge} size={72} />
+        <div>
+          <h2>{t.badgeOf(t.badges[badge])}</h2>
+          <p><b>{t.stars(stars)}.</b> {next ? t.badgeNext(STARS_FOR[next] - stars, t.badges[next]) : t.badgeTop}</p>
+        </div>
+      </div>
+      <div className="badge-way" style={{ "--far": `${Math.min(100, (stars / top) * 100)}%` } as React.CSSProperties} aria-hidden="true">
+        {BADGES.map((b) => <span key={b} className={stars >= STARS_FOR[b] ? "is-on" : undefined} style={{ left: `${(STARS_FOR[b] / top) * 100}%` }}><Seal badge={b} size={36} /><b>{t.badges[b]}</b></span>)}
+      </div>
+      <p className="muted">{t.badgeHint}</p>
+    </section>
+  );
+}
+
 function Reached({ name, members, done }: { name: string; members: number; done: Milestone[] }) {
   const t = useWords();
-  const { mine } = useMyFan();
-  const [picked, setPicked] = useState<Milestone>();
-  const shown = picked ?? done.at(-1);
+  const [open, setOpen] = useState<Milestone>();
   const next = MILESTONES.find((m) => !done.includes(m));
   const line = (m: Milestone) => t.mileLines[m](name, members);
-  const fan = mine?.fan;
   return (
     <>
-      <p>{t.mileCount(name, done.length, MILESTONES.length)}{" "}{next ? t.mileNext(line(next)) : t.mileAll}</p>
-      <div className={shown ? "miles has-picture" : "miles"}>
-        <div>
-          <ul>
-            {MILESTONES.map((m) => {
-              const words = <><Star on={done.includes(m)} size={40} /><span><b>{t.mileTitles[m]}</b><span>{line(m)}</span></span></>;
-              return <li key={m}>{done.includes(m) ? <button type="button" aria-pressed={m === shown} onClick={() => setPicked(m)}>{words}</button> : <div>{words}</div>}</li>;
-            })}
-          </ul>
-          <p className="muted">{t.mileHint}</p>
-        </div>
-        {shown && mine && (
-          <div>
-            <Picture title={t.mileTitles[shown]} line={line(shown)} group={name} nickname={fan && !fan.hidden ? fan.nickname : ""} animal={fan?.animal ?? "bunny"} wears={fan?.wears ?? "none"} />
-            {!fan && <p className="muted"><Link href="/fan">{t.mileNoFan}</Link></p>}
-          </div>
-        )}
-      </div>
+      <p className="mile-count">{t.mileCount(name, done.length, MILESTONES.length)}{" "}{next ? t.mileNext(line(next)) : t.mileAll}</p>
+      <ul className="mile-cards">
+        {MILESTONES.map((m) => {
+          const has = done.includes(m);
+          const words = <><Star on={has} size={64} /><b>{t.mileTitles[m]}</b><span>{line(m)}</span></>;
+          return <li key={m}>{has ? <button type="button" className="mile-card" aria-haspopup="dialog" onClick={() => setOpen(m)}>{words}</button> : <div className="mile-card">{words}</div>}</li>;
+        })}
+      </ul>
+      <p className="muted">{t.mileHint}</p>
+      {open && <PictureBox title={t.mileTitles[open]} line={line(open)} group={name} onClose={() => setOpen(undefined)} />}
     </>
+  );
+}
+
+/** The picture of one milestone, to save and post. */
+function PictureBox({ title, line, group, onClose }: { title: string; line: string; group: string; onClose: () => void }) {
+  const t = useWords();
+  const { mine } = useMyFan();
+  const box = useRef<HTMLDialogElement>(null);
+  useEffect(() => { box.current?.showModal(); box.current?.focus(); }, []);
+  const fan = mine?.fan;
+  return (
+    <dialog ref={box} className="photo-dialog mile-box" aria-labelledby="mile-title" tabIndex={-1} onClose={onClose} onClick={(e) => { if (e.target === box.current) box.current?.close(); }}>
+      <div className="photo-dialog-head">
+        <h2 id="mile-title">{title}</h2>
+        <Button look="quiet" className="round" aria-label={t.close} onClick={() => box.current?.close()}><Icon name="close" /></Button>
+      </div>
+      {mine && <Picture title={title} line={line} group={group} nickname={fan && !fan.hidden ? fan.nickname : ""} animal={fan?.animal ?? "bunny"} wears={fan?.wears ?? "none"} />}
+      {mine && !fan && <p className="muted"><Link href="/fan">{t.mileNoFan}</Link></p>}
+    </dialog>
   );
 }
 

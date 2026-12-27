@@ -183,7 +183,7 @@ test("a contributor looks after many groups, each with the owner's yes, and a gr
 
   await send(bo.id, "POST", { ...form, wish: { groups: ["bts"], credit: false } });
   await owner({ id: bo.id, role: "contributor" });
-  assert.deepEqual(await everyone(), { bts: (await everyone()).bts, izna: [{ nickname: "Ann", animal: "cat" }] });
+  assert.deepEqual(await everyone(), { bts: (await everyone()).bts, izna: [{ nickname: "Ann", animal: "cat", badge: "bronze" }] });
   assert.equal((await everyone()).bts.length, 2);
   assert.ok((await everyone()).bts.includes(null), "Bo did not want to be named");
 
@@ -192,4 +192,22 @@ test("a contributor looks after many groups, each with the owner's yes, and a gr
   assert.deepEqual(more.adoptions.list.map((a) => [a.group, a.yes]).sort(), [["bts", true], ["ive", false]]);
   await owner({ id: ann.id, group: "bts", yes: false });
   assert.equal((await everyone()).bts.length, 1);
+});
+
+test("the badge on a card and a group page follows the accepted work, and says nothing about the account", async () => {
+  const [cara, plain] = [await fan("Cara", true), await fan("Plain", true)];
+  const seen = async (code: string) => (await (await look(null, code)).json()) as { badge: string | null };
+  assert.equal((await seen(plain.code)).badge, null);
+  db.exec(`INSERT INTO helpers (user_id, role) VALUES ('${cara.id}', 'contributor'); INSERT INTO keepers (user_id, group_id, credit, yes) VALUES ('${cara.id}', 'twice', 1, 1), ('${cara.id}', 'ive', 1, 0)`);
+  assert.equal((await seen(cara.code)).badge, "bronze");
+  // Two stars for TWICE. IVE is not theirs yet, so its two stars wait.
+  db.exec(`INSERT INTO page_credits VALUES ('${cara.id}', 'twice', 'story', 'en'), ('${cara.id}', 'ive', 'story', 'en')`);
+  assert.equal((await seen(cara.code)).badge, "bronze");
+  db.exec(`UPDATE keepers SET yes = 1 WHERE user_id = '${cara.id}'`);
+  assert.equal((await seen(cara.code)).badge, "silver");
+  const page = await (await keepers.GET()).text();
+  assert.match(page, /"badge":"silver"/);
+  assert.doesNotMatch(page + JSON.stringify(await seen(cara.code)), /fan-\d|example\.com|Real Name/);
+  db.exec(`DELETE FROM helpers WHERE user_id = '${cara.id}'`);
+  assert.equal((await seen(cara.code)).badge, null, "it goes when they leave the team");
 });

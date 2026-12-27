@@ -21,7 +21,7 @@ import { checkNickname } from "@/lib/nickname";
 import { cleanSpot, isWebp, spotOf, START } from "@/lib/photo-rules";
 import { groups, photoSlotsOf } from "@/lib/data";
 import { cleanChange, cleanSaved, NOTHING } from "@/lib/saved-rules";
-import { creditsFor, reached, type Credit } from "@/lib/milestone-rules";
+import { badgeFor, creditsFor, reached, starsOf, type Credit } from "@/lib/milestone-rules";
 import type { PageContent } from "@/lib/page-rules";
 
 const problem = (name: unknown) => { const r = checkNickname(name); return "problem" in r ? r.problem : null; };
@@ -253,4 +253,10 @@ test("milestones count only new work, for the right group", () => {
   assert.deepEqual(reached(["a", "b", "c", "d", "e"].map((item): Credit => ({ about: "bts/v", kind: "album", item })), "bts"), ["help", "album", "albums"]);
   const bts = groups.find((g) => g.slug === "bts")!;
   assert.deepEqual(reached(bts.members.map((m) => story(`bts/${m.slug}`)), "bts"), ["help", "story", "everyone"]);
+});
+
+test("a badge follows the stars of every group someone looks after", () => {
+  const credits: Credit[] = [{ about: "bts", kind: "story", item: "en" }, { about: "izna", kind: "help", item: "" }, { about: "twice", kind: "help", item: "" }];
+  assert.equal(starsOf(credits, ["bts", "izna"]), 3, "TWICE is not theirs");
+  assert.deepEqual([0, 2, 3, 7, 8, 40].map(badgeFor), ["bronze", "bronze", "silver", "silver", "gold", "gold"]);
 });

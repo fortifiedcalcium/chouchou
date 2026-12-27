@@ -21,7 +21,7 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
   const lang = useLang();
   const t = useWords();
   const { follows, stickers } = useSaved();
-  const gold = useAccount().me?.team === "contributor";
+  const badge = useAccount().me?.badge;
   const animal = useRef<HTMLSpanElement>(null);
   const { code, nickname, says } = fan;
   const { ring, tint } = colorsOf(fan.color);
@@ -38,11 +38,11 @@ function CardPicture({ fan }: { fan: NonNullable<MyFan["fan"]> }) {
     const { drawCard } = await import("@/lib/draw-card");
     await drawCard(paper, {
       nickname, animal: animal.current!.querySelector("svg")!, groups: groups.map((g) => ({ name: g.name, color: color(g.ring) })),
-      gold: gold && { word: t.roles.contributor[0], fill: color("var(--gold)"), edge: color("var(--gold-edge)") },
+      badge: badge && { word: t.badgeOf(t.badges[badge]), fill: color(`var(--${badge})`), edge: color(`var(--${badge}-edge)`) },
       ring: color(ring), tint: color(tint), says: says === "none" ? "" : t.sayings[says], favorite: favorite ? `${t.myFavorite}: ${favorite}` : "",
       words: { fan: t.cardFan, stickers: t.cardStickers(stickers.length), scan: t.cardScan, more: t.more }, link: link(),
     });
-  }, [nickname, says, ring, tint, favorite, looks, gold, followed, stickers.length, lang, t, link]);
+  }, [nickname, says, ring, tint, favorite, looks, badge, followed, stickers.length, lang, t, link]);
 
   return (
     <>
@@ -139,7 +139,7 @@ export function MyCard() {
         <h1 className="title">{t.myFanCard}</h1>
         {visible ? <CardPicture fan={fan} /> : (
           <>
-            <div className="fan-me"><FanLook {...fan} gold={me?.team === "contributor"} /><b>{fan.nickname}</b></div>
+            <div className="fan-me"><FanLook {...fan} badge={me?.badge} /><b>{fan.nickname}</b></div>
             <FanFavorite id={fan.favorite} />
             <p>{fan.hidden ? t.cardHidden : t.cardOff}</p>
             {!fan.hidden && asking !== "share" && <Button look="pink" onClick={() => setAsking("share")}>{t.shareCard}</Button>}

@@ -1,5 +1,7 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
 import { getUser, getWriter, loginIsOn, reply } from "@/lib/auth";
+import { starsFor } from "@/lib/badge-store";
+import { badgeFor } from "@/lib/milestone-rules";
 import { deleteWaiting } from "@/lib/photo-store";
 import { cleanChange, cleanSaved, LISTS, type Change, type Me, type Saved } from "@/lib/saved-rules";
 
@@ -40,7 +42,7 @@ function statements(env: CloudflareEnv, userId: string, change: Change) {
 export async function GET(request: Request) {
   const { env } = getCloudflareContext();
   const user = await getUser(request);
-  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0, face: null, team: null } satisfies Me);
+  if (!user) return reply({ login: loginIsOn(env), user: null, saved: null, asks: 0, face: null, team: null, badge: null } satisfies Me);
   const [saved, fan] = await Promise.all([
     load(env, user.id),
     env.DB.prepare(
@@ -49,7 +51,8 @@ export async function GET(request: Request) {
          (SELECT role FROM helpers WHERE user_id = ?1) AS team`,
     ).bind(user.id).first<{ asks: number; face: string | null; team: Me["team"] }>(),
   ]);
-  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: fan?.asks ?? 0, face: fan?.face ? JSON.parse(fan.face) : null, team: fan?.team ?? null } satisfies Me);
+  const stars = fan?.team === "contributor" ? (await starsFor(env, [user.id])).get(user.id) : undefined;
+  return reply({ login: loginIsOn(env), user: { name: user.name, email: user.email }, saved, asks: fan?.asks ?? 0, face: fan?.face ? JSON.parse(fan.face) : null, team: fan?.team ?? null, badge: stars === undefined ? null : badgeFor(stars) } satisfies Me);
 }
 
 export async function POST(request: Request) {
