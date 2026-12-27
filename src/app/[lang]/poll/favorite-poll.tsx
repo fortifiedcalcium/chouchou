@@ -1,12 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AnimalFace } from "@/components/art";
 import { useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { GroupTabs } from "@/components/group-tabs";
+import { Frame, Photo } from "@/components/photo";
 import { Bar, Bubble, Button, ButtonLink, StarButton } from "@/components/ui";
-import { memberHref, memberId, type Group } from "@/lib/data";
+import { memberHref, memberId, memberSlot, type Group } from "@/lib/data";
 import { feel } from "@/lib/feel";
 import { setVote, useAccount } from "@/lib/saved";
 import { patience, useWait } from "@/lib/waiting";
@@ -63,7 +63,11 @@ export function FavoritePoll({ group }: { group: Group }) {
           const votes = votesFor(id);
           return (
             <div key={id} className={on ? "poll-row lively is-picked" : "poll-row lively"}>
-              <AnimalFace animal={m.animal} size={76} feeling={on ? "happy" : undefined} />
+              <div className="poll-photo">
+                <Frame className="frame-poll" shape={m.shape} tint={m.tint} animal={m.animal} feeling={on ? "happy" : undefined}>
+                  <Photo slot={memberSlot(group, m)} label="" alt="" />
+                </Frame>
+              </div>
               <div className="poll-bar">
                 <div><b>{m.name}</b><span>{t.votes(votes)}</span></div>
                 <Bar percent={total ? (votes / total) * 100 : 0} />
