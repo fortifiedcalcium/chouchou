@@ -2,7 +2,7 @@
 :root {
   --body: "Figtree Variable", sans-serif; --display: "Dela Gothic One", sans-serif;
   --bg: #ffeaf3; --surface: #ffffff; --text: #00401e; --muted: #46604f; --line: #f6bdd5;
-  --quiet: #ffe3ef; --quiet-edge: #f6bdd5; --surface-edge: #f6bdd5; --sky: #ffc4dc; --track: #ffe0ec;
+  --quiet: #ffe3ef; --quiet-edge: #f6bdd5; --surface-edge: #f6bdd5; --snow: #ffffff; --sky: #ffc4dc; --track: #ffe0ec;
   --bubble: #fff9a6; --bubble-ink: #00401e; --accent-text: #be1558; --input-edge: #ee5c9b; --dash: #c86a93;
   --mascot-edge: #00401e; --bunny: #ffddea; --on-pink: #00401e;
   --pink: #ff9acb; --pink-edge: #c7608f; --mile-soft: #ffb8da; --gold: #ffc21a; --gold-edge: #b87800; --silver: #d3dbe3; --silver-edge: #6f7d8c; --bronze: #e9a878; --bronze-edge: #96562a; --yellow: #fff200; --green: #00a14b; --focus: #00612d;
@@ -23,7 +23,7 @@
 :root:lang(ja) { --body: "Figtree Variable", "Chouchou Japanese", "Hiragino Maru Gothic ProN", "Yu Gothic", "Noto Sans JP", sans-serif; --display: "Dela Gothic One", "Chouchou Japanese Display", "Chouchou Japanese", sans-serif; }
 [data-theme="dark"] {
   --bg: #231f20; --surface: #353032; --text: #f3f5f2; --muted: #bdb8b6; --line: #544d4f;
-  --quiet: #4a4345; --quiet-edge: #5f5759; --surface-edge: #544d4f; --sky: #4b4446; --track: #231f20;
+  --quiet: #4a4345; --quiet-edge: #5f5759; --surface-edge: #544d4f; --snow: #6d6467; --sky: #4b4446; --track: #231f20;
   --bubble: #f3f5f2; --bubble-ink: #231f20; --accent-text: #ff9acb; --input-edge: #ff9acb; --dash: #7b7274;
   --mascot-edge: #fff200; --bunny: #fff7fa; --on-pink: #231f20; --focus: #fff200;
   --placeholder: #5f595a; --photo-ink: #231f20; --dash-soft: #5b5355; --birthday-edge: #fff200;
@@ -75,6 +75,17 @@ button { font-family: inherit; cursor: pointer; }
 .btn.round { width: 48px; height: 48px; min-height: 0; padding: 0; border-radius: 50%; flex: none; }
 .btn.wide { width: 100%; }
 
+/* The holidays (src/lib/season.ts). Everything is hidden until the script at the top of the page says it is time. */
+.for-christmas, .for-new-year, .falling, .garland, .wish { display: none; }
+[data-season="christmas"] .for-christmas, [data-season="new-year"] .for-new-year { display: inline; }
+[data-season] .page { isolation: isolate; }
+[data-season] .falling { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.falling svg { position: absolute; } .falling .for-christmas { fill: none; stroke: var(--snow); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; } .falling .for-new-year { opacity: 0.55; }
+[data-season] .garland { display: block; position: absolute; left: 0; top: 0; width: 100%; pointer-events: none; }
+.wire { fill: none; stroke: var(--green); stroke-width: 3; } .cap { fill: var(--green); }
+[data-season] .site-header { margin-top: 24px; }
+[data-season] .wish { display: block; width: fit-content; margin: 0 0 16px; padding: 8px 20px; border-radius: 999px; background: var(--bubble); color: var(--bubble-ink); font-size: 18px; font-weight: 700; text-align: center; }
+
 /* Living things. Everything that moves by itself is here, and only for people who have not asked for less motion. */
 .mascot, .animal, .star { flex: none; overflow: visible; }
 .mascot { cursor: pointer; transform-origin: 50% 80%; -webkit-tap-highlight-color: transparent; }
@@ -116,6 +127,10 @@ button { font-family: inherit; cursor: pointer; }
   .is-loose .peel-front { transition: transform 130ms ease-out; } .is-loose .peel-front::after { transition: background-position 200ms ease-out, opacity 160ms; }
   .frame, .icon-right, .icon-left, .menu-icon { transition: rotate 260ms cubic-bezier(0.3, 2, 0.5, 1), scale 260ms cubic-bezier(0.3, 2, 0.5, 1), translate 200ms ease-out; }
   [aria-pressed="true"] .icon-bell { transform-origin: 50% 10%; animation: ring 700ms ease-in-out; }
+  .falling svg { top: 0 !important; animation: fall linear infinite; will-change: transform; }
+  @keyframes fall { from { transform: translate(0, -40px) rotate(0); } 50% { transform: translate(24px, 50vh) rotate(170deg); } to { transform: translate(0, calc(100vh + 40px)) rotate(340deg); } }
+  .light { animation: light 2.4s steps(1) infinite; } .light.is-late { animation-delay: -1.2s; }
+  @keyframes light { 50% { opacity: 0.4; } }
   .sky path { animation: twinkle 5s ease-in-out infinite; }
   .sky path:nth-child(3n) { animation-delay: -1.7s; } .sky path:nth-child(3n + 1) { animation-delay: -3.4s; animation-duration: 6.5s; }
 }
@@ -858,6 +873,7 @@ button.mile-card:active { translate: 0 4px; box-shadow: none; }
   .hero { display: flex; flex-direction: column; align-items: center; }
   .hero h1 { position: static; width: 100%; max-width: 720px; height: auto; overflow: visible; clip-path: none; }
   .hero img { display: block; width: 100%; height: auto; }
+  [data-season] .hero > .wish { margin: 0 0 20px; }
   .hero > p { display: block; margin: 20px 0 24px; font-size: 22px; text-align: center; }
   .hero > .row { display: flex; justify-content: center; gap: 16px; }
   .home .site-search { max-width: 440px; margin: 32px auto 0; }

@@ -11,6 +11,7 @@ export const ja: Words = {
     group: (name) => `${name}のメンバー、誕生日、プロフィール`,
     member: (name, born) => `${name}の${born ? "誕生日、" : ""}プロフィール、写真`,
   },
+  christmas: "メリークリスマス!", newYear: "ハッピーニューイヤー2027!",
   previewBirthdays: "次の誕生日をチェックして、その日を忘れないようにしよう。", previewStickers: "メンバー全員を集めて、シール帳を完成させよう。",
   home: "ホーム", groups: "グループ", birthdays: "誕生日", stickers: "シール", poll: "投票", search: "検索",
   mainMenu: "メインメニュー", homeLink: "Chouchou ホーム", language: "言語",

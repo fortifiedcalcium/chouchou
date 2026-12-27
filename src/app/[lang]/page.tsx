@@ -1,4 +1,5 @@
 import { GroupOfTheWeek } from "@/components/group-of-the-week";
+import { Wish } from "@/components/season";
 import { SiteSearch } from "@/components/site-search";
 import { BigLogo } from "@/components/logo";
 import { Labels } from "@/components/labels";
@@ -21,6 +22,7 @@ export default async function Home({ params }: Props) {
     <main className="home">
       <Labels of={siteLabels(lang)} />
       <div className="hero">
+        <Wish />
         <h1><BigLogo /></h1>
         <p>{t.tagline}</p>
         <div className="row">

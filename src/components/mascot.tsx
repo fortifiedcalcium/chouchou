@@ -33,6 +33,10 @@ const moves: Partial<Record<Mood, string[]>> = {
 };
 const tapped: Mood[] = ["wink", "wow", "love"];
 
+const partyHat = (
+  <g transform="translate(128 6) rotate(17)"><path d="M-26 26L0-38L26 26Q0 36-26 26z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="14" strokeLinejoin="round" /><path d="M-26 26L0-38L26 26Q0 36-26 26z" fill="#FF9ACB" /><path d="M-17 5L10-12M-24 22L19 2" stroke="#FFFFFF" strokeWidth="6" /><circle cx="0" cy="-40" r="9" fill="#00A14B" stroke="#FFFFFF" strokeWidth="4" /></g>
+);
+
 /** The star. It breathes, looks toward the mouse, reacts to what happens on the page, and likes being tapped. */
 export function Mascot({ mood = "happy", size, hat }: { mood?: Mood; size: number; hat?: boolean }) {
   const ref = useRef<SVGSVGElement>(null);
@@ -88,8 +92,18 @@ export function Mascot({ mood = "happy", size, hat }: { mood?: Mood; size: numbe
           <path className="snooze" d="M150 40h16l-16 18h16" /><path className="snooze" d="M178 14h12l-12 13h12" />
         </g>
       )}
-      {hat && (
-        <g transform="translate(128 6) rotate(17)"><path d="M-26 26L0-38L26 26Q0 36-26 26z" fill="#FFFFFF" stroke="#FFFFFF" strokeWidth="14" strokeLinejoin="round" /><path d="M-26 26L0-38L26 26Q0 36-26 26z" fill="#FF9ACB" /><path d="M-17 5L10-12M-24 22L19 2" stroke="#FFFFFF" strokeWidth="6" /><circle cx="0" cy="-40" r="9" fill="#00A14B" stroke="#FFFFFF" strokeWidth="4" /></g>
+      {hat && partyHat}
+      {/* The hats for the holidays. "none" is written here, so that a picture drawn from the star has no hat: globals.css shows them. */}
+      {!hat && <g className="for-new-year" display="none">{partyHat}</g>}
+      {!hat && (
+        <g className="for-christmas" display="none">
+          <g transform="translate(124 8) rotate(17)" strokeLinejoin="round" strokeLinecap="round">
+            <path d="M-31 20Q-26-30 8-42Q36-44 44-14Q28-22 24-14Q26 6 31 20Z" fill="#E8375F" stroke="#FFFFFF" strokeWidth="12" />
+            <path d="M-31 20Q-26-30 8-42Q36-44 44-14Q28-22 24-14Q26 6 31 20Z" fill="#E8375F" />
+            <path d="M-32 23Q0 31 32 23" fill="none" stroke="#FFD9E7" strokeWidth="21" /><path d="M-32 23Q0 31 32 23" fill="none" stroke="#FFFFFF" strokeWidth="16" />
+            <circle cx="44" cy="-9" r="12" fill="#FFFFFF" stroke="#FFD9E7" strokeWidth="3" />
+          </g>
+        </g>
       )}
     </svg>
   );

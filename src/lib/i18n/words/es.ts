@@ -15,6 +15,7 @@ export const es: Words = {
     group: (name) => `${name}: integrantes, cumpleaños y datos`,
     member: (name, born) => `${name}: ${born ? "cumpleaños, " : ""}datos y foto`,
   },
+  christmas: "¡Feliz Navidad!", newYear: "¡Feliz Año Nuevo 2027!",
   previewBirthdays: "Mira de quién es el próximo cumpleaños y no te pierdas el día.", previewStickers: "Colecciona a cada integrante y completa la hoja.",
   home: "Inicio", groups: "Grupos", birthdays: "Cumpleaños", stickers: "Stickers", poll: "Votación", search: "Buscar",
   mainMenu: "Menú principal", homeLink: "Inicio de Chouchou", language: "Idioma",

@@ -1,6 +1,7 @@
 // Birthdays, the calendar file and the group of the week.
 import assert from "node:assert/strict";
 import { test } from "node:test";
+import { seasonScript } from "@/lib/season";
 import { calendarFile, googleLink } from "@/lib/calendar-file";
 import { readBirth, signOf } from "@/lib/birth-rules";
 import { births } from "@/lib/births";
@@ -84,4 +85,15 @@ test("a birthday from the site is a real, full date, and its sign follows", () =
     const found = everyone.find(({ group, member }) => memberId(group, member) === id);
     assert.ok(found && readBirth(born) === born, id);
   }
+});
+
+test("the holiday decorations come and go on the right days", () => {
+  const on = (year: number, month: number, day: number, hour = 12) => {
+    let season = "";
+    const clock = class extends Date { constructor() { super(year, month - 1, day, hour, 59); } };
+    new Function("Date", "document", seasonScript)(clock, { documentElement: { setAttribute: (_: string, name: string) => { season = name; } } });
+    return season;
+  };
+  assert.deepEqual([on(2026, 12, 27), on(2026, 12, 30, 23), on(2026, 12, 31, 0), on(2027, 1, 1), on(2027, 1, 6, 23)], ["christmas", "christmas", "new-year", "new-year", "new-year"]);
+  assert.deepEqual([on(2026, 11, 30), on(2027, 1, 7, 0), on(2027, 12, 25)], ["", "", ""]);
 });

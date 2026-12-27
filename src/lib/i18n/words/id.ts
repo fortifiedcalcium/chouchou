@@ -13,6 +13,7 @@ export const id: Words = {
     group: (name) => `${name}: member, ulang tahun, dan fakta`,
     member: (name, born) => `${name}: ${born ? "ulang tahun, fakta, dan foto" : "fakta dan foto"}`,
   },
+  christmas: "Selamat Natal!", newYear: "Selamat Tahun Baru 2027!",
   previewBirthdays: "Lihat siapa yang ulang tahun berikutnya, dan jangan sampai terlewat.", previewStickers: "Koleksi semua member dan lengkapi lembarnya.",
   home: "Beranda", groups: "Grup", birthdays: "Ulang tahun", stickers: "Stiker", poll: "Voting", search: "Cari",
   mainMenu: "Menu utama", homeLink: "Beranda Chouchou", language: "Bahasa",

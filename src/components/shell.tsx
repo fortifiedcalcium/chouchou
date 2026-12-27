@@ -10,10 +10,12 @@ import { Loading } from "./loading";
 import { Notice } from "./notice";
 import { ScallopCutout } from "./photo";
 import { BottomMenu, Header, Problem, Sky } from "./site";
+import { Season } from "./season";
 import { OnSite, WorkBar } from "./workspace";
 import { chosenLangScript, inLang, LANGS, type Lang } from "@/lib/i18n/lang";
 import { words } from "@/lib/i18n/words";
 import { recoverScript } from "@/lib/recover";
+import { seasonScript } from "@/lib/season";
 import { turnScript } from "@/lib/week";
 import { visitCounterScript } from "@/lib/visit-counter";
 import { earlyPhotosScript } from "@/lib/early-photos";
@@ -46,7 +48,7 @@ export function Shell({ lang, children }: { lang: Lang | "guess"; children: Reac
   const site = (
     <ThemeProvider attribute="data-theme">
       <div className="page">
-        <OnSite><Sky /></OnSite>
+        <OnSite><Sky /><Season /></OnSite>
         <ScallopCutout />
         <OnSite><Header /></OnSite>
         <WorkBar />
@@ -63,7 +65,7 @@ export function Shell({ lang, children }: { lang: Lang | "guess"; children: Reac
     <html lang={lang === "guess" ? "en" : lang} suppressHydrationWarning>
       <head>
         {lang !== "guess" && <script dangerouslySetInnerHTML={{ __html: chosenLangScript }} />}
-        <script dangerouslySetInnerHTML={{ __html: recoverScript }} />
+        <script dangerouslySetInnerHTML={{ __html: seasonScript + recoverScript }} />
         <script dangerouslySetInnerHTML={{ __html: visitCounterScript }} />
       </head>
       <body>

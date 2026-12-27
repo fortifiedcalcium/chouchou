@@ -12,6 +12,7 @@ export const fil: Words = {
     group: (name) => `${name}: mga member, kaarawan at impormasyon`,
     member: (name, born) => `${name}: ${born ? "kaarawan, " : ""}impormasyon at larawan`,
   },
+  christmas: "Maligayang Pasko!", newYear: "Manigong Bagong Taon 2027!",
   previewBirthdays: "Alamin kung sino ang susunod na may kaarawan, at huwag palampasin ang araw.", previewStickers: "Kolektahin ang bawat member at buuin ang sheet.",
   home: "Home", groups: "Grupo", birthdays: "Kaarawan", stickers: "Sticker", poll: "Botohan", search: "Maghanap",
   mainMenu: "Pangunahing menu", homeLink: "Home ng Chouchou", language: "Wika",

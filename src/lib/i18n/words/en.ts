@@ -17,6 +17,7 @@ export const en = {
     group: (name: string) => `${name} members, birthdays and facts`,
     member: (name: string, born: boolean) => `${name}: ${born ? "birthday, " : ""}facts and photo`,
   },
+  christmas: "Merry Christmas!", newYear: "Happy New Year 2027!",
   previewBirthdays: "See whose birthday is next, and never miss the day.", previewStickers: "Collect every member and finish the sheet.",
   home: "Home", groups: "Groups", birthdays: "Birthdays", stickers: "Stickers", poll: "Poll", search: "Search",
   mainMenu: "Main", homeLink: "Chouchou home", language: "Language",
