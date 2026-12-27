@@ -29,7 +29,7 @@ To post a film on Facebook and Instagram (2026-12-27): add its caption to `ad/po
 
 `node ad/fan-poster.mjs` makes `ad/chouchou-fan-poster.png`, the same size, about fan cards. The site draws the cards itself, for three made-up fans, and they use no photos. Everything both posters share (logo, headline, icons, bottom strip) is in `ad/poster-parts.mjs`, so change the look there and make both again.
 
-`node ad/contributor-poster.mjs` makes `ad/chouchou-contributor-poster.png`, which asks for contributors and gives the four steps to join. It shows the real application form and a real page being edited, with a stand-in account, so nothing is sent. Do not post it when `APPLICATIONS_OPEN` is off.
+`node ad/contributor-poster.mjs` makes `ad/chouchou-contributor-poster.png`, which asks for contributors and gives the four steps to join. It is in bold color tiles and shows a real page being edited, with a stand-in account, so nothing is sent. Do not post it when `APPLICATIONS_OPEN` is off.
 
 `node ad/birthday-poster.mjs twice/sana` makes `ad/birthday-twice-sana.png`, a birthday greeting for one member, in bold color tiles, with their group's color and their animal. It uses no photos of members. The name, day and group come from the live site. Add `--photo` to put the member's photo from the site on it (saved with `-photo` in its name). Post that one only if the photo may be used that way. None of these pictures are saved in the repo.
 
