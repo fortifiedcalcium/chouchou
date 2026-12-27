@@ -15,7 +15,7 @@ const text: Record<Lang, React.ReactNode> = {
   en: (
     <>
       <h1 className="title">Privacy</h1>
-      <p className="muted">Last updated December 26, 2026</p>
+      <p className="muted">Last updated December 27, 2026</p>
       <p>Chouchou is a fan-made site for following girl groups and boy groups. You can use it without an account. This page says what it keeps and why.</p>
 
       <h2 className="subtitle">Without an account</h2>
@@ -40,7 +40,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Your fan card</h2>
       <p>A fan card is private until you choose to share it. While you share it, anyone who has your card, QR code or link can see your nickname, your animal with its color and outfit, the favorite and the line you picked, the groups you follow and the stickers you collected. They never see your real name, email, votes, cheers or reminders. Contributors also have a gold badge there.</p>
       <p>The QR code holds only a link with a random code. If you ask someone to be friends, they see your nickname and your animal with its outfit, even if your card is private. Friends keep seeing those until one of you removes the other. The site owner and our moderators can see nicknames and hide ones that break the rules. Moderators see only the nickname and the animal.</p>
-      <p>On <Link href="/fan">your fan card</Link> you can stop sharing, get a new code, block someone or delete the card. Pictures of your card that you already gave to others stay with them, but the old code stops working.</p>
+      <p>On <Link href="/fan">your fan card</Link> you can stop sharing, get a new code, block someone or delete the card. Pictures of your card that you already gave to others stay with them, but the old code stops working. Someone who blocks you sees only the nickname and animal you had then, never your new ones.</p>
+
+      <h2 className="subtitle">When you write to us</h2>
+      <p>If you use the <Link href="/contact">Contact page</Link>, we keep what it is about, your message, when you sent it, the code of the fan card if you report one, and your email address if you gave it. Only the site owner reads this, and uses the address only to answer. It is not connected to your account. We delete a message when it is dealt with or when you ask us to.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>We use cookies only for signing in and staying signed in. There are no ads and no tracking cookies.</p>
@@ -61,7 +64,7 @@ const text: Record<Lang, React.ReactNode> = {
   ko: (
     <>
       <h1 className="title">개인정보</h1>
-      <p className="muted">최종 수정일 2026년 12월 26일</p>
+      <p className="muted">최종 수정일 2026년 12월 27일</p>
       <p>Chouchou는 걸그룹과 보이그룹을 응원하기 위해 팬이 만든 사이트예요. 계정 없이도 쓸 수 있어요. 이 페이지에서는 무엇을 왜 보관하는지 알려 드려요.</p>
 
       <h2 className="subtitle">계정이 없을 때</h2>
@@ -86,7 +89,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">팬 카드</h2>
       <p>팬 카드는 직접 공유하기 전까지 비공개예요. 공유하는 동안에는 카드, QR 코드, 링크를 가진 사람이 닉네임, 색과 소품으로 꾸민 동물, 골라 둔 최애와 한마디, 팔로우한 그룹, 모은 스티커를 볼 수 있어요. 실명, 이메일, 투표, 응원, 알림은 절대 보이지 않아요. 기여자는 금색 배지도 보여요.</p>
       <p>QR 코드에는 무작위 코드가 들어간 링크만 있어요. 친구 신청을 하면 카드가 비공개여도 상대에게 닉네임과 꾸민 동물이 보여요. 친구에게는 둘 중 한 명이 친구를 삭제할 때까지 계속 보여요. 사이트 운영자와 운영진은 닉네임을 볼 수 있고, 규칙에 맞지 않으면 가릴 수 있어요. 운영진에게는 닉네임과 동물만 보여요.</p>
-      <p><Link href="/fan">내 팬 카드</Link>에서 공유를 멈추거나, 새 코드를 받거나, 다른 사람을 차단하거나, 카드를 삭제할 수 있어요. 이미 다른 사람에게 준 카드 이미지는 그 사람에게 남지만, 이전 코드는 작동하지 않아요.</p>
+      <p><Link href="/fan">내 팬 카드</Link>에서 공유를 멈추거나, 새 코드를 받거나, 다른 사람을 차단하거나, 카드를 삭제할 수 있어요. 이미 다른 사람에게 준 카드 이미지는 그 사람에게 남지만, 이전 코드는 작동하지 않아요. 나를 차단한 사람에게는 그때의 닉네임과 동물만 보이고, 새로 바꾼 것은 보이지 않아요.</p>
+
+      <h2 className="subtitle">저희에게 연락할 때</h2>
+      <p><Link href="/contact">문의 페이지</Link>를 쓰면 주제, 메시지, 보낸 때, 신고한 팬 카드의 코드, 직접 남긴 이메일 주소를 보관해요. 사이트 운영자만 읽고, 주소는 답장할 때만 써요. 계정과 연결하지 않아요. 처리가 끝났거나 삭제를 요청하시면 메시지를 지워요.</p>
 
       <h2 className="subtitle">쿠키</h2>
       <p>쿠키는 로그인하고 로그인 상태를 유지하는 데만 써요. 광고도, 추적 쿠키도 없어요.</p>
@@ -107,7 +113,7 @@ const text: Record<Lang, React.ReactNode> = {
   ja: (
     <>
       <h1 className="title">プライバシー</h1>
-      <p className="muted">最終更新日 2026年12月26日</p>
+      <p className="muted">最終更新日 2026年12月27日</p>
       <p>Chouchouは、ガールズグループとボーイズグループを応援するためにファンが作ったサイトです。アカウントがなくても使えます。このページでは、何をなぜ保存するのかを説明します。</p>
 
       <h2 className="subtitle">アカウントがない場合</h2>
@@ -132,7 +138,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">ファンカード</h2>
       <p>ファンカードは、自分で共有するまで非公開です。共有している間は、カード、QRコード、リンクを持っている人が、ニックネーム、色と小物で飾った動物、選んだ推しとひとこと、フォロー中のグループ、集めたシールを見られます。本名、メールアドレス、投票、応援、お知らせは見えません。協力スタッフにはゴールドバッジも表示されます。</p>
       <p>QRコードに入っているのは、ランダムなコードが付いたリンクだけです。友だち申請をすると、カードが非公開でも、相手にニックネームと飾った動物が見えます。友だちには、どちらかが友だちから削除するまで表示されます。サイトの運営者とモデレーターはニックネームを見ることができ、ルールに合わないものを非表示にできます。モデレーターに見えるのは、ニックネームと動物だけです。</p>
-      <p><Link href="/fan">マイファンカード</Link>で、共有をやめる、新しいコードにする、人をブロックする、カードを削除することができます。すでに渡したカードの画像は相手の手元に残りますが、前のコードは使えなくなります。</p>
+      <p><Link href="/fan">マイファンカード</Link>で、共有をやめる、新しいコードにする、人をブロックする、カードを削除することができます。すでに渡したカードの画像は相手の手元に残りますが、前のコードは使えなくなります。あなたをブロックした人に見えるのは、そのときのニックネームと動物だけです。新しいものは見えません。</p>
+
+      <h2 className="subtitle">お問い合わせの場合</h2>
+      <p><Link href="/contact">お問い合わせページ</Link>を使うと、内容の種類、メッセージ、送った日時、報告したファンカードのコード、記入した場合はメールアドレスを保存します。読むのはサイトの運営者だけで、メールアドレスは返信にだけ使います。アカウントとは結び付けません。対応が終わったとき、または削除を希望されたときに、メッセージを削除します。</p>
 
       <h2 className="subtitle">Cookie</h2>
       <p>Cookieは、ログインとログイン状態の維持だけに使います。広告も、追跡用のCookieもありません。</p>
@@ -153,7 +162,7 @@ const text: Record<Lang, React.ReactNode> = {
   fil: (
     <>
       <h1 className="title">Privacy</h1>
-      <p className="muted">Huling na-update noong Disyembre 26, 2026</p>
+      <p className="muted">Huling na-update noong Disyembre 27, 2026</p>
       <p>Ang Chouchou ay site na gawa ng fan para sumubaybay sa mga girl group at boy group. Magagamit mo ito nang walang account. Sinasabi ng page na ito kung ano ang itinatago nito at bakit.</p>
 
       <h2 className="subtitle">Nang walang account</h2>
@@ -178,7 +187,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Ang fan card mo</h2>
       <p>Pribado ang fan card hanggang piliin mong ibahagi ito. Habang ibinabahagi mo ito, makikita ng sinumang may card, QR code o link mo ang palayaw mo, ang hayop mo kasama ang kulay at suot nito, ang paborito at linyang pinili mo, ang mga grupong naka-follow ka at ang mga sticker na nakolekta mo. Hindi nila makikita ang tunay mong pangalan, email, boto, cheer o paalala. May gintong badge din doon ang mga contributor.</p>
       <p>Link lang na may random na code ang laman ng QR code. Kung hihilingin mong maging kaibigan ang isang tao, makikita niya ang palayaw mo at ang hayop mo na may suot nito, kahit pribado ang card mo. Patuloy itong makikita ng mga kaibigan hanggang alisin ng isa sa inyo ang isa. Nakikita ng may-ari ng site at ng mga moderator namin ang mga palayaw at puwede nilang itago ang mga lumalabag sa patakaran. Palayaw at hayop lang ang nakikita ng mga moderator.</p>
-      <p>Sa <Link href="/fan">fan card mo</Link>, puwede kang tumigil sa pagbabahagi, kumuha ng bagong code, mag-block o burahin ang card. Mananatili sa iba ang mga larawan ng card na naibigay mo na, pero hindi na gagana ang lumang code.</p>
+      <p>Sa <Link href="/fan">fan card mo</Link>, puwede kang tumigil sa pagbabahagi, kumuha ng bagong code, mag-block o burahin ang card. Mananatili sa iba ang mga larawan ng card na naibigay mo na, pero hindi na gagana ang lumang code. Ang nag-block sa iyo ay nakakakita lang ng palayaw at hayop mo noong panahong iyon, hindi ng mga bago.</p>
+
+      <h2 className="subtitle">Kapag sumulat ka sa amin</h2>
+      <p>Kung gagamitin mo ang <Link href="/contact">contact page</Link>, itinatago namin kung tungkol saan ito, ang mensahe mo, kung kailan mo ito ipinadala, ang code ng fan card kung may ini-report ka, at ang email address mo kung ibinigay mo. Ang may-ari lang ng site ang nakakabasa nito, at ginagamit lang ang address para sumagot. Hindi ito nakakonekta sa account mo. Binubura namin ang mensahe kapag naasikaso na ito o kapag hiniling mo.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>Gumagamit lang kami ng cookies para sa pag-sign in at pananatiling naka-sign in. Walang ad at walang tracking cookies.</p>
@@ -199,7 +211,7 @@ const text: Record<Lang, React.ReactNode> = {
   id: (
     <>
       <h1 className="title">Privasi</h1>
-      <p className="muted">Terakhir diperbarui 26 Desember 2026</p>
+      <p className="muted">Terakhir diperbarui 27 Desember 2026</p>
       <p>Chouchou adalah situs buatan penggemar untuk mengikuti girl group dan boy group. Kamu bisa memakainya tanpa akun. Halaman ini menjelaskan apa yang disimpan dan alasannya.</p>
 
       <h2 className="subtitle">Tanpa akun</h2>
@@ -224,7 +236,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Kartu fan kamu</h2>
       <p>Kartu fan bersifat pribadi sampai kamu memilih membagikannya. Selama dibagikan, siapa pun yang punya kartu, kode QR atau tautanmu bisa melihat nama panggilanmu, hewanmu dengan warna dan pakaiannya, favorit dan kalimat yang kamu pilih, grup yang kamu ikuti dan stiker yang kamu koleksi. Mereka tidak pernah melihat nama asli, email, vote, dukungan atau pengingatmu. Kontributor juga punya lencana emas di sana.</p>
       <p>Kode QR hanya berisi tautan dengan kode acak. Kalau kamu meminta seseorang berteman, ia melihat nama panggilanmu dan hewanmu dengan pakaiannya, meski kartumu bersifat pribadi. Teman tetap melihatnya sampai salah satu dari kalian menghapus yang lain. Pemilik situs dan moderator kami bisa melihat nama panggilan dan menyembunyikan yang melanggar aturan. Moderator hanya melihat nama panggilan dan hewannya.</p>
-      <p>Di <Link href="/fan">kartu fan kamu</Link> kamu bisa berhenti berbagi, membuat kode baru, memblokir seseorang atau menghapus kartu. Gambar kartu yang sudah kamu berikan tetap ada pada orang lain, tetapi kode lamanya tidak berfungsi lagi.</p>
+      <p>Di <Link href="/fan">kartu fan kamu</Link> kamu bisa berhenti berbagi, membuat kode baru, memblokir seseorang atau menghapus kartu. Gambar kartu yang sudah kamu berikan tetap ada pada orang lain, tetapi kode lamanya tidak berfungsi lagi. Orang yang memblokirmu hanya melihat nama panggilan dan hewanmu saat itu, bukan yang baru.</p>
+
+      <h2 className="subtitle">Saat kamu menulis kepada kami</h2>
+      <p>Kalau kamu memakai <Link href="/contact">halaman kontak</Link>, kami menyimpan topiknya, pesanmu, kapan kamu mengirimnya, kode kartu fan kalau kamu melaporkannya, dan alamat emailmu kalau kamu mengisinya. Hanya pemilik situs yang membacanya, dan alamat itu hanya dipakai untuk membalas. Pesan ini tidak dihubungkan dengan akunmu. Kami menghapus pesan setelah selesai ditangani atau kalau kamu memintanya.</p>
 
       <h2 className="subtitle">Cookie</h2>
       <p>Kami memakai cookie hanya untuk masuk dan tetap masuk. Tidak ada iklan dan tidak ada cookie pelacak.</p>
@@ -245,7 +260,7 @@ const text: Record<Lang, React.ReactNode> = {
   es: (
     <>
       <h1 className="title">Privacidad</h1>
-      <p className="muted">Última actualización: 26 de diciembre de 2026</p>
+      <p className="muted">Última actualización: 27 de diciembre de 2026</p>
       <p>Chouchou es un sitio hecho por fans para seguir a grupos de chicas y de chicos. Puedes usarlo sin una cuenta. Esta página dice qué guarda y por qué.</p>
 
       <h2 className="subtitle">Sin una cuenta</h2>
@@ -270,7 +285,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Tu tarjeta de fan</h2>
       <p>La tarjeta de fan es privada hasta que decides compartirla. Mientras la compartes, quien tenga tu tarjeta, código QR o enlace puede ver tu apodo, tu animal con su color y lo que lleva puesto, la estrella favorita y la frase que elegiste, los grupos que sigues y los stickers que coleccionaste. Nunca ve tu nombre real, correo, votos, ánimos ni recordatorios. Quienes colaboran también llevan ahí una insignia dorada.</p>
       <p>El código QR solo contiene un enlace con un código al azar. Si pides amistad a alguien, verá tu apodo y tu animal con lo que lleva puesto, aunque tu tarjeta sea privada. Tus amistades siguen viéndolo hasta que una de las dos personas quite a la otra. La administración del sitio y nuestros moderadores pueden ver los apodos y ocultar los que no cumplan las reglas. Los moderadores solo ven el apodo y el animal.</p>
-      <p>En <Link href="/fan">tu tarjeta de fan</Link> puedes dejar de compartir, crear otro código, bloquear a alguien o eliminar la tarjeta. Las imágenes de tu tarjeta que ya diste se quedan con esas personas, pero el código anterior deja de funcionar.</p>
+      <p>En <Link href="/fan">tu tarjeta de fan</Link> puedes dejar de compartir, crear otro código, bloquear a alguien o eliminar la tarjeta. Las imágenes de tu tarjeta que ya diste se quedan con esas personas, pero el código anterior deja de funcionar. Quien te bloquea solo ve el apodo y el animal que tenías entonces, nunca los nuevos.</p>
+
+      <h2 className="subtitle">Cuando nos escribes</h2>
+      <p>Si usas la <Link href="/contact">página de contacto</Link>, guardamos el tema, tu mensaje, cuándo lo enviaste, el código de la tarjeta de fan si denuncias una y tu correo si lo diste. Solo la administración del sitio lo lee, y usa el correo solo para responder. No se relaciona con tu cuenta. Eliminamos el mensaje cuando el asunto está resuelto o cuando lo pides.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>Usamos cookies solo para iniciar sesión y mantenerla abierta. No hay anuncios ni cookies de seguimiento.</p>
@@ -291,7 +309,7 @@ const text: Record<Lang, React.ReactNode> = {
   fr: (
     <>
       <h1 className="title">Confidentialité</h1>
-      <p className="muted">Dernière mise à jour le 26 décembre 2026</p>
+      <p className="muted">Dernière mise à jour le 27 décembre 2026</p>
       <p>Chouchou est un site fait par des fans pour suivre des girl groups et des boys bands. Tu peux l’utiliser sans compte. Cette page dit ce qu’il garde et pourquoi.</p>
 
       <h2 className="subtitle">Sans compte</h2>
@@ -316,7 +334,10 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Ta carte de fan</h2>
       <p>Une carte de fan est privée jusqu’à ce que tu choisisses de la partager. Tant que tu la partages, toute personne qui a ta carte, ton code QR ou ton lien peut voir ton pseudo, ton animal avec sa couleur et sa tenue, le chouchou et la phrase que tu as choisis, les groupes que tu suis et les stickers de ta collection. Elle ne voit jamais ton vrai nom, ton e-mail, tes votes, tes encouragements ni tes rappels. Les personnes qui contribuent y ont aussi un badge doré.</p>
       <p>Le code QR contient seulement un lien avec un code aléatoire. Si tu demandes quelqu’un en ami, cette personne voit ton pseudo et ton animal avec sa tenue, même si ta carte est privée. Tes amis continuent de les voir jusqu’à ce que l’un de vous retire l’autre. L’administration du site et nos modérateurs peuvent voir les pseudos et masquer ceux qui ne respectent pas les règles. Les modérateurs voient seulement le pseudo et l’animal.</p>
-      <p>Sur <Link href="/fan">ta carte de fan</Link>, tu peux arrêter de partager, créer un nouveau code, bloquer quelqu’un ou supprimer la carte. Les images de ta carte déjà données restent chez les autres, mais l’ancien code ne marche plus.</p>
+      <p>Sur <Link href="/fan">ta carte de fan</Link>, tu peux arrêter de partager, créer un nouveau code, bloquer quelqu’un ou supprimer la carte. Les images de ta carte déjà données restent chez les autres, mais l’ancien code ne marche plus. Une personne qui te bloque voit seulement le pseudo et l’animal que tu avais à ce moment-là, jamais les nouveaux.</p>
+
+      <h2 className="subtitle">Quand tu nous écris</h2>
+      <p>Si tu utilises la <Link href="/contact">page de contact</Link>, nous gardons le sujet, ton message, la date d’envoi, le code de la carte de fan si tu en signales une, et ton e-mail si tu l’as donné. Seule l’administration du site lit ceci, et utilise l’adresse seulement pour répondre. Ce n’est pas relié à ton compte. Nous supprimons un message quand il est traité ou quand tu le demandes.</p>
 
       <h2 className="subtitle">Cookies</h2>
       <p>Nous utilisons des cookies seulement pour la connexion et pour te garder connecté. Il n’y a ni publicité ni cookies de suivi.</p>

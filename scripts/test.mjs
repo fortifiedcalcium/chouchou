@@ -6,6 +6,11 @@ import { build } from "esbuild";
 const out = ".next/checks"; // Not saved in the project.
 await rm(out, { recursive: true, force: true });
 const files = (await readdir("tests")).filter((f) => f.endsWith(".test.ts"));
-await build({ entryPoints: files.map((f) => `tests/${f}`), outdir: out, outExtension: { ".js": ".cjs" }, bundle: true, external: ["cloudflare:*"], platform: "node", format: "cjs", jsx: "automatic", tsconfig: "tsconfig.json", logLevel: "warning" });
+const options = { outdir: out, outExtension: { ".js": ".cjs" }, bundle: true, external: ["cloudflare:*"], platform: "node", format: "cjs", jsx: "automatic", tsconfig: "tsconfig.json", logLevel: "warning" };
+const routes = "routes.test.ts"; // The only one with a stand-in for the sign-in.
+await Promise.all([
+  build({ ...options, entryPoints: files.filter((f) => f !== routes).map((f) => `tests/${f}`) }),
+  build({ ...options, entryPoints: [`tests/${routes}`], alias: { "@/lib/auth": "./tests/stand-ins/auth.ts" } }),
+]);
 const { status } = spawnSync(process.execPath, ["--test", "--test-reporter=spec", ...files.map((f) => `${out}/${f.replace(".ts", ".cjs")}`)], { stdio: "inherit" });
 process.exit(status ?? 1);

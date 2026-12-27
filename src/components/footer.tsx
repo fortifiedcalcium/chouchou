@@ -7,7 +7,7 @@ import { Link, useWords } from "./lang";
 export function Footer() {
   const t = useWords();
   const team = useAccount().me?.team;
-  const links = [[t.about, "/about"], [t.fanCard, "/fan"], team ? [t.tools[team], "/team"] : [t.apply, "/apply"], [t.privacy, "/privacy"], [t.terms, "/terms"]];
+  const links = [[t.about, "/about"], [t.fanCard, "/fan"], team ? [t.tools[team], "/team"] : [t.apply, "/apply"], [t.contact, "/contact"], [t.privacy, "/privacy"], [t.terms, "/terms"]];
   return (
     <footer className="site-footer">
       <div className="footer-inner">

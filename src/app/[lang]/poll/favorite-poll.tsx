@@ -43,7 +43,8 @@ export function FavoritePoll({ group }: { group: Group }) {
   const total = members.reduce((sum, m) => sum + votesFor(memberId(group, m)), 0);
 
   const say = picked ? t.gotStar(picked.name) : total ? t.whoGetsStar : t.noVotes;
-  const sub = !picked ? t.pickOne : me?.login && !signedIn ? t.signInToCount : t.changedMind;
+  const askSignIn = Boolean(picked && me?.login && !signedIn);
+  const sub = !picked ? t.pickOne : askSignIn ? t.signInToCount : t.changedMind;
 
   return (
     <>
@@ -52,7 +53,7 @@ export function FavoritePoll({ group }: { group: Group }) {
       <div className="say say-center">
         <Mascot size={140} />
         <div aria-live="polite">
-          <Bubble><div className="say-main">{say}</div><div className="say-sub">{sub}</div></Bubble>
+          <Bubble><div className="say-main">{say}</div><div className="say-sub">{sub}</div>{askSignIn && <ButtonLink look="pink" href="/account" className="say-btn">{t.signIn}</ButtonLink>}</Bubble>
         </div>
       </div>
       <div className="poll">
@@ -73,7 +74,6 @@ export function FavoritePoll({ group }: { group: Group }) {
         })}
       </div>
       <div className="row poll-links">
-        {picked && me?.login && !signedIn && <ButtonLink href="/account">{t.signIn}</ButtonLink>}
         <ButtonLink href={memberHref(group, members[0])}>{t.seeProfiles}</ButtonLink>
         {picked && <Button onClick={() => { feel("sad"); setVote(slug, null); }}>{t.removeVote}</Button>}
       </div>

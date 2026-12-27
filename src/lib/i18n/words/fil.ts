@@ -12,7 +12,6 @@ export const fil: Words = {
   account: "Aking account", signIn: "Mag-sign in", notSaved: "Hindi ito na-save. Pakitingnan ang koneksyon mo at subukan ulit.",
   about: "Tungkol sa amin", privacy: "Privacy", terms: "Mga tuntunin", footerLinks: (title) => `Mga link ng ${title}`,
   fanMade: "Gawa ng fan. Walang kaugnayan sa sinumang artist o ahensya.",
-  fanMadeSample: (group, agency) => `Gawa ng fan. Walang kaugnayan sa ${group} o sa ${agency}.`,
 
   groupOfTheWeek: "Grupo ng linggo",
   browseGroups: "Tingnan ang mga grupo", voteForFavorite: "Iboto ang paborito mo", seeProfiles: "Mga profile", voteNow: "Bumoto na",
@@ -24,7 +23,7 @@ export const fil: Words = {
   sheetEmpty: "Wala pang laman ang sheet mo", sheetEmptyHint: "I-tap ang Kolektahin para ilagay ang mga paborito mo sa sheet.",
   mySheet: "Aking sheet", mySheetCount: (n, of) => `Aking sheet, ${n} sa ${of}`, openSheet: "Buksan ang aking sheet",
   releases: "Mga release at kaarawan", latestRelease: "Pinakabagong release ng grupo", soloReleases: "Mga solo release",
-  nextBirthday: "Susunod na kaarawan", seeCalendar: "Tingnan ang kalendaryo",
+  nextBirthday: "Susunod na kaarawan", nextBirthdayIn: (group) => `Susunod na kaarawan sa ${group}`, seeCalendar: "Tingnan ang kalendaryo",
 
   pickGroup: "Pumili ng grupo", clearSearch: "Burahin ang hinahanap",
   moreGroups: "May mga paparating pang grupo!", moreGroupsHint: "Unti-unti kaming nagdaragdag ng bago, kaya bumalik ka ulit.",
@@ -150,6 +149,12 @@ export const fil: Words = {
   applyAdult: "18 taong gulang na ako o mas matanda.", applyEmail: (email) => `Kung bagay, susulat kami sa ${email}. Ang may-ari lang ng site ang nakakabasa nito.`, applySend: "Ipadala ang application ko",
   applyNeed: { helps: "Pumili kung saan ka makakatulong.", languages: "Pumili ng kahit isang wika.", why: "Sumulat ng 20 hanggang 500 letra kung bakit mo gustong tumulong." },
   applySent: "Natanggap namin ang application mo!", applySentHint: (email) => `Salamat! Kung bagay, susulat kami sa ${email} sa loob ng 1 hanggang 3 araw. Tingnan ang email mo, pati ang spam folder.`, applyChange: "Baguhin", applyTakeBack: "Bawiin",
+
+  contact: "Makipag-ugnayan", contactWhy: "Sabihin sa amin ang tungkol sa isang larawan, pagkakamali o fan na lumalabag sa mga patakaran. Hindi mo kailangan ng account.",
+  topics: { photo: "Larawan", fact: "Pagkakamali", fan: "Isang fan", other: "Iba pa" }, contactPhoto: "Kung sa iyo ang larawan, o ikaw ang nasa larawan, sabihin lang. Aalisin namin ito kung hihilingin mo.", contactCard: "Kasama sa mensahe mo ang card na pinanggalingan mo.", contactReport: "I-report ang card na ito",
+  contactHint: "10 hanggang 1000 letra. Kung tungkol ito sa isang page, sabihin kung alin. Huwag isama ang iyong tirahan, numero ng telepono at paaralan.", contactEmail: "Email mo, kung gusto mo ng sagot", contactReads: "Ang may-ari lang ng site ang nakakabasa nito.",
+  contactSent: "Natanggap namin ang mensahe mo!", contactThanks: "Salamat sa pagsasabi. Titingnan namin ito.", contactAnswer: (email) => `Salamat sa pagsasabi. Kung kailangan naming sumagot, susulat kami sa ${email}.`,
+  contactFull: "Marami kaming natanggap na mensahe ngayon. Subukan ulit bukas.", contactNeed: { text: "Sumulat ng 10 hanggang 1000 letra.", email: "Mukhang mali ang email address. Puwede mo rin itong iwang blangko." },
 
   aboutTitle: "Tungkol sa Chouchou", aboutDescription: "Para saan ang Chouchou: ang bisyon at misyon nito.",
   aboutSay: "Bigkasin itong “shu-shu”.", aboutMeaning: "Sa French, ang ibig sabihin ng chouchou ay “ang paborito”.", whoIsYours: "Sino ang sa iyo?",

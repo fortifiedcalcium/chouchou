@@ -15,7 +15,7 @@ const text: Record<Lang, React.ReactNode> = {
   en: (
     <>
       <h1 className="title">Terms</h1>
-      <p className="muted">Last updated December 25, 2026</p>
+      <p className="muted">Last updated December 27, 2026</p>
       <p>By using Chouchou you agree to these simple rules.</p>
 
       <h2 className="subtitle">What Chouchou is</h2>
@@ -30,6 +30,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Being kind</h2>
       <p>Pick a nickname that is friendly to everyone. No rude words, no contact details, and do not pretend to be an artist, an agency or someone else. Do not send friend requests to bother people. We may hide nicknames or remove accounts that break these rules.</p>
 
+      <h2 className="subtitle">Something wrong?</h2>
+      <p>If a photo or a fact should not be here, or a fan breaks these rules, tell us on the <Link href="/contact">Contact page</Link>. If you made a photo or are in it, we take it down when you ask.</p>
+
       <h2 className="subtitle">No promises</h2>
       <p>We try to keep the facts right and the site running, but we cannot promise either. Details about groups can be wrong or out of date, and the site may change or close.</p>
 
@@ -43,7 +46,7 @@ const text: Record<Lang, React.ReactNode> = {
   ko: (
     <>
       <h1 className="title">이용약관</h1>
-      <p className="muted">최종 수정일 2026년 12월 25일</p>
+      <p className="muted">최종 수정일 2026년 12월 27일</p>
       <p>Chouchou를 사용하면 아래의 간단한 규칙에 동의하는 것으로 봐요.</p>
 
       <h2 className="subtitle">Chouchou는</h2>
@@ -58,6 +61,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">서로 친절하게</h2>
       <p>모두에게 편안한 닉네임을 골라 주세요. 욕설이나 연락처를 쓰지 말고, 아티스트, 소속사, 다른 사람인 척하지 마세요. 친구 신청으로 다른 사람을 괴롭히지 마세요. 규칙을 어긴 닉네임은 가리고, 계정은 삭제할 수 있어요.</p>
 
+      <h2 className="subtitle">문제가 있나요?</h2>
+      <p>사이트에 있으면 안 되는 사진이나 정보, 규칙을 어긴 팬을 보면 <Link href="/contact">문의 페이지</Link>에서 알려 주세요. 본인이 찍었거나 본인이 나온 사진은 요청하시면 내려요.</p>
+
       <h2 className="subtitle">보장하지 않는 것</h2>
       <p>정보를 정확하게 유지하고 사이트를 잘 운영하려고 노력하지만, 보장할 수는 없어요. 그룹 정보가 틀리거나 오래됐을 수 있고, 사이트가 바뀌거나 문을 닫을 수도 있어요.</p>
 
@@ -71,7 +77,7 @@ const text: Record<Lang, React.ReactNode> = {
   ja: (
     <>
       <h1 className="title">利用規約</h1>
-      <p className="muted">最終更新日 2026年12月25日</p>
+      <p className="muted">最終更新日 2026年12月27日</p>
       <p>Chouchouを使うと、次の簡単なルールに同意したことになります。</p>
 
       <h2 className="subtitle">Chouchouについて</h2>
@@ -86,6 +92,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">思いやりを大切に</h2>
       <p>誰もが気持ちよく見られるニックネームを選んでください。乱暴な言葉や連絡先を入れたり、アーティスト、事務所、ほかの人になりすましたりしないでください。友だち申請で人に迷惑をかけないでください。ルールを破ったニックネームは非表示に、アカウントは削除することがあります。</p>
 
+      <h2 className="subtitle">困ったことがあったら</h2>
+      <p>ここにあるべきではない写真や情報、ルールを破っているファンを見つけたら、<Link href="/contact">お問い合わせページ</Link>で教えてください。あなたが撮った写真や、あなたが写っている写真は、ご希望があれば削除します。</p>
+
       <h2 className="subtitle">保証について</h2>
       <p>情報を正しく保ち、サイトを動かし続けるよう努めますが、保証はできません。グループの情報が間違っていたり古かったりすることがあり、サイトが変わったり終了したりすることもあります。</p>
 
@@ -99,7 +108,7 @@ const text: Record<Lang, React.ReactNode> = {
   fil: (
     <>
       <h1 className="title">Mga tuntunin</h1>
-      <p className="muted">Huling na-update noong Disyembre 25, 2026</p>
+      <p className="muted">Huling na-update noong Disyembre 27, 2026</p>
       <p>Sa paggamit ng Chouchou, sumasang-ayon ka sa mga simpleng patakarang ito.</p>
 
       <h2 className="subtitle">Ano ang Chouchou</h2>
@@ -114,6 +123,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Pagiging mabait</h2>
       <p>Pumili ng palayaw na magiliw sa lahat. Walang bastos na salita, walang detalye ng contact, at huwag magpanggap na artist, ahensya o ibang tao. Huwag magpadala ng friend request para mang-istorbo. Puwede naming itago ang mga palayaw o alisin ang mga account na lumalabag sa mga patakarang ito.</p>
 
+      <h2 className="subtitle">May mali ba?</h2>
+      <p>Kung may larawan o impormasyong hindi dapat narito, o may fan na lumalabag sa mga patakarang ito, sabihin sa amin sa <Link href="/contact">contact page</Link>. Kung ikaw ang kumuha ng larawan o ikaw ang nasa larawan, aalisin namin ito kapag hiniling mo.</p>
+
       <h2 className="subtitle">Walang pangako</h2>
       <p>Sinisikap naming panatilihing tama ang impormasyon at gumagana ang site, pero hindi namin ito maipapangako. Puwedeng mali o luma ang mga detalye tungkol sa mga grupo, at puwedeng magbago o magsara ang site.</p>
 
@@ -127,7 +139,7 @@ const text: Record<Lang, React.ReactNode> = {
   id: (
     <>
       <h1 className="title">Ketentuan</h1>
-      <p className="muted">Terakhir diperbarui 25 Desember 2026</p>
+      <p className="muted">Terakhir diperbarui 27 Desember 2026</p>
       <p>Dengan memakai Chouchou, kamu setuju dengan aturan sederhana ini.</p>
 
       <h2 className="subtitle">Apa itu Chouchou</h2>
@@ -142,6 +154,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Bersikap baik</h2>
       <p>Pilih nama panggilan yang ramah untuk semua orang. Tanpa kata kasar, tanpa kontak, dan jangan berpura-pura menjadi artis, agensi atau orang lain. Jangan mengirim permintaan pertemanan untuk mengganggu orang. Kami bisa menyembunyikan nama panggilan atau menghapus akun yang melanggar aturan ini.</p>
 
+      <h2 className="subtitle">Ada yang salah?</h2>
+      <p>Kalau ada foto atau fakta yang tidak seharusnya ada di sini, atau fan yang melanggar aturan ini, beri tahu kami di <Link href="/contact">halaman kontak</Link>. Kalau kamu yang mengambil fotonya atau ada di dalamnya, kami akan menghapusnya saat kamu minta.</p>
+
       <h2 className="subtitle">Tanpa janji</h2>
       <p>Kami berusaha menjaga fakta tetap benar dan situs tetap berjalan, tetapi tidak bisa menjanjikannya. Detail tentang grup bisa salah atau sudah lama, dan situs ini bisa berubah atau ditutup.</p>
 
@@ -155,7 +170,7 @@ const text: Record<Lang, React.ReactNode> = {
   es: (
     <>
       <h1 className="title">Condiciones</h1>
-      <p className="muted">Última actualización: 25 de diciembre de 2026</p>
+      <p className="muted">Última actualización: 27 de diciembre de 2026</p>
       <p>Al usar Chouchou aceptas estas reglas sencillas.</p>
 
       <h2 className="subtitle">Qué es Chouchou</h2>
@@ -170,6 +185,9 @@ const text: Record<Lang, React.ReactNode> = {
       <h2 className="subtitle">Amabilidad</h2>
       <p>Elige un apodo agradable para todos. Sin groserías, sin datos de contacto y sin hacerte pasar por un artista, una agencia u otra persona. No envíes solicitudes de amistad para molestar. Podemos ocultar apodos o eliminar cuentas que no cumplan estas reglas.</p>
 
+      <h2 className="subtitle">¿Algo está mal?</h2>
+      <p>Si una foto o un dato no debería estar aquí, o un fan no cumple estas reglas, dínoslo en la <Link href="/contact">página de contacto</Link>. Si hiciste la foto o sales en ella, la quitamos cuando lo pidas.</p>
+
       <h2 className="subtitle">Sin promesas</h2>
       <p>Intentamos que los datos sean correctos y que el sitio funcione, pero no podemos prometerlo. Los detalles sobre los grupos pueden estar mal o anticuados, y el sitio puede cambiar o cerrar.</p>
 
@@ -183,7 +201,7 @@ const text: Record<Lang, React.ReactNode> = {
   fr: (
     <>
       <h1 className="title">Conditions</h1>
-      <p className="muted">Dernière mise à jour le 25 décembre 2026</p>
+      <p className="muted">Dernière mise à jour le 27 décembre 2026</p>
       <p>En utilisant Chouchou, tu acceptes ces règles simples.</p>
 
       <h2 className="subtitle">Ce qu’est Chouchou</h2>
@@ -197,6 +215,9 @@ const text: Record<Lang, React.ReactNode> = {
 
       <h2 className="subtitle">Rester bienveillant</h2>
       <p>Choisis un pseudo agréable pour tout le monde. Pas de gros mots, pas de coordonnées, et ne te fais pas passer pour un artiste, une agence ou quelqu’un d’autre. N’envoie pas de demandes d’ami pour embêter les gens. Nous pouvons masquer les pseudos ou supprimer les comptes qui ne respectent pas ces règles.</p>
+
+      <h2 className="subtitle">Un problème ?</h2>
+      <p>Si une photo ou une info ne devrait pas être ici, ou si un fan ne respecte pas ces règles, dis-le-nous sur la <Link href="/contact">page de contact</Link>. Si tu as pris la photo ou si tu es dessus, nous la retirons quand tu le demandes.</p>
 
       <h2 className="subtitle">Pas de promesses</h2>
       <p>Nous essayons de garder des infos justes et un site qui fonctionne, mais nous ne pouvons pas le promettre. Les détails sur les groupes peuvent être faux ou dépassés, et le site peut changer ou fermer.</p>

@@ -13,7 +13,6 @@ export const id: Words = {
   account: "Akun saya", signIn: "Masuk", notSaved: "Belum tersimpan. Periksa koneksimu dan coba lagi.",
   about: "Tentang", privacy: "Privasi", terms: "Ketentuan", footerLinks: (title) => `Tautan ${title}`,
   fanMade: "Buatan penggemar. Tidak terkait dengan artis atau agensi mana pun.",
-  fanMadeSample: (group, agency) => `Buatan penggemar. Tidak terkait dengan ${group} atau ${agency}.`,
 
   groupOfTheWeek: "Grup minggu ini",
   browseGroups: "Lihat semua grup", voteForFavorite: "Pilih favoritmu", seeProfiles: "Lihat profil", voteNow: "Vote sekarang",
@@ -25,7 +24,7 @@ export const id: Words = {
   sheetEmpty: "Lembarmu masih kosong", sheetEmptyHint: "Ketuk Koleksi untuk menaruh favoritmu di lembar ini.",
   mySheet: "Lembar saya", mySheetCount: (n, of) => `Lembar saya, ${n} dari ${of}`, openSheet: "Buka lembar saya",
   releases: "Rilisan dan ulang tahun", latestRelease: "Rilisan grup terbaru", soloReleases: "Rilisan solo",
-  nextBirthday: "Ulang tahun berikutnya", seeCalendar: "Lihat kalender",
+  nextBirthday: "Ulang tahun berikutnya", nextBirthdayIn: (group) => `Ulang tahun ${group} berikutnya`, seeCalendar: "Lihat kalender",
 
   pickGroup: "Pilih grup", clearSearch: "Hapus pencarian",
   moreGroups: "Grup lainnya segera hadir!", moreGroupsHint: "Kami menambahkan grup baru sedikit demi sedikit, jadi mampir lagi, ya.",
@@ -151,6 +150,12 @@ export const id: Words = {
   applyAdult: "Saya berusia 18 tahun atau lebih.", applyEmail: (email) => `Kalau cocok, kami akan menulis ke ${email}. Hanya pemilik situs yang membacanya.`, applySend: "Kirim lamaran saya",
   applyNeed: { helps: "Pilih apa yang bisa kamu bantu.", languages: "Pilih minimal satu bahasa.", why: "Tulis 20 sampai 500 huruf tentang alasanmu ingin membantu." },
   applySent: "Lamaranmu sudah kami terima!", applySentHint: (email) => `Terima kasih! Kalau cocok, kami akan menulis ke ${email} dalam 1 sampai 3 hari. Cek emailmu, termasuk folder spam.`, applyChange: "Ubah", applyTakeBack: "Tarik kembali",
+
+  contact: "Hubungi kami", contactWhy: "Beri tahu kami tentang foto, kesalahan atau fan yang melanggar aturan. Kamu tidak perlu akun.",
+  topics: { photo: "Foto", fact: "Kesalahan", fan: "Seorang fan", other: "Hal lain" }, contactPhoto: "Kalau itu fotomu, atau foto dirimu, beri tahu kami. Kami akan menghapusnya kalau kamu minta.", contactCard: "Kartu yang tadi kamu lihat ikut terkirim bersama pesanmu.", contactReport: "Laporkan kartu ini",
+  contactHint: "10 sampai 1000 huruf. Kalau tentang sebuah halaman, sebutkan yang mana. Jangan cantumkan alamat, nomor telepon dan sekolahmu.", contactEmail: "Emailmu, kalau ingin dibalas", contactReads: "Hanya pemilik situs yang membacanya.",
+  contactSent: "Pesanmu sudah kami terima!", contactThanks: "Terima kasih sudah memberi tahu. Kami akan memeriksanya.", contactAnswer: (email) => `Terima kasih sudah memberi tahu. Kalau perlu membalas, kami akan menulis ke ${email}.`,
+  contactFull: "Hari ini banyak pesan yang masuk. Coba lagi besok.", contactNeed: { text: "Tulis 10 sampai 1000 huruf.", email: "Alamat email itu sepertinya salah. Boleh juga dikosongkan." },
 
   aboutTitle: "Tentang Chouchou", aboutDescription: "Untuk apa Chouchou dibuat: visi dan misinya.",
   aboutSay: "Dibaca “syu-syu”.", aboutMeaning: "Dalam bahasa Prancis, chouchou berarti “si favorit”.", whoIsYours: "Siapa favoritmu?",

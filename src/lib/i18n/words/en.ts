@@ -16,7 +16,6 @@ export const en = {
   account: "My account", signIn: "Sign in", notSaved: "That was not saved. Please check your connection and try again.",
   about: "About", privacy: "Privacy", terms: "Terms", footerLinks: (title: string) => `${title} links`,
   fanMade: "Fan-made. Not affiliated with any artist or agency.",
-  fanMadeSample: (group: string, agency: string) => `Fan-made sample. Not affiliated with ${group} or ${agency}.`,
 
   groupOfTheWeek: "Group of the week",
   browseGroups: "Browse groups", voteForFavorite: "Vote for your favorite", seeProfiles: "See profiles", voteNow: "Vote now",
@@ -28,7 +27,7 @@ export const en = {
   sheetEmpty: "Your sheet is empty", sheetEmptyHint: "Tap Collect to put your favorites on your sheet.",
   mySheet: "My sheet", mySheetCount: (n: number, of: number) => `My sheet, ${n} of ${of}`, openSheet: "Open my sheet",
   releases: "Releases and birthdays", latestRelease: "Latest group release", soloReleases: "Solo releases",
-  nextBirthday: "Next birthday", seeCalendar: "See calendar",
+  nextBirthday: "Next birthday", nextBirthdayIn: (group: string) => `Next ${group} birthday`, seeCalendar: "See calendar",
 
   pickGroup: "Pick a group", clearSearch: "Clear search",
   moreGroups: "More groups are on the way!", moreGroupsHint: "We add new ones little by little, so come back soon.",
@@ -154,6 +153,12 @@ export const en = {
   applyAdult: "I am 18 or older.", applyEmail: (email: string) => `If it is a match, we will write to ${email}. Only the site owner reads this.`, applySend: "Send my application",
   applyNeed: { helps: "Please choose what you can help with.", languages: "Please choose at least one language.", why: "Please write 20 to 500 letters about why you would like to help." },
   applySent: "We got your application!", applySentHint: (email: string) => `Thank you! If it is a match, we will write to ${email} within 1 to 3 days. Please check your email, and your spam folder too.`, applyChange: "Change it", applyTakeBack: "Take it back",
+
+  contact: "Contact", contactWhy: "Tell us about a photo, a mistake or a fan who breaks the rules. You do not need an account.",
+  topics: { photo: "A photo", fact: "A mistake", fan: "A fan", other: "Something else" }, contactPhoto: "If it is your photo, or a photo of you, please say so. We will take it down if you ask.", contactCard: "The card you came from goes along with your message.", contactReport: "Report this card",
+  contactHint: "10 to 1000 letters. If it is about a page, say which one. Please leave out your address, phone number and school.", contactEmail: "Your email, if you want an answer", contactReads: "Only the site owner reads this.",
+  contactSent: "We got your message!", contactThanks: "Thank you for telling us. We will take a look.", contactAnswer: (email: string) => `Thank you for telling us. If we need to answer, we will write to ${email}.`,
+  contactFull: "We got a lot of messages today. Please try again tomorrow.", contactNeed: { text: "Please write 10 to 1000 letters.", email: "That email address does not look right. You can also leave it empty." },
 
   aboutTitle: "About Chouchou", aboutDescription: "What Chouchou is for: its vision and its mission.",
   aboutSay: "Say it “shoo-shoo”.", aboutMeaning: "Chouchou is French for “the favorite one”.", whoIsYours: "Who is yours?",

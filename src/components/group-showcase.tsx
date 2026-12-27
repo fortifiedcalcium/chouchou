@@ -135,14 +135,13 @@ export function GroupShowcase({ group, heading: Heading, weekly, children }: { g
         )}
         {members.some((m) => m.born) && <div className="card next-birthday">
           <div className="next-photos">{birthdays.map(({ member }) => <BirthdayPhoto key={member.slug} group={group} member={member} />)}</div>
-          <div>{t.nextBirthday}</div>
+          <div>{t.nextBirthdayIn(group.name)}</div>
           <div className="next-name">{birthdays.length ? t.listed(birthdays.map((b) => b.member.name)) : "\u00a0"}</div>
           <div className="next-date">{birthdays.length ? t.day(birthdays[0].born) : "\u00a0"}</div>
           <ButtonLink look="track" href="/birthdays">{t.seeCalendar}<Icon name="right" /></ButtonLink>
         </div>}
       </section>
       {children}
-      <p className="fine-print">{t.fanMadeSample(group.name, group.agency)}</p>
     </>
   );
 }

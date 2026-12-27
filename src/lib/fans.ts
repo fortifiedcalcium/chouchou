@@ -18,7 +18,8 @@ export async function loadMyFan(env: CloudflareEnv, userId: string): Promise<MyF
       `SELECT ${FACE}, x.accepted, x.asker = ?1 AS mine FROM friends x JOIN fans f ON f.user_id = CASE WHEN x.asker = ?1 THEN x.other ELSE x.asker END ${HIDDEN}
        WHERE x.asker = ?1 OR x.other = ?1 ORDER BY x.created_at DESC`,
     ).bind(userId),
-    env.DB.prepare(`SELECT ${FACE} FROM blocks b JOIN fans f ON f.user_id = b.blocked_id ${HIDDEN} WHERE b.user_id = ?1`).bind(userId),
+    // As the card was when it was blocked. Never look at the card itself here.
+    env.DB.prepare("SELECT code, nickname, animal FROM blocks WHERE user_id = ?1 AND code IS NOT NULL").bind(userId),
   ]);
   const own = me.results.at(0);
   const those = (test: (r: { accepted: number; mine: number }) => boolean) => friends.results.filter(test).map(face);
@@ -26,8 +27,9 @@ export async function loadMyFan(env: CloudflareEnv, userId: string): Promise<MyF
     fan: own ? { code: own.code, nickname: own.nickname, animal: own.animal, ...styleOf(own), shared: own.shared === 1, hidden: own.hidden === 1 } : null,
     friends: those((r) => r.accepted === 1),
     asks: those((r) => !r.accepted && !r.mine),
-    sent: those((r) => !r.accepted && r.mine === 1),
-    blocked: blocked.results.map(face),
+    // They have not said yes, so a card that is private by now keeps its nickname to itself.
+    sent: those((r) => !r.accepted && r.mine === 1).map((f) => (f.shared ? f : { ...f, nickname: null })),
+    blocked: blocked.results.map(({ code, nickname, animal }) => ({ code, nickname, animal, color: PLAIN.color, wears: PLAIN.wears, shared: false })),
   };
 }
 

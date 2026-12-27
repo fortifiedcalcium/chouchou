@@ -11,6 +11,8 @@ import { Button, ButtonLink } from "./ui";
 const KEY = "chouchou-notice";
 const UPDATE = `version-${VERSION}`;
 const NEW_LANGS: Lang[] = ["fil", "id", "es", "fr"];
+// Someone who was never here before does not need to hear what is new. This runs before the site saves anything else in this browser.
+try { if (typeof window !== "undefined" && localStorage.length === 0) localStorage.setItem(KEY, UPDATE); } catch {}
 /** The names of the notices this browser closed. */
 const closed = () => { try { return (localStorage.getItem(KEY) ?? "").split(","); } catch { return []; } };
 

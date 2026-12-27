@@ -1,0 +1,130 @@
+// Runs real server addresses against a real, empty database: what other people can see and do.
+import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { DatabaseSync, type SQLInputValue } from "node:sqlite";
+import { test } from "node:test";
+import { signedIn } from "./stand-ins/auth";
+import * as messages from "@/app/api/admin/messages/route";
+import * as contact from "@/app/api/contact/route";
+import * as mine from "@/app/api/fan/route";
+import * as card from "@/app/api/fan/[code]/route";
+import { MOST } from "@/lib/contact-rules";
+import type { MyFan } from "@/lib/fan-rules";
+
+const SITE = "https://chouchou.test";
+const db = new DatabaseSync(":memory:");
+for (const file of readdirSync("migrations").sort()) db.exec(readFileSync(`migrations/${file}`, "utf8"));
+db.exec("PRAGMA foreign_keys = ON");
+
+/** The part of D1 the site uses, on top of SQLite. */
+const statement = (sql: string, values: SQLInputValue[] = []) => {
+  const given = (/\?\d/.test(sql) ? [Object.fromEntries(values.map((v, i) => [`?${i + 1}`, v]))] : values) as SQLInputValue[];
+  return {
+    bind: (...v: SQLInputValue[]) => statement(sql, v),
+    first: async () => db.prepare(sql).get(...given) ?? null,
+    all: async () => ({ results: db.prepare(sql).all(...given) }),
+    run: async () => ({ meta: { changes: Number(db.prepare(sql).run(...given).changes) } }),
+  };
+};
+const env = { SITE_URL: SITE, ADMIN_KEY: "key", DB: { prepare: (sql: string) => statement(sql), batch: (list: ReturnType<typeof statement>[]) => Promise.all(list.map((s) => s.all())) } };
+(globalThis as Record<symbol, unknown>)[Symbol.for("__cloudflare-context__")] = { env, ctx: {}, cf: {} };
+
+const post = (body: object, headers: Record<string, string> = { origin: SITE }) => new Request(SITE, { method: "POST", headers, body: JSON.stringify(body) });
+const as = (id: string | null) => { signedIn.id = id; };
+const at = (code: string) => ({ params: Promise.resolve({ code }) });
+const look = async (who: string | null, code: string) => { as(who); return card.GET(new Request(SITE), at(code)); };
+const act = async (who: string, code: string, action: string) => { as(who); return card.POST(post({ action }), at(code)); };
+const change = async (who: string, body: object) => { as(who); return ((await (await mine.POST(post(body))).json()) as MyFan).fan!; };
+const list = async (who: string) => { as(who); return (await (await mine.GET(new Request(SITE))).json()) as MyFan; };
+const style = { color: "pink", wears: "none", says: "none", favorite: null };
+
+let people = 0;
+/** A new fan with a card. */
+async function fan(nickname: string, shared: boolean) {
+  const id = `fan-${++people}`;
+  db.prepare(`INSERT INTO "user" VALUES (?, 'Real Name', ?, 1, NULL, 0, 0)`).run(id, `${id}@example.com`);
+  await change(id, { nickname, animal: "cat", ...style });
+  return { id, code: (await change(id, { shared })).code };
+}
+
+test("a private card stays closed, whatever someone with its code tries", async () => {
+  const [sunny, other] = [await fan("Sunny", false), await fan("Other", true)];
+  assert.equal((await look(other.id, sunny.code)).status, 404);
+  assert.equal((await look(null, sunny.code)).status, 404);
+  for (const action of ["block", "add"]) {
+    const answer = await act(other.id, sunny.code, action);
+    assert.equal(answer.status, 404, action);
+    assert.doesNotMatch(await answer.text(), /Sunny/);
+  }
+  assert.doesNotMatch(JSON.stringify([await list(other.id), await (await act(other.id, sunny.code, "remove")).json(), await (await act(other.id, sunny.code, "unblock")).json()]), /Sunny/);
+});
+
+test("a block never leads to someone's new name or new code, and can be undone", async () => {
+  const [sunny, other] = [await fan("Sunny", true), await fan("Other", true)];
+  assert.equal((await act(other.id, sunny.code, "block")).status, 200);
+  const code = (await change(sunny.id, { newCode: true })).code;
+  await change(sunny.id, { nickname: "Moonlight", animal: "bear", ...style });
+  const { blocked } = await list(other.id);
+  assert.deepEqual(blocked, [{ code: sunny.code, nickname: "Sunny", animal: "cat", color: "pink", wears: "none", shared: false }]);
+  // Blocked both ways, also with the new code.
+  assert.equal((await look(other.id, code)).status, 404);
+  assert.equal((await look(sunny.id, other.code)).status, 404);
+  assert.equal((await act(sunny.id, other.code, "add")).status, 404);
+  const after = (await (await act(other.id, sunny.code, "unblock")).json()) as MyFan;
+  assert.deepEqual(after.blocked, []);
+  assert.doesNotMatch(JSON.stringify(after), new RegExp(`Moonlight|${code}`));
+  assert.equal((await look(sunny.id, other.code)).status, 200);
+});
+
+test("someone who was blocked cannot block back to learn more", async () => {
+  const [sunny, other] = [await fan("Sunny", true), await fan("Other", true)];
+  await act(sunny.id, other.code, "block");
+  assert.equal((await act(other.id, sunny.code, "block")).status, 404);
+});
+
+test("a request without an answer does not lead to a new code or a name that is private by now, and friends stay", async () => {
+  const [sunny, asker, friend] = [await fan("Sunny", true), await fan("Asker", true), await fan("Friend", true)];
+  await act(asker.id, sunny.code, "add");
+  await act(friend.id, sunny.code, "add");
+  await act(sunny.id, friend.code, "add");
+  await change(sunny.id, { shared: false });
+  await change(sunny.id, { nickname: "Moonlight", animal: "cat", ...style });
+  assert.equal((await list(asker.id)).sent[0].nickname, null);
+  const code = (await change(sunny.id, { newCode: true })).code;
+  assert.deepEqual((await list(asker.id)).sent, []);
+  assert.deepEqual((await list(friend.id)).friends.map((f) => f.code), [code]);
+  // Someone who asked can still be blocked from the list, and their card may be private.
+  await act(asker.id, friend.code, "add");
+  await change(asker.id, { shared: false });
+  assert.equal((await act(friend.id, asker.code, "block")).status, 200);
+  assert.equal((await list(friend.id)).blocked[0].nickname, "Asker");
+});
+
+test("a card never holds the name or email from Google", async () => {
+  const sunny = await fan("Sunny", true);
+  assert.doesNotMatch(await (await look(null, sunny.code)).text(), /Real Name|@example/);
+});
+
+test("anyone can write to the owner, only from our own pages, and only the owner reads it", async () => {
+  as(null);
+  const good = { kind: "photo", card: "", text: "This photo is mine, please remove it.", email: "me@example.com" };
+  assert.equal((await contact.POST(post(good, { origin: "https://elsewhere.test" }))).status, 403);
+  assert.equal((await contact.POST(post(good, {}))).status, 403);
+  assert.equal((await contact.POST(post({ ...good, text: "short" }))).status, 422);
+  assert.equal((await contact.POST(post({ ...good, email: "a@b.c?bcc=x@y.z" }))).status, 422);
+  assert.equal((await contact.POST(post({ ...good, website: "x" }))).status, 200);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM messages").get()!.n, 0, "a program that fills in the hidden box is not saved");
+  assert.equal((await contact.POST(post(good))).status, 200);
+
+  assert.equal((await messages.GET(new Request(SITE))).status, 401);
+  assert.equal((await messages.POST(post({ id: "x", remove: true }, { "x-admin-key": "wrong" }))).status, 401);
+  const key = { "x-admin-key": "key" };
+  const read = async (r: Response) => ((await r.json()) as { messages: { id: string; done: boolean; text: string }[] }).messages;
+  const [first] = await read(await messages.GET(new Request(SITE, { headers: key })));
+  assert.equal(first.text, good.text);
+  assert.equal((await read(await messages.POST(post({ id: first.id, done: true }, key))))[0].done, true);
+  assert.deepEqual(await read(await messages.POST(post({ id: first.id, remove: true }, key))), []);
+
+  for (let i = 0; i < MOST.aDay; i++) assert.equal((await contact.POST(post(good))).status, 200);
+  assert.equal((await contact.POST(post(good))).status, 429, "a flood stops");
+});

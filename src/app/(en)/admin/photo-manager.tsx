@@ -15,6 +15,7 @@ import { Applications } from "./applications";
 import { AdjustPhoto } from "./adjust-photo";
 import { AdminNames } from "./admin-names";
 import { GroupPhotos, type ReadyPhoto } from "./group-photos";
+import { Messages } from "./messages";
 import { Posts } from "./posts";
 import { Suggestions } from "./suggestions";
 
@@ -28,7 +29,7 @@ const message = (error: unknown) => (error instanceof Error ? error.message : "S
 
 const TOOLS = [
   { id: "Pages", label: "Pages", icon: "pencil" }, { id: "Photos", label: "All photos", icon: "camera" }, { id: "Suggestions", label: "To check", icon: "inbox" },
-  { id: "Posts", label: "Posts", icon: "flag" }, { id: "Fan names", label: "Fan names", icon: "shield" }, { id: "Applications", label: "Applications", icon: "groups" }, { id: "Team chat", label: "Team chat", icon: "chat" },
+  { id: "Posts", label: "Posts", icon: "flag" }, { id: "Fan names", label: "Fan names", icon: "shield" }, { id: "Applications", label: "Applications", icon: "groups" }, { id: "Messages", label: "Messages", icon: "bell" }, { id: "Team chat", label: "Team chat", icon: "chat" },
 ] satisfies Tool<string>[];
 type View = (typeof TOOLS)[number]["id"];
 
@@ -112,6 +113,7 @@ export function PhotoManager() {
   if (view === "Posts") return work(<Posts adminKey={key} />);
   if (view === "Fan names") return work(<AdminNames adminKey={key} />);
   if (view === "Suggestions") return work(<Suggestions adminKey={key} onPhoto={load} />);
+  if (view === "Messages") return work(<Messages adminKey={key} />);
   if (view === "Applications") return work(<Applications adminKey={key} />);
   return work(
     <>

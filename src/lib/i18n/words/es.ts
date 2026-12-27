@@ -15,7 +15,6 @@ export const es: Words = {
   account: "Mi cuenta", signIn: "Iniciar sesión", notSaved: "No se guardó. Revisa tu conexión e inténtalo de nuevo.",
   about: "Acerca de", privacy: "Privacidad", terms: "Condiciones", footerLinks: (title) => `Enlaces de ${title}`,
   fanMade: "Hecho por fans. Sin relación con ningún artista ni agencia.",
-  fanMadeSample: (group, agency) => `Hecho por fans. Sin relación con ${group} ni con ${agency}.`,
 
   groupOfTheWeek: "Grupo de la semana",
   browseGroups: "Ver los grupos", voteForFavorite: "Vota por tu favorito", seeProfiles: "Ver perfiles", voteNow: "Votar ahora",
@@ -27,7 +26,7 @@ export const es: Words = {
   sheetEmpty: "Tu hoja está vacía", sheetEmptyHint: "Toca Coleccionar para poner a tus favoritos en la hoja.",
   mySheet: "Mi hoja", mySheetCount: (n, of) => `Mi hoja, ${n} de ${of}`, openSheet: "Abrir mi hoja",
   releases: "Lanzamientos y cumpleaños", latestRelease: "Último lanzamiento del grupo", soloReleases: "Lanzamientos en solitario",
-  nextBirthday: "Próximo cumpleaños", seeCalendar: "Ver calendario",
+  nextBirthday: "Próximo cumpleaños", nextBirthdayIn: (group) => `Próximo cumpleaños de ${group}`, seeCalendar: "Ver calendario",
 
   pickGroup: "Elige un grupo", clearSearch: "Borrar la búsqueda",
   moreGroups: "¡Pronto habrá más grupos!", moreGroupsHint: "Añadimos nuevos poco a poco, así que vuelve pronto.",
@@ -153,6 +152,12 @@ export const es: Words = {
   applyAdult: "Tengo 18 años o más.", applyEmail: (email) => `Si encajas en el equipo, escribiremos a ${email}. Solo la administración del sitio lee esto.`, applySend: "Enviar mi solicitud",
   applyNeed: { helps: "Elige con qué puedes ayudar.", languages: "Elige al menos un idioma.", why: "Escribe de 20 a 500 letras sobre por qué te gustaría ayudar." },
   applySent: "¡Recibimos tu solicitud!", applySentHint: (email) => `¡Gracias! Si encajas en el equipo, escribiremos a ${email} en un plazo de 1 a 3 días. Revisa tu correo y también la carpeta de spam.`, applyChange: "Cambiarla", applyTakeBack: "Retirarla",
+
+  contact: "Contacto", contactWhy: "Cuéntanos sobre una foto, un error o un fan que no cumple las reglas. No necesitas una cuenta.",
+  topics: { photo: "Una foto", fact: "Un error", fan: "Un fan", other: "Otra cosa" }, contactPhoto: "Si la foto es tuya, o sales en ella, dínoslo. La quitaremos si lo pides.", contactCard: "La tarjeta que estabas viendo se envía con tu mensaje.", contactReport: "Denunciar esta tarjeta",
+  contactHint: "De 10 a 1000 letras. Si es sobre una página, dinos cuál. No incluyas tu dirección, teléfono ni escuela.", contactEmail: "Tu correo, si quieres respuesta", contactReads: "Solo la administración del sitio lee esto.",
+  contactSent: "¡Recibimos tu mensaje!", contactThanks: "Gracias por avisarnos. Vamos a revisarlo.", contactAnswer: (email) => `Gracias por avisarnos. Si hace falta responder, escribiremos a ${email}.`,
+  contactFull: "Hoy recibimos muchos mensajes. Inténtalo de nuevo mañana.", contactNeed: { text: "Escribe de 10 a 1000 letras.", email: "Ese correo no parece correcto. También puedes dejarlo vacío." },
 
   aboutTitle: "Acerca de Chouchou", aboutDescription: "Para qué existe Chouchou: su visión y su misión.",
   aboutSay: "Se dice “shu-shú”.", aboutMeaning: "En francés, chouchou significa “el favorito”.", whoIsYours: "¿Quién es el tuyo?",

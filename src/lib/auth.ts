@@ -21,10 +21,12 @@ export function getAuth() {
 
 export const reply = (data: unknown, status = 200) => Response.json(data, { status, headers: { "Cache-Control": "private, no-store" } });
 
+/** Every write must come from our own pages. Returns a refusal if it does not. */
+export const refuseOtherSites = (request: Request, env: CloudflareEnv) => (request.headers.get("origin") !== new URL(env.SITE_URL).origin ? reply({ error: "Not allowed." }, 403) : null);
+
 /** For every write: it must come from our own pages and from someone signed in. Returns a refusal if not. */
 export async function getWriter(request: Request, env: CloudflareEnv) {
-  if (request.headers.get("origin") !== new URL(env.SITE_URL).origin) return reply({ error: "Not allowed." }, 403);
-  return (await getUser(request)) ?? reply({ error: "Please sign in again." }, 401);
+  return refuseOtherSites(request, env) ?? (await getUser(request)) ?? reply({ error: "Please sign in again." }, 401);
 }
 
 export async function getUser(request: Request) {

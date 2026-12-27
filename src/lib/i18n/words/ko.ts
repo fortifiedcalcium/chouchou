@@ -11,7 +11,6 @@ export const ko: Words = {
   account: "내 계정", signIn: "로그인", notSaved: "저장하지 못했어요. 인터넷 연결을 확인하고 다시 시도해 주세요.",
   about: "소개", privacy: "개인정보", terms: "이용약관", footerLinks: (title) => `${title} 링크`,
   fanMade: "팬이 만든 사이트예요. 아티스트나 소속사와는 관련이 없어요.",
-  fanMadeSample: (group, agency) => `팬이 만든 샘플이에요. ${group} 및 ${agency}와(과) 관련이 없어요.`,
 
   groupOfTheWeek: "이번 주의 그룹",
   browseGroups: "그룹 둘러보기", voteForFavorite: "최애에게 투표하기", seeProfiles: "프로필 보기", voteNow: "투표하기",
@@ -23,7 +22,7 @@ export const ko: Words = {
   sheetEmpty: "스티커판이 비어 있어요", sheetEmptyHint: "모으기를 눌러 최애를 스티커판에 붙여 보세요.",
   mySheet: "내 스티커판", mySheetCount: (n, of) => `내 스티커판 ${n}/${of}`, openSheet: "스티커판 열기",
   releases: "발매와 생일", latestRelease: "최근 그룹 발매", soloReleases: "솔로 발매",
-  nextBirthday: "다음 생일", seeCalendar: "달력 보기",
+  nextBirthday: "다음 생일", nextBirthdayIn: (group) => `${group}의 다음 생일`, seeCalendar: "달력 보기",
 
   pickGroup: "그룹을 골라요", clearSearch: "검색어 지우기",
   moreGroups: "더 많은 그룹이 찾아와요!", moreGroupsHint: "새로운 그룹을 하나씩 추가하고 있어요. 또 놀러 오세요.",
@@ -149,6 +148,12 @@ export const ko: Words = {
   applyAdult: "만 18세 이상이에요.", applyEmail: (email) => `함께하게 되면 ${email}(으)로 연락드릴게요. 이 내용은 사이트 운영자만 읽어요.`, applySend: "지원서 보내기",
   applyNeed: { helps: "도울 수 있는 일을 골라 주세요.", languages: "언어를 하나 이상 골라 주세요.", why: "돕고 싶은 이유를 20~500자로 써 주세요." },
   applySent: "지원서를 받았어요!", applySentHint: (email) => `고마워요! 함께하게 되면 1~3일 안에 ${email}(으)로 연락드릴게요. 이메일과 스팸함도 확인해 주세요.`, applyChange: "수정하기", applyTakeBack: "지원 취소",
+
+  contact: "문의하기", contactWhy: "사진, 잘못된 정보, 규칙을 어긴 팬에 대해 알려 주세요. 계정이 없어도 돼요.",
+  topics: { photo: "사진", fact: "잘못된 정보", fan: "팬", other: "그 밖의 내용" }, contactPhoto: "본인이 찍은 사진이거나 본인이 나온 사진이라면 알려 주세요. 요청하시면 내릴게요.", contactCard: "보고 있던 팬 카드가 메시지와 함께 전달돼요.", contactReport: "이 카드 신고하기",
+  contactHint: "10~1000자. 페이지에 관한 내용이면 어느 페이지인지 알려 주세요. 주소, 전화번호, 학교는 쓰지 말아 주세요.", contactEmail: "답장을 받고 싶다면 이메일", contactReads: "이 내용은 사이트 운영자만 읽어요.",
+  contactSent: "메시지를 받았어요!", contactThanks: "알려 주셔서 고마워요. 확인해 볼게요.", contactAnswer: (email) => `알려 주셔서 고마워요. 답장이 필요하면 ${email}(으)로 보낼게요.`,
+  contactFull: "오늘은 메시지가 많이 왔어요. 내일 다시 시도해 주세요.", contactNeed: { text: "10~1000자로 써 주세요.", email: "이메일 주소를 다시 확인해 주세요. 비워 두어도 돼요." },
 
   aboutTitle: "Chouchou 소개", aboutDescription: "Chouchou의 비전과 미션을 소개해요.",
   aboutSay: "“슈슈”라고 읽어요.", aboutMeaning: "Chouchou는 프랑스어로 “가장 아끼는 사람”이라는 뜻이에요.", whoIsYours: "당신의 최애는 누구인가요?",

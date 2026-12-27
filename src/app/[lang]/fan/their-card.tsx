@@ -96,6 +96,7 @@ export function TheirCard({ code }: { code: string }) {
           </div>
         )}
         <p role="alert" className="account-problem">{problem}</p>
+        {relation !== "me" && <Link href={`/contact?fan=${code}`} className="text-button">{t.contactReport}</Link>}
       </div>
       <div className="fan-people">
         {follows.length > 0 && (

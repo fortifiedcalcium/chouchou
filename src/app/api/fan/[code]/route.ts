@@ -53,14 +53,25 @@ export async function POST(request: Request, { params }: Props) {
   const body = (await request.json().catch(() => null)) as { action?: unknown } | null;
   const action = FRIEND_ACTIONS.find((a) => a === body?.action);
   if (!action) return reply({ error: "That could not be saved." }, 400);
+  if (action === "unblock") {
+    // By the code the block was made with: the card may have a new one, and nobody learns it here.
+    await env.DB.prepare("DELETE FROM blocks WHERE user_id = ? AND code = ?").bind(user.id, code).run();
+    return reply(await loadMyFan(env, user.id));
+  }
   const them = isCode(code) ? await find(env, code, user.id) : null;
   if (!them || them.user_id === user.id) return missing();
 
   const unfriend = env.DB.prepare("DELETE FROM friends WHERE (asker = ?1 AND other = ?2) OR (asker = ?2 AND other = ?1)").bind(user.id, them.user_id);
   if (action === "remove") await unfriend.run();
-  else if (action === "unblock") await env.DB.prepare("DELETE FROM blocks WHERE user_id = ? AND blocked_id = ?").bind(user.id, them.user_id).run();
-  else if (action === "block") await env.DB.batch([env.DB.prepare("INSERT INTO blocks (user_id, blocked_id) VALUES (?, ?) ON CONFLICT DO NOTHING").bind(user.id, them.user_id), unfriend]);
   else if (them.i_blocked || them.blocked_me) return missing();
+  else if (action === "block") {
+    // Only someone whose card you can open, or who asked you or was asked. Anything else would show what is on a private card.
+    if ((!them.shared || them.hidden) && them.asked === null && them.asked_me === null) return missing();
+    await env.DB.batch([
+      env.DB.prepare("INSERT INTO blocks (user_id, blocked_id, code, nickname, animal) VALUES (?, ?, ?, ?, ?) ON CONFLICT DO NOTHING").bind(user.id, them.user_id, code, them.hidden ? null : them.nickname, them.animal),
+      unfriend,
+    ]);
+  }
   else if (them.asked_me !== null) await env.DB.prepare("UPDATE friends SET accepted = 1 WHERE asker = ? AND other = ?").bind(them.user_id, user.id).run();
   else if (them.asked === null) {
     if (!them.shared || them.hidden) return missing();

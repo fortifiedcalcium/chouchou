@@ -11,7 +11,6 @@ export const ja: Words = {
   account: "マイアカウント", signIn: "ログイン", notSaved: "保存できませんでした。接続を確認して、もう一度お試しください。",
   about: "このサイトについて", privacy: "プライバシー", terms: "利用規約", footerLinks: (title) => `${title}のリンク`,
   fanMade: "ファンが作ったサイトです。アーティストや事務所とは関係ありません。",
-  fanMadeSample: (group, agency) => `ファンが作ったサンプルです。${group}および${agency}とは関係ありません。`,
 
   groupOfTheWeek: "今週のグループ",
   browseGroups: "グループを見る", voteForFavorite: "推しに投票する", seeProfiles: "プロフィール", voteNow: "投票する",
@@ -23,7 +22,7 @@ export const ja: Words = {
   sheetEmpty: "シール帳は空っぽです", sheetEmptyHint: "「集める」を押して、推しをシール帳に貼ろう。",
   mySheet: "マイシール帳", mySheetCount: (n, of) => `マイシール帳 ${n}/${of}`, openSheet: "シール帳を開く",
   releases: "リリースと誕生日", latestRelease: "グループの最新リリース", soloReleases: "ソロリリース",
-  nextBirthday: "次の誕生日", seeCalendar: "カレンダーを見る",
+  nextBirthday: "次の誕生日", nextBirthdayIn: (group) => `次の${group}の誕生日`, seeCalendar: "カレンダーを見る",
 
   pickGroup: "グループを選ぼう", clearSearch: "検索をクリア",
   moreGroups: "グループはまだまだ増えます!", moreGroupsHint: "新しいグループを少しずつ追加中。また見に来てね。",
@@ -149,6 +148,12 @@ export const ja: Words = {
   applyAdult: "18歳以上です。", applyEmail: (email) => `お願いする場合は、${email} にご連絡します。この内容を読むのはサイトの運営者だけです。`, applySend: "応募する",
   applyNeed: { helps: "手伝えることを選んでください。", languages: "言語を1つ以上選んでください。", why: "手伝いたい理由を20~500文字で書いてください。" },
   applySent: "応募を受け付けました!", applySentHint: (email) => `ありがとうございます! お願いする場合は、1〜3日以内に ${email} にご連絡します。メールと迷惑メールフォルダも確認してください。`, applyChange: "変更する", applyTakeBack: "応募を取り消す",
+
+  contact: "お問い合わせ", contactWhy: "写真のこと、間違い、ルールを破っているファンについて教えてください。アカウントは必要ありません。",
+  topics: { photo: "写真", fact: "間違い", fan: "ファン", other: "そのほか" }, contactPhoto: "あなたが撮った写真や、あなたが写っている写真の場合は、そのことを書いてください。ご希望があれば削除します。", contactCard: "見ていたファンカードが、メッセージと一緒に送られます。", contactReport: "このカードを報告",
+  contactHint: "10~1000文字。ページについての場合は、どのページかを書いてください。住所、電話番号、学校は書かないでください。", contactEmail: "返信がほしい場合はメールアドレス", contactReads: "この内容を読むのはサイトの運営者だけです。",
+  contactSent: "メッセージを受け取りました!", contactThanks: "教えてくれてありがとうございます。確認します。", contactAnswer: (email) => `教えてくれてありがとうございます。返信が必要な場合は、${email} にご連絡します。`,
+  contactFull: "今日はたくさんのメッセージが届いています。明日もう一度お試しください。", contactNeed: { text: "10~1000文字で書いてください。", email: "メールアドレスを確認してください。空欄のままでも大丈夫です。" },
 
   aboutTitle: "Chouchouについて", aboutDescription: "Chouchouのビジョンとミッション。",
   aboutSay: "「シュシュ」と読みます。", aboutMeaning: "Chouchouは、フランス語で「お気に入りの人」という意味です。", whoIsYours: "あなたの推しは誰?",

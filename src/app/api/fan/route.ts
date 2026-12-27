@@ -33,7 +33,11 @@ export async function POST(request: Request) {
   } else if (typeof body.shared === "boolean") {
     await env.DB.prepare("UPDATE fans SET shared = ? WHERE user_id = ?").bind(body.shared ? 1 : 0, user.id).run();
   } else if (body.newCode === true) {
-    await env.DB.prepare("UPDATE fans SET code = ? WHERE user_id = ?").bind(newCode(), user.id).run();
+    // Whoever asked with the old code and got no answer yet loses that request too, or it would lead them to the new code. Friends stay.
+    await env.DB.batch([
+      env.DB.prepare("UPDATE fans SET code = ? WHERE user_id = ?").bind(newCode(), user.id),
+      env.DB.prepare("DELETE FROM friends WHERE other = ? AND accepted = 0").bind(user.id),
+    ]);
   } else return reply({ error: "That could not be saved." }, 400);
   return reply(await loadMyFan(env, user.id));
 }

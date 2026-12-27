@@ -16,7 +16,6 @@ export const fr: Words = {
   account: "Mon compte", signIn: "Se connecter", notSaved: "Ça n’a pas été enregistré. Vérifie ta connexion et réessaie.",
   about: "À propos", privacy: "Confidentialité", terms: "Conditions", footerLinks: (title) => `Liens ${title}`,
   fanMade: "Fait par des fans. Aucun lien avec un artiste ou une agence.",
-  fanMadeSample: (group, agency) => `Fait par des fans. Aucun lien avec ${group} ni avec ${agency}.`,
 
   groupOfTheWeek: "Groupe de la semaine",
   browseGroups: "Voir les groupes", voteForFavorite: "Vote pour ton chouchou", seeProfiles: "Voir les profils", voteNow: "Voter",
@@ -28,7 +27,7 @@ export const fr: Words = {
   sheetEmpty: "Ta planche est vide", sheetEmptyHint: "Touche Collectionner pour mettre tes chouchous sur ta planche.",
   mySheet: "Ma planche", mySheetCount: (n, of) => `Ma planche, ${n} sur ${of}`, openSheet: "Ouvrir ma planche",
   releases: "Sorties et anniversaires", latestRelease: "Dernière sortie du groupe", soloReleases: "Sorties solo",
-  nextBirthday: "Prochain anniversaire", seeCalendar: "Voir le calendrier",
+  nextBirthday: "Prochain anniversaire", nextBirthdayIn: (group) => `Prochain anniversaire chez ${group}`, seeCalendar: "Voir le calendrier",
 
   pickGroup: "Choisis un groupe", clearSearch: "Effacer la recherche",
   moreGroups: "D’autres groupes arrivent !", moreGroupsHint: "On en ajoute petit à petit, alors reviens bientôt.",
@@ -154,6 +153,12 @@ export const fr: Words = {
   applyAdult: "J’ai 18 ans ou plus.", applyEmail: (email) => `Si ça correspond, nous écrirons à ${email}. Seule l’administration du site lit ceci.`, applySend: "Envoyer ma candidature",
   applyNeed: { helps: "Choisis avec quoi tu peux aider.", languages: "Choisis au moins une langue.", why: "Écris de 20 à 500 lettres pour dire pourquoi tu aimerais aider." },
   applySent: "Nous avons reçu ta candidature !", applySentHint: (email) => `Merci ! Si ça correspond, nous écrirons à ${email} sous 1 à 3 jours. Regarde tes e-mails, et aussi le dossier spam.`, applyChange: "La modifier", applyTakeBack: "La retirer",
+
+  contact: "Contact", contactWhy: "Parle-nous d’une photo, d’une erreur ou d’un fan qui ne respecte pas les règles. Pas besoin de compte.",
+  topics: { photo: "Une photo", fact: "Une erreur", fan: "Un fan", other: "Autre chose" }, contactPhoto: "Si c’est ta photo, ou une photo de toi, dis-le-nous. Nous la retirerons si tu le demandes.", contactCard: "La carte que tu regardais est envoyée avec ton message.", contactReport: "Signaler cette carte",
+  contactHint: "De 10 à 1000 lettres. Si c’est à propos d’une page, dis laquelle. N’indique pas ton adresse, ton téléphone ni ton école.", contactEmail: "Ton e-mail, si tu veux une réponse", contactReads: "Seule l’administration du site lit ceci.",
+  contactSent: "Nous avons reçu ton message !", contactThanks: "Merci de nous avoir prévenus. Nous allons regarder.", contactAnswer: (email) => `Merci de nous avoir prévenus. S’il faut répondre, nous écrirons à ${email}.`,
+  contactFull: "Nous avons reçu beaucoup de messages aujourd’hui. Réessaie demain.", contactNeed: { text: "Écris de 10 à 1000 lettres.", email: "Cette adresse e-mail semble incorrecte. Tu peux aussi laisser vide." },
 
   aboutTitle: "À propos de Chouchou", aboutDescription: "À quoi sert Chouchou : sa vision et sa mission.",
   aboutSay: "Tu connais déjà le mot !", aboutMeaning: "Le chouchou, c’est « le préféré ».", whoIsYours: "Qui est le tien ?",

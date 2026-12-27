@@ -54,6 +54,7 @@ test("nobody can write without permission", () => {
       const method = /^\w+/.exec(part)![0];
       if (folder.startsWith("admin/")) assert.match(part, /const refusal = await refuse\(request, env\);\s*if \(refusal\) return refusal;/, `${method} /api/${folder} does not check the key`);
       else if (folder === "posts/") assert.match(part, /const refusal = await refuseOthers\(request, env\);\s*if \(refusal\) return refusal;/, `${method} /api/posts does not check that our own job asks`);
+      else if (folder === "contact/") assert.match(part, /const refusal = refuseOtherSites\(request, env\);\s*if \(refusal\) return refusal;/, "The contact form takes messages from other sites");
       else if (method !== "GET") assert.match(part, /await getWriter\(request, env\);\s*if \(user instanceof Response\) return user;/, `${method} /api/${folder} does not check who is asking`);
     }
   }
@@ -67,7 +68,7 @@ test("colors come from globals.css", () => {
 test("the footer stays short", () => {
   const footer = read("src/components/footer.tsx");
   const links = [...footer.matchAll(/, "(\/[a-z]+)"\]/g)].map((m) => m[1]);
-  assert.deepEqual(links, ["/about", "/fan", "/team", "/apply", "/privacy", "/terms"], "The owner asked for a short footer");
+  assert.deepEqual(links, ["/about", "/fan", "/team", "/apply", "/contact", "/privacy", "/terms"], "The owner asked for a short footer");
   assert.match(footer, /t\.fanMade/, "The note that the site is fan-made stays");
 });
 
@@ -89,7 +90,7 @@ test("the database: one vote each, cheers add up, and deleting an account leaves
   db.exec("UPDATE cheers SET cheer = 'rest' WHERE user_id = 'a'");
   assert.deepEqual([total("love"), total("rest")], [1, 1]);
 
-  db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks VALUES ('b', 'a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x'); INSERT INTO helpers (user_id, role) VALUES ('a', 'moderator'); INSERT INTO suggestions (id, user_id, kind, about, text) VALUES ('1', 'a', 'fact', 'bts', 'x'); INSERT INTO hidden_fans (user_id, by_user) VALUES ('b', 'a')");
+  db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks (user_id, blocked_id, code) VALUES ('b', 'a', 'code-a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x'); INSERT INTO helpers (user_id, role) VALUES ('a', 'moderator'); INSERT INTO suggestions (id, user_id, kind, about, text) VALUES ('1', 'a', 'fact', 'bts', 'x'); INSERT INTO hidden_fans (user_id, by_user) VALUES ('b', 'a')");
   db.exec("INSERT INTO keepers (user_id, group_id, yes) VALUES ('a', 'bts', 1); INSERT INTO keepers (user_id, group_id) VALUES ('b', 'bts')");
   assert.throws(() => db.exec("UPDATE keepers SET yes = 1 WHERE user_id = 'b'"), "one person for each group");
   db.exec("DELETE FROM keepers WHERE user_id = 'b'; INSERT INTO page_credits VALUES ('a', 'bts', 'story', 'en')");
