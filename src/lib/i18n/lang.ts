@@ -28,3 +28,6 @@ type Params<P> = { params: Promise<P> };
 /** Turns a page made for [lang] into the English page at the plain address. */
 export const inEnglish = <P extends { lang: string }, R>(page: (props: Params<P>) => R) =>
   ({ params }: Params<Omit<P, "lang">>) => page({ params: params.then((p) => ({ ...p, lang: "en" }) as P) });
+
+/** "A, B and C", the way a language writes it. */
+export const listOf = (lang: Lang, items: string[]) => new Intl.ListFormat(lang).format(items);

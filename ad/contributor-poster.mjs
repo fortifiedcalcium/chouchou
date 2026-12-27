@@ -12,7 +12,7 @@ const standIn = (team) => {
     if (path === "/api/team/pages") return r.fulfill({ json: r.request().url().includes("about=") ? { draft: null, live: null } : { drafts: [] } });
     if (path === "/api/team") {
       if (r.request().method() === "POST") sent.unshift({ id: String(sent.length), state: "waiting", sentAt: 1, ...r.request().postDataJSON() });
-      return r.fulfill({ json: { role: team, sent, adoption: null, credits: [], named: true } });
+      return r.fulfill({ json: { role: team, sent, adoptions: [], credits: [], named: true } });
     }
     return r.fulfill({ status: 500, json: {} });
   });

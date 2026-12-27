@@ -4,11 +4,15 @@ import { readdirSync, readFileSync } from "node:fs";
 import { DatabaseSync, type SQLInputValue } from "node:sqlite";
 import { test } from "node:test";
 import { signedIn } from "./stand-ins/auth";
+import * as applications from "@/app/api/admin/applications/route";
 import * as messages from "@/app/api/admin/messages/route";
+import * as apply from "@/app/api/apply/route";
 import * as contact from "@/app/api/contact/route";
+import * as keepers from "@/app/api/keepers/route";
 import * as mine from "@/app/api/fan/route";
 import * as card from "@/app/api/fan/[code]/route";
 import { MOST } from "@/lib/contact-rules";
+import type { Adoptions, Keepers } from "@/lib/adopt-rules";
 import type { MyFan } from "@/lib/fan-rules";
 
 const SITE = "https://chouchou.test";
@@ -154,4 +158,38 @@ test("anyone can write to the owner, only from our own pages, and only the owner
 
   for (let i = 0; i < MOST.aDay; i++) assert.equal((await contact.POST(post(good))).status, 200);
   assert.equal((await contact.POST(post(good))).status, 429, "a flood stops");
+});
+
+test("a contributor looks after many groups, each with the owner's yes, and a group can have several people", async () => {
+  const [ann, bo] = [await fan("Ann", false), await fan("Bo", false)];
+  const send = async (who: string, method: "POST" | "PUT", body: object) => {
+    as(who);
+    const answer = await apply[method](post(body));
+    return { status: answer.status, adoptions: ((await answer.json()) as { adoptions: Adoptions }).adoptions };
+  };
+  const owner = async (body: object) => assert.equal((await applications.POST(post(body, { "x-admin-key": "key" }))).status, 200);
+  const everyone = async () => (await (await keepers.GET()).json()) as Keepers;
+  const form = { role: "contributor", helps: ["photos"], languages: ["en"], why: "I love these groups and have time to write about them every week.", adult: true };
+
+  assert.equal((await send(ann.id, "PUT", { wish: { groups: ["bts"], credit: true } })).status, 403, "not on the team yet");
+  assert.equal((await send(ann.id, "POST", { ...form, wish: { groups: ["bts", "nobody"], credit: true } })).status, 400);
+  assert.deepEqual((await send(ann.id, "POST", { ...form, wish: { groups: ["izna", "bts"], credit: true } })).adoptions.list.map((a) => a.yes), [false, false]);
+  await owner({ id: ann.id, group: "bts", yes: true });
+  assert.deepEqual(await everyone(), {}, "nobody gets a group before they are on the team");
+  await owner({ id: ann.id, role: "contributor" });
+  assert.deepEqual(await everyone(), {}, "with two groups the owner says yes to each");
+  await owner({ id: ann.id, group: "bts", yes: true });
+  await owner({ id: ann.id, group: "izna", yes: true });
+
+  await send(bo.id, "POST", { ...form, wish: { groups: ["bts"], credit: false } });
+  await owner({ id: bo.id, role: "contributor" });
+  assert.deepEqual(await everyone(), { bts: (await everyone()).bts, izna: [{ nickname: "Ann", animal: "cat" }] });
+  assert.equal((await everyone()).bts.length, 2);
+  assert.ok((await everyone()).bts.includes(null), "Bo did not want to be named");
+
+  // Asking for one more keeps the yes for the others. Leaving one out gives it back.
+  const more = await send(ann.id, "PUT", { wish: { groups: ["bts", "ive"], credit: true } });
+  assert.deepEqual(more.adoptions.list.map((a) => [a.group, a.yes]).sort(), [["bts", true], ["ive", false]]);
+  await owner({ id: ann.id, group: "bts", yes: false });
+  assert.equal((await everyone()).bts.length, 1);
 });

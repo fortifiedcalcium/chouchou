@@ -1,3 +1,4 @@
+import type { Adoption } from "./adopt-rules";
 import { LANGS, type Lang } from "./i18n/lang";
 
 // Shared by the browser and the server.
@@ -10,12 +11,12 @@ export const MARKS = ["new", "yes", "no"] as const;
 export const WHY = { min: 20, max: 500 };
 
 export type Application = { role: (typeof ROLES)[number]; /** What a contributor offers. Empty for moderators. */ helps: (typeof HELPS)[number][]; languages: Lang[]; why: string };
-/** The group they want to look after, or do once `yes` is 1. */
-type Wish = { group: string | null; yes: 0 | 1 | null };
+/** The groups they look after, or asked for. */
+type Theirs = { adoptions: Adoption[] };
 /** What the owner sees. The nickname is null without a fan card. */
-export type Applicant = Application & { id: string; email: string; nickname: string | null; mark: (typeof MARKS)[number]; sentAt: number } & Wish;
+export type Applicant = Application & { id: string; email: string; nickname: string | null; mark: (typeof MARKS)[number]; sentAt: number } & Theirs;
 /** Someone the owner added to the team. */
-export type Helper = { id: string; email: string; nickname: string | null; role: (typeof ROLES)[number]; since: number } & Wish;
+export type Helper = { id: string; email: string; nickname: string | null; role: (typeof ROLES)[number]; since: number } & Theirs;
 
 const pick = <T extends string>(list: readonly T[], x: unknown) => (Array.isArray(x) ? list.filter((i) => x.includes(i)) : []);
 

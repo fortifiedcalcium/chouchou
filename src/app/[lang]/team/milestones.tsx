@@ -5,27 +5,37 @@ import { AnimalFace } from "@/components/art";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { SharePicture } from "@/components/share-picture";
-import { ButtonLink, Star } from "@/components/ui";
+import { SwipeRow } from "@/components/swipe-row";
+import { Button, ButtonLink, Star } from "@/components/ui";
 import type { Adoption } from "@/lib/adopt-rules";
+import { listOf } from "@/lib/i18n/lang";
 import { groupsIn } from "@/lib/i18n/names";
 import { MILESTONES, PICTURE, reached, type Credit, type Milestone } from "@/lib/milestone-rules";
 import { useMyFan } from "@/lib/use-my-fan";
 
 const site = () => window.location.origin;
 
-/** What a contributor reached for the group they look after, each with a picture to post. */
-export function Milestones({ adoption, credits }: { adoption: Adoption | null; credits: Credit[] }) {
+/** What a contributor reached for each group they look after, with pictures to post. */
+export function Milestones({ adoptions, credits }: { adoptions: Adoption[]; credits: Credit[] }) {
+  const lang = useLang();
   const t = useWords();
-  const group = groupsIn(useLang()).find((g) => g.slug === adoption?.group);
-  if (!group || !adoption?.yes) {
-    return (
-      <>
-        <p>{group ? t.adoptAsked(group.name) : t.mileNoGroup}</p>
-        {!group && <p className="mile-go"><ButtonLink look="pink" href="/apply">{t.adopt}</ButtonLink></p>}
-      </>
-    );
-  }
-  return <Reached name={group.name} members={group.members.length} done={reached(credits, group.slug)} />;
+  const [chosen, setChosen] = useState<string>();
+  const those = (yes: boolean) => groupsIn(lang).filter((g) => adoptions.some((a) => a.group === g.slug && a.yes === yes));
+  const [mine, asked] = [those(true), those(false)];
+  const group = mine.find((g) => g.slug === chosen) ?? mine[0];
+  return (
+    <>
+      {mine.length > 1 && (
+        <SwipeRow label={t.chooseGroup} className="group-tabs mile-tabs" current={group.slug}>
+          {mine.map((g) => <Button key={g.slug} look={g === group ? "pink" : "surface"} aria-current={g === group ? "true" : undefined} onClick={() => setChosen(g.slug)}>{g.name}</Button>)}
+        </SwipeRow>
+      )}
+      {group && <Reached key={group.slug} name={group.name} members={group.members.length} done={reached(credits, group.slug)} />}
+      {!group && !asked.length && <p>{t.mileNoGroup}</p>}
+      {asked.length > 0 && <p className={group ? "mile-go" : undefined}>{t.adoptAsked(listOf(lang, asked.map((g) => g.name)))}</p>}
+      <p className="mile-go"><ButtonLink look={group || asked.length ? "surface" : "pink"} href="/apply">{t.adopt}</ButtonLink></p>
+    </>
+  );
 }
 
 function Reached({ name, members, done }: { name: string; members: number; done: Milestone[] }) {

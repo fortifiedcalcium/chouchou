@@ -1,5 +1,5 @@
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { adoptionOf } from "@/lib/adopt-store";
+import { adoptionsOf } from "@/lib/adopt-store";
 import { getUser, getWriter, reply } from "@/lib/auth";
 import type { Credit } from "@/lib/milestone-rules";
 import { loadNames, roleOf } from "@/lib/team";
@@ -11,13 +11,13 @@ const NOT_YOURS = { error: "This is not part of your role." };
 
 async function load(env: CloudflareEnv, userId: string, role: Team["role"]): Promise<Team> {
   if (role === "moderator") return { role, names: await loadNames(env) };
-  const [{ results: sent }, adoption, { results: credits }, helper] = await Promise.all([
+  const [{ results: sent }, adoptions, { results: credits }, helper] = await Promise.all([
     env.DB.prepare("SELECT id, kind, about, text, source, state, sent_at AS sentAt FROM suggestions WHERE user_id = ? ORDER BY sent_at DESC LIMIT 200").bind(userId).all<Suggestion>(),
-    adoptionOf(env, userId),
+    adoptionsOf(env, userId),
     env.DB.prepare("SELECT about, kind, item FROM page_credits WHERE user_id = ?1 UNION ALL SELECT about, 'help', '' FROM page_helps WHERE user_id = ?1").bind(userId).all<Credit>(),
     env.DB.prepare("SELECT credit FROM helpers WHERE user_id = ?").bind(userId).first<{ credit: number }>(),
   ]);
-  return { role, sent, adoption, credits, named: helper?.credit === 1 };
+  return { role, sent, adoptions: adoptions.list, credits, named: helper?.credit === 1 };
 }
 
 /** What your role needs: nicknames for a moderator, your own suggestions and milestones for a contributor. */

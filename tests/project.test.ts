@@ -92,7 +92,8 @@ test("the database: one vote each, cheers add up, and deleting an account leaves
 
   db.exec("INSERT INTO friends (asker, other) VALUES ('a', 'b'); INSERT INTO blocks (user_id, blocked_id, code) VALUES ('b', 'a', 'code-a'); INSERT INTO choices (user_id, list, item) VALUES ('a', 'stickers', 'bts/v'); INSERT INTO applications (user_id, role, why) VALUES ('a', 'moderator', 'x'); INSERT INTO helpers (user_id, role) VALUES ('a', 'moderator'); INSERT INTO suggestions (id, user_id, kind, about, text) VALUES ('1', 'a', 'fact', 'bts', 'x'); INSERT INTO hidden_fans (user_id, by_user) VALUES ('b', 'a')");
   db.exec("INSERT INTO keepers (user_id, group_id, yes) VALUES ('a', 'bts', 1); INSERT INTO keepers (user_id, group_id) VALUES ('b', 'bts')");
-  assert.throws(() => db.exec("UPDATE keepers SET yes = 1 WHERE user_id = 'b'"), "one person for each group");
+  db.exec("UPDATE keepers SET yes = 1 WHERE user_id = 'b'; INSERT INTO keepers (user_id, group_id) VALUES ('a', 'izna')");
+  assert.throws(() => db.exec("INSERT INTO keepers (user_id, group_id) VALUES ('a', 'bts')"), "each group once for each person");
   db.exec("DELETE FROM keepers WHERE user_id = 'b'; INSERT INTO page_credits VALUES ('a', 'bts', 'story', 'en')");
   assert.throws(() => db.exec("INSERT INTO page_credits VALUES ('a', 'bts', 'story', 'en')"), "each piece of work counts once");
   db.exec("INSERT INTO page_drafts (id, about, user_id, content, version) VALUES ('1', 'bts', 'a', '{}', '1'), ('2', 'bts', NULL, '{}', '1'); INSERT INTO page_photos (id, about, user_id, bytes) VALUES ('1', 'bts', 'a', 5); INSERT INTO team_messages (user_id, role, text) VALUES ('a', 'moderator', 'x')");

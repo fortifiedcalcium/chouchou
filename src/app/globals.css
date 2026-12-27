@@ -272,7 +272,7 @@ button { font-family: inherit; cursor: pointer; }
 .comment-count { display: flex; flex-direction: column; gap: 8px; align-items: center; margin: 0 4px 16px; font-weight: 700; }
 .sheet-stars { display: flex; gap: 4px; max-width: 100%; } .sheet-stars svg { flex: 0 1 28px; min-width: 0; }
 .comment-sheet .btn { width: 100%; }
-.group-tabs { margin-bottom: 18px; }
+.group-tabs { margin-bottom: 18px; } .swipe.mile-tabs { margin-top: 16px; }
 .fact-list { margin-top: 32px; }
 .fact-list h2 { font: 400 21px/1.25 var(--display); overflow-wrap: anywhere; }
 .fact-list ul { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 12px 40px; }
@@ -665,16 +665,14 @@ button { font-family: inherit; cursor: pointer; }
 .post-birthdays li { display: flex; gap: 8px; } .post-birthdays li > :last-child { margin-left: auto; font-weight: 600; }
 .apply-adult { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
 .apply-adult input { flex: none; width: 24px; height: 24px; accent-color: var(--pink); }
-.group-picks, .card-form .group-picks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: 100%; max-width: 860px; margin: 16px 0 0; padding: 0; border: 0; }
+.group-picks, .card-form .group-picks { --in-row: 2; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; width: 100%; max-width: 860px; margin: 16px 0 0; padding: 0; border: 0; }
 .group-picks legend { width: 100%; margin-bottom: 16px; padding: 0; text-align: center; } .group-picks legend b { display: block; font: 700 24px/1.25 var(--body); } .group-picks legend span { display: block; max-width: 44ch; margin: 4px auto 0; font-weight: 400; text-wrap: balance; }
-.group-picks .animal-pick { align-items: flex-start; justify-content: center; gap: 0; min-height: 72px; padding: 12px 16px; text-align: left; } .group-picks .animal-pick b { font-size: 17px; } .group-picks .animal-pick span { max-width: 100%; color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
+.group-picks .animal-pick { width: calc((100% - (var(--in-row) - 1) * 12px) / var(--in-row) - 0.1px); align-items: flex-start; justify-content: center; gap: 0; min-height: 72px; padding: 12px 16px; text-align: left; } .group-picks .animal-pick b { font-size: 17px; } .group-picks .animal-pick span { max-width: 100%; color: var(--muted); font-size: 14px; font-weight: 400; overflow-wrap: anywhere; }
 @media (max-width: 389px) { .group-picks .animal-pick { padding: 12px; } .group-picks .animal-pick b { font-size: 14px; } }
 @media (max-width: 340px) { .group-picks .animal-pick span { font-size: 13px; letter-spacing: -0.01em; } }
-.group-picks .animal-pick:has(:disabled) { background: var(--quiet); cursor: default; } .group-picks .animal-pick :disabled { cursor: default; }
-.group-picks .animal-pick.is-any { grid-column: 1 / -1; justify-self: center; align-items: center; min-height: 48px; padding: 8px 24px; font-size: 16px; }
-.credit .apply-adult { justify-content: center; font-weight: 600; } .credit .muted { margin-inline: auto; font-size: 15px; font-weight: 400; text-align: center; }
-.keeper { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; } .keeper > svg { flex: none; } .keeper > div { flex: 1 1 200px; min-width: 0; } .keeper h2 { margin-bottom: 4px; font-size: 21px; line-height: 1.25; overflow-wrap: anywhere; } .keeper .btn { flex: 1 0 auto; }
-@media (min-width: 900px) { .keeper { gap: 20px; padding: 20px 40px; } .keeper .btn { flex: none; } .account > .group-picks { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.credit .apply-adult { justify-content: center; text-wrap: balance; font-weight: 600; } .credit .muted { margin-inline: auto; font-size: 15px; font-weight: 400; text-align: center; }
+.keeper { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 24px; } .keeper > svg { flex: none; } .keeper > div { flex: 1 1 200px; min-width: 0; } .keeper > .keeper-faces { display: flex; flex: none; } .keeper-faces svg + svg { margin-left: -20px; } .keeper h2 { margin-bottom: 4px; font-size: 21px; line-height: 1.25; overflow-wrap: anywhere; } .keeper .btn { flex: 1 0 auto; }
+@media (min-width: 900px) { .keeper { gap: 20px; padding: 20px 40px; } .keeper .btn { flex: none; } .account > .group-picks { --in-row: 4; } }
 
 .thanks { margin-top: 32px; text-align: center; } .thanks h2 { margin-bottom: 12px; font: 600 16px/1.3 var(--body); color: var(--muted); }
 .thanks ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 12px; margin: 0; padding: 0; list-style: none; } .thanks li { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 4px 16px 4px 12px; border-radius: 24px; background: var(--surface); font-weight: 600; }
@@ -763,7 +761,7 @@ button { font-family: inherit; cursor: pointer; }
 .miles li > * { display: flex; align-items: center; gap: 16px; width: 100%; min-height: 80px; padding: 12px 20px; border: 3px solid var(--line); border-radius: 28px; background: none; color: var(--text); font: inherit; text-align: left; }
 .miles li > button { border-color: var(--surface); background: var(--surface); } .miles li > button[aria-pressed="true"] { border-color: var(--pink); }
 .miles li .star { color: var(--mascot-edge); } .miles li b { display: block; margin-bottom: 2px; font-size: 18px; } .miles li span span { color: var(--muted); }
-.miles > div + div { text-align: center; }
+.miles > div + div { text-align: center; } .miles > div + div .btn { margin-bottom: 8px; }
 @media (min-width: 900px) { .miles.has-picture { grid-template-columns: minmax(0, 1fr) 340px; gap: 40px; } }
 .account { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 0; text-align: center; }
 .account p { max-width: 40ch; text-wrap: balance; }
@@ -858,7 +856,7 @@ button { font-family: inherit; cursor: pointer; }
   .frame-week { --w: 168px; --h: 132px; --band: 11px; border-radius: 40px; }
   .swipe { margin: 0; --fade: 72px; }
   .swipe-row { gap: 12px; padding: 6px 0 10px; }
-  .group-tabs .swipe-row > :first-child { margin-left: auto; } .group-tabs .swipe-row > :last-child { margin-right: auto; }
+  .group-tabs:not(.mile-tabs) .swipe-row > :first-child { margin-left: auto; } .group-tabs .swipe-row > :last-child { margin-right: auto; }
   /* The row fades out under an arrow, so half a button never looks like a mistake. */
   .member-tabs[data-after] .swipe-row, .group-tabs[data-after] .swipe-row { mask-image: linear-gradient(to left, transparent 44px, #000 var(--fade)); }
   .member-tabs[data-before] .swipe-row, .group-tabs[data-before] .swipe-row { mask-image: linear-gradient(to right, transparent 44px, #000 var(--fade)); }

@@ -70,7 +70,7 @@ export function TeamPage() {
         {view === "chat" ? <TeamChat where="/api/team/chat" />
           : team.role === "moderator" ? <FanNames names={team.names} onHide={async (id, hidden) => setTeam(await during(ask({ id, hidden })))} />
           : view === "pages" ? <PageEditor desk={DESK} facts={{ by: "contributor", sent: team.sent, onSent: async () => setTeam(await ask()) }}><Named on={team.named} onChange={async (named) => setTeam(await during(ask({ named })))} /></PageEditor>
-          : view === "miles" ? <Milestones adoption={team.adoption} credits={team.credits} />
+          : view === "miles" ? <Milestones adoptions={team.adoptions} credits={team.credits} />
           : <Contribute sent={team.sent} onIdea={async (idea) => setTeam(await ask(idea))} />}
       </Workspace>
     );
