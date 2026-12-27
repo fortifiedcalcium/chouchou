@@ -10,6 +10,17 @@ A 25.5 second vertical film (1080 × 1920, 60 pictures a second) of the real sit
 - IZNA is the star of the film. Their photos are the ones the owner uploaded: put the 1200 px files in `ad/photos/<space>.webp`, for example `member-izna-mai.webp`, before step 1. They are not saved in the repo. A space without a photo shows the member's animal.
 - Home is as it was on 2026-12-25. The birthday part is set on 2027-01-18, four days before Saebi's birthday.
 
+## The holiday demo
+
+A 38.5 second film (2026-12-27) in which two drawn hands use the live site on a phone: the Christmas look, peeling stickers, dark mode, then December 31 and the New Year look in several languages.
+
+1. `node ad/demo-record.mjs` uses the live site by itself and saves every picture. The page's clock waits for each one, so nothing stutters. It writes down where the finger is, and the drawn hand follows that.
+2. `python3 ad/demo-clean.py` replaces pictures that the browser left partly empty.
+3. `python3 ad/demo-sound.py` makes the music ("Jingle Bells" and "Auld Lang Syne", both old enough to be free for anyone) and the sounds, from the same recording.
+4. `FILM=demo node ad/render.mjs ad/chouchou-holidays.mp4` draws the film. The timing is in `ad/demo-stage.html`.
+
+It works for these holidays only, because the site shows the looks by date. Both films share `ad/instruments.py`.
+
 ## The poster
 
 `node ad/poster.mjs` makes `ad/chouchou-poster.png` (2160 × 2700, for Instagram and X) from the live site: real screens, with the photos and the next birthday as they are that day. The picture is not saved in the repo.

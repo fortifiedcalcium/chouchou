@@ -1,0 +1,273 @@
+<!doctype html>
+<!-- Step 3 of the holiday demo: a person shows the site on a phone. draw(t) shows the picture at t seconds. The screen is the recording made by demo-record.mjs. -->
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<link rel="stylesheet" href="../node_modules/@fontsource/dela-gothic-one/latin-400.css" />
+<link rel="stylesheet" href="../node_modules/@fontsource-variable/figtree/index.css" />
+<link rel="stylesheet" href="../src/app/globals.css" />
+<style>
+*, *::before, *::after { animation: none !important; transition: none !important; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #00401e; }
+#stage, .scene { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.a { position: absolute; left: 0; top: 0; } .a > svg { display: block; width: 100%; height: 100%; overflow: visible; }
+canvas { position: absolute; inset: 0; }
+.line { position: absolute; left: 0; width: 1080px; text-align: center; font-family: "Dela Gothic One"; line-height: 1.15; white-space: nowrap; }
+#rig { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+#phone { position: absolute; left: 186px; top: 330px; width: 708px; height: 1510px; border-radius: 104px; background: #fff; box-shadow: 0 0 0 5px #231f20, inset 0 0 0 5px #ffd9e7, 0 40px 90px rgb(0 0 0 / .35); }
+#screen { position: absolute; left: 24px; top: 24px; width: 660px; height: 1462px; border-radius: 82px; overflow: hidden; background: #ffeaf3; }
+#screen img { position: absolute; left: 0; top: 78px; width: 660px; height: 1384px; display: block; }
+#bar { position: absolute; left: 0; top: 0; width: 660px; height: 78px; font: 700 30px/78px "Figtree Variable"; padding: 0 54px; display: flex; justify-content: space-between; align-items: center; }
+#bar i { position: absolute; left: 240px; top: 20px; width: 180px; height: 42px; border-radius: 21px; background: #231f20; }
+#bar svg { width: 104px; height: 30px; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<script>
+(async () => {
+await Promise.all([document.fonts.load('80px "Dela Gothic One"', "A2"), document.fonts.load('700 40px "Figtree Variable"', "A2")]);
+const { AD_star: STAR, AD_art: art, AD_christmas: clipA, AD_party: clipB, AD_maker: MAKER } = window;
+const stage = document.getElementById("stage");
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const part = (t, from, long) => clamp((t - from) / long);
+const out = (x) => 1 - (1 - x) ** 3, inn = (x) => x ** 3, both = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (-2 * x + 2) ** 3 / 2);
+const mix = (a, b, x) => a + (b - a) * x;
+const pop = (x) => (x <= 0 ? 0 : x >= 1 ? 1 : 1 + 2.2 * (x - 1) ** 3 + 1.2 * (x - 1) ** 2);
+const random = (n) => { const s = Math.sin(n * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+const PINK = "#ff9acb", SOFT = "#ffeaf3", YELLOW = "#fff200", CREAM = "#fff9a6", GREEN = "#00a14b", INK = "#00401e", LINE = "#231f20", BLUE = "#8cc8ff", LILAC = "#b9a6ff", RED = "#e8375f";
+const el = (parent, css = "", html = "") => { const e = document.createElement("div"); e.className = "a"; e.style.cssText = css; e.innerHTML = html; parent.append(e); return e; };
+const thing = (parent, html, w, h, css = "") => el(parent, `width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;${css}`, html);
+const put = (e, x, y, s = 1, turn = 0, alpha = 1, sy = s) => { e.style.opacity = alpha; e.style.visibility = alpha <= 0 || s === 0 ? "hidden" : "visible"; e.style.transform = `translate(${x}px, ${y}px) rotate(${turn}deg) scale(${s}, ${sy})`; };
+const layer = () => { const c = document.createElement("canvas"); c.width = 1080; c.height = 1920; stage.append(c); return c.getContext("2d"); };
+const line = (parent, text, y, max, color) => {
+  const e = document.createElement("div"); e.className = "line"; e.textContent = text; e.style.top = `${y}px`; e.style.color = color; parent.append(e);
+  const probe = document.createElement("canvas").getContext("2d"); probe.font = '100px "Dela Gothic One"';
+  e.style.fontSize = `${Math.min(max, (930 / probe.measureText(text).width) * 100)}px`; return e;
+};
+const say = (e, t, from, to = 99) => {
+  const x = out(part(t, from, 0.24)), y = inn(part(t, to - 0.14, 0.14));
+  e.style.visibility = t < from || t >= to ? "hidden" : "visible"; e.style.opacity = clamp(x * 1.6) * (1 - y);
+  e.style.transform = `translateY(${(1 - x) * 36 - y * 24}px)`;
+};
+
+/* The hands. Skin, sleeve and nails are the same in both, and the sleeve changes with the season. */
+const SKIN = "#eeb088", SHADE = "#d98f67", LIGHT = "#f8c9a6", NAIL = "#ff9acb";
+const outlined = (shapes) => `<g fill="${LINE}" stroke="${LINE}" stroke-width="13" stroke-linejoin="round" stroke-linecap="round">${shapes}</g>`;
+const knit = (x, y, w, h, season) => {
+  const c = season === "party" ? LILAC : RED, d = season === "party" ? [YELLOW, "#fff", PINK, BLUE] : ["#fff"];
+  let s = `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="30" fill="${c}"/>`;
+  for (let r = 0; r * 74 < h - 90; r++) for (let i = 0; i < Math.floor(w / 62); i++) s += season === "party" ? `<path d="${STAR}" transform="translate(${x + 18 + i * 62 + (r % 2) * 24} ${y + 86 + r * 74}) scale(1.35)" fill="${d[(r + i) % 4]}"/>` : `<path d="M${x + 14 + i * 62} ${y + 112 + r * 74}l24-24 24 24" fill="none" stroke="#fff" stroke-width="9" stroke-linejoin="round" stroke-linecap="round" opacity="${r % 2 ? .55 : 1}"/>`;
+  return s + `<rect x="${x + w - 46}" y="${y}" width="46" height="${h}" rx="22" fill="#000" opacity=".1"/>`;
+};
+const cuff = (x, y, w, season) => { const c = season === "party" ? PINK : "#fff", n = Math.round(w / 44); let s = `<rect x="${x}" y="${y}" width="${w}" height="92" rx="46" fill="${c}"/>`; if (season !== "party") for (let i = 0; i <= n; i++) s += `<circle cx="${x + 20 + (i * (w - 40)) / n}" cy="${y + (i % 2 ? 12 : 82)}" r="27" fill="${c}"/>`; else for (let i = 1; i < n; i++) s += `<path d="M${x + (i * w) / n} ${y + 20}v52" stroke="#e572ab" stroke-width="8" stroke-linecap="round"/>`; return s; };
+
+/** The right hand, seen from the back. The fingertip is at 0, 0 and the arm goes down. */
+const pointing = (season) => {
+  const index = "M-52 44C-52 -14 52 -14 52 44L60 330C62 420 40 520 40 560L-60 560C-58 480 -58 400 -56 330Z";
+  const palm = "M-62 420C-84 470 -96 560 -70 640C-46 720 -22 760 -18 860L236 860C240 780 300 700 304 590C308 500 300 430 270 410L30 350Z";
+  const thumb = "M-52 700C-120 660 -176 560 -168 470C-164 416 -100 404 -84 456C-76 500 -56 540 -20 570Z";
+  const curl = [[36, 300, 96, 250], [122, 326, 92, 240], [202, 366, 82, 210]].map(([x, y, w, h]) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="44"/>`);
+  const all = `<path d="${thumb}"/><path d="${palm}"/>${curl.join("")}<path d="${index}"/>`;
+  return `<svg viewBox="0 0 10 10" style="width:10px;height:10px;overflow:visible">
+${outlined(`<rect x="-44" y="900" width="308" height="1500" rx="30"/>`)}${knit(-44, 900, 308, 1500, season)}
+${outlined(all)}<g fill="${SKIN}"><path d="${thumb}"/><path d="${palm}"/></g><path d="M-146 500C-140 570 -100 640 -50 680" fill="none" stroke="${LIGHT}" stroke-width="12" stroke-linecap="round"/><path d="M286 600C284 700 244 780 226 840" fill="none" stroke="${SHADE}" stroke-width="14" stroke-linecap="round" opacity=".7"/>
+<g fill="${SKIN}" stroke="${SHADE}" stroke-width="7">${curl.reverse().join("")}</g>
+<path d="M40 470L290 500L284 640L30 640Z" fill="${SKIN}"/>
+<path d="${index}" fill="${SKIN}"/><path d="M-40 150L-44 330" fill="none" stroke="${LIGHT}" stroke-width="12" stroke-linecap="round"/><path d="M44 110L52 330C54 380 50 420 46 450" fill="none" stroke="${SHADE}" stroke-width="8" stroke-linecap="round"/>
+<path d="M-26 196q26 12 52 0M-24 214q24 10 48 0" fill="none" stroke="${SHADE}" stroke-width="6" stroke-linecap="round"/>
+<path d="M66 344q26-20 48 0M148 372q24-18 44 0M224 410q20-14 36 2" fill="none" stroke="${LIGHT}" stroke-width="10" stroke-linecap="round"/>
+<path d="M-34 62C-36 10 36 10 34 62L32 92C24 110 -24 110 -32 92Z" fill="${NAIL}" stroke="#d9689f" stroke-width="5"/><path d="M-18 44q4-16 18-18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/>
+${outlined(cuff(-66, 846, 352, season))}${cuff(-66, 846, 352, season)}</svg>`;
+};
+/** The left hand behind the phone: the palm and the arm. In the phone's own place. */
+const palmBack = (season) => {
+  const palm = "M150 1180C96 1260 96 1420 150 1560C190 1670 250 1760 300 1900L640 1900C700 1780 800 1700 900 1500L900 1000Z";
+  return `<svg viewBox="0 0 10 10" style="width:10px;height:10px;overflow:visible">${outlined(`<rect x="270" y="1890" width="430" height="900" rx="30"/><path d="${palm}"/>`)}${knit(270, 1890, 430, 900, season)}<path d="${palm}" fill="${SKIN}"/>${outlined(cuff(246, 1850, 478, season))}${cuff(246, 1850, 478, season)}</svg>`;
+};
+/** In front of the phone: the thumb on the left edge and four fingertips on the right. */
+const grip = () => {
+  const thumb = "M120 1420C90 1330 84 1230 118 1130C140 1060 158 1000 186 960C214 924 262 944 258 992C254 1050 226 1110 218 1180C210 1260 214 1330 196 1420C180 1470 140 1470 120 1420Z";
+  const tips = [[848, 900, 92], [842, 1008, 96], [846, 1118, 92], [856, 1222, 82]];
+  const f = tips.map(([x, y, h]) => `<path d="M${960} ${y + 6}C${944} ${y - 4} ${x + 30} ${y - 6} ${x + 18} ${y + 4}C${x - 14} ${y + 16} ${x - 14} ${y + h - 16} ${x + 18} ${y + h - 6}C${x + 40} ${y + h + 4} 940 ${y + h + 2} 956 ${y + h - 8}C972 ${y + h - 22} 974 ${y + 22} 960 ${y + 6}Z"/>`).join("");
+  return `<svg viewBox="0 0 10 10" style="width:10px;height:10px;overflow:visible">${outlined(f)}<g fill="${SKIN}">${f}</g>${tips.map(([x, y, h]) => `<path d="M${x + 18} ${y + 22}q-12 ${h / 2 - 22} 0 ${h - 44}" fill="none" stroke="${LIGHT}" stroke-width="10" stroke-linecap="round"/><path d="M944 ${y + 18}q10 ${h / 2 - 18} 0 ${h - 36}" fill="none" stroke="${SHADE}" stroke-width="8" stroke-linecap="round"/>`).join("")}
+${outlined(`<path d="${thumb}"/>`)}<path d="${thumb}" fill="${SKIN}"/><path d="M122 1400C100 1320 100 1230 130 1140C148 1080 166 1020 190 984" fill="none" stroke="${LIGHT}" stroke-width="14" stroke-linecap="round"/><path d="M176 1160q22 14 38 6M172 1184q20 12 36 6" fill="none" stroke="${SHADE}" stroke-width="6" stroke-linecap="round"/>
+<path d="M188 1010C196 954 246 960 244 1000C242 1030 230 1050 222 1072C206 1078 190 1068 184 1056C182 1040 184 1026 188 1010Z" fill="${NAIL}" stroke="#d9689f" stroke-width="5"/><path d="M200 1016q4-20 18-22" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`;
+};
+
+/* Back to front: backdrop, what falls, the words, the phone in its hand, the other hand, confetti, the cards. */
+const back = layer();
+const words = el(stage, "width:1080px;height:1920px");
+const rig = document.createElement("div"); rig.id = "rig"; stage.append(rig);
+const behind = { christmas: el(rig, "", palmBack("christmas")), party: el(rig, "", palmBack("party")) };
+const phone = document.createElement("div"); phone.id = "phone"; rig.append(phone);
+phone.innerHTML = `<div id="screen"><img id="shot"><div id="bar"><span id="clock"></span><i></i><svg viewBox="0 0 104 30" fill="currentColor"><rect x="0" y="16" width="7" height="12" rx="2"/><rect x="11" y="10" width="7" height="18" rx="2"/><rect x="22" y="4" width="7" height="24" rx="2"/><rect x="52" y="5" width="42" height="22" rx="7" fill="none" stroke="currentColor" stroke-width="3"/><rect x="57" y="10" width="28" height="12" rx="3"/><rect x="97" y="12" width="4" height="8" rx="2"/></svg></div></div>`;
+const shot = phone.querySelector("#shot"), bar = phone.querySelector("#bar"), clock = phone.querySelector("#clock"), screen_ = phone.querySelector("#screen");
+el(rig, "", grip());
+const hand = { christmas: el(rig, "", pointing("christmas")), party: el(rig, "", pointing("party")) };
+
+/* When things happen, in seconds. demo-sound.py uses the same numbers. */
+const COUNT = 16, BOOM = 18, END = 32, MAKER_AT = 36;
+window.LENGTH = 38.5;
+const captions = [
+  ["Chouchou got dressed up!", 0.25, 3.05], ["Even the star has a hat", 3.15, 6.7], ["Peel a sticker, stick it on", 6.85, 12.8], ["It glows in the dark", 13, 15.95],
+].map(([w, a, b]) => [line(words, w, 176, 84, CREAM), a, b]).concat([
+  ["New year, new look!", 19.7, 22.4], ["Give the star a tap", 22.5, 24.9], ["Pick your language", 25, 32.2],
+].map(([w, a, b]) => [line(words, w, 176, 84, INK), a, b]));
+
+/* The countdown. */
+const D = document.createElement("div"); D.className = "scene"; stage.append(D);
+const dDay = line(D, "December 31", 210, 96, INK);
+const dNums = ["3", "2", "1"].map((n) => { const e = thing(D, n, 900, 900, `display:grid;place-items:center;font:400 1000px/1 "Dela Gothic One"`); return e; });
+const dStar = thing(D, art.santa, 470, 470, "transform-origin:50% 88%");
+const dBare = thing(D, art.bare, 470, 470, "transform-origin:50% 88%");
+const dHat = thing(D, art.hatOnly, 470, 470, "transform-origin:62% 8%");
+/* The big moment. */
+const N = document.createElement("div"); N.className = "scene"; stage.append(N);
+const nRays = document.createElement("canvas"); nRays.width = 1080; nRays.height = 1920; N.append(nRays);
+const n1 = line(N, "Happy New Year", 300, 118, INK);
+const nDigits = [..."2027"].map((d) => thing(N, d, 280, 340, `display:grid;place-items:center;color:#fff;font:400 300px/1 "Dela Gothic One";-webkit-text-stroke:34px ${INK};paint-order:stroke fill`));
+const nStar = thing(N, art.party, 700, 700, "transform-origin:50% 88%");
+const animals = ["bunny", "bear", "cat", "chick"];
+const nFaces = animals.map((a) => thing(N, art[a], 250, 250));
+/* The end. */
+const G = document.createElement("div"); G.className = "scene"; G.style.background = PINK; stage.append(G);
+const gStar = thing(G, art.party, 500, 500, "transform-origin:50% 88%");
+const gLogo = thing(G, '<img src="../public/logo.svg" style="display:block;width:100%">', 880, 278);
+const gLine = line(G, "Come celebrate with us", 1140, 76, INK);
+const gLink = thing(G, "mychouchou.pages.dev", 740, 118, `display:grid;place-items:center;border-radius:59px;background:#fff;color:${INK};box-shadow:0 8px 0 #c7608f;font:700 52px/1 "Figtree Variable"`);
+const gWhen = el(G, `width:1080px;top:1450px;text-align:center;font:700 42px/1.3 "Figtree Variable";color:${INK}`, "Party looks until January 6");
+const gNote = el(G, `width:1080px;top:1560px;text-align:center;font:600 30px/1.3 "Figtree Variable";color:${INK}`, "Fan-made. Not affiliated with any artist or agency.");
+const K = document.createElement("div"); K.className = "scene"; K.style.background = SOFT; stage.append(K);
+const kLogo = thing(K, MAKER, 880, 113, `color:${GREEN}`), kStar = thing(K, art.bare, 300, 300);
+const fx = layer();
+const starPath = new Path2D(STAR);
+const shape = (c, x, y, size, turn, color, alpha = 1) => { c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(turn); c.scale(size / 24, size / 24); c.translate(-12, -12); c.fillStyle = color; c.fill(starPath); c.restore(); };
+const paper = (c, x, y, w, turn, flip, color, alpha = 1) => { c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(turn); c.scale(1, Math.max(0.12, Math.abs(flip))); c.fillStyle = color; c.beginPath(); c.roundRect(-w * 0.32, -w / 2, w * 0.64, w, w * 0.16); c.fill(); c.restore(); };
+const flake = (c, x, y, r, turn, alpha) => { c.save(); c.globalAlpha = alpha; c.translate(x, y); c.rotate(turn); c.strokeStyle = "#fff"; c.lineWidth = r * 0.16; c.lineCap = "round"; for (let i = 0; i < 6; i++) { c.rotate(Math.PI / 3); c.beginPath(); c.moveTo(0, 0); c.lineTo(0, -r); c.moveTo(-r * 0.25, -r * 0.88); c.lineTo(0, -r * 0.6); c.lineTo(r * 0.25, -r * 0.88); c.stroke(); } c.restore(); };
+const burst = (t, at, x, y, count, { reach = 300, size = 44, colors = [YELLOW, "#fff", GREEN], long = 0.7, seed = 0 } = {}) => { const p = (t - at) / long; if (p < 0 || p >= 1) return; for (let i = 0; i < count; i++) { const a = (i / count) * Math.PI * 2 + random(i + seed) * 0.7, far = reach * (0.55 + 0.6 * random(i + seed + 50)) * out(p); shape(fx, x + Math.cos(a) * far, y + Math.sin(a) * far + 190 * p * p, size * (0.6 + 0.8 * random(i + seed + 90)) * (1 - inn(p)), 6 * p * (random(i + seed) - 0.5), colors[i % colors.length]); } };
+const PAPERS = [PINK, YELLOW, BLUE, LILAC, "#fff", GREEN];
+/** Confetti shot from both lower corners. It slows in the air and flutters down. */
+const cannon = (t, at, count, seed) => {
+  const s = t - at; if (s < 0 || s > 5) return;
+  for (let i = 0; i < count; i++) {
+    const r = (k) => random(i * 3.7 + k + seed), left = i % 2, a = mix(-1.45, -0.75, r(1)), v = mix(1500, 3700, r(2)), drag = 1.9;
+    const far = (v / drag) * (1 - Math.exp(-drag * s)), x = (left ? 1110 : -30) + (left ? -1 : 1) * Math.cos(a) * far + Math.sin(s * (2 + r(5) * 3) + r(6) * 6) * 30, y = 1950 + Math.sin(a) * far + 210 * s * s * mix(0.6, 1.3, r(7));
+    if (y > 2000 || y < -80) continue;
+    const c = PAPERS[i % 6], turn = r(8) * 6 + s * mix(-5, 5, r(9));
+    if (i % 5) paper(fx, x, y, mix(26, 52, r(3)), turn, Math.cos(s * mix(5, 12, r(4)) + i), c); else shape(fx, x, y, mix(34, 66, r(3)), turn, c);
+  }
+};
+const flood = (t, from, long, x, y, size, color) => { const p = part(t, from, long); if (p > 0 && p < 1) shape(fx, x, y, mix(size, 6200, inn(p)), p * 0.9, color); };
+const jumpy = (t, land) => { const p = t - land; return p < 0 ? 1.06 : p < 0.45 ? 1 - 0.24 * Math.exp(-p * 9) * Math.cos(p * 24) : 1; };
+/** A hand is never quite still. */
+const sway = (t, k) => Math.sin(t * 1.3 + k) * 0.6 + Math.sin(t * 2.17 + k * 2) * 0.4;
+
+const frameAt = (clip, t) => Math.max(0, Math.min(clip.frames.length - 1, Math.round(t * clip.fps)));
+let wanted = "";
+/** Close-ups: [from, how long the way there takes, size, the point on the screen to look at]. */
+const looks = [
+  [0, 0.01, 1, 195, 422], [3.3, 0.6, 1.22, 170, 480], [5.7, 0.6, 1, 195, 422], [8, 0.6, 1.08, 195, 440], [12.5, 0.6, 1, 195, 422], [13.4, 0.6, 1.24, 230, 200],
+  [18, 0.01, 1, 195, 422], [22.4, 0.6, 1.2, 170, 440], [24.4, 0.6, 1.2, 225, 250],
+];
+const S = 660 / 390;
+const spot = ([x, y]) => [210 + x * S, 354 + y * S];
+
+function backdrop(t, party) {
+  const c = back;
+  if (!party) {
+    const dark = part(t, clipA.mark.dark, 0.3);
+    const g = c.createRadialGradient(540, 900, 100, 540, 1000, 1250);
+    g.addColorStop(0, `rgb(${mix(9, 4, dark)}, ${mix(104, 52, dark)}, ${mix(58, 34, dark)})`); g.addColorStop(1, `rgb(0, ${mix(52, 18, dark)}, ${mix(26, 14, dark)})`);
+    c.globalAlpha = 1; c.fillStyle = g; c.fillRect(0, 0, 1080, 1920);
+    // Lights far behind, out of focus.
+    for (let i = 0; i < 26; i++) { const x = random(i) * 1080, y = random(i + 40) * 1920, r = mix(26, 88, random(i + 80)), on = 0.5 + 0.5 * Math.sin(t * Math.PI + i * 2.1), col = [YELLOW, PINK, "#ffb48a", BLUE][i % 4]; const h = c.createRadialGradient(x, y, 0, x, y, r); h.addColorStop(0, col); h.addColorStop(0.72, col); h.addColorStop(1, `${col}00`); c.globalAlpha = (0.08 + 0.1 * on) * (1 + dark * 1.1); c.fillStyle = h; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); }
+    for (let i = 0; i < 46; i++) { const v = mix(70, 190, random(i + 7)), y = ((random(i + 9) * 2100 + t * v) % 2100) - 90; flake(c, random(i + 3) * 1080 + Math.sin(t * 0.9 + i) * 34, y, mix(9, 26, random(i + 5)), t * 0.5 + i, mix(0.35, 0.85, random(i + 5)) * (y > 130 && y < 310 ? 0.3 : 1)); }
+  } else {
+    c.globalAlpha = 1; rays(c, t, 540, 1000);
+    for (let i = 0; i < 40; i++) { const v = mix(110, 260, random(i + 17)), y = ((random(i + 19) * 2100 + t * v) % 2100) - 90, x = random(i + 13) * 1080 + Math.sin(t * 1.4 + i) * 40; paper(c, x, y, mix(24, 44, random(i)), t * mix(-2, 2, random(i + 2)) + i, Math.cos(t * 5 + i), PAPERS[1 + (i % 4)], 0.95); }
+  }
+  c.globalAlpha = 1;
+}
+function rays(c, t, x, y) { c.fillStyle = PINK; c.fillRect(0, 0, 1080, 1920); c.fillStyle = "#ffb1d8"; for (let i = 0; i < 12; i++) { const a = (i / 12) * Math.PI * 2 + t * 0.16; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(a) * 1900, y + Math.sin(a) * 1900); c.lineTo(x + Math.cos(a + 0.26) * 1900, y + Math.sin(a + 0.26) * 1900); c.fill(); } }
+
+window.draw = async (t) => {
+  fx.clearRect(0, 0, 1080, 1920);
+  const show = (e, on) => { e.style.display = on ? "block" : "none"; };
+  const demo = t < COUNT + 0.25 || (t >= 19.4 && t < END + 0.4), party = t >= BOOM;
+  show(rig, demo); show(words, demo); back.canvas.style.display = demo ? "block" : "none";
+  show(D, t >= COUNT && t < BOOM); show(N, t >= BOOM && t < 19.75); show(G, t >= END && t < MAKER_AT); show(K, t >= MAKER_AT);
+  captions.forEach(([e, a, b]) => say(e, t, a, b));
+
+  if (demo) {
+    backdrop(t, party);
+    const clip = party ? clipB : clipA, name = party ? "party" : "christmas", local = party ? t - BOOM : t, n = frameAt(clip, local), [x, y, down, dark] = clip.frames[n];
+    const src = `art/demo/${name}/${String(n).padStart(4, "0")}.jpg`;
+    if (src !== wanted) { wanted = src; shot.src = src; await shot.decode(); }
+    screen_.style.background = dark ? "#231f20" : "#ffeaf3"; bar.style.color = dark ? "#f3f5f2" : INK; bar.querySelector("i").style.background = dark ? "#000" : LINE;
+    clock.textContent = party ? "12:00" : "7:30";
+    for (const k of ["christmas", "party"]) { show(behind[k], k === name); show(hand[k], k === name); }
+    // The eye follows what the hand does.
+    let i = looks.findLastIndex((l) => t >= l[0]); const to = looks[i], from = looks[Math.max(0, i - 1)], p = both(part(t, to[0], to[1]));
+    const zoom = mix(from[2], to[2], p), [ax, ay] = spot([from[3], from[4]]), [bx, by] = spot([to[3], to[4]]), cx = mix(ax, bx, p);
+    // At size 1 the phone stands where it is drawn. Closer, the point goes to the middle, but the words above stay clear.
+    const k = clamp((zoom - 1) / 0.2), tx = mix(cx, 540, k * 0.8) - cx * zoom, ty = 330 - 330 * zoom; // The top stays under the words.
+    const rise = party ? 0 : (1 - pop(part(t, 0, 0.6))) * 1500, leave = party ? 0 : inn(part(t, COUNT - 0.1, 0.35)) * 2100;
+    const enter = party ? (1 - pop(part(t, 19.4, 0.5))) * 1800 : 0;
+    const nudge = down * 5;
+    rig.style.transform = `translate(${tx + sway(t, 1) * 7}px, ${ty + sway(t, 4) * 8 + rise + leave + enter + nudge}px) scale(${zoom}) rotate(${sway(t, 2) * 0.45 + (rise + enter) * 0.006}deg)`;
+    const [fx_, fy_] = spot([x, y]);
+    // The hand comes from the lower right, leans with where it goes, and pushes a little when it touches.
+    const lean = mix(-34, -15, clamp(x / 390)) + sway(t, 7) * 1.4;
+    const away = party ? 0 : (1 - out(part(t, 0.7, 0.7))) * 900;
+    hand[name].style.transform = `translate(${fx_ + away * 0.6 + (1 - down) * 14 + sway(t, 9) * 3}px, ${fy_ + away + (1 - down) * 22 - 26 + sway(t, 11) * 3}px) rotate(${lean}deg) scale(${1.06 - 0.06 * down})`;
+    if (party) flood(t, 0, 0, 0, 0, 0, PINK);
+  }
+
+  if (t >= COUNT && t < BOOM) {
+    const at = [16.5, 17, 17.5], n = t < 16.5 ? -1 : t < 17 ? 0 : t < 17.5 ? 1 : 2;
+    D.style.background = [SOFT, YELLOW, BLUE, CREAM][n + 1];
+    const come = out(part(t, COUNT, 0.22)); D.style.clipPath = come < 1 ? `circle(${come * 1250}px at 540px 960px)` : "none";
+    say(dDay, t, 16.08);
+    dNums.forEach((e, i) => { const x = pop(part(t, at[i], 0.22)); e.style.color = [INK, INK, "#d6246e"][i]; put(e, 540, 1390, i === n ? mix(0.5, 1, x) : 0, mix(-9, 0, x), i === n ? 1 : 0); });
+    const beat = [16.5, 17, 17.5].findLast((v) => t >= v), hop = beat ? Math.sin(part(t, beat, 0.34) * Math.PI) * 60 : 0, crouch = both(part(t, 17.78, 0.2)), land = beat ? jumpy(t, beat + 0.34) : jumpy(t, 16.2);
+    const ground = mix(1010, 740, out(part(t, 16.45, 0.16))), y = ground - hop, sx = (2 - land) * (1 + 0.16 * crouch), sy = land * (1 - 0.24 * crouch);
+    put(dStar, 540, y, sx, 0, t < 17.5 ? 1 : 0, sy); put(dBare, 540, y, sx, 0, t >= 17.5 ? 1 : 0, sy);
+    const h = part(t, 17.5, 0.5); put(dHat, 540 + h * 620, y - Math.sin(h * Math.PI * 0.7) * 520, 1, h * 420, t >= 17.5 ? 1 : 0);
+    if (beat) burst(t, beat, 540, 1330, 14, { reach: 620, size: 60, seed: beat * 10, long: 0.45, colors: ["#fff", PINK, GREEN] });
+  }
+
+  if (t >= BOOM && t < 19.75) {
+    rays(nRays.getContext("2d"), t * 2.4, 540, 1290);
+    say(n1, t, BOOM + 0.12);
+    nDigits.forEach((e, i) => { const x = pop(part(t, BOOM + 0.25 + i * 0.125, 0.3)); put(e, 540 + (i - 1.5) * 232, 630 - Math.sin(part(t, BOOM + 0.9 + i * 0.08, 0.3) * Math.PI) * 50, x, mix(-24, [-4, 3, -3, 4][i], clamp(x)), x > 0 ? 1 : 0); });
+    const up = part(t, BOOM, 0.6), y = 1290 - Math.sin(up * Math.PI) * 260, q = up < 1 ? mix(1.16, 1, up) : jumpy(t, BOOM + 0.6);
+    put(nStar, 540, y, 2 - q, Math.sin(up * Math.PI * 2) * 8, 1, q);
+    nFaces.forEach((e, i) => { const x = pop(part(t, BOOM + 0.3 + i * 0.09, 0.34)), hop = Math.abs(Math.sin(Math.max(0, t - BOOM - 0.7) * Math.PI * 2 + i * 0.8)) * 46; put(e, [170, 910, 190, 890][i], [1130, 1110, 1640, 1650][i] - (x >= 1 ? hop : 0), x, [-10, 9, 8, -9][i], x > 0 ? 1 : 0); });
+    const go = inn(part(t, 19.4, 0.34)); N.style.transform = `translateY(${-go * 1920}px)`;
+    const flash = 1 - out(part(t, BOOM, 0.22)); if (flash > 0) { fx.globalAlpha = flash; fx.fillStyle = "#fff"; fx.fillRect(0, 0, 1080, 1920); fx.globalAlpha = 1; }
+  }
+  if (t >= BOOM && t < 23) { cannon(t, BOOM, 170, 0); cannon(t, BOOM + 0.55, 80, 500); }
+
+  if (t >= END) {
+    const come = out(part(t, END, 0.4)); G.style.clipPath = come < 1 ? `circle(${come * 1300}px at 540px 960px)` : "none";
+    const p = pop(part(t, END + 0.15, 0.36)), q = jumpy(t, END + 0.45);
+    put(gStar, 540, 600, p * (2 - q), Math.sin(t * 3) * 2, p > 0 ? 1 : 0, p * q);
+    const l = pop(part(t, END + 0.4, 0.4)); put(gLogo, 540, 990, l, mix(-10, 0, clamp(l)), l > 0 ? 1 : 0);
+    say(gLine, t, END + 0.8); put(gLink, 540, 1340, pop(part(t, END + 1.1, 0.34)), 0, t > END + 1.1 ? 1 : 0);
+    gWhen.style.opacity = out(part(t, END + 1.5, 0.3)); gNote.style.opacity = out(part(t, END + 1.7, 0.3));
+    if (t < MAKER_AT) { cannon(t, END + 0.1, 60, 900); flood(t, MAKER_AT - 0.42, 0.42, 540, 600, 470, SOFT); }
+  }
+  if (t >= MAKER_AT) {
+    const roll = part(t, MAKER_AT, 0.86), x = mix(-150, 1270, roll);
+    kLogo.style.clipPath = roll < 1 ? `inset(-20px ${clamp((980 - x) / 880) * 100}% -20px 0)` : "none";
+    put(kLogo, 540, 960, 1, 0, x > 100 ? 1 : 0);
+    put(kStar, x, 960 - Math.abs(Math.sin(roll * Math.PI * 3)) * 70, 1, roll * 720, roll < 1 ? 1 : 0);
+    burst(t, MAKER_AT + 0.86, 1010, 930, 18, { reach: 520, size: 60, long: 0.9, seed: 950, colors: [YELLOW, PINK, GREEN] });
+  }
+};
+window.READY = true;
+})();
+</script>
+</body>
+</html>

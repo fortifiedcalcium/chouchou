@@ -1,4 +1,5 @@
-// Step 3 of the ad: draws every frame and joins them with the sound. `node ad/render.mjs out.mp4`, or `--stills out-folder 0.5 3 ...`
+// Last step of the ad: draws every frame and joins them with the sound. `node ad/render.mjs out.mp4`, or `--stills out-folder 0.5 3 ...`
+// `FILM=demo` in front of it draws the holiday demo (demo-stage.html) instead.
 import { spawn } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -10,13 +11,14 @@ const star = /STAR_24 =\s*"([^"]+)"/.exec(await readFile(here("../src/components
 const json = async (n) => JSON.parse(await readFile(here(`art/${n}.json`), "utf8"));
 // The Anthracite logo in one color, as the site shows it. Its shape is untouched.
 const maker = (await readFile(here("../public/anthracite.svg"), "utf8")).replace(/<\?xml.*?\?>/, "").replace(/<defs>[\s\S]*?<\/defs>/, "").replace("<svg ", '<svg style="display:block;width:100%" fill="currentColor" ');
-const given = { AD_star: star, AD_maker: maker, AD_art: await json("art"), AD_boxes: await json("boxes") };
+const demo = process.env.FILM === "demo";
+const given = { AD_star: star, AD_maker: maker, ...(demo ? { AD_art: await json("demo/art"), AD_christmas: await json("demo/christmas"), AD_party: await json("demo/party") } : { AD_art: await json("art"), AD_boxes: await json("boxes") }) };
 const browser = await chromium.launch();
 async function open() {
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on("pageerror", (e) => { console.error(e.message); process.exit(1); });
   await page.addInitScript((g) => Object.assign(window, g), given);
-  await page.goto(new URL("stage.html", import.meta.url).href);
+  await page.goto(new URL(demo ? "demo-stage.html" : "stage.html", import.meta.url).href);
   await page.waitForFunction("window.READY", null, { timeout: 20000 });
   return page;
 }
@@ -28,7 +30,7 @@ if (process.argv[2] === "--stills") {
   const pages = await Promise.all([1, 2, 3, 4].map(open));
   const total = FPS * (await pages[0].evaluate("LENGTH"));
   const color = ["-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", "-color_range", "tv"];
-  const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", `${FPS}`, "-i", "-", "-i", here("sound.wav"), "-vf", "scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", ...color, "-c:a", "aac", "-b:a", "192k", "-t", `${total / FPS}`, "-movflags", "+faststart", process.argv[2]], { stdio: ["pipe", "inherit", "inherit"] });
+  const ff = spawn("ffmpeg", ["-y", "-v", "error", "-f", "image2pipe", "-c:v", "mjpeg", "-framerate", `${FPS}`, "-i", "-", "-i", here(demo ? "demo-sound.wav" : "sound.wav"), "-vf", "scale=in_range=pc:in_color_matrix=bt601:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "17", ...color, ...(demo ? ["-af", "volume=6dB,alimiter=limit=0.7:attack=4:release=70:level=false"] : []), "-c:a", "aac", "-b:a", "192k", "-t", `${total / FPS}`, "-movflags", "+faststart", process.argv[2]], { stdio: ["pipe", "inherit", "inherit"] });
   const ended = new Promise((r) => ff.on("close", r));
   // Four pages take turns, a little ahead of the encoder.
   const ready = new Map();

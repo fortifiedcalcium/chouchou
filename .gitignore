@@ -13,6 +13,7 @@ next-env.d.ts
 ad/art
 ad/photos
 ad/sound.wav
+ad/demo-sound.wav
 ad/chouchou-poster.png
 ad/chouchou-fan-poster.png
 ad/chouchou-contributor-poster.png
@@ -23,3 +24,4 @@ ad/facebook-cover.png
 ad/follow-us.png
 *.mp4
 /ad/chouchou-*.jpg
+ad/__pycache__
