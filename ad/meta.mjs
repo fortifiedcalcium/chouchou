@@ -31,7 +31,11 @@ async function publish(page, id, tries, gap) {
     if (status === "ERROR" || status === "EXPIRED" || i > tries) throw new Error(`Instagram could not read the file (${status}).`);
     await new Promise((ok) => setTimeout(ok, gap));
   }
-  return meta(`${page.instagram}/media_publish`, form({ creation_id: id }));
+  // Instagram can say it is ready and still refuse for a while (9007, "Media ID is not available", 2026-12-28). Nothing is up then, so asking again is safe. After any other error it is not.
+  for (let i = 1; ; i++) {
+    try { return await meta(`${page.instagram}/media_publish`, form({ creation_id: id })); } catch (e) { if (!/\(9007\)/.test(e.message) || i >= 12) throw e; }
+    await new Promise((ok) => setTimeout(ok, gap * 2));
+  }
 }
 
 export const videoToFacebook = (page, video, description) => meta(`${page.id}/videos`, form({ source: video, description }), 300_000);
