@@ -27,6 +27,8 @@ export const siteViewport: Viewport = { viewportFit: "cover" };
 
 export const siteMetadata = (lang: Lang): Metadata => ({
   metadataBase: new URL(SITE),
+  // The name under the icon (src/app/apple-icon.png) when someone adds the site to their home screen.
+  appleWebApp: { capable: false, title: "Chouchou" },
   title: { default: `Chouchou | ${words[lang].seo.home}`, template: "%s | Chouchou" },
   description: words[lang].seo.homeText(words[lang].listed(groups.slice(0, 4).map((g) => g.name))),
 });

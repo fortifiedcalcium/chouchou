@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAsk } from "@/components/ask-first";
 import { Button } from "@/components/ui";
 import type { Adoption } from "@/lib/adopt-rules";
 import { ROLES, type Applicant, type Helper, type Mailed } from "@/lib/apply-rules";
@@ -34,6 +35,7 @@ function Groups({ of }: { of: Adoption[] }) {
 
 /** Everyone who applied, newest first, and who is on the team. */
 export function Applications({ adminKey }: { adminKey: string }) {
+  const [ask, question] = useAsk();
   const [data, setData] = useState<Data>({ applications: [], team: [] });
   const [ready, setReady] = useState(false);
   const [view, setView] = useState<Mark | "team">("new");
@@ -88,7 +90,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
               {h.adoptions.filter((a) => !a.yes).map((a) => <Button key={a.group} look="pink" disabled={busy} onClick={() => change({ id: h.id, group: a.group, yes: true })}>Give them {groupName(a.group)}<span className="vh">: {h.email}</span></Button>)}
               {h.adoptions.map((a) => <Button key={a.group} look="quiet" disabled={busy} onClick={() => change({ id: h.id, group: a.group, yes: false })}>{a.yes ? "Take back" : "Say no to"} {groupName(a.group)}<span className="vh">: {h.email}</span></Button>)}
               {welcome(h)}
-              <Button look="quiet" disabled={busy} onClick={() => change({ id: h.id, role: null })}>Take off the team<span className="vh">: {h.email}</span></Button>
+              <Button look="quiet" disabled={busy} onClick={() => ask({ title: `Take ${h.nickname ?? h.email} off the team?`, text: "Their tools go away at once. You can add them again later.", yes: "Take off the team", go: () => change({ id: h.id, role: null }) })}>Take off the team<span className="vh">: {h.email}</span></Button>
             </div>
           </li>
         ))}
@@ -106,6 +108,7 @@ export function Applications({ adminKey }: { adminKey: string }) {
           </li>
         ))}
       </ul>
+      {question}
     </>
   );
 }

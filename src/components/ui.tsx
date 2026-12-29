@@ -98,7 +98,7 @@ export function SearchBox({ id, label, clear, placeholder, value, onChange, onEn
     <form role="search" className="search" onSubmit={(e) => { e.preventDefault(); onEnter?.(); }}>
       <label htmlFor={id} className="vh">{label}</label>
       <Icon name="search" size={24} />
-      <input id={id} placeholder={placeholder} autoComplete="off" value={value} onChange={(e) => onChange(e.target.value)} />
+      <input id={id} placeholder={placeholder} autoComplete="off" enterKeyHint="search" value={value} onChange={(e) => onChange(e.target.value)} />
       {value !== "" && (
         <button type="button" aria-label={clear} className="search-clear" onClick={() => { onChange(""); document.getElementById(id)?.focus(); }}>
           <Icon name="close" />

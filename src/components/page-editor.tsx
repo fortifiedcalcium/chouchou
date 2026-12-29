@@ -8,6 +8,7 @@ import { groupsIn } from "@/lib/i18n/names";
 import { ALBUM_KINDS, albumSlot, EMPTY, isAbout, LIMITS, mainSlot, newAlbum, newPhotos, pageProblem, releaseSlot, type Album, type DraftRow, type PageContent, type PageWork } from "@/lib/page-rules";
 import type { Size } from "@/lib/photo-rules";
 import { during, patience } from "@/lib/waiting";
+import { useAsk } from "./ask-first";
 import { useLang, useWords } from "./lang";
 import type { FactsDesk } from "./page-facts";
 import { byYear, PageView } from "./page-view";
@@ -53,6 +54,7 @@ export function PageEditor({ desk, facts, children }: { desk: Desk; facts: Facts
   const [drafts, setDrafts] = useState<DraftRow[]>([]);
   const [turn, setTurn] = useState(0);
   const dirty = useRef(false);
+  const [askFirst, question] = useAsk();
   const g = groups.find((x) => x.slug === group);
 
   useEffect(() => {
@@ -72,10 +74,9 @@ export function PageEditor({ desk, facts, children }: { desk: Desk; facts: Facts
     return m ? m.name : x?.name ?? id;
   };
   function open(next: string, inGroup = slugOf(next)) {
-    if (dirty.current && !window.confirm(t.pageUnsaved)) return;
-    dirty.current = false;
-    setGroup(inGroup);
-    setAbout(next);
+    const go = () => { dirty.current = false; setGroup(inGroup); setAbout(next); };
+    if (dirty.current) askFirst({ title: t.pageUnsaved, yes: t.pageLeave, go });
+    else go();
   }
   return (
     <>
@@ -101,6 +102,7 @@ export function PageEditor({ desk, facts, children }: { desk: Desk; facts: Facts
           </select>
         )}
       </div>
+      {question}
       {about && <Work key={about} desk={desk} facts={facts} about={about} name={nameOf(about)} onDirty={(x) => { dirty.current = x; }} onSaved={() => setTurn((n) => n + 1)} />}
     </>
   );
@@ -114,6 +116,7 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
   const [content, setContent] = useState<PageContent>(EMPTY);
   const [picked, setPicked] = useState<Record<string, PickedPhoto>>({}); // New photos not sent yet, by the space they are for.
   const [note, setNote] = useState("");
+  const [askFirst, question] = useAsk();
   const [allowed, setAllowed] = useState(false);
   const [lang, setLang] = useState<Lang>(readerLang);
   const [round, setRound] = useState(0); // Starts the text boxes over when something else was loaded.
@@ -304,9 +307,10 @@ function Work({ desk, facts, about, name, onDirty, onSaved }: { desk: Desk; fact
             <Button disabled={busy} onClick={() => run("save", t.pageSaved)}>{t.pageSave}</Button>
             {!wide && <Button aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? t.pagePreviewHide : t.pagePreview}</Button>}
             {owner && work.live && <Button disabled={busy} onClick={() => run(work.live!.shown ? "hide" : "show", work.live!.shown ? "Taken off the site. Your words and albums are kept here." : "Back on the site.")}>{work.live.shown ? "Take off the site" : "Put back on the site"}</Button>}
-            {work.draft && <Button disabled={busy} onClick={() => { if (window.confirm(t.pageDropSure)) run("drop", ""); }}>{t.pageDrop}</Button>}
+            {work.draft && <Button disabled={busy} onClick={() => askFirst({ title: t.pageDropSure, text: t.pageDropText, yes: t.pageDrop, go: () => run("drop", "") })}>{t.pageDrop}</Button>}
           </div>
         </div>
+        {question}
       </div>
     </div>
   );

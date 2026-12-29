@@ -65,6 +65,14 @@ test("colors come from globals.css", () => {
   for (const file of readdirSync("src/components", { encoding: "utf8" }).filter((f) => f.endsWith(".tsx") && !["art.tsx", "mascot.tsx"].includes(f))) assert.doesNotMatch(read(`src/components/${file}`), /["'\s:]#[0-9a-f]{6}\b/i, file);
 });
 
+// From Apple's Human Interface Guidelines (the owner's wish, 2026-12-29).
+test("text grows with the size someone chose on their device", () => {
+  for (const [rule] of read("src/app/globals.css").matchAll(/(?<![-\w])font(?:-size)?:[^;}]+/g)) assert.doesNotMatch(rule.replace(/clamp\(.*|\/\d+px/, ""), /(?<![\w.])[\d.]+px/, `Write calc(16 * var(--px)): ${rule}`);
+});
+test("there is one way to ask before something that is hard to undo", () => {
+  for (const file of readdirSync("src", { recursive: true, encoding: "utf8" }).filter((f) => f.endsWith(".tsx"))) assert.doesNotMatch(read(`src/${file}`), /\bconfirm\(/, `${file}: use useAsk`);
+});
+
 test("the footer stays short", () => {
   const footer = read("src/components/footer.tsx");
   const links = [...footer.matchAll(/, "(\/[a-z]+)"\]/g)].map((m) => m[1]);

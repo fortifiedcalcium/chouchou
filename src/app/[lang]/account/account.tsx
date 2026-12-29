@@ -1,10 +1,11 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
+import { useAsk } from "@/components/ask-first";
 import { FanFavorite, FanLook } from "@/components/fan-look";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
-import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
+import { Button, ButtonLink, Icon } from "@/components/ui";
 import { inLang } from "@/lib/i18n/lang";
 import { leave, signIn, useAccount, useSaved } from "@/lib/saved";
 import { useMyFan } from "@/lib/use-my-fan";
@@ -32,7 +33,7 @@ export function Account() {
   const { stickers, follows } = useSaved();
   const [styling, setStyling] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [sure, setSure] = useState(false);
+  const [ask, question] = useAsk();
   const [problem, setProblem] = useState("");
   // Google sends people back here with ?error= when they cancel or something fails.
   const cameBackWithError = useSyncExternalStore(never, () => new URLSearchParams(window.location.search).has("error"), () => false);
@@ -89,18 +90,8 @@ export function Account() {
         <ButtonLink href="/stickers">{t.openSheet}</ButtonLink>
         <Button disabled={busy} onClick={() => run(() => leave("sign-out"))}>{t.signOut}</Button>
       </div>
-      {sure ? (
-        <Bubble className="account-delete">
-          <div className="say-main">{t.deleteSure}</div>
-          <div>{t.deleteLoses}</div>
-          <div className="row">
-            <Button look="quiet" disabled={busy} onClick={() => run(async () => { await leave("delete"); setSure(false); })}>{t.deleteYes}</Button>
-            <Button look="pink" disabled={busy} onClick={() => setSure(false)}>{t.deleteNo}</Button>
-          </div>
-        </Bubble>
-      ) : (
-        <button type="button" className="text-button" onClick={() => setSure(true)}>{t.deleteAccount}</button>
-      )}
+      <button type="button" className="text-button" disabled={busy} onClick={() => ask({ title: t.deleteSure, text: t.deleteLoses, yes: t.deleteAccount, no: t.deleteNo, go: () => run(() => leave("delete")) })}>{t.deleteAccount}</button>
+      {question}
     </div>
   );
 }

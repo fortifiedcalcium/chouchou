@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { useAsk } from "@/components/ask-first";
 import { Button } from "@/components/ui";
 import { convertPubmat } from "@/lib/convert-photo";
 import { groups } from "@/lib/data";
@@ -43,7 +44,7 @@ export function Posts({ adminKey }: { adminKey: string }) {
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
   const [note, setNote] = useState("");
-  const [sure, setSure] = useState("");
+  const [ask, question] = useAsk();
   const shownUrl = useRef("");
 
   useEffect(() => {
@@ -62,7 +63,7 @@ export function Posts({ adminKey }: { adminKey: string }) {
     setBusy(false);
   }
   const choose = (file?: File) => file && work(async () => show(await convertPubmat(file)));
-  const change = (id: string, what: "again" | "remove") => work(async () => { setPosts((await askAdmin<Data>(adminKey, "posts", { id, do: what })).posts); setSure(""); });
+  const change = (id: string, what: "again" | "remove") => work(async () => { setPosts((await askAdmin<Data>(adminKey, "posts", { id, do: what })).posts); });
 
   function send(e: React.FormEvent) {
     e.preventDefault();
@@ -120,7 +121,7 @@ export function Posts({ adminKey }: { adminKey: string }) {
       </form>
 
       <div role="group" aria-label="Which posts" className="view-switch admin-tabs">
-        {(["wait", "up"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => { setView(v); setSure(""); }}>{v === "wait" ? "Waiting" : "Posted"} ({posts.filter((p) => waits(p) === (v === "wait")).length})</button>)}
+        {(["wait", "up"] as const).map((v) => <button key={v} type="button" aria-pressed={view === v} onClick={() => setView(v)}>{v === "wait" ? "Waiting" : "Posted"} ({posts.filter((p) => waits(p) === (v === "wait")).length})</button>)}
       </div>
       <ul className="applicants">
         {shown.map((p) => (
@@ -133,21 +134,19 @@ export function Posts({ adminKey }: { adminKey: string }) {
               {waits(p) && p.problem && <p className="is-problem">{stopped(p) ? "It did not work after three tries." : "It did not work yet. It tries again by itself."} {p.problem}</p>}
               {waits(p) && !p.problem && p.due_at < seconds() - 7200 && <p className="is-problem">This should have gone out by now. <a href={RUNS} target="_blank" rel="noreferrer">See what happened on GitHub</a></p>}
               <div className="fan-actions">
-                {stopped(p) && sure !== p.id && <Button look="pink" disabled={busy} onClick={() => change(p.id, "again")}>Try again</Button>}
-                {sure === p.id
-                  ? <><Button look="pink" disabled={busy} onClick={() => change(p.id, "remove")}>{view === "wait" ? "Yes, cancel it" : "Yes, remove it"}</Button><Button look="quiet" disabled={busy} onClick={() => setSure("")}>Keep it</Button></>
-                  : <Button look="quiet" disabled={busy} onClick={() => setSure(p.id)}>{view === "wait" ? "Cancel this post" : "Remove from this list"}</Button>}
+                {stopped(p) && <Button look="pink" disabled={busy} onClick={() => change(p.id, "again")}>Try again</Button>}
+                <Button look="quiet" disabled={busy} onClick={() => ask({ ...(view === "wait" ? { title: "Cancel this post?", text: "Its picture and words are deleted here.", yes: "Cancel this post" } : { title: "Remove it from this list?", text: "It stays on Facebook and Instagram.", yes: "Remove" }), no: "Keep it", go: () => change(p.id, "remove") })}>{view === "wait" ? "Cancel this post" : "Remove from this list"}</Button>
               </div>
-              {sure === p.id && view === "up" && <p className="muted">It stays on Facebook and Instagram.</p>}
             </div>
           </li>
         ))}
       </ul>
+      {question}
       {shown.length === 0 && <p className="admin-intro">{view === "wait" ? "Nothing is waiting." : "Nothing here yet."}</p>}
 
       <section className="admin-group post-birthdays">
         <h2>Next birthday posts</h2>
-        <p className="muted">These are made and posted by themselves in the morning, so you do not need to plan them.</p>
+        <p className="muted">These are made and posted by themselves at 11 at night in the Philippines, the night before the birthday, so you do not need to plan them.</p>
         <ul>{birthdays.slice(0, 5).map(({ group, member, date }) => <li key={`${group.slug}/${member.slug}`}><b>{member.name}</b> <span className="muted">{group.name}</span><span>{date.toLocaleDateString("en", { month: "short", day: "numeric" })}</span></li>)}</ul>
       </section>
     </>

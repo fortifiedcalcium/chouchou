@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAsk } from "@/components/ask-first";
 import { Button } from "@/components/ui";
 import type { SentMessage } from "@/lib/contact-rules";
 import { fanPath } from "@/lib/fan-rules";
@@ -19,7 +20,7 @@ const answerTo = (email: string) => `https://mail.google.com/mail/?${new URLSear
 export function Messages({ adminKey, onWaiting }: { adminKey: string; /** Hears how many are not done yet. */ onWaiting: (count: number) => void }) {
   const [messages, setMessages] = useState<SentMessage[]>();
   const [done, setDone] = useState(false);
-  const [asking, setAsking] = useState<string>();
+  const [ask, question] = useAsk();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
@@ -32,7 +33,6 @@ export function Messages({ adminKey, onWaiting }: { adminKey: string; /** Hears 
     setProblem("");
     try {
       setMessages((await during(askAdmin<Data>(adminKey, "messages", body))).messages);
-      setAsking(undefined);
     } catch {
       setProblem(PROBLEM);
     }
@@ -60,13 +60,12 @@ export function Messages({ adminKey, onWaiting }: { adminKey: string; /** Hears 
             <div className="fan-actions">
               {m.email && <a className="btn btn-pink" target="_blank" rel="noreferrer" href={answerTo(m.email)}>Answer<span className="vh"> {m.email}</span></a>}
               <Button look="quiet" disabled={busy} onClick={() => change({ id: m.id, done: !m.done })}>{m.done ? "Back to New" : "Done"}</Button>
-              {asking === m.id
-                ? <><Button look="quiet" disabled={busy} onClick={() => change({ id: m.id, remove: true })}>Yes, delete it</Button><Button look="quiet" disabled={busy} onClick={() => setAsking(undefined)}>Keep it</Button></>
-                : <Button look="quiet" disabled={busy} onClick={() => setAsking(m.id)}>Delete</Button>}
+              <Button look="quiet" disabled={busy} onClick={() => ask({ title: "Delete this message?", text: "It will be gone for good.", yes: "Delete", no: "Keep it", go: () => change({ id: m.id, remove: true }) })}>Delete</Button>
             </div>
           </li>
         ))}
       </ul>
+      {question}
     </>
   );
 }

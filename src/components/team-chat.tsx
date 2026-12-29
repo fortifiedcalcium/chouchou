@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { CHAT, cleanMessage, type Message } from "@/lib/chat-rules";
 import { during, patience } from "@/lib/waiting";
 import { AnimalFace } from "./art";
+import { useAsk } from "./ask-first";
 import { useLang, useWords } from "./lang";
 import { Button, Icon } from "./ui";
 
@@ -18,6 +19,7 @@ export function TeamChat({ where, headers }: { where: string; headers?: Record<s
   const [recent, setRecent] = useState<Message[]>();
   const [more, setMore] = useState(false);
   const [text, setText] = useState("");
+  const [askFirst, question] = useAsk();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
@@ -88,7 +90,7 @@ export function TeamChat({ where, headers }: { where: string; headers?: Record<s
             <li key={m.id} className={m.mine ? "chat-message is-mine" : "chat-message"}>
               <span className="chat-face">{m.animal ? <AnimalFace animal={m.animal} size={36} /> : <Icon name={m.role === "owner" ? "crown" : "person"} size={24} />}</span>
               <div className="chat-words">
-                <p className="chat-who"><b>{m.mine ? t.chatYou : m.name ?? role}</b>{!m.mine && m.name && <span>{role}</span>}<time dateTime={new Date(m.sentAt * 1000).toISOString()}>{time.format(m.sentAt * 1000)}</time>{(m.mine || canRemoveAll) && <button type="button" className="chat-remove" disabled={busy} aria-label={t.chatDelete} onClick={() => remove(m.id)}><Icon name="close" size={16} /></button>}</p>
+                <p className="chat-who"><b>{m.mine ? t.chatYou : m.name ?? role}</b>{!m.mine && m.name && <span>{role}</span>}<time dateTime={new Date(m.sentAt * 1000).toISOString()}>{time.format(m.sentAt * 1000)}</time>{(m.mine || canRemoveAll) && <button type="button" className="chat-remove" disabled={busy} aria-label={t.chatDelete} onClick={() => askFirst({ title: t.chatDeleteSure, text: t.chatDeleteText, yes: t.chatDelete, go: () => remove(m.id) })}><Icon name="close" size={16} /></button>}</p>
                 <p className="chat-text">{m.text}</p>
               </div>
             </li>
@@ -100,6 +102,7 @@ export function TeamChat({ where, headers }: { where: string; headers?: Record<s
         <Button type="submit" look="pink" disabled={busy || !text.trim()}>{t.chatSend}</Button>
       </form>
       <p role="alert" className="account-problem">{problem}</p>
+      {question}
     </div>
   );
 }

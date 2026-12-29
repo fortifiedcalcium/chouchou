@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useRef, useState } from "react";
+import { useAsk } from "@/components/ask-first";
 import { AnimalFace } from "@/components/art";
 import { colorsOf, FanFavorite, FanLook } from "@/components/fan-look";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { SharePicture } from "@/components/share-picture";
-import { Bubble, Button, ButtonLink, Icon } from "@/components/ui";
+import { Button, ButtonLink, Icon } from "@/components/ui";
 import type { FanFace, MyFan } from "@/lib/fan-rules";
 import { everyone, memberId } from "@/lib/data";
 import { fanPath } from "@/lib/fan-rules";
@@ -76,14 +77,13 @@ function Faces({ title, faces, children, actions }: { title: string; faces: FanF
   );
 }
 
-type Question = "share" | "new" | "delete";
 
 export function MyCard() {
   const t = useWords();
   const { me } = useAccount();
   const { mine, failed, again, change, remove, friend } = useMyFan();
   const [editing, setEditing] = useState(false);
-  const [asking, setAsking] = useState<Question>();
+  const [ask, question] = useAsk();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState("");
 
@@ -92,7 +92,6 @@ export function MyCard() {
     setProblem("");
     try {
       await action();
-      setAsking(undefined);
     } catch {
       setProblem(t.didNotWork);
     }
@@ -123,14 +122,19 @@ export function MyCard() {
   }
 
   const act = (label: string, name: string, code: string, action: Parameters<typeof friend>[1], look: "pink" | "quiet" = "quiet") => (
-    <Button key={action} look={look} disabled={busy} aria-label={t.withName(label, name)} onClick={(e) => { if (action === "add") celebrate(e.currentTarget); run(() => friend(code, action)); }}>{label}</Button>
+    <Button key={action} look={look} disabled={busy} aria-label={t.withName(label, name)} onClick={(e) => {
+      const go = () => run(() => friend(code, action));
+      if (label === t.unfriend) return ask({ title: t.unfriendSure(name), text: t.unfriendText, yes: label, go });
+      if (action === "block") return ask({ title: t.blockSure(name), text: t.blockNote, yes: label, go });
+      if (action === "add") celebrate(e.currentTarget);
+      go();
+    }}>{label}</Button>
   );
   const questions = {
-    share: { title: t.shareSure, text: <>{t.shareShows}<ul>{t.shareList.map((x) => <li key={x}>{x}</li>)}</ul>{t.shareHides}</>, yes: t.shareYes, go: () => change({ shared: true }) },
-    new: { title: t.newQr, text: t.newQrSure, yes: t.newQrYes, go: () => change({ newCode: true }) },
-    delete: { title: t.deleteCard, text: t.deleteCardSure, yes: t.deleteYes, go: remove },
+    share: { title: t.shareSure, text: <>{t.shareShows}<ul>{t.shareList.map((x) => <li key={x}>{x}</li>)}</ul>{t.shareHides}</>, yes: t.shareYes, go: () => run(() => change({ shared: true })), kind: true },
+    new: { title: t.newQr, text: t.newQrSure, yes: t.newQrYes, go: () => run(() => change({ newCode: true })) },
+    delete: { title: t.deleteCard, text: t.deleteCardSure, yes: t.deleteCard, no: t.deleteNo, go: () => run(remove) },
   };
-  const question = asking && questions[asking];
   const visible = fan.shared && !fan.hidden;
 
   return (
@@ -142,32 +146,22 @@ export function MyCard() {
             <div className="fan-me"><FanLook {...fan} badge={me?.badge} /><b>{fan.nickname}</b></div>
             <FanFavorite id={fan.favorite} />
             <p>{fan.hidden ? t.cardHidden : t.cardOff}</p>
-            {!fan.hidden && asking !== "share" && <Button look="pink" onClick={() => setAsking("share")}>{t.shareCard}</Button>}
+            {!fan.hidden && <Button look="pink" disabled={busy} onClick={() => ask(questions.share)}>{t.shareCard}</Button>}
           </>
         )}
         <p role="alert" className="account-problem">{problem}</p>
-        {question && (
-          <Bubble className="account-delete">
-            <div className="say-main">{question.title}</div>
-            <div>{question.text}</div>
-            <div className="row">
-              <Button look={asking === "share" ? "pink" : "quiet"} disabled={busy} onClick={() => run(question.go)}>{question.yes}</Button>
-              <Button look={asking === "share" ? "quiet" : "pink"} disabled={busy} onClick={() => setAsking(undefined)}>{t.cancel}</Button>
-            </div>
-          </Bubble>
-        )}
+        {question}
         <div className="fan-settings">
-          <button type="button" className="text-button" onClick={() => { setAsking(undefined); setEditing(true); }}>{t.makeItYours}</button>
-          {fan.shared && <button type="button" className="text-button" onClick={() => setAsking("new")}>{t.newQr}</button>}
+          <button type="button" className="text-button" onClick={() => setEditing(true)}>{t.makeItYours}</button>
+          {fan.shared && <button type="button" className="text-button" disabled={busy} onClick={() => ask(questions.new)}>{t.newQr}</button>}
           {fan.shared && <button type="button" className="text-button" disabled={busy} onClick={() => run(() => change({ shared: false }))}>{t.stopSharing}</button>}
-          <button type="button" className="text-button" onClick={() => setAsking("delete")}>{t.deleteCard}</button>
+          <button type="button" className="text-button" disabled={busy} onClick={() => ask(questions.delete)}>{t.deleteCard}</button>
         </div>
       </div>
       <div className="fan-people">
         <Faces title={t.friendRequests} faces={asks} actions={(f, name) => [act(t.accept, name, f.code, "add", "pink"), act(t.decline, name, f.code, "remove"), act(t.block, name, f.code, "block")]} />
         <Faces title={`${t.friends} (${friends.length})`} faces={friends} actions={(f, name) => [act(t.unfriend, name, f.code, "remove"), act(t.block, name, f.code, "block")]}>
           {friends.length === 0 && <p className="muted">{t.noFriends}</p>}
-          {friends.length > 0 && <p className="muted">{t.blockNote}</p>}
         </Faces>
         <Faces title={t.friendsWaiting} faces={sent} actions={(f, name) => act(t.takeBack, name, f.code, "remove")} />
         <Faces title={t.blockedFans} faces={blocked} actions={(f, name) => act(t.unblock, name, f.code, "unblock")} />

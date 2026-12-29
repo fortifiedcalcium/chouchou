@@ -82,6 +82,12 @@ Site check (2026-12-27, owner's wish): about every 30 minutes GitHub runs `scrip
 `ADMIN_KEY` is set in the Cloudflare dashboard (Workers, chouchou, Settings, Variables and Secrets) or with `npx wrangler secret put ADMIN_KEY`. Use a long random value.
 
 ## Design
+- Apple's Human Interface Guidelines are the checklist, in Chouchou's own look, never Apple's (owner's choice, 2026-12-29). What that means here:
+  - Text sizes are `calc(16 * var(--px))`, never plain px (`npm test` checks it), so text grows with the size chosen on the device, up to twice as large. Titles use `--big` and menus `--bar`, which grow less. On an iPhone the size comes from `-apple-system-body`. Look at new screens at twice the size too: set `--px: 2px`.
+  - Everything to tap is at least 44 by 44 px, also when it looks smaller (a `::after` with a negative `inset`).
+  - Before something hard to undo, ask with `useAsk` (`src/components/ask-first.tsx`), the only question box of the site: a title that asks, what will happen, a button with the verb, and the safe answer in pink. Never `window.confirm`.
+  - `prefers-contrast: more` has its own colors in `globals.css`. A phone held sideways gets a low menu, and the sides stay clear of the camera.
+  - `src/app/apple-icon.png` is the icon on a home screen, made from `icon.svg`.
 - `design/screens/*.png` is what each screen must look like: Dark and Light, desktop (1280) and Phone (390).
 - `design/html/*.dc.html` has the exact sizes, copy and interactions. Read them; do not ship them (inline styles, special template syntax). They need their design tool to run, so open the PNGs to look.
 - One responsive page replaces the desktop and phone versions. Phone uses a bottom menu, desktop a top menu.

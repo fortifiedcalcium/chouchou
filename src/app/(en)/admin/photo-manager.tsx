@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState, type ReactNode } from "react";
+import { useAsk } from "@/components/ask-first";
 import { PageEditor, type Desk } from "@/components/page-editor";
 import { Mascot } from "@/components/mascot";
 import { TeamChat } from "@/components/team-chat";
@@ -42,6 +43,7 @@ export function PhotoManager() {
   const [adding, setAdding] = useState<{ group: Group; first?: string }>();
   const [adjusting, setAdjusting] = useState<{ group: Group; label: string; photo: PhotoRow }>();
   const [problem, setProblem] = useState("");
+  const [ask, question] = useAsk();
   const [view, setView] = useState<View>("Pages");
   const [waiting, setWaiting] = useState(0);
 
@@ -145,7 +147,7 @@ export function PhotoManager() {
                     </button>
                     {label}
                     {photo && <button type="button" className="admin-link" disabled={Boolean(busy)} aria-label={`Adjust ${group.name}, ${label}`} onClick={() => setAdjusting({ group, label, photo })}>Adjust</button>}
-                    {photo && <button type="button" className="admin-link" disabled={Boolean(busy)} aria-label={`Remove ${group.name}, ${label}`} onClick={() => remove(slot)}>Remove</button>}
+                    {photo && <button type="button" className="admin-link" disabled={Boolean(busy)} aria-label={`Remove ${group.name}, ${label}`} onClick={() => ask({ title: "Remove this photo?", text: `${group.name}, ${label}. It goes off the site at once, and the file is deleted.`, yes: "Remove the photo", no: "Keep it", go: () => remove(slot) })}>Remove</button>}
                   </li>
                 );
               })}
@@ -153,6 +155,7 @@ export function PhotoManager() {
           </section>
         );
       })}
+      {question}
       {adjusting && <AdjustPhoto {...adjusting} onSave={(spot) => adjust(adjusting.photo, spot)} onClose={() => setAdjusting(undefined)} />}
       {adding && (
         <GroupPhotos

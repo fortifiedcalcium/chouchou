@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useAsk } from "@/components/ask-first";
 import { Link, useLang, useWords } from "@/components/lang";
 import { Mascot } from "@/components/mascot";
 import { Button, ButtonLink } from "@/components/ui";
@@ -25,6 +26,7 @@ export function Apply() {
   const lang = useLang();
   const t = useWords();
   const { me } = useAccount();
+  const [askFirst, question] = useAsk();
   const [sent, setSent] = useState<Application | null>(); // Undefined while loading.
   const [adoptions, setAdoptions] = useState<Adoptions>(NO_GROUPS);
   const [wish, setWish] = useState<Wish>(wishOf(NO_GROUPS));
@@ -112,7 +114,8 @@ export function Apply() {
           <p className="apply-text">{sent.why}</p>
           <div className="row">
             {APPLICATIONS_OPEN && <Button look="pink" disabled={busy} onClick={() => setEditing(true)}>{t.applyChange}</Button>}
-            <Button disabled={busy} onClick={() => run(async () => keep(await ask("DELETE")))}>{t.applyTakeBack}</Button>
+            <Button disabled={busy} onClick={() => askFirst({ title: t.applyTakeBackSure, text: t.applyTakeBackText, yes: t.applyTakeBack, go: () => run(async () => keep(await ask("DELETE"))) })}>{t.applyTakeBack}</Button>
+            {question}
           </div>
         </>
       )}
