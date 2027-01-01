@@ -26,12 +26,13 @@ export const socials: Record<string, Social> = {
   "txt/taehyun": { instagram: "you.th" }, "txt/hueningkai": { instagram: "kaikamal_" },
   "enhypen/jungwon": { instagram: "jwnismygarden" }, "enhypen/jay": { instagram: "j.p.emerald" }, "enhypen/jake": { instagram: "jakeeee.s" },
   "enhypen/sunghoon": { instagram: "sunghoon_pxrk" }, "enhypen/sunoo": { instagram: "sunuo.0" }, "enhypen/ni-ki": { instagram: "nlllilllkllli" },
+  "bini/jhoanna": { instagram: "bini_jhoanna" }, "bini/aiah": { instagram: "bini_aiah" }, "bini/colet": { instagram: "bini_colet" }, "bini/maloi": { instagram: "bini_maloi" }, "bini/gwen": { instagram: "bini_gwen" }, "bini/stacey": { instagram: "bini_stacey" }, "bini/mikha": { instagram: "bini_mikha" }, "bini/sheena": { instagram: "bini_sheena" },
 };
 
 /** The groups' own Instagram accounts, for tagging them in our posts. Each was on kprofiles.com and in a second source on 2026-12-27. */
 export const groupInstagram: Record<string, string> = {
   blackpink: "blackpinkofficial", izna: "izna_offcl", twice: "twicetagram", aespa: "aespa_official", ive: "ivestarship", babymonster: "babymonster_ygofficial",
-  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen",
+  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", rescene: "rescene_official", bini: "bini_ph", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen",
 };
 /** Tags for a caption on Instagram: the member's own account, if there is one, then the group's. */
 export const instagramTags = (slug: string, members: string[]) => [...members.map((m) => socials[`${slug}/${m}`]?.instagram), groupInstagram[slug]].filter(Boolean).map((name) => `@${name}`).join(" ");

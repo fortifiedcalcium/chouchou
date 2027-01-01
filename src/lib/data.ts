@@ -183,6 +183,33 @@ const listed: Group[] = [
     }),
   },
   {
+    slug: "rescene", name: "RESCENE", ring: "var(--ring-sky)", tint: "var(--tint-sky)",
+    about: "Five members, debuted on March 26, 2024. Their fans are called REMINE.",
+    agency: "THE MUZE Entertainment", country: korea, release: { title: "PULSE", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/rescene-members-profile/",
+    members: crew({
+      Woni: { birthName: "Jeong Woni", positions: ["Leader"], born: "2004-5-25", zodiac: "Gemini", country: korea },
+      Liv: { birthName: "Jin Kyung-eun", positions: [], born: "2006-10-11", zodiac: "Libra", country: korea },
+      Minami: { birthName: "Ito Minami", positions: [], born: "2006-11-29", zodiac: "Sagittarius", country: "Japan" },
+      May: { birthName: "Lee Ye-vin", positions: [], born: "2008-8-19", zodiac: "Leo", country: korea },
+      Zena: { birthName: "Kim Ga-young", positions: ["Visual", "center", "youngest member"], born: "2008-11-27", zodiac: "Sagittarius", country: korea },
+    }),
+  },
+  {
+    slug: "bini", name: "BINI", ring: "var(--ring-leaf)", tint: "var(--tint-leaf)",
+    about: "Eight members, debuted on June 11, 2021. Their fans are called BLOOM.",
+    agency: "Star Magic", country: "Philippines", release: { title: "Signals", detail: "EP, 2026" }, source: "https://kprofiles.com/bini-members-profile/",
+    members: crew({
+      Jhoanna: { birthName: "Jhoanna Christine Robles", positions: ["Leader", "lead vocalist", "lead rapper"], born: "2004-1-26", zodiac: "Aquarius", country: "Philippines" },
+      Aiah: { birthName: "Maraiah Queen Arceta", positions: ["Main rapper", "sub-vocalist", "visual"], born: "2001-1-27", zodiac: "Aquarius", country: "Philippines" },
+      Colet: { birthName: "Nicolette Vergara", positions: ["Main vocalist", "lead dancer", "lead rapper"], born: "2001-9-14", zodiac: "Virgo", country: "Philippines" },
+      Maloi: { birthName: "Mary Loi Yves Ricalde", positions: ["Main vocalist"], born: "2002-5-27", zodiac: "Gemini", country: "Philippines" },
+      Gwen: { birthName: "Gweneth Apuli", positions: ["Lead vocalist", "lead rapper"], born: "2003-6-19", zodiac: "Gemini", country: "Philippines" },
+      Stacey: { birthName: "Stacey Aubrey Sevilleja", positions: ["Main rapper", "lead dancer", "sub-vocalist"], born: "2003-7-13", zodiac: "Cancer", country: "Philippines" },
+      Mikha: { birthName: "Mikhaela Janna Lim", positions: ["Main rapper", "lead dancer", "visual"], born: "2003-11-8", zodiac: "Scorpio", country: "Philippines" },
+      Sheena: { birthName: "Sheena Mae Catacutan", positions: ["Main dancer", "sub-vocalist", "youngest member"], born: "2004-5-9", zodiac: "Taurus", country: "Philippines" },
+    }),
+  },
+  {
     slug: "bts", name: "BTS", ring: "var(--ring-violet)", tint: "var(--tint-violet)",
     about: "Seven members, debuted on June 13, 2013. Their fans are called ARMY.",
     agency: "BIGHIT MUSIC", country: korea, release: { title: "NORMAL", detail: "Single album, 2026" }, source: "https://kprofiles.com/bts-bangtan-boys-members-profile/",

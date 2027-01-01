@@ -55,6 +55,7 @@ export const values: Record<string, Four> = {
   "korean australian": ["Korean Australian", "Australia keturunan Korea", "Australia, origen coreano", "Australie, origine coréenne"],
   "buriram province": ["Buriram Province", "Provinsi Buriram", "Provincia de Buriram", "Province de Buriram"],
   "yamaguchi prefecture": ["Yamaguchi Prefecture", "Prefektur Yamaguchi", "Prefectura de Yamaguchi", "Préfecture de Yamaguchi"],
+  "cebu city": ["Cebu City", "Kota Cebu", "Ciudad de Cebú", "Cebu"],
   seoul: ["Seoul", "Seoul", "Seúl", "Séoul"],
   tokyo: ["Tokyo", "Tokyo", "Tokio", "Tokyo"],
   bangkok: ["Bangkok", "Bangkok", "Bangkok", "Bangkok"],

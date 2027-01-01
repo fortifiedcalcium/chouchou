@@ -76,7 +76,7 @@ test("facts are there line for line in every language", () => {
 });
 
 // Nobody has published these names in Korean or Japanese yet, and spellings are never guessed.
-const NO_SPELLING = new Set(["xonara"]);
+const NO_SPELLING = new Set(["xonara", "bini"]);
 test("names and details are translated", () => {
   const ko = everyoneIn("ko");
   const ja = everyoneIn("ja");

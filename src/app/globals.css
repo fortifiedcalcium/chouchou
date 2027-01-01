@@ -16,6 +16,7 @@
   --ring-silver: #c9d2dc; --tint-silver: #eef1f4;
   --ring-violet: #dba6f2; --tint-violet: #f5e6fc; --ring-lime: #c6e36f; --tint-lime: #f1f9d9;
   --ring-teal: #84d8e0; --tint-teal: #dcf5f7; --ring-sand: #dcc39a; --tint-sand: #f6eddd; --ring-clay: #e39a86; --tint-clay: #fbe8e2;
+  --ring-sky: #9fb0f2; --tint-sky: #e6ebfd; --ring-leaf: #93d39c; --tint-leaf: #e2f5e5;
   /* Every text size counts in this, so text grows with the size someone chose on their device, up to twice as large. Big words, such as titles, grow less (--big), and menus only a little (--bar), as on a phone itself. */
   --px: min(1rem / 16, 2px); --big: min(var(--px), 1.3px); --bar: min(var(--px), 1.15px);
   --google-red: #ea4335; --google-blue: #4285f4; --google-yellow: #fbbc05; --google-green: #34a853;

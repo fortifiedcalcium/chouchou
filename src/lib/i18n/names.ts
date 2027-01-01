@@ -4,7 +4,7 @@ import { aboutLine, dates, latinValue, type Latin } from "./values";
 
 // The Korean and Japanese side of data.ts. Names use the spellings published in Korea and Japan, checked on 2026-12-25.
 // Where Japanese sources disagree on the kanji of a birth name (Koko, Rei), it is written in kana. Never guess a spelling.
-// XONARA has no published spelling yet, so those names stay in Latin letters too.
+// XONARA and BINI have no published spelling yet, so those names stay in Latin letters too.
 // Group names stay in Latin letters in every language, as the groups write them. After a change, run `npm run fonts`.
 
 type Pair = [ko: string, ja: string];
@@ -57,6 +57,11 @@ const people: Record<string, [name: Pair, birthName: Pair]> = {
   "le-sserafim/yunjin": [["윤진", "ユンジン"], ["허윤진", "ホ・ユンジン"]],
   "le-sserafim/kazuha": [["카즈하", "カズハ"], ["나카무라 카즈하", "中村一葉"]],
   "le-sserafim/eunchae": [["은채", "ウンチェ"], ["홍은채", "ホン・ウンチェ"]],
+  "rescene/woni": [["원이", "ウォニ"], ["정원이", "チョン・ウォニ"]],
+  "rescene/liv": [["리브", "リブ"], ["진경은", "ジン・ギョンウン"]],
+  "rescene/minami": [["미나미", "ミナミ"], ["이토 미나미", "いとう みなみ"]],
+  "rescene/may": [["메이", "メイ"], ["이예빈", "イ・イェビン"]],
+  "rescene/zena": [["제나", "ゼナ"], ["김가영", "キム・ガヨン"]],
   "bts/rm": [["RM", "RM"], ["김남준", "キム・ナムジュン"]],
   "bts/jin": [["진", "ジン"], ["김석진", "キム・ソクジン"]],
   "bts/suga": [["슈가", "SUGA"], ["민윤기", "ミン・ユンギ"]],
@@ -88,7 +93,7 @@ const people: Record<string, [name: Pair, birthName: Pair]> = {
 /** How Koreans may type a group's name in search. */
 export const hangulNames: Record<string, string> = {
   blackpink: "블랙핑크", izna: "이즈나", twice: "트와이스", aespa: "에스파", ive: "아이브", babymonster: "베이비몬스터", illit: "아일릿", "le-sserafim": "르세라핌",
-  bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", enhypen: "엔하이픈",
+  rescene: "리센느", bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", enhypen: "엔하이픈",
 };
 
 /** Words that repeat across members, by their English text in lower case. */
@@ -114,6 +119,7 @@ const values: Record<string, Pair> = {
   chuncheon: ["춘천", "春川"], gangneung: ["강릉", "江陵"], "nakhon ratchasima": ["나콘랏차시마", "ナコーンラーチャシーマー"], chungju: ["충주", "忠州"], fukuoka: ["후쿠오카", "福岡"],
   ilsan: ["일산", "一山"], anyang: ["안양", "安養"], daegu: ["대구", "大邱"], gwangju: ["광주", "光州"], gimpo: ["김포", "金浦"], yongin: ["용인", "龍仁"], ansan: ["안산", "安山"], cheonan: ["천안", "天安"],
   okayama: ["오카야마", "岡山"], sydney: ["시드니", "シドニー"], hawaii: ["하와이", "ハワイ"], "seattle, washington": ["워싱턴주 시애틀", "ワシントン州シアトル"],
+  geoje: ["거제", "巨済"], goyang: ["고양", "高陽"], gyeongju: ["경주", "慶州"], chiba: ["지바", "千葉"], "cebu city": ["세부시", "セブ市"],
   kagoshima: ["가고시마", "鹿児島"], kochi: ["고치", "高知"],
 
   "mini-album, 2026": ["미니 앨범, 2026", "ミニアルバム、2026年"], "digital single, 2026": ["디지털 싱글, 2026", "デジタルシングル、2026年"], "single, 2026": ["싱글, 2026", "シングル、2026年"], "best album, 2026": ["베스트 앨범, 2026", "ベストアルバム、2026年"],
@@ -130,6 +136,8 @@ const abouts: Record<string, Pair> = {
   illit: ["멤버는 5명, 2024년 3월 25일에 데뷔했어요. 팬덤 이름은 글릿(GLLIT)이에요.", "メンバーは5人、2024年3月25日にデビュー。ファンの名前はGLLITです。"],
   "le-sserafim": ["멤버는 5명, 2022년 5월 2일에 데뷔했어요. 팬덤 이름은 피어나(FEARNOT)예요.", "メンバーは5人、2022年5月2日にデビュー。ファンの名前はFEARNOTです。"],
   xonara: ["멤버는 7명, 2026년 5월 15일에 데뷔했어요. 팬덤 이름은 XORA예요.", "メンバーは7人、2026年5月15日にデビュー。ファンの名前はXORAです。"],
+  rescene: ["멤버는 5명, 2024년 3월 26일에 데뷔했어요. 팬덤 이름은 리마인(REMINE)이에요.", "メンバーは5人、2024年3月26日にデビュー。ファンの名前はREMINEです。"],
+  bini: ["멤버는 8명, 2021년 6월 11일에 데뷔했어요. 팬덤 이름은 BLOOM이에요.", "メンバーは8人、2021年6月11日にデビュー。ファンの名前はBLOOMです。"],
   bts: ["멤버는 7명, 2013년 6월 13일에 데뷔했어요. 팬덤 이름은 아미(ARMY)예요.", "メンバーは7人、2013年6月13日にデビュー。ファンの名前はARMYです。"],
   "stray-kids": ["멤버는 8명, 2018년 3월 25일에 데뷔했어요. 팬덤 이름은 스테이(STAY)예요.", "メンバーは8人、2018年3月25日にデビュー。ファンの名前はSTAYです。"],
   txt: ["멤버는 5명, 2019년 3월 4일에 데뷔했어요. 팬덤 이름은 모아(MOA)예요.", "メンバーは5人、2019年3月4日にデビュー。ファンの名前はMOAです。"],
