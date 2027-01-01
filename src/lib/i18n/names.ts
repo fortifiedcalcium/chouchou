@@ -62,6 +62,14 @@ const people: Record<string, [name: Pair, birthName: Pair]> = {
   "rescene/minami": [["미나미", "ミナミ"], ["이토 미나미", "いとう みなみ"]],
   "rescene/may": [["메이", "メイ"], ["이예빈", "イ・イェビン"]],
   "rescene/zena": [["제나", "ゼナ"], ["김가영", "キム・ガヨン"]],
+  "hearts2hearts/jiwoo": [["지우", "ジウ"], ["최지우", "チェ・ジウ"]],
+  "hearts2hearts/carmen": [["카르멘", "カルメン"], ["뇨만 아유 카르메니타", "ニョマン・アユ・カルメニータ"]],
+  "hearts2hearts/yuha": [["유하", "ユハ"], ["유하람", "ユ・ハラム"]],
+  "hearts2hearts/stella": [["스텔라", "ステラ"], ["김다현", "キム・ダヒョン"]],
+  "hearts2hearts/juun": [["주은", "ジュウン"], ["김주은", "キム・ジュウン"]],
+  "hearts2hearts/a-na": [["에이나", "エイナ"], ["노유나", "ノ・ユナ"]],
+  "hearts2hearts/ian": [["이안", "イアン"], ["정이안", "チョン・イアン"]],
+  "hearts2hearts/ye-on": [["예온", "イェオン"], ["김나연", "キム・ナヨン"]],
   "bts/rm": [["RM", "RM"], ["김남준", "キム・ナムジュン"]],
   "bts/jin": [["진", "ジン"], ["김석진", "キム・ソクジン"]],
   "bts/suga": [["슈가", "SUGA"], ["민윤기", "ミン・ユンギ"]],
@@ -122,7 +130,7 @@ const people: Record<string, [name: Pair, birthName: Pair]> = {
 /** How Koreans may type a group's name in search. */
 export const hangulNames: Record<string, string> = {
   blackpink: "블랙핑크", izna: "이즈나", twice: "트와이스", aespa: "에스파", ive: "아이브", babymonster: "베이비몬스터", illit: "아일릿", "le-sserafim": "르세라핌",
-  rescene: "리센느", bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", enhypen: "엔하이픈", ateez: "에이티즈", bigbang: "빅뱅", cortis: "코르티스", seventeen: "세븐틴",
+  rescene: "리센느", bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", hearts2hearts: "하츠투하츠", enhypen: "엔하이픈", ateez: "에이티즈", bigbang: "빅뱅", cortis: "코르티스", seventeen: "세븐틴",
 };
 
 /** Words that repeat across members, by their English text in lower case. */
@@ -136,9 +144,9 @@ const values: Record<string, Pair> = {
   taurus: ["황소자리", "おうし座"], gemini: ["쌍둥이자리", "ふたご座"], cancer: ["게자리", "かに座"], leo: ["사자자리", "しし座"],
   virgo: ["처녀자리", "おとめ座"], libra: ["천칭자리", "てんびん座"], scorpio: ["전갈자리", "さそり座"], sagittarius: ["사수자리", "いて座"],
 
-  "south korea": ["대한민국", "韓国"], philippines: ["필리핀", "フィリピン"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
+  indonesia: ["인도네시아", "インドネシア"], "south korea": ["대한민국", "韓国"], philippines: ["필리핀", "フィリピン"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
   "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"], australia: ["호주", "オーストラリア"],
-  "south korean": ["대한민국", "韓国"], filipino: ["필리핀", "フィリピン"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
+  indonesian: ["인도네시아", "インドネシア"], "south korean": ["대한민국", "韓国"], filipino: ["필리핀", "フィリピン"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
   "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"], "korean canadian": ["한국계 캐나다인", "韓国系カナダ人"], "korean australian": ["한국계 호주인", "韓国系オーストラリア人"],
 
   gunpo: ["군포", "軍浦"], seongnam: ["성남", "城南"], auckland: ["오클랜드", "オークランド"], "buriram province": ["부리람주", "ブリーラム県"],
@@ -151,6 +159,7 @@ const values: Record<string, Pair> = {
   geoje: ["거제", "巨済"], goyang: ["고양", "高陽"], gyeongju: ["경주", "慶州"], chiba: ["지바", "千葉"], "cebu city": ["세부시", "セブ市"],
   jinju: ["진주", "晋州"], pohang: ["포항", "浦項"], namhae: ["남해", "南海"], uijeongbu: ["의정부", "議政府"], changwon: ["창원", "昌原"], iksan: ["익산", "益山"],
   "los angeles, california": ["캘리포니아주 로스앤젤레스", "カリフォルニア州ロサンゼルス"], "new york": ["뉴욕", "ニューヨーク"], shenzhen: ["선전", "深圳"], liaoning: ["랴오닝성", "遼寧省"],
+  "denpasar, bali": ["발리 덴파사르", "バリ島デンパサール"], wonju: ["원주", "原州"], yangsan: ["양산", "梁山"],
   kagoshima: ["가고시마", "鹿児島"], kochi: ["고치", "高知"],
 
   "mini-album, 2026": ["미니 앨범, 2026", "ミニアルバム、2026年"], "digital single, 2026": ["디지털 싱글, 2026", "デジタルシングル、2026年"], "single, 2026": ["싱글, 2026", "シングル、2026年"], "best album, 2026": ["베스트 앨범, 2026", "ベストアルバム、2026年"],
@@ -169,6 +178,7 @@ const abouts: Record<string, Pair> = {
   xonara: ["멤버는 7명, 2026년 5월 15일에 데뷔했어요. 팬덤 이름은 XORA예요.", "メンバーは7人、2026年5月15日にデビュー。ファンの名前はXORAです。"],
   rescene: ["멤버는 5명, 2024년 3월 26일에 데뷔했어요. 팬덤 이름은 리마인(REMINE)이에요.", "メンバーは5人、2024年3月26日にデビュー。ファンの名前はREMINEです。"],
   bini: ["멤버는 8명, 2021년 6월 11일에 데뷔했어요. 팬덤 이름은 BLOOM이에요.", "メンバーは8人、2021年6月11日にデビュー。ファンの名前はBLOOMです。"],
+  hearts2hearts: ["멤버는 8명, 2025년 2월 24일에 데뷔했어요. 팬덤 이름은 하츄(S2U)예요.", "メンバーは8人、2025年2月24日にデビュー。ファンの名前はS2Uです。"],
   bts: ["멤버는 7명, 2013년 6월 13일에 데뷔했어요. 팬덤 이름은 아미(ARMY)예요.", "メンバーは7人、2013年6月13日にデビュー。ファンの名前はARMYです。"],
   "stray-kids": ["멤버는 8명, 2018년 3월 25일에 데뷔했어요. 팬덤 이름은 스테이(STAY)예요.", "メンバーは8人、2018年3月25日にデビュー。ファンの名前はSTAYです。"],
   txt: ["멤버는 5명, 2019년 3월 4일에 데뷔했어요. 팬덤 이름은 모아(MOA)예요.", "メンバーは5人、2019年3月4日にデビュー。ファンの名前はMOAです。"],

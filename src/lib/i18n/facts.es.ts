@@ -74,6 +74,12 @@ export const groupFacts: Record<string, string[]> = {
     "Color oficial: verde azulado.",
     "Publicaron el EP “Signals” en abril de 2026.",
   ],
+  hearts2hearts: [
+    "El nombre habla de llegar al corazón de los fans con la música y avanzar juntos.",
+    "En S2U, el nombre de los fans, “S2” es un corazón y “U” son los fans.",
+    "Debutaron con el álbum sencillo “The Chase”.",
+    "Debutaron en Japón en agosto de 2026 con el sencillo “ICONIC HEART”.",
+  ],
   bts: [
     "BTS es la abreviatura de Bangtan Sonyeondan. Desde 2017 también significa “Beyond the Scene”.",
     "Debutaron con el álbum “2 Cool 4 Skool” y su sencillo principal “No More Dream”.",
@@ -612,6 +618,54 @@ export const memberFacts: Record<string, string[]> = {
     "Admira al bailarín Ken San Jose.",
     "Le gustan los dulces, cantar y bailar.",
     "Su color en el grupo es el morado ciruela y su símbolo es un conejo.",
+  ],
+  "hearts2hearts/jiwoo": [
+    "Se formó durante seis años antes de debutar.",
+    "Hizo ballet durante varios años.",
+    "Sabe hacer malabares y saca fotos al resto del grupo.",
+    "Admira a Karina, de aespa. Le encanta el helado de fresa.",
+  ],
+  "hearts2hearts/carmen": [
+    "Primera persona de Indonesia en debutar en un grupo de SM Entertainment.",
+    "Habla indonesio, inglés y coreano.",
+    "Toca el piano, la guitarra, la batería y el violín.",
+    "Admira a BoA.",
+  ],
+  "hearts2hearts/yuha": [
+    "El nombre viene de las dos primeras sílabas de Yu Ha-ram.",
+    "Se formó durante ocho años antes de debutar.",
+    "Toca el piano y sabe hablar al revés.",
+    "Le encanta Disney, sobre todo Rapunzel.",
+  ],
+  "hearts2hearts/stella": [
+    "Pasó parte de la infancia en Vancouver, Canadá.",
+    "Habla coreano e inglés.",
+    "Toca la guitarra, el bajo y la batería.",
+    "Cinturón negro de taekwondo.",
+  ],
+  "hearts2hearts/juun": [
+    "Se inspiró al ver “ID; Peace B”, de BoA.",
+    "Le gusta crear coreografías y es quien antes aprende las nuevas.",
+    "Aguanta una plancha más de diez minutos.",
+    "Le encantan lo morado, los gatos negros y los pandas rojos.",
+  ],
+  "hearts2hearts/a-na": [
+    "Entró en SM Entertainment en octubre de 2022, un día después de Ian.",
+    "El grupo votó a A-na como la persona más divertida.",
+    "Fan de Detective Conan, sobre todo de Kaito Kid.",
+    "Le gustan los girasoles, los colores pastel y el cine de terror.",
+  ],
+  "hearts2hearts/ian": [
+    "Trabajó como modelo infantil.",
+    "Salió en el vídeo del 30.º aniversario de SM Entertainment antes de debutar.",
+    "Colecciona perfumes y cuenta chistes malos.",
+    "Le encantan las ranas y admira a Girls’ Generation.",
+  ],
+  "hearts2hearts/ye-on": [
+    "Empezó a cantar con cinco o seis años.",
+    "Le gustan las baladas, el R&B y los musicales.",
+    "Le gusta coser y ver películas.",
+    "Fan de Harry Potter. Admira a Taeyeon, de Girls’ Generation.",
   ],
   "bts/rm": [
     "Usó el nombre Rap Monster hasta noviembre de 2017.",

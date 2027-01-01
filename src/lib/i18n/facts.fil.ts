@@ -74,6 +74,12 @@ export const groupFacts: Record<string, string[]> = {
     "Opisyal na kulay: teal.",
     "Inilabas ang EP na “Signals” noong Abril 2026.",
   ],
+  hearts2hearts: [
+    "Ang pangalan ay tungkol sa pag-abot sa puso ng fans gamit ang musika at sabay na pagsulong.",
+    "Sa pangalan ng fans na S2U, puso ang “S2” at ang fans ang “U”.",
+    "Nag-debut sa single album na “The Chase”.",
+    "Nag-debut sa Japan noong Agosto 2026 sa single na “ICONIC HEART”.",
+  ],
   bts: [
     "Pinaikling Bangtan Sonyeondan ang BTS. Mula 2017, ibig sabihin din nito ang “Beyond the Scene”.",
     "Nag-debut sa album na “2 Cool 4 Skool” at sa lead single nitong “No More Dream”.",
@@ -612,6 +618,54 @@ export const memberFacts: Record<string, string[]> = {
     "Hinahangaan ang dancer na si Ken San Jose.",
     "Mahilig sa matatamis, pagkanta at pagsayaw.",
     "Plum purple ang kulay niya sa grupo, at kuneho ang simbolo niya.",
+  ],
+  "hearts2hearts/jiwoo": [
+    "Anim na taong nag-training bago mag-debut.",
+    "Ilang taong nag-ballet.",
+    "Marunong mag-juggle, at taga-kuha ng litrato ng mga kagrupo.",
+    "Hinahangaan si Karina ng aespa. Mahilig sa strawberry gelato.",
+  ],
+  "hearts2hearts/carmen": [
+    "Unang Indonesian na nag-debut sa grupo ng SM Entertainment.",
+    "Nagsasalita ng Indonesian, English at Korean.",
+    "Tumutugtog ng piano, gitara, drums at violin.",
+    "Hinahangaan si BoA.",
+  ],
+  "hearts2hearts/yuha": [
+    "Galing ang pangalan sa unang dalawang pantig ng Yu Ha-ram.",
+    "Walong taong nag-training bago mag-debut.",
+    "Tumutugtog ng piano at kayang magsalita nang pabaliktad.",
+    "Mahilig sa Disney, lalo na kay Rapunzel.",
+  ],
+  "hearts2hearts/stella": [
+    "Tumira sa Vancouver, Canada noong bata pa.",
+    "Nagsasalita ng Korean at English.",
+    "Tumutugtog ng gitara, bass at drums.",
+    "Black belt sa taekwondo.",
+  ],
+  "hearts2hearts/juun": [
+    "Naging inspirasyon ang “ID; Peace B” ni BoA.",
+    "Mahilig gumawa ng sayaw, at pinakamabilis matuto ng bago.",
+    "Kayang mag-plank nang mahigit sampung minuto.",
+    "Mahilig sa kulay lila, itim na pusa at red panda.",
+  ],
+  "hearts2hearts/a-na": [
+    "Sumali sa SM Entertainment noong Oktubre 2022, isang araw matapos si Ian.",
+    "Ibinoto ng mga kagrupo bilang pinakanakakatawa.",
+    "Fan ng Detective Conan, lalo na ni Kaito Kid.",
+    "Gusto ang sunflower, kulay pastel at mga horror movie.",
+  ],
+  "hearts2hearts/ian": [
+    "Naging modelo noong bata pa.",
+    "Lumabas sa video ng ika-30 anibersaryo ng SM Entertainment bago mag-debut.",
+    "Nangongolekta ng pabango at mahilig sa corny na biro.",
+    "Mahilig sa palaka, at hinahangaan ang Girls’ Generation.",
+  ],
+  "hearts2hearts/ye-on": [
+    "Nagsimulang kumanta sa edad na lima o anim.",
+    "Mahilig sa ballad, R&B at musical.",
+    "Hilig ang pananahi at panonood ng pelikula.",
+    "Fan ng Harry Potter. Hinahangaan si Taeyeon ng Girls’ Generation.",
   ],
   "bts/rm": [
     "Rap Monster ang gamit na pangalan hanggang Nobyembre 2017.",

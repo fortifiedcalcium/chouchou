@@ -210,6 +210,21 @@ const listed: Group[] = [
     }),
   },
   {
+    slug: "hearts2hearts", name: "Hearts2Hearts", ring: "var(--ring-orchid)", tint: "var(--tint-orchid)",
+    about: "Eight members, debuted on February 24, 2025. Their fans are called S2U.",
+    agency: "SM Entertainment", country: korea, release: { title: "Next Chapter", detail: "Single, 2026" }, source: "https://kprofiles.com/hearts2hearts-members-profile/",
+    members: crew({
+      Jiwoo: { birthName: "Choi Ji-woo", positions: ["Leader", "dancer"], born: "2006-9-7", zodiac: "Virgo", country: korea },
+      Carmen: { birthName: "Nyoman Ayu Carmenita", positions: ["Main vocalist"], born: "2006-3-28", zodiac: "Aries", country: "Indonesia" },
+      Yuha: { birthName: "Yu Ha-ram", positions: ["Dancer"], born: "2007-4-12", zodiac: "Aries", country: korea },
+      Stella: { birthName: "Kim Da-hyun", positions: [], born: "2007-6-18", zodiac: "Gemini" },
+      Juun: { birthName: "Kim Ju-eun", positions: ["Main dancer", "rapper"], born: "2008-12-3", zodiac: "Sagittarius", country: korea },
+      "A-na": { birthName: "Roh Yu-na", positions: [], born: "2008-12-20", zodiac: "Sagittarius", country: korea },
+      Ian: { birthName: "Jeong Lee-an", positions: ["Center"], born: "2009-10-9", zodiac: "Libra", country: korea },
+      "Ye-on": { birthName: "Kim Na-yeon", positions: ["Youngest member"], born: "2010-4-19", zodiac: "Aries", country: korea },
+    }),
+  },
+  {
     slug: "bts", name: "BTS", ring: "var(--ring-violet)", tint: "var(--tint-violet)",
     about: "Seven members, debuted on June 13, 2013. Their fans are called ARMY.",
     agency: "BIGHIT MUSIC", country: korea, release: { title: "NORMAL", detail: "Single album, 2026" }, source: "https://kprofiles.com/bts-bangtan-boys-members-profile/",

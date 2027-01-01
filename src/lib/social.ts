@@ -38,7 +38,7 @@ export const socials: Record<string, Social> = {
 /** The groups' own Instagram accounts, for tagging them in our posts. Each was on kprofiles.com and in a second source on 2026-12-27. */
 export const groupInstagram: Record<string, string> = {
   blackpink: "blackpinkofficial", izna: "izna_offcl", twice: "twicetagram", aespa: "aespa_official", ive: "ivestarship", babymonster: "babymonster_ygofficial",
-  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", rescene: "rescene_official", bini: "bini_ph", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen", ateez: "ateez_official_", bigbang: "bigbang_2xx6", cortis: "cortis", seventeen: "saythename_17",
+  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", rescene: "rescene_official", bini: "bini_ph", hearts2hearts: "hearts2hearts", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen", ateez: "ateez_official_", bigbang: "bigbang_2xx6", cortis: "cortis", seventeen: "saythename_17",
 };
 /** Tags for a caption on Instagram: the member's own account, if there is one, then the group's. */
 export const instagramTags = (slug: string, members: string[]) => [...members.map((m) => socials[`${slug}/${m}`]?.instagram), groupInstagram[slug]].filter(Boolean).map((name) => `@${name}`).join(" ");

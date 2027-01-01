@@ -74,6 +74,12 @@ export const groupFacts: Record<string, string[]> = {
     "Warna resmi: hijau kebiruan.",
     "Merilis EP “Signals” pada April 2026.",
   ],
+  hearts2hearts: [
+    "Namanya tentang menyentuh hati penggemar lewat musik dan melangkah bersama.",
+    "Pada nama penggemar S2U, “S2” adalah hati dan “U” adalah kamu, para penggemar.",
+    "Debut dengan album single “The Chase”.",
+    "Debut di Jepang pada Agustus 2026 dengan single “ICONIC HEART”.",
+  ],
   bts: [
     "BTS adalah singkatan dari Bangtan Sonyeondan. Sejak 2017 juga berarti “Beyond the Scene”.",
     "Debut dengan album “2 Cool 4 Skool” dan single utamanya “No More Dream”.",
@@ -612,6 +618,54 @@ export const memberFacts: Record<string, string[]> = {
     "Mengagumi penari Ken San Jose.",
     "Suka makanan manis, menyanyi dan menari.",
     "Warnanya di grup ungu prem, dan simbolnya kelinci.",
+  ],
+  "hearts2hearts/jiwoo": [
+    "Berlatih selama enam tahun sebelum debut.",
+    "Pernah belajar balet selama beberapa tahun.",
+    "Bisa juggling dan suka memotret member lain.",
+    "Mengagumi Karina aespa. Suka gelato stroberi.",
+  ],
+  "hearts2hearts/carmen": [
+    "Orang Indonesia pertama yang debut di grup SM Entertainment.",
+    "Berbicara bahasa Indonesia, Inggris dan Korea.",
+    "Bermain piano, gitar, drum dan biola.",
+    "Mengagumi BoA.",
+  ],
+  "hearts2hearts/yuha": [
+    "Namanya dari dua suku kata pertama Yu Ha-ram.",
+    "Berlatih selama delapan tahun sebelum debut.",
+    "Bermain piano dan bisa berbicara terbalik.",
+    "Suka Disney, terutama Rapunzel.",
+  ],
+  "hearts2hearts/stella": [
+    "Pernah tinggal di Vancouver, Kanada, saat kecil.",
+    "Berbicara bahasa Korea dan Inggris.",
+    "Bermain gitar, bas dan drum.",
+    "Pemegang sabuk hitam taekwondo.",
+  ],
+  "hearts2hearts/juun": [
+    "Terinspirasi oleh “ID; Peace B” dari BoA.",
+    "Suka membuat koreografi dan paling cepat hafal tarian baru.",
+    "Bisa plank lebih dari sepuluh menit.",
+    "Suka barang ungu, kucing hitam dan panda merah.",
+  ],
+  "hearts2hearts/a-na": [
+    "Bergabung dengan SM Entertainment pada Oktober 2022, sehari setelah Ian.",
+    "Pernah dipilih para member sebagai yang paling lucu.",
+    "Penggemar Detective Conan, terutama Kaito Kid.",
+    "Suka bunga matahari, warna pastel dan film horor.",
+  ],
+  "hearts2hearts/ian": [
+    "Pernah menjadi model anak.",
+    "Tampil di video ulang tahun ke-30 SM Entertainment sebelum debut.",
+    "Mengoleksi parfum dan suka lelucon receh.",
+    "Suka katak dan mengagumi Girls’ Generation.",
+  ],
+  "hearts2hearts/ye-on": [
+    "Mulai bernyanyi sejak usia lima atau enam tahun.",
+    "Suka balada, R&B dan musikal.",
+    "Hobinya menjahit dan menonton film.",
+    "Penggemar Harry Potter. Mengagumi Taeyeon Girls’ Generation.",
   ],
   "bts/rm": [
     "Memakai nama Rap Monster sampai November 2017.",

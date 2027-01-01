@@ -101,6 +101,12 @@ const groupFacts: Record<string, string[]> = {
     "Official color: teal.",
     "Released the EP “Signals” in April 2026.",
   ],
+  hearts2hearts: [
+    "The name is about reaching fans’ hearts through music and moving forward together.",
+    "In the fan name S2U, “S2” is a heart and “U” is you, the fans.",
+    "Debuted with the single album “The Chase”.",
+    "Debuted in Japan in August 2026 with the single “ICONIC HEART”.",
+  ],
   bts: [
     "BTS is short for Bangtan Sonyeondan. Since 2017 it also stands for “Beyond the Scene”.",
     "Debuted with the album “2 Cool 4 Skool” and its lead single “No More Dream”.",
@@ -646,6 +652,54 @@ const memberFacts: Record<string, MemberFacts> = {
     "Looks up to the dancer Ken San Jose.",
     "Likes sweets, singing and dancing.",
     "Her color in the group is plum purple, and her symbol is a rabbit.",
+  ] },
+  "hearts2hearts/jiwoo": { script: "지우", nationality: korean, city: "Seoul", mbti: "ISFJ", source: kp("jiwoo-hearts2hearts-profile"), facts: [
+    "Trained for six years before the debut.",
+    "Did ballet for several years.",
+    "Can juggle, and takes photos of the other members.",
+    "Looks up to Karina of aespa. Loves strawberry gelato.",
+  ] },
+  "hearts2hearts/carmen": { script: "카르멘", nationality: "Indonesian", city: "Denpasar, Bali", mbti: "ENFJ", source: kp("carmen-hearts2hearts-profile"), facts: [
+    "The first Indonesian to debut in an SM Entertainment group.",
+    "Speaks Indonesian, English and Korean.",
+    "Plays the piano, guitar, drums and violin.",
+    "Looks up to BoA.",
+  ] },
+  "hearts2hearts/yuha": { script: "유하", nationality: korean, city: "Wonju", mbti: "INFJ", source: kp("yuha-hearts2hearts-profile"), facts: [
+    "The name comes from the first two syllables of Yu Ha-ram.",
+    "Trained for eight years before the debut.",
+    "Plays the piano and can talk backwards.",
+    "Loves Disney, most of all Rapunzel.",
+  ] },
+  "hearts2hearts/stella": { script: "스텔라", nationality: "Korean Canadian", mbti: "ENTP", source: kp("stella-hearts2hearts-profile"), facts: [
+    "Spent part of childhood in Vancouver, Canada.",
+    "Speaks Korean and English.",
+    "Plays the guitar, bass and drums.",
+    "Has a black belt in taekwondo.",
+  ] },
+  "hearts2hearts/juun": { script: "주은", nationality: korean, mbti: "ISTP", source: kp("juun-hearts2hearts-profile"), facts: [
+    "Was inspired by BoA’s “ID; Peace B”.",
+    "Likes making choreography, and learns new dances the fastest.",
+    "Can hold a plank for more than ten minutes.",
+    "Loves purple things, black cats and red pandas.",
+  ] },
+  "hearts2hearts/a-na": { script: "에이나", nationality: korean, mbti: "ENFJ", source: kp("a-na-hearts2hearts-profile"), facts: [
+    "Joined SM Entertainment in October 2022, one day after Ian.",
+    "The members once voted A-na the funniest.",
+    "A fan of Detective Conan, most of all Kaito Kid.",
+    "Likes sunflowers, pastel colors and horror movies.",
+  ] },
+  "hearts2hearts/ian": { script: "이안", nationality: korean, city: "Seoul", mbti: "ESFJ", source: kp("ian-hearts2hearts-profile"), facts: [
+    "Worked as a child model.",
+    "Was in the SM Entertainment 30th anniversary video before the debut.",
+    "Collects perfumes and tells dad jokes.",
+    "Loves frogs, and looks up to Girls’ Generation.",
+  ] },
+  "hearts2hearts/ye-on": { script: "예온", nationality: korean, city: "Yangsan", mbti: "ISFJ", source: kp("ye-on-hearts2hearts-profile"), facts: [
+    "Began singing at five or six years old.",
+    "Likes ballads, R&B and musicals.",
+    "Enjoys sewing and watching movies.",
+    "A fan of Harry Potter. Looks up to Taeyeon of Girls’ Generation.",
   ] },
   "bts/rm": { script: "아르엠", nationality: korean, city: "Ilsan", mbti: "ENTP", source: kp("rap-monster-facts"), facts: [
     "Went by Rap Monster until November 2017.",
