@@ -552,6 +552,8 @@ button { font-family: inherit; cursor: pointer; }
 .admin-key p { font-size: calc(17 * var(--px)); color: var(--accent-text); }
 .admin-intro { margin: 12px 0 24px; }
 .admin-used { margin: 8px 0 24px; }
+/* Stays in reach on the long list. */
+.admin-find { position: sticky; top: 12px; z-index: 3; max-width: 460px; margin-bottom: 20px; } .admin-none { padding: 20px 0; }
 .admin-group { margin-bottom: 20px; padding: 20px; border-radius: 34px; background: var(--surface); }
 .admin-group-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
 .admin-group-head h2 { font-size: calc(24 * var(--big)); line-height: 1.2; }

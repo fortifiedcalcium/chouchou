@@ -6,9 +6,11 @@ import { PageEditor, type Desk } from "@/components/page-editor";
 import { Mascot } from "@/components/mascot";
 import { TeamChat } from "@/components/team-chat";
 import { Workspace, type Tool } from "@/components/workspace";
-import { Bar, Button } from "@/components/ui";
-import { groups, photoSlotsOf, type Group } from "@/lib/data";
+import { Bar, Button, SearchBox } from "@/components/ui";
+import { groups, memberId, photoSlotsOf, type Group } from "@/lib/data";
+import { hangulNames, spellings } from "@/lib/i18n/names";
 import { en as t } from "@/lib/i18n/words/en";
+import { closeness } from "@/lib/match";
 import { MAX_TOTAL, readable, spotOf, spotStyle, type PhotoRow, type Spot } from "@/lib/photo-rules";
 import { rememberOwner } from "@/lib/owner";
 import { during } from "@/lib/waiting";
@@ -34,6 +36,8 @@ const TOOLS = [
   { id: "Pages", label: "Pages", icon: "pencil" }, { id: "Photos", label: "All photos", icon: "camera" }, { id: "Suggestions", label: "To check", icon: "inbox" },
   { id: "Posts", label: "Posts", icon: "flag" }, { id: "Fan names", label: "Fan names", icon: "shield" }, { id: "Applications", label: "Applications", icon: "groups" }, { id: "Messages", label: "Messages", icon: "bell" }, { id: "Team chat", label: "Team chat", icon: "chat" },
 ] satisfies Tool<string>[];
+/** A group by its own name or by the name of a member, in any spelling. */
+const isFound = (group: Group, typed: string) => !typed.trim() || closeness([group.name, hangulNames[group.slug], ...group.members.flatMap((m) => spellings(memberId(group, m), m.name))], typed) > 0;
 type View = (typeof TOOLS)[number]["id"];
 
 export function PhotoManager() {
@@ -45,6 +49,7 @@ export function PhotoManager() {
   const [problem, setProblem] = useState("");
   const [ask, question] = useAsk();
   const [view, setView] = useState<View>("Pages");
+  const [typed, setTyped] = useState("");
   const [waiting, setWaiting] = useState(0);
 
   const headers = useMemo(() => ({ "x-admin-key": key }), [key]);
@@ -122,13 +127,18 @@ export function PhotoManager() {
   if (view === "Suggestions") return work(<Suggestions adminKey={key} onPhoto={load} />);
   if (view === "Messages") return work(<Messages adminKey={key} onWaiting={setWaiting} />);
   if (view === "Applications") return work(<Applications adminKey={key} />);
+  const found = groups.filter((g) => isFound(g, typed));
   return work(
     <>
       <p className="admin-intro">Every photo space on the site, to add many at once or see what is missing. Only upload photos you are allowed to use. To move or zoom a photo, tap Adjust under it. Changes show on the site within about a minute.</p>
       <Bar percent={(used / MAX_TOTAL) * 100} />
       <p className="muted admin-used">{readable(used)} of {readable(MAX_TOTAL)} used</p>
+      <div className="admin-find">
+        <SearchBox id="find-group" label="Find a group" clear="Clear the search" placeholder="Group or member" value={typed} onChange={setTyped} onEnter={() => (document.activeElement as HTMLElement | null)?.blur()} />
+      </div>
+      <p role="status" className={found.length ? "vh" : "admin-none"}>{typed.trim() === "" ? "" : found.length ? `${found.length} found` : `No group or member called “${typed.trim()}”.`}</p>
       <p role="alert" className="is-problem">{problem}</p>
-      {groups.map((group) => {
+      {found.map((group) => {
         const slots = photoSlotsOf(group);
         const done = slots.filter(({ slot }) => photos[slot]).length;
         return (
