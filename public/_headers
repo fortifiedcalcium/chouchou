@@ -6,3 +6,5 @@
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
 /flags/*
   Cache-Control: public,max-age=86400,stale-while-revalidate=604800
+/cursors/*
+  Cache-Control: public,max-age=86400,stale-while-revalidate=604800
