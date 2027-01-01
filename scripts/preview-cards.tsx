@@ -21,6 +21,7 @@ p { max-width: 720px; font-size: 32px; line-height: 1.35; font-weight: 600; text
 .mascot { position: absolute; right: 48px; top: 36px; }
 .crowd { display: flex; gap: 16px; margin-top: 36px; }
 .crowd span { display: grid; place-items: center; width: 100px; height: 100px; border-radius: 50%; background: var(--surface); }
+.crowd:has(> :nth-child(10)) { gap: 8px; } .crowd:has(> :nth-child(10)) span { flex: none; width: 72px; height: 72px; } .crowd:has(> :nth-child(10)) svg { width: 52px; height: 52px; }
 .main { align-items: flex-start; justify-content: center; }
 .main .mascot { top: 88px; }
 .main h1 { margin: 32px 0 20px; max-width: 640px; }

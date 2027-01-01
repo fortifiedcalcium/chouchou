@@ -17,6 +17,7 @@
   --ring-violet: #dba6f2; --tint-violet: #f5e6fc; --ring-lime: #c6e36f; --tint-lime: #f1f9d9;
   --ring-teal: #84d8e0; --tint-teal: #dcf5f7; --ring-sand: #dcc39a; --tint-sand: #f6eddd; --ring-clay: #e39a86; --tint-clay: #fbe8e2;
   --ring-sky: #9fb0f2; --tint-sky: #e6ebfd; --ring-leaf: #93d39c; --tint-leaf: #e2f5e5;
+  --ring-steel: #8fb3c4; --tint-steel: #e2edf2; --ring-gold: #e8b93e; --tint-gold: #faefcf; --ring-olive: #b5bd74; --tint-olive: #eff1dc; --ring-quartz: #eab3c0; --tint-quartz: #fbe9ed;
   /* Every text size counts in this, so text grows with the size someone chose on their device, up to twice as large. Big words, such as titles, grow less (--big), and menus only a little (--bar), as on a phone itself. */
   --px: min(1rem / 16, 2px); --big: min(var(--px), 1.3px); --bar: min(var(--px), 1.15px);
   --google-red: #ea4335; --google-blue: #4285f4; --google-yellow: #fbbc05; --google-green: #34a853;
@@ -1070,3 +1071,9 @@ button.mile-card:active { translate: 0 4px; box-shadow: none; }
 .is-split .page-actions { flex: none; } .is-split .page-actions .row { gap: 8px; margin-top: 0; } .is-split .page-actions p:not(:empty) { margin-bottom: 8px; }
 .is-split .page-photos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } .is-split .album-edit, .is-split .page-facts dl > div { grid-template-columns: minmax(0, 1fr); }
 .is-split .page-preview .fact-list { padding: 24px 20px; } .is-split .page-preview .albums { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .is-split .page-preview .story ul { grid-template-columns: 1fr; }
+/* Five stickers in a row are smaller until the sheet has room for them at full size. */
+@media (min-width: 720px) and (max-width: 1279px) {
+  .is-many { --gap: 12px; }
+  .is-many .sticker-gap { width: 92px; height: 92px; margin: 11px; } .is-many .sticker-gap > svg { width: 46px; height: 46px; } .is-many .frame-sheet { --w: 92px; --animal: 46px; }
+}
+@media (min-width: 900px) and (max-width: 1279px) { .is-many .sticker-gap { margin: 15px; } }

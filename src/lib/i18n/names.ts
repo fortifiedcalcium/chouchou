@@ -88,12 +88,41 @@ const people: Record<string, [name: Pair, birthName: Pair]> = {
   "enhypen/sunghoon": [["성훈", "ソンフン"], ["박성훈", "パク・ソンフン"]],
   "enhypen/sunoo": [["선우", "ソヌ"], ["김선우", "キム・ソヌ"]],
   "enhypen/ni-ki": [["니키", "ニキ"], ["니시무라 리키", "西村力"]],
+  "ateez/hongjoong": [["홍중", "ホンジュン"], ["김홍중", "キム・ホンジュン"]],
+  "ateez/seonghwa": [["성화", "ソンファ"], ["박성화", "パク・ソンファ"]],
+  "ateez/yunho": [["윤호", "ユンホ"], ["정윤호", "チョン・ユンホ"]],
+  "ateez/yeosang": [["여상", "ヨサン"], ["강여상", "カン・ヨサン"]],
+  "ateez/san": [["산", "サン"], ["최산", "チェ・サン"]],
+  "ateez/mingi": [["민기", "ミンギ"], ["송민기", "ソン・ミンギ"]],
+  "ateez/wooyoung": [["우영", "ウヨン"], ["정우영", "チョン・ウヨン"]],
+  "ateez/jongho": [["종호", "ジョンホ"], ["최종호", "チェ・ジョンホ"]],
+  "bigbang/g-dragon": [["지드래곤", "G-DRAGON"], ["권지용", "クォン・ジヨン"]],
+  "bigbang/taeyang": [["태양", "SOL"], ["동영배", "トン・ヨンベ"]],
+  "bigbang/daesung": [["대성", "D-LITE"], ["강대성", "カン・デソン"]],
+  "cortis/martin": [["마틴", "マーティン"], ["마틴 에드워즈", "マーティン・エドワーズ"]],
+  "cortis/james": [["제임스", "ジェームス"], ["조우범", "趙雨凡"]],
+  "cortis/juhoon": [["주훈", "ジュフン"], ["김주훈", "キム・ジュフン"]],
+  "cortis/seonghyeon": [["성현", "ソンヒョン"], ["엄성현", "オム・ソンヒョン"]],
+  "cortis/keonho": [["건호", "ゴンホ"], ["안건호", "アン・ゴンホ"]],
+  "seventeen/s-coups": [["에스쿱스", "エスクプス"], ["최승철", "チェ・スンチョル"]],
+  "seventeen/jeonghan": [["정한", "ジョンハン"], ["윤정한", "ユン・ジョンハン"]],
+  "seventeen/joshua": [["조슈아", "ジョシュア"], ["홍지수", "ホン・ジス"]],
+  "seventeen/jun": [["준", "ジュン"], ["문준휘", "文俊輝"]],
+  "seventeen/hoshi": [["호시", "ホシ"], ["권순영", "クォン・スニョン"]],
+  "seventeen/wonwoo": [["원우", "ウォヌ"], ["전원우", "チョン・ウォヌ"]],
+  "seventeen/woozi": [["우지", "ウジ"], ["이지훈", "イ・ジフン"]],
+  "seventeen/the8": [["디에잇", "ディエイト"], ["서명호", "徐明浩"]],
+  "seventeen/mingyu": [["민규", "ミンギュ"], ["김민규", "キム・ミンギュ"]],
+  "seventeen/dk": [["도겸", "ドギョム"], ["이석민", "イ・ソクミン"]],
+  "seventeen/seungkwan": [["승관", "スングァン"], ["부승관", "ブ・スングァン"]],
+  "seventeen/vernon": [["버논", "バーノン"], ["최한솔", "チェ・ハンソル"]],
+  "seventeen/dino": [["디노", "ディノ"], ["이찬", "イ・チャン"]],
 };
 
 /** How Koreans may type a group's name in search. */
 export const hangulNames: Record<string, string> = {
   blackpink: "블랙핑크", izna: "이즈나", twice: "트와이스", aespa: "에스파", ive: "아이브", babymonster: "베이비몬스터", illit: "아일릿", "le-sserafim": "르세라핌",
-  rescene: "리센느", bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", enhypen: "엔하이픈",
+  rescene: "리센느", bts: "방탄소년단", "stray-kids": "스트레이 키즈", txt: "투모로우바이투게더", enhypen: "엔하이픈", ateez: "에이티즈", bigbang: "빅뱅", cortis: "코르티스", seventeen: "세븐틴",
 };
 
 /** Words that repeat across members, by their English text in lower case. */
@@ -110,7 +139,7 @@ const values: Record<string, Pair> = {
   "south korea": ["대한민국", "韓国"], philippines: ["필리핀", "フィリピン"], japan: ["일본", "日本"], thailand: ["태국", "タイ"], china: ["중국", "中国"], taiwan: ["대만", "台湾"],
   "new zealand": ["뉴질랜드", "ニュージーランド"], "united states": ["미국", "アメリカ"], australia: ["호주", "オーストラリア"],
   "south korean": ["대한민국", "韓国"], filipino: ["필리핀", "フィリピン"], japanese: ["일본", "日本"], thai: ["태국", "タイ"], chinese: ["중국", "中国"], taiwanese: ["대만", "台湾"],
-  "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"], "korean australian": ["한국계 호주인", "韓国系オーストラリア人"],
+  "south korean and new zealander": ["대한민국, 뉴질랜드", "韓国、ニュージーランド"], "japanese and korean": ["일본, 대한민국", "日本、韓国"], "korean american": ["한국계 미국인", "韓国系アメリカ人"], "korean canadian": ["한국계 캐나다인", "韓国系カナダ人"], "korean australian": ["한국계 호주인", "韓国系オーストラリア人"],
 
   gunpo: ["군포", "軍浦"], seongnam: ["성남", "城南"], auckland: ["오클랜드", "オークランド"], "buriram province": ["부리람주", "ブリーラム県"],
   "gotō, nagasaki": ["나가사키현 고토시", "長崎県五島市"], busan: ["부산", "釜山"], incheon: ["인천", "仁川"], seoul: ["서울", "ソウル"], guri: ["구리", "九里"], suwon: ["수원", "水原"],
@@ -120,6 +149,8 @@ const values: Record<string, Pair> = {
   ilsan: ["일산", "一山"], anyang: ["안양", "安養"], daegu: ["대구", "大邱"], gwangju: ["광주", "光州"], gimpo: ["김포", "金浦"], yongin: ["용인", "龍仁"], ansan: ["안산", "安山"], cheonan: ["천안", "天安"],
   okayama: ["오카야마", "岡山"], sydney: ["시드니", "シドニー"], hawaii: ["하와이", "ハワイ"], "seattle, washington": ["워싱턴주 시애틀", "ワシントン州シアトル"],
   geoje: ["거제", "巨済"], goyang: ["고양", "高陽"], gyeongju: ["경주", "慶州"], chiba: ["지바", "千葉"], "cebu city": ["세부시", "セブ市"],
+  jinju: ["진주", "晋州"], pohang: ["포항", "浦項"], namhae: ["남해", "南海"], uijeongbu: ["의정부", "議政府"], changwon: ["창원", "昌原"], iksan: ["익산", "益山"],
+  "los angeles, california": ["캘리포니아주 로스앤젤레스", "カリフォルニア州ロサンゼルス"], "new york": ["뉴욕", "ニューヨーク"], shenzhen: ["선전", "深圳"], liaoning: ["랴오닝성", "遼寧省"],
   kagoshima: ["가고시마", "鹿児島"], kochi: ["고치", "高知"],
 
   "mini-album, 2026": ["미니 앨범, 2026", "ミニアルバム、2026年"], "digital single, 2026": ["디지털 싱글, 2026", "デジタルシングル、2026年"], "single, 2026": ["싱글, 2026", "シングル、2026年"], "best album, 2026": ["베스트 앨범, 2026", "ベストアルバム、2026年"],
@@ -142,6 +173,10 @@ const abouts: Record<string, Pair> = {
   "stray-kids": ["멤버는 8명, 2018년 3월 25일에 데뷔했어요. 팬덤 이름은 스테이(STAY)예요.", "メンバーは8人、2018年3月25日にデビュー。ファンの名前はSTAYです。"],
   txt: ["멤버는 5명, 2019년 3월 4일에 데뷔했어요. 팬덤 이름은 모아(MOA)예요.", "メンバーは5人、2019年3月4日にデビュー。ファンの名前はMOAです。"],
   enhypen: ["멤버는 6명, 2020년 11월 30일에 데뷔했어요. 팬덤 이름은 엔진(ENGENE)이에요.", "メンバーは6人、2020年11月30日にデビュー。ファンの名前はENGENEです。"],
+  ateez: ["멤버는 8명, 2018년 10월 24일에 데뷔했어요. 팬덤 이름은 에이티니(ATINY)예요.", "メンバーは8人、2018年10月24日にデビュー。ファンの名前はATINYです。"],
+  bigbang: ["멤버는 3명, 2006년 8월 19일에 데뷔했어요. 팬덤 이름은 VIP예요.", "メンバーは3人、2006年8月19日にデビュー。ファンの名前はVIPです。"],
+  cortis: ["멤버는 5명, 2025년 8월 18일에 데뷔했어요. 팬덤 이름은 코어(COER)예요.", "メンバーは5人、2025年8月18日にデビュー。ファンの名前はCOERです。"],
+  seventeen: ["멤버는 13명, 2015년 5월 26일에 데뷔했어요. 팬덤 이름은 캐럿(CARAT)이에요.", "メンバーは13人、2015年5月26日にデビュー。ファンの名前はCARATです。"],
 };
 
 const asian = (lang: Other): lang is "ko" | "ja" => lang === "ko" || lang === "ja";

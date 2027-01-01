@@ -12,7 +12,7 @@ import { celebrate, feel } from "@/lib/feel";
 import { toggle, useSaved } from "@/lib/saved";
 import { Place, Waiting } from "./sticker";
 
-// Three in a row for 5, 6 or 9 members and four for 4, 7 or 8, so nobody ends up alone on the last line.
+// Three in a row for 5, 6 or 9 members and four for 4, 7 or 8, five for 13, so nobody ends up alone on the last line.
 const shapes = ["circle", "square", "egg", "dome"] as const;
 
 /** One group's sheet. Without a group it shows the one you added to last. */
@@ -58,7 +58,7 @@ export function StickerSheet({ group: chosen }: { group?: Group }) {
             <b>{t.countOf(count, members.length)}</b>
           </div>
           <Bar percent={(count / members.length) * 100} />
-          <div className="sheet-grid" style={{ "--cols": members.length % 4 === 0 || members.length % 4 === 3 ? 4 : 3 } as React.CSSProperties}>
+          <div className={members.length > 9 ? "sheet-grid is-many" : "sheet-grid"} style={{ "--cols": members.length === 13 ? 5 : members.length > 3 && (members.length % 4 === 0 || members.length % 4 === 3) ? 4 : 3 } as React.CSSProperties}>
             {all.map((s) => (
               <Place key={s.id} {...s} on={s.has && !away.includes(s.id)} fresh={fresh.includes(s.id)} onPress={() => {
                 if (away.includes(s.id)) return;

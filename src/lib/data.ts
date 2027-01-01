@@ -263,6 +263,63 @@ const listed: Group[] = [
       "Ni-ki": { birthName: "Nishimura Riki", positions: ["Main dancer", "youngest member"], born: "2005-12-9", zodiac: "Sagittarius", country: "Japan" },
     }),
   },
+  {
+    slug: "ateez", name: "ATEEZ", ring: "var(--ring-steel)", tint: "var(--tint-steel)",
+    about: "Eight members, debuted on October 24, 2018. Their fans are called ATINY.",
+    agency: "KQ Entertainment", country: korea, release: { title: "GOLDEN HOUR : Part.6", detail: "Mini-album, 2026" }, source: "https://kprofiles.com/ateez-members-profile/",
+    members: crew({
+      Hongjoong: { birthName: "Kim Hong-joong", positions: ["Leader", "main rapper", "vocalist", "center"], born: "1998-11-7", zodiac: "Scorpio", country: korea },
+      Seonghwa: { birthName: "Park Seong-hwa", positions: ["Vocalist", "rapper", "visual"], born: "1998-4-3", zodiac: "Aries", country: korea },
+      Yunho: { birthName: "Jeong Yun-ho", positions: ["Main dancer", "vocalist"], born: "1999-3-23", zodiac: "Aries", country: korea },
+      Yeosang: { birthName: "Kang Yeo-sang", positions: ["Vocalist", "rapper", "visual"], born: "1999-6-15", zodiac: "Gemini", country: korea },
+      San: { birthName: "Choi San", positions: ["Main dancer", "lead vocalist"], born: "1999-7-10", zodiac: "Cancer", country: korea },
+      Mingi: { birthName: "Song Min-gi", positions: ["Main dancer", "main rapper", "vocalist"], born: "1999-8-9", zodiac: "Leo", country: korea },
+      Wooyoung: { birthName: "Jung Woo-young", positions: ["Main dancer", "vocalist"], born: "1999-11-26", zodiac: "Sagittarius", country: korea },
+      Jongho: { birthName: "Choi Jong-ho", positions: ["Main vocalist", "youngest member"], born: "2000-10-12", zodiac: "Libra", country: korea },
+    }),
+  },
+  {
+    slug: "bigbang", name: "BIGBANG", ring: "var(--ring-gold)", tint: "var(--tint-gold)",
+    about: "Three members, debuted on August 19, 2006. Their fans are called VIP.",
+    agency: "YG Entertainment", country: korea, release: { title: "GiiiRIP", detail: "Digital single, 2026" }, source: "https://kprofiles.com/big-bang-members-profile/",
+    members: crew({
+      "G-DRAGON": { birthName: "Kwon Ji-yong", positions: ["Leader", "main rapper", "vocalist"], born: "1988-8-18", zodiac: "Leo", country: korea, label: "Galaxy Corporation" },
+      Taeyang: { birthName: "Dong Young-bae", positions: ["Main vocalist", "main dancer"], born: "1988-5-18", zodiac: "Taurus", country: korea, label: "THEBLACKLABEL" },
+      Daesung: { birthName: "Kang Dae-sung", positions: ["Lead vocalist", "youngest member"], born: "1989-4-26", zodiac: "Taurus", country: korea, label: "R&D Company" },
+    }),
+  },
+  {
+    slug: "cortis", name: "CORTIS", ring: "var(--ring-olive)", tint: "var(--tint-olive)",
+    about: "Five members, debuted on August 18, 2025. Their fans are called COER.",
+    agency: "BIGHIT MUSIC", country: korea, release: { title: "GREENGREEN_playextended", detail: "EP, 2026" }, source: "https://kprofiles.com/cortis-members-profile/",
+    members: crew({
+      Martin: { birthName: "Martin Edwards", positions: ["Leader"], born: "2008-3-20", zodiac: "Pisces" },
+      James: { birthName: "Chao Yufan", positions: [], born: "2005-10-14", zodiac: "Libra" },
+      Juhoon: { birthName: "Kim Ju-hoon", positions: [], born: "2008-1-3", zodiac: "Capricorn", country: korea },
+      Seonghyeon: { birthName: "Eom Seong-hyeon", positions: [], born: "2009-1-13", zodiac: "Capricorn", country: korea },
+      Keonho: { birthName: "An Keon-ho", positions: ["Youngest member"], born: "2009-2-14", zodiac: "Aquarius", country: korea },
+    }),
+  },
+  {
+    slug: "seventeen", name: "SEVENTEEN", ring: "var(--ring-quartz)", tint: "var(--tint-quartz)",
+    about: "Thirteen members, debuted on May 26, 2015. Their fans are called CARAT.",
+    agency: "Pledis Entertainment", country: korea, release: { title: "Tiny Light", detail: "Single, 2026" }, source: "https://kprofiles.com/seventeen-members-profile/",
+    members: crew({
+      "S.Coups": { slug: "s-coups", birthName: "Choi Seung-cheol", positions: ["Leader", "rapper", "sub-vocalist"], born: "1995-8-8", zodiac: "Leo", country: korea },
+      Jeonghan: { birthName: "Yoon Jeong-han", positions: ["Lead vocalist", "visual"], born: "1995-10-4", zodiac: "Libra", country: korea },
+      Joshua: { birthName: "Joshua Hong", positions: ["Lead vocalist", "visual"], born: "1995-12-30", zodiac: "Capricorn", country: "United States" },
+      Jun: { birthName: "Wen Jun-hui", positions: ["Lead dancer", "sub-vocalist"], born: "1996-6-10", zodiac: "Gemini", country: "China" },
+      Hoshi: { birthName: "Kwon Soon-young", positions: ["Main dancer", "lead vocalist", "sub-rapper"], born: "1996-6-15", zodiac: "Gemini", country: korea },
+      Wonwoo: { birthName: "Jeon Won-woo", positions: ["Rapper", "sub-vocalist"], born: "1996-7-17", zodiac: "Cancer", country: korea },
+      Woozi: { birthName: "Lee Ji-hoon", positions: ["Lead vocalist", "producer"], born: "1996-11-22", zodiac: "Scorpio", country: korea },
+      The8: { birthName: "Xu Ming-hao", positions: ["Lead dancer", "sub-vocalist", "sub-rapper"], born: "1997-11-7", zodiac: "Scorpio", country: "China" },
+      Mingyu: { birthName: "Kim Min-gyu", positions: ["Rapper", "sub-vocalist", "visual"], born: "1997-4-6", zodiac: "Aries", country: korea },
+      DK: { birthName: "Lee Seok-min", positions: ["Main vocalist"], born: "1997-2-18", zodiac: "Aquarius", country: korea },
+      Seungkwan: { birthName: "Boo Seung-kwan", positions: ["Main vocalist"], born: "1998-1-16", zodiac: "Capricorn", country: korea },
+      Vernon: { birthName: "Hansol Vernon Chwe", positions: ["Rapper", "sub-vocalist", "visual"], born: "1998-2-18", zodiac: "Aquarius", country: "United States" },
+      Dino: { birthName: "Lee Chan", positions: ["Main dancer", "sub-vocalist", "youngest member"], born: "1999-2-11", zodiac: "Aquarius", country: korea },
+    }),
+  },
 ];
 
 /** With the birthdays the owner accepted on the site. The zodiac sign follows the date. */

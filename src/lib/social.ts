@@ -27,12 +27,18 @@ export const socials: Record<string, Social> = {
   "enhypen/jungwon": { instagram: "jwnismygarden" }, "enhypen/jay": { instagram: "j.p.emerald" }, "enhypen/jake": { instagram: "jakeeee.s" },
   "enhypen/sunghoon": { instagram: "sunghoon_pxrk" }, "enhypen/sunoo": { instagram: "sunuo.0" }, "enhypen/ni-ki": { instagram: "nlllilllkllli" },
   "bini/jhoanna": { instagram: "bini_jhoanna" }, "bini/aiah": { instagram: "bini_aiah" }, "bini/colet": { instagram: "bini_colet" }, "bini/maloi": { instagram: "bini_maloi" }, "bini/gwen": { instagram: "bini_gwen" }, "bini/stacey": { instagram: "bini_stacey" }, "bini/mikha": { instagram: "bini_mikha" }, "bini/sheena": { instagram: "bini_sheena" },
+  "ateez/hongjoong": { instagram: "no1likeme8_8" }, "ateez/seonghwa": { instagram: "_starhwa_" }, "ateez/yunho": { instagram: "yunou._.u" }, "ateez/yeosang": { instagram: "im_ovation" },
+  "ateez/san": { instagram: "choi3an" }, "ateez/mingi": { instagram: "fixon_n_on" }, "ateez/wooyoung": { instagram: "wooyounggg__" }, "ateez/jongho": { instagram: "imfinalho_" },
+  "bigbang/g-dragon": { instagram: "xxxibgdrgn" }, "bigbang/taeyang": { instagram: "__youngbae__" }, "bigbang/daesung": { instagram: "d_lable_official" }, "seventeen/s-coups": { instagram: "sound_of_coups" },
+  "seventeen/jeonghan": { instagram: "jeonghaniyoo_n" }, "seventeen/joshua": { instagram: "joshu_acoustic" }, "seventeen/jun": { instagram: "junhui_moon" }, "seventeen/hoshi": { instagram: "ho5hi_kwon" },
+  "seventeen/wonwoo": { instagram: "everyone_woo" }, "seventeen/woozi": { instagram: "woozi_universefactory" }, "seventeen/the8": { instagram: "xuminghao_o" }, "seventeen/mingyu": { instagram: "min9yu_k" },
+  "seventeen/dk": { instagram: "dk_is_dokyeom" }, "seventeen/seungkwan": { instagram: "pledis_boos" }, "seventeen/dino": { instagram: "feat.dino" },
 };
 
 /** The groups' own Instagram accounts, for tagging them in our posts. Each was on kprofiles.com and in a second source on 2026-12-27. */
 export const groupInstagram: Record<string, string> = {
   blackpink: "blackpinkofficial", izna: "izna_offcl", twice: "twicetagram", aespa: "aespa_official", ive: "ivestarship", babymonster: "babymonster_ygofficial",
-  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", rescene: "rescene_official", bini: "bini_ph", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen",
+  illit: "illit_official", "le-sserafim": "le_sserafim", xonara: "officialxonara", rescene: "rescene_official", bini: "bini_ph", bts: "bts.bighitofficial", "stray-kids": "realstraykids", txt: "txt_bighit", enhypen: "enhypen", ateez: "ateez_official_", bigbang: "bigbang_2xx6", cortis: "cortis", seventeen: "saythename_17",
 };
 /** Tags for a caption on Instagram: the member's own account, if there is one, then the group's. */
 export const instagramTags = (slug: string, members: string[]) => [...members.map((m) => socials[`${slug}/${m}`]?.instagram), groupInstagram[slug]].filter(Boolean).map((name) => `@${name}`).join(" ");
