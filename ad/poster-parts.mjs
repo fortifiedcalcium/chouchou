@@ -82,14 +82,19 @@ export async function groupLook(page, slug) {
   return { ...look, accent: /ff9acb/i.test(look.ring) ? "#ffddea" : "#ff9acb" }; // Pink stars would not show on pink.
 }
 
+/** Wide photos with the face at one side: how far across to look on a poster. Only until the owner places the photo with Adjust. */
+const ASIDE = { "/groups/rescene/minami": "0%" };
+
 /** The main photo of the open member page, placed as on the site, in the scalloped frame. */
 export async function memberPhoto(page, size) {
   const shown = () => { const i = document.querySelector("main .frame img"); return i?.complete && i.naturalWidth > 0; };
   await page.waitForFunction(shown, null, { timeout: 15000 });
   const { src, fit } = await page.evaluate(() => { const i = document.querySelector("main .frame img"); return { src: i.currentSrc, fit: i.getAttribute("style") ?? "" }; });
+  const aside = ASIDE[new URL(page.url()).pathname];
+  const place = aside ? fit.replace(/object-position:\s*50% 0%?/, `object-position:${aside} 0`) : fit;
   const picture = await page.request.get(src.replace(/(480|1200)(?=\D*$)/, size));
   if (!picture.ok()) throw new Error(`The photo on ${page.url()} did not load.`);
-  return `<div class="face"><img style="${fit}" src="data:image/webp;base64,${(await picture.body()).toString("base64")}"></div>`;
+  return `<div class="face"><img style="${place}" src="data:image/webp;base64,${(await picture.body()).toString("base64")}"></div>`;
 }
 
 /** Small stars around the picture: [x, y, size, turn, color] each. */
