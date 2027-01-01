@@ -62,7 +62,7 @@ a { color: inherit; }
 :root { --star-cursor: default; --star-tap: pointer; }
 @media (hover: hover) and (pointer: fine) and (prefers-contrast: no-preference) and (forced-colors: none) {
   @supports (cursor: image-set(url("/cursors/star.png") 1x) 8 2, auto) {
-    :root { --star-cursor: image-set(url("/cursors/star.png") 1x, url("/cursors/star@2x.png") 2x) 8 2, default; --star-tap: image-set(url("/cursors/tap.png") 1x, url("/cursors/tap@2x.png") 2x) 8 2, pointer; }
+    :root { --star-cursor: image-set(url("/cursors/star.png") 1x, url("/cursors/star-2x.png") 2x) 8 2, default; --star-tap: image-set(url("/cursors/tap.png") 1x, url("/cursors/tap-2x.png") 2x) 8 2, pointer; }
   }
 }
 html { cursor: var(--star-cursor); }

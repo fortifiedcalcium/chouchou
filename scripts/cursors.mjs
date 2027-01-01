@@ -16,7 +16,7 @@ for (const scale of [1, 2]) {
   const page = await browser.newPage({ viewport: { width: 32, height: 32 }, deviceScaleFactor: scale });
   for (const [name, [color, face]] of Object.entries(faces)) {
     await page.setContent(`<style>body{margin:0}svg{display:block}</style><svg width="32" height="32" viewBox="-12 -12 224 224"><g transform="rotate(${TURN} 100 100)" stroke-linejoin="round"><path d="${star}" fill="#fff" stroke="#fff" stroke-width="30"/><path d="${star}" fill="${color}" stroke="#00401E" stroke-width="16"/></g>${face}</svg>`);
-    await page.screenshot({ path: `public/cursors/${name}${scale === 2 ? "@2x" : ""}.png`, omitBackground: true });
+    await page.screenshot({ path: `public/cursors/${name}${scale === 2 ? "-2x" : ""}.png`, omitBackground: true });
   }
 }
 await browser.close();
