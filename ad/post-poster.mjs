@@ -2,7 +2,7 @@
 //   node ad/post-poster.mjs xonara --try   makes the picture and shows the captions, posts nothing
 //   node ad/post-poster.mjs xonara         posts "say hello" to that group. Safe to run again: it skips a place where it is up already.
 //   node ad/post-poster.mjs contributors   posts the one that asks for contributors
-//   node ad/post-poster.mjs contributors-january   the same with a New Year first line, on January 2, 2027 at 7 in the evening in the Philippines (.github/workflows/contributors-january.yml)
+//   node ad/post-poster.mjs contributors-january   the same with a New Year first line, on January 2, 2027 at 7 in the evening in the Philippines
 //   node ad/post-poster.mjs new-year       waits for midnight in the Philippines, then posts the New Year greeting
 import { spawnSync } from "node:child_process";
 import { readFileSync } from "node:fs";
